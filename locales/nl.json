@@ -1,0 +1,1462 @@
+{
+  "accessibility": {
+    "skip_to_content": "Ga naar inhoud",
+    "navigation": "Navigatie",
+    "search": "Zoeken",
+    "account": "Account",
+    "cart": "Winkelwagen",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "close": "Sluiten"
+  },
+  "footer": {
+    "rights": "Alle rechten voorbehouden."
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Je cadeaukaart",
+      "subtext": "Je cadeaukaart",
+      "gift_card_code": "Cadeaukaartcode",
+      "redeem_html": "Gebruik deze code bij het afrekenen: <strong>{{ value }}</strong>",
+      "shop_link": "Verder winkelen",
+      "add_to_apple_wallet": "Toevoegen aan Apple Wallet"
+    }
+  },
+  "general": {
+    "fetch_error": "Er ging iets mis. Probeer het opnieuw.",
+    "404": {
+      "title": "Pagina niet gevonden",
+      "text": "De pagina die je zoekt bestaat niet.",
+      "link": "Verder winkelen"
+    },
+    "password": {
+      "title": "Binnenkort beschikbaar",
+      "label": "Wachtwoord",
+      "placeholder": "Je wachtwoord",
+      "submit": "Invoeren"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In winkelwagen",
+      "sold_out": "Uitverkocht",
+      "unavailable": "Niet beschikbaar",
+      "price": "Prijs",
+      "quantity": "Aantal",
+      "description": "Beschrijving",
+      "share": "Delen",
+      "sku": "Art.nr.",
+      "variant": "Variant"
+    },
+    "pre_order": {
+      "badge": "Voorbestelling",
+      "button": "Voorbestellen",
+      "estimated_date": "Verwachte levering: {{ date }}"
+    },
+    "pickup": {
+      "available": "Beschikbaar voor afhaling",
+      "unavailable": "Niet beschikbaar voor afhaling"
+    },
+    "badges": {
+      "sale": "Sale",
+      "new": "Nieuw",
+      "sold_out": "Uitverkocht"
+    },
+    "stock": {
+      "in_stock": "Op voorraad",
+      "low_stock": "Nog maar {{ count }} beschikbaar",
+      "out_of_stock": "Uitverkocht"
+    },
+    "tabs": {
+      "label": "Productinformatie",
+      "description": "Beschrijving",
+      "details": "Details",
+      "shipping": "Verzending",
+      "reviews": "Beoordelingen"
+    },
+    "size_chart": {
+      "trigger": "Maattabel",
+      "title": "Maattabel",
+      "close": "Maattabel sluiten"
+    },
+    "image_zoom": {
+      "lightbox": "Afbeeldingsgalerij",
+      "close": "Galerij sluiten"
+    },
+    "view_details": "Details bekijken"
+  },
+  "cart": {
+    "general": {
+      "title": "Winkelwagen",
+      "empty": "Je winkelwagen is leeg",
+      "updated": "Winkelwagen bijgewerkt",
+      "subtotal": "Subtotaal",
+      "checkout": "Afrekenen",
+      "continue_shopping": "Verder winkelen",
+      "remove": "Verwijderen",
+      "note": "Opmerking bij bestelling"
+    },
+    "drawer": {
+      "close": "Winkelwagen sluiten",
+      "decrease": "Aantal verlagen",
+      "increase": "Aantal verhogen",
+      "discount_code": "Kortingscode",
+      "discount_placeholder": "Code invoeren",
+      "discount_apply": "Toepassen",
+      "item_removed": "Artikel verwijderd",
+      "undo": "Ongedaan maken",
+      "recommendations_title": "Misschien vind je dit ook leuk"
+    },
+    "sticky_atc": {
+      "label": "In winkelwagen",
+      "buy_now": "Nu kopen"
+    },
+    "quick_buy": {
+      "add": "{{ title }} toevoegen aan winkelwagen",
+      "choose_options": "Opties kiezen voor {{ title }}",
+      "choose_options_short": "Opties kiezen"
+    },
+    "free_shipping": {
+      "remaining": "Nog {{ amount }} tot gratis verzending!",
+      "remaining_js": "Nog {amount} tot gratis verzending!",
+      "reached": "Gratis verzending ontgrendeld!"
+    },
+    "gift_wrapping": {
+      "label": "Cadeauverpakking toevoegen"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collecties",
+      "no_products": "Geen producten gevonden",
+      "items_count": "{{ count }} producten"
+    },
+    "filtering": {
+      "filter": "Filteren",
+      "close": "Filters sluiten",
+      "from": "Van",
+      "to": "Tot",
+      "apply": "Toepassen",
+      "clear_all": "Alles wissen",
+      "remove": "Filter {{ label }} verwijderen"
+    },
+    "sorting": {
+      "title": "Sorteren op"
+    },
+    "view_all": "Alles bekijken"
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Zoeken...",
+    "no_results": "Geen resultaten voor \"{{ terms }}\"",
+    "results_count": "{{ count }} resultaten",
+    "view_all": "Alle resultaten bekijken",
+    "types": {
+      "products": "Producten",
+      "collections": "Collecties",
+      "pages": "Pagina's",
+      "articles": "Artikelen"
+    }
+  },
+  "pages": {
+    "title": "Pagina's"
+  },
+  "sections": {
+    "header_group": {
+      "name": "Headergroep"
+    },
+    "footer_group": {
+      "name": "Footergroep"
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo-afbeelding"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "sticky": {
+          "label": "Vaste header"
+        }
+      },
+      "blocks": {
+        "mega_featured": {
+          "name": "Megamenu uitgelicht",
+          "settings": {
+            "parent_menu": {
+              "label": "Titel bovenliggend menu",
+              "info": "Exacte titel van het bovenliggende menu-item"
+            },
+            "image": {
+              "label": "Afbeelding"
+            },
+            "heading": {
+              "label": "Koptekst"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "link_text": {
+              "label": "Linktekst"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Koptekst"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Tekst",
+          "settings": {
+            "heading": {
+              "label": "Koptekst"
+            },
+            "text": {
+              "label": "Tekst"
+            }
+          }
+        }
+      }
+    },
+    "announcement_bar": {
+      "name": "Aankondigingsbalk",
+      "label": "Aankondiging",
+      "settings": {
+        "background_color": {
+          "label": "Achtergrondkleur"
+        },
+        "text_color": {
+          "label": "Tekstkleur"
+        },
+        "dismissable": {
+          "label": "Sluiten toestaan"
+        },
+        "auto_rotate": {
+          "label": "Automatisch roteren",
+          "info": "Seconden tussen slides. 0 = uitgeschakeld"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Aankondiging",
+          "settings": {
+            "text": {
+              "label": "Tekst"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "button_text": {
+              "label": "Knoptekst"
+            },
+            "countdown_end": {
+              "label": "Einddatum aftellen",
+              "info": "ISO-formaat: JJJJ-MM-DDTHH:MM. Leeg = geen aftellen."
+            }
+          }
+        }
+      },
+      "dismiss": "Sluiten"
+    },
+    "main_product": {
+      "name": "Product",
+      "blocks": {
+        "title": {
+          "name": "Titel",
+          "settings": {
+            "show_vendor": {
+              "label": "Fabrikant tonen"
+            }
+          }
+        },
+        "price": {
+          "name": "Prijs"
+        },
+        "variant_picker": {
+          "name": "Variantkiezer"
+        },
+        "buy_buttons": {
+          "name": "Koopknoppen"
+        },
+        "description": {
+          "name": "Beschrijving"
+        },
+        "share": {
+          "name": "Delen"
+        },
+        "sku": {
+          "name": "Art.nr."
+        },
+        "custom_text": {
+          "name": "Aangepaste tekst",
+          "settings": {
+            "text": {
+              "label": "Tekst"
+            }
+          }
+        }
+      }
+    },
+    "main_collection": {
+      "name": "Collectie"
+    },
+    "main_collection_list": {
+      "name": "Collectielijst"
+    },
+    "main_page": {
+      "name": "Pagina"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "grid": "Raster",
+            "list": "Lijst"
+          }
+        },
+        "show_featured": {
+          "label": "Uitgelicht artikel tonen"
+        },
+        "show_author": {
+          "label": "Auteur tonen"
+        },
+        "show_sidebar": {
+          "label": "Zijbalk tonen"
+        }
+      }
+    },
+    "main_article": {
+      "name": "Artikel",
+      "settings": {
+        "show_author": {
+          "label": "Auteur tonen"
+        },
+        "show_date": {
+          "label": "Datum tonen"
+        },
+        "show_share": {
+          "label": "Deelknoppen tonen"
+        },
+        "show_related": {
+          "label": "Gerelateerde artikelen tonen"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Winkelwagen"
+    },
+    "main_search": {
+      "name": "Zoeken"
+    },
+    "main_404": {
+      "name": "404"
+    },
+    "main_password": {
+      "name": "Wachtwoord"
+    },
+    "main_account": {
+      "name": "Account"
+    },
+    "main_login": {
+      "name": "Inloggen"
+    },
+    "main_register": {
+      "name": "Registreren"
+    },
+    "main_order": {
+      "name": "Bestelling"
+    },
+    "main_addresses": {
+      "name": "Adressen"
+    },
+    "main_activate_account": {
+      "name": "Account activeren"
+    },
+    "main_reset_password": {
+      "name": "Wachtwoord resetten"
+    },
+    "image_banner": {
+      "name": "Afbeeldingsbanner",
+      "settings": {
+        "image": {
+          "label": "Afbeelding"
+        },
+        "heading": {
+          "label": "Koptekst"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "full_width": {
+          "label": "Volledige breedte"
+        }
+      },
+      "presets": {
+        "name": "Afbeeldingsbanner"
+      }
+    },
+    "cart_drawer": {
+      "name": "Winkelwagenlade",
+      "settings": {
+        "auto_open": {
+          "label": "Openen na toevoegen",
+          "info": "Automatisch de lade openen na het toevoegen van een product"
+        },
+        "show_discount_field": {
+          "label": "Kortingscodeveld tonen"
+        }
+      }
+    },
+    "trust_global": {
+      "name": "Vertrouwensbadges",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "image": {
+              "label": "Logo/Afbeelding"
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "alt": {
+              "label": "Alt-tekst"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Vertrouwensbadges"
+      }
+    },
+    "cross_selling": {
+      "name": "Cross-selling",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        },
+        "max_products": {
+          "label": "Max producten"
+        }
+      },
+      "presets": {
+        "name": "Cross-selling"
+      }
+    },
+    "image_hotspots": {
+      "name": "Afbeelding hotspots",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        },
+        "image": {
+          "label": "Afbeelding"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Pin",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x_position": {
+              "label": "Horizontale positie"
+            },
+            "y_position": {
+              "label": "Verticale positie"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Afbeelding hotspots"
+      }
+    },
+    "before_after": {
+      "name": "Voor/Na",
+      "label": "Voor-na vergelijking",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        },
+        "before_image": {
+          "label": "Afbeelding voor"
+        },
+        "after_image": {
+          "label": "Afbeelding na"
+        },
+        "before_label": {
+          "label": "Tekst voor"
+        },
+        "after_label": {
+          "label": "Tekst na"
+        }
+      },
+      "presets": {
+        "name": "Voor/Na"
+      }
+    },
+    "lookbook": {
+      "name": "Lookbook",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        },
+        "columns": {
+          "label": "Kolommen"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "product": {
+              "label": "Product"
+            },
+            "caption": {
+              "label": "Bijschrift"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Lookbook"
+      }
+    },
+    "complete_look": {
+      "name": "Maak de look compleet",
+      "heading": "Maak de look compleet",
+      "total": "Totaal",
+      "add_all": "Alles toevoegen",
+      "adding": "Toevoegen...",
+      "added": "Toegevoegd!",
+      "presets": {
+        "name": "Maak de look compleet"
+      }
+    },
+    "video_hero": {
+      "name": "Video hero",
+      "settings": {
+        "video_url": {
+          "label": "Video-URL",
+          "info": "Directe MP4-link of Shopify-gehoste video-URL"
+        },
+        "poster_image": {
+          "label": "Posterafbeelding"
+        },
+        "mobile_static": {
+          "label": "Statische afbeelding op mobiel",
+          "info": "Toon afbeelding in plaats van video op mobiel"
+        },
+        "heading": {
+          "label": "Koptekst"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "overlay_color": {
+          "label": "Overlay-kleur"
+        },
+        "overlay_opacity": {
+          "label": "Overlay-dekking"
+        }
+      },
+      "presets": {
+        "name": "Video hero"
+      }
+    },
+    "shoppable_video": {
+      "name": "Shopbaar video",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        },
+        "video_url": {
+          "label": "Video-URL",
+          "info": "Directe MP4 of YouTube/Vimeo URL"
+        },
+        "poster_image": {
+          "label": "Posterafbeelding"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Productpin",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "timestamp_start": {
+              "label": "Tonen vanaf (seconden)",
+              "info": "Seconden (bijv. 5)"
+            },
+            "timestamp_end": {
+              "label": "Tonen tot (seconden)",
+              "info": "Seconden (bijv. 15)"
+            },
+            "x_position": {
+              "label": "Horizontale positie"
+            },
+            "y_position": {
+              "label": "Verticale positie"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Shopbaar video"
+      }
+    },
+    "split_screen": {
+      "name": "Gesplitst scherm",
+      "settings": {
+        "video_url": {
+          "label": "Video-URL"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "heading": {
+          "label": "Koptekst"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "reverse": {
+          "label": "Layout omkeren"
+        },
+        "full_width": {
+          "label": "Volledige breedte"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Product",
+          "settings": {
+            "product": {
+              "label": "Product"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Gesplitst scherm"
+      }
+    },
+    "faq_section": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        }
+      },
+      "blocks": {
+        "faq_item": {
+          "name": "FAQ-item",
+          "settings": {
+            "question": {
+              "label": "Vraag"
+            },
+            "answer": {
+              "label": "Antwoord"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "FAQ"
+      }
+    },
+    "press_coverage": {
+      "name": "Persberichten",
+      "settings": {
+        "heading": {
+          "label": "Koptekst"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Perslogo",
+          "settings": {
+            "logo": {
+              "label": "Logo"
+            },
+            "name": {
+              "label": "Naam"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Persberichten"
+      }
+    },
+    "editorial": {
+      "name": "Redactioneel",
+      "settings": {
+        "full_width": {
+          "label": "Volledige breedte"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Inhoudsblok",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "subheading": {
+              "label": "Onderkop"
+            },
+            "heading": {
+              "label": "Koptekst"
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "button_label": {
+              "label": "Knoptekst"
+            },
+            "button_link": {
+              "label": "Knoplink"
+            },
+            "layout": {
+              "label": "Layout",
+              "options": {
+                "image_left": "Afbeelding links",
+                "image_right": "Afbeelding rechts",
+                "image_full": "Volledige breedte"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Redactioneel"
+      }
+    },
+    "age_verifier": {
+      "name": "Leeftijdscontrole",
+      "settings": {
+        "enabled": {
+          "label": "Leeftijdscontrole activeren"
+        },
+        "logo": {
+          "label": "Logo"
+        },
+        "heading": {
+          "label": "Koptekst"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "redirect_url": {
+          "label": "Redirect URL voor 'Nee'",
+          "info": "Waar minderjarigen naartoe sturen"
+        }
+      }
+    },
+    "hero_banner": {
+      "name": "Hero-banner"
+    },
+    "featured_collection": {
+      "name": "Uitgelichte collectie",
+      "collection": "Collectie",
+      "product_count": "Aantal producten",
+      "show_view_all": "'Alles bekijken' knop"
+    },
+    "featured_product": {
+      "name": "Uitgelicht product",
+      "product": "Product"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "quote": "Citaat",
+      "avatar": "Avatar",
+      "rating_label": "Sterrenbeoordeling",
+      "blocks": {
+        "item": "Testimonial"
+      }
+    },
+    "newsletter": {
+      "name": "Nieuwsbrief"
+    },
+    "image_with_text": {
+      "name": "Afbeelding met tekst",
+      "image_position": "Afbeeldingspositie"
+    },
+    "multicolumn": {
+      "name": "Meerkoloms",
+      "column": "Kolom",
+      "icon": "Icoon"
+    },
+    "collapsible": {
+      "name": "Inklapbare inhoud",
+      "item": "Item",
+      "content": "Inhoud"
+    },
+    "rich_text": {
+      "name": "Rich text"
+    },
+    "slideshow": {
+      "name": "Slideshow",
+      "auto_rotate": "Automatisch roteren",
+      "slide": "Slide"
+    },
+    "collection_list": {
+      "name": "Collectielijst",
+      "collection": "Collectie",
+      "collection_block": "Collectie"
+    },
+    "logo_list": {
+      "name": "Logolijst",
+      "logo": "Logo",
+      "logo_image": "Logo-afbeelding"
+    },
+    "map": {
+      "name": "Kaart",
+      "address": "Adres",
+      "address_info": "Volledig adres voor Google Maps"
+    },
+    "contact_form": {
+      "name": "Contactformulier"
+    },
+    "gallery": {
+      "name": "Galerij",
+      "image": "Afbeelding",
+      "caption": "Bijschrift"
+    },
+    "countdown": {
+      "name": "Aftellen",
+      "end_date": "Einddatum",
+      "end_date_info": "ISO-formaat: JJJJ-MM-DDTHH:MM"
+    },
+    "tabs": {
+      "name": "Tabbladen",
+      "tab": "Tabblad"
+    },
+    "timeline": {
+      "name": "Tijdlijn",
+      "milestone": "Mijlpaal",
+      "year": "Jaar"
+    },
+    "team": {
+      "name": "Team",
+      "member": "Teamlid",
+      "photo": "Foto",
+      "role": "Rol",
+      "bio": "Bio"
+    },
+    "store_locator": {
+      "name": "Winkelzoeker",
+      "store": "Winkel",
+      "address": "Adres",
+      "phone": "Telefoon",
+      "hours": "Openingstijden"
+    },
+    "instagram": {
+      "name": "Instagram-feed",
+      "handle": "Instagram-handle (zonder @)",
+      "post": "Bericht"
+    },
+    "video": {
+      "name": "Video",
+      "video_url": "Video-URL",
+      "poster": "Posterafbeelding",
+      "aspect": "Verhouding"
+    },
+    "banner_products": {
+      "name": "Banner met producten"
+    },
+    "recently_viewed": {
+      "name": "Recent bekeken"
+    },
+    "custom_liquid": {
+      "name": "Aangepaste Liquid",
+      "code": "Liquid-code",
+      "info": "Alleen voor power users"
+    },
+    "seo_audit": {
+      "name": "SEO Dashboard",
+      "show_to_all": "Aan iedereen tonen",
+      "show_to_all_info": "Standaard alleen zichtbaar voor ingelogde klanten"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Kleuren",
+      "settings": {
+        "primary": {
+          "label": "Primair"
+        },
+        "secondary": {
+          "label": "Secundair"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "background": {
+          "label": "Achtergrond"
+        },
+        "text": {
+          "label": "Tekst"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografie",
+      "settings": {
+        "font_heading": {
+          "label": "Koplettertype"
+        },
+        "font_body": {
+          "label": "Broodtekst lettertype"
+        },
+        "font_body_scale": {
+          "label": "Lettertypeschaal"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Paginabreedte"
+        },
+        "spacing_sections": {
+          "label": "Ruimte tussen secties"
+        }
+      }
+    },
+    "social": {
+      "name": "Sociale media",
+      "settings": {
+        "info": "Volledige URL (bijv. https://instagram.com/jouwnnaam)"
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "image": {
+          "label": "Favicon-afbeelding",
+          "info": "32x32px .png aanbevolen"
+        }
+      }
+    },
+    "cart": {
+      "name": "Winkelwagen",
+      "settings": {
+        "sticky_atc_mobile": {
+          "label": "Vaste knop (mobiel)",
+          "options": {
+            "disabled": "Uitgeschakeld",
+            "button": "Alleen knop",
+            "full": "Volledig"
+          }
+        },
+        "sticky_atc_desktop": {
+          "label": "Vaste knop (desktop)"
+        },
+        "quick_buy_enabled": {
+          "label": "Snel kopen"
+        },
+        "quick_buy_style": {
+          "label": "Stijl snel kopen",
+          "options": {
+            "icon": "Icoon",
+            "text": "Tekst",
+            "both": "Icoon + Tekst"
+          }
+        },
+        "cart_type": {
+          "label": "Winkelwagentype",
+          "options": {
+            "drawer": "Lade",
+            "page": "Pagina"
+          }
+        },
+        "sticky_atc_buy_now": {
+          "label": "Nu kopen knop"
+        },
+        "cart_drawer_bg": {
+          "label": "Lade achtergrond"
+        },
+        "cart_drawer_text": {
+          "label": "Lade tekstkleur"
+        },
+        "free_shipping_header": "Gratis verzending",
+        "free_shipping_enabled": {
+          "label": "Gratis verzendbalk activeren"
+        },
+        "free_shipping_threshold": {
+          "label": "Drempel gratis verzending",
+          "info": "Bedrag in winkelvaluta"
+        },
+        "extras_header": "Winkelwagen extras",
+        "pre_order_enabled": {
+          "label": "Voorbestelling activeren"
+        },
+        "gift_wrapping_enabled": {
+          "label": "Cadeauverpakking activeren"
+        },
+        "gift_wrapping_price": {
+          "label": "Prijs cadeauverpakking",
+          "info": "Bedrag in valuta"
+        },
+        "in_store_pickup_enabled": {
+          "label": "Afhaling in winkel activeren"
+        }
+      }
+    },
+    "seo": {
+      "name": "SEO",
+      "settings": {
+        "json_ld": {
+          "label": "Gestructureerde data activeren",
+          "info": "Schema.org markup"
+        },
+        "hreflang": {
+          "label": "Hreflang-tags activeren",
+          "info": "Internationaal SEO"
+        },
+        "og_tags": {
+          "label": "Open Graph tags activeren"
+        },
+        "robots_tags": {
+          "label": "Robots tag-/leverancierspagina's",
+          "info": "Indexering van gefilterde pagina's",
+          "options": {
+            "noindex": "noindex (aanbevolen)",
+            "index": "index"
+          }
+        },
+        "robots_vendor": {
+          "label": "Robots leverancierspagina's",
+          "info": "Indexering van leveranciersfilterpagina's"
+        },
+        "robots_search": {
+          "label": "Noindex zoekresultaten"
+        },
+        "internal_links_max": {
+          "label": "Interne links per pagina",
+          "info": "Max gerelateerde links"
+        },
+        "robots_disallow": {
+          "label": "Aangepaste disallow regels",
+          "info": "Extra paden om te blokkeren"
+        }
+      }
+    },
+    "performance": {
+      "name": "Prestaties",
+      "settings": {
+        "lazy_loading": {
+          "label": "Lazy loading activeren",
+          "info": "Afbeeldingen buiten beeld uitstellen"
+        },
+        "preload_fonts": {
+          "label": "Koplettertype voorladen"
+        },
+        "critical_css": {
+          "label": "Kritieke CSS inline",
+          "info": "Above-the-fold stijlen"
+        }
+      }
+    },
+    "navigation": {
+      "name": "Navigatie",
+      "settings": {
+        "mega_menu_enabled": {
+          "label": "Megamenu activeren"
+        },
+        "predictive_search_enabled": {
+          "label": "Voorspellend zoeken activeren"
+        },
+        "predictive_search_max": {
+          "label": "Max zoekresultaten per type"
+        },
+        "breadcrumbs_enabled": {
+          "label": "Broodkruimels activeren"
+        },
+        "breadcrumbs_style": {
+          "label": "Broodkruimelstijl",
+          "options": {
+            "links": "Klikbare links",
+            "text": "Alleen tekst"
+          }
+        },
+        "filter_header": "Filteren",
+        "filter_layout": {
+          "label": "Filterindeling",
+          "options": {
+            "sidebar": "Zijbalk",
+            "drawer": "Lade",
+            "horizontal": "Horizontaal"
+          }
+        },
+        "sticky_header_header": "Vaste header",
+        "sticky_header_enabled": {
+          "label": "Vaste header activeren"
+        },
+        "sticky_header_style": {
+          "label": "Stijl vaste header",
+          "options": {
+            "always": "Altijd zichtbaar",
+            "scroll_up": "Alleen bij omhoog scrollen"
+          }
+        }
+      }
+    },
+    "trust": {
+      "name": "Vertrouwen & Badges",
+      "settings": {
+        "enabled": {
+          "label": "Badges activeren"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "horizontal": "Horizontaal",
+            "vertical": "Verticaal"
+          }
+        },
+        "secure_payment": {
+          "label": "Veilig betalen"
+        },
+        "free_shipping": {
+          "label": "Gratis verzending"
+        },
+        "money_back": {
+          "label": "Geld-terug-garantie"
+        },
+        "fast_delivery": {
+          "label": "Snelle levering"
+        },
+        "ssl": {
+          "label": "SSL"
+        },
+        "made_in": {
+          "label": "Gemaakt in (land)",
+          "info": "Leeg laten om te verbergen"
+        },
+        "custom_image": {
+          "label": "Aangepast badge-icoon"
+        },
+        "custom_text": {
+          "label": "Aangepaste badge-tekst"
+        },
+        "payment_icons": {
+          "label": "Betaaliconen tonen"
+        },
+        "product_badges_header": "Productbadges",
+        "badge_position": {
+          "label": "Badgepositie",
+          "options": {
+            "top_left": "Linksboven",
+            "top_right": "Rechtsboven"
+          }
+        },
+        "new_days": {
+          "label": "Dagen \"Nieuw\" badge",
+          "info": "0 = uitgeschakeld"
+        },
+        "stock_header": "Voorraad indicator",
+        "stock_enabled": {
+          "label": "Voorraad tonen"
+        },
+        "stock_threshold": {
+          "label": "Drempel lage voorraad",
+          "info": "\"Nog maar X\" wanneer voorraad gelijk of lager is"
+        }
+      }
+    },
+    "product": {
+      "name": "Productpagina",
+      "settings": {
+        "tabs_style": {
+          "label": "Inhoudsstijl",
+          "options": {
+            "tabs": "Tabbladen",
+            "accordion": "Accordeon"
+          }
+        }
+      }
+    }
+  },
+  "blog": {
+    "comments": {
+      "title": "Reacties",
+      "form_title": "Laat een reactie achter",
+      "name": "Naam",
+      "email": "E-mail",
+      "body": "Reactie",
+      "submit": "Plaatsen"
+    },
+    "article": {
+      "share": "Delen",
+      "share_facebook": "Delen op Facebook",
+      "share_x": "Delen op X",
+      "share_email": "Delen via e-mail",
+      "navigation": "Artikelnavigatie",
+      "previous": "Vorig artikel",
+      "next": "Volgend artikel",
+      "related": "Gerelateerde artikelen"
+    },
+    "sidebar": {
+      "categories": "Categorieën",
+      "featured": "Uitgelichte berichten"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mijn account",
+      "welcome": "Welkom, {{ name }}",
+      "logout": "Uitloggen",
+      "return": "Terug naar account"
+    },
+    "orders": {
+      "title": "Bestelgeschiedenis",
+      "order_number": "Bestelling",
+      "date": "Datum",
+      "total": "Totaal",
+      "status": "Status",
+      "none": "Je hebt nog geen bestellingen geplaatst."
+    },
+    "order": {
+      "title": "Bestelling {{ name }}",
+      "date": "Datum",
+      "product": "Product",
+      "quantity": "Aantal",
+      "total": "Totaal"
+    },
+    "login": {
+      "title": "Inloggen",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "forgot_password": "Wachtwoord vergeten?",
+      "create_account": "Account aanmaken"
+    },
+    "register": {
+      "title": "Account aanmaken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "submit": "Aanmaken"
+    },
+    "addresses": {
+      "title": "Je adressen",
+      "default": "Standaard"
+    },
+    "activate_account": {
+      "title": "Account activeren",
+      "subtext": "Maak je wachtwoord aan om je account te activeren.",
+      "password": "Wachtwoord",
+      "confirm": "Wachtwoord bevestigen",
+      "submit": "Account activeren"
+    },
+    "reset_password": {
+      "title": "Wachtwoord resetten",
+      "password": "Wachtwoord",
+      "confirm": "Wachtwoord bevestigen",
+      "submit": "Resetten"
+    }
+  },
+  "seo": {
+    "page": "Pagina {{ number }}",
+    "internal_linking": {
+      "related_products": "Gerelateerde producten",
+      "related_articles": "Gerelateerde artikelen",
+      "other_collections": "Andere collecties"
+    }
+  },
+  "header": {
+    "mobile_menu": {
+      "open": "Menu openen",
+      "close": "Menu sluiten",
+      "title": "Menu",
+      "view_all": "Alles bekijken {{ title }}"
+    },
+    "search": {
+      "close": "Zoeken sluiten"
+    }
+  },
+  "navigation": {
+    "breadcrumbs": "Broodkruimels"
+  },
+  "trust": {
+    "secure_payment": "Veilig betalen",
+    "free_shipping": "Gratis verzending",
+    "money_back": "Geld-terug-garantie",
+    "fast_delivery": "Snelle levering",
+    "ssl": "SSL-versleuteld",
+    "made_in": "Gemaakt in {{ country }}"
+  },
+  "promotions": {
+    "countdown": {
+      "label": "Aftellen",
+      "days": "Dagen",
+      "hours": "Uren",
+      "minutes": "Min",
+      "seconds": "Sec"
+    },
+    "back_in_stock": {
+      "text": "Ontvang een melding wanneer dit product weer beschikbaar is.",
+      "email_label": "E-mail",
+      "email_placeholder": "Je e-mail",
+      "submit": "Meld me aan",
+      "success": "Je ontvangt een melding wanneer het product beschikbaar is."
+    }
+  },
+  "video": {
+    "play": "Video afspelen"
+  },
+  "currency": {
+    "label": "Land/Valuta",
+    "language": "Taal",
+    "update": "Bijwerken"
+  },
+  "theme": {
+    "toggle_dark": "Schakel naar donkere modus",
+    "toggle_light": "Schakel naar lichte modus"
+  },
+  "common": {
+    "enabled": "Sectie activeren",
+    "image": "Afbeelding",
+    "heading": "Koptekst",
+    "subheading": "Subkop",
+    "text": "Tekst",
+    "title": "Titel",
+    "description": "Beschrijving",
+    "name": "Naam",
+    "button_label": "Knoptekst",
+    "button_link": "Knoplink",
+    "link": "Link",
+    "alt": "Alt-tekst",
+    "columns": "Kolommen",
+    "alignment": "Uitlijning"
+  },
+  "testimonials": {
+    "rating": "Beoordeling: {{ rating }} sterren"
+  },
+  "newsletter": {
+    "email": "E-mail",
+    "placeholder": "Je e-mail",
+    "submit": "Abonneren",
+    "success": "Bedankt voor je inschrijving!"
+  },
+  "contact": {
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "submit": "Versturen",
+    "success": "Bedankt, we nemen contact op!"
+  },
+  "instagram": {
+    "post": "Instagram-bericht"
+  },
+  "map": {
+    "title": "Kaart"
+  },
+  "slideshow": {
+    "label": "Slideshow"
+  },
+  "recently_viewed": {
+    "empty": "Je hebt nog geen producten bekeken."
+  },
+  "age_verifier": {
+    "yes": "Ja, ik ben ouder dan 18",
+    "no": "Nee, ik ben jonger dan 18"
+  },
+  "seo_audit": {
+    "title": "SEO Dashboard",
+    "intro": "Realtime SEO-controles voor deze pagina",
+    "h1": {
+      "title": "H1 Koptekst",
+      "ok": "Precies één H1 gevonden",
+      "warn": "Meerdere H1-tags gevonden",
+      "fail": "Geen H1 gevonden",
+      "rec_ok": "Elke pagina moet precies één H1 hebben.",
+      "rec_fail": "Voeg precies één H1-tag toe."
+    },
+    "meta": {
+      "title": "Meta Description",
+      "ok": "Meta description aanwezig",
+      "warn": "Meta description te kort of te lang",
+      "fail": "Meta description ontbreekt",
+      "rec_ok": "Lengte tussen 50-160 tekens is optimaal.",
+      "rec_fail": "Voeg een meta description toe tussen 50-160 tekens."
+    },
+    "schema": {
+      "title": "Gestructureerde data (JSON-LD)",
+      "ok": "Geldige JSON-LD gevonden",
+      "fail": "Geen geldige JSON-LD gevonden",
+      "rec_ok": "Schema.org markup helpt zoekmachines.",
+      "rec_fail": "Voeg JSON-LD gestructureerde data toe."
+    },
+    "alt": {
+      "title": "ALT-teksten van afbeeldingen",
+      "ok": "Alle afbeeldingen hebben ALT",
+      "fail": "{count} afbeeldingen zonder ALT",
+      "rec_ok": "ALT-tekst helpt toegankelijkheid.",
+      "rec_fail": "Voeg beschrijvende ALT-tekst toe."
+    },
+    "canonical": {
+      "title": "Canonical URL",
+      "ok": "Canonical URL is ingesteld",
+      "fail": "Canonical URL ontbreekt",
+      "rec_ok": "Voorkomt duplicate content problemen.",
+      "rec_fail": "Voeg een canonical URL tag toe."
+    }
+  }
+}

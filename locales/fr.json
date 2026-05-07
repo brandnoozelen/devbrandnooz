@@ -1,0 +1,1462 @@
+{
+  "accessibility": {
+    "skip_to_content": "Passer au contenu",
+    "navigation": "Navigation",
+    "search": "Rechercher",
+    "account": "Compte",
+    "cart": "Panier",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "close": "Fermer"
+  },
+  "footer": {
+    "rights": "Tous droits réservés."
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Votre carte cadeau",
+      "subtext": "Votre carte cadeau",
+      "gift_card_code": "Code de la carte cadeau",
+      "redeem_html": "Utilisez ce code lors du paiement : <strong>{{ value }}</strong>",
+      "shop_link": "Continuer vos achats",
+      "add_to_apple_wallet": "Ajouter à Apple Wallet"
+    }
+  },
+  "general": {
+    "fetch_error": "Une erreur est survenue. Veuillez réessayer.",
+    "404": {
+      "title": "Page introuvable",
+      "text": "La page que vous recherchez n'existe pas.",
+      "link": "Continuer vos achats"
+    },
+    "password": {
+      "title": "Ouverture prochaine",
+      "label": "Mot de passe",
+      "placeholder": "Votre mot de passe",
+      "submit": "Entrer"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Épuisé",
+      "unavailable": "Indisponible",
+      "price": "Prix",
+      "quantity": "Quantité",
+      "description": "Description",
+      "share": "Partager",
+      "sku": "Réf.",
+      "variant": "Variante"
+    },
+    "pre_order": {
+      "badge": "Précommande",
+      "button": "Précommander",
+      "estimated_date": "Livraison estimée : {{ date }}"
+    },
+    "pickup": {
+      "available": "Disponible en retrait",
+      "unavailable": "Non disponible en retrait"
+    },
+    "badges": {
+      "sale": "Promo",
+      "new": "Nouveau",
+      "sold_out": "Épuisé"
+    },
+    "stock": {
+      "in_stock": "En stock",
+      "low_stock": "Plus que {{ count }} en stock",
+      "out_of_stock": "Rupture de stock"
+    },
+    "tabs": {
+      "label": "Informations produit",
+      "description": "Description",
+      "details": "Détails",
+      "shipping": "Livraison",
+      "reviews": "Avis"
+    },
+    "size_chart": {
+      "trigger": "Guide des tailles",
+      "title": "Guide des tailles",
+      "close": "Fermer le guide"
+    },
+    "image_zoom": {
+      "lightbox": "Galerie d'images",
+      "close": "Fermer la galerie"
+    },
+    "view_details": "Voir les détails"
+  },
+  "cart": {
+    "general": {
+      "title": "Panier",
+      "empty": "Votre panier est vide",
+      "updated": "Panier mis à jour",
+      "subtotal": "Sous-total",
+      "checkout": "Passer à la caisse",
+      "continue_shopping": "Continuer vos achats",
+      "remove": "Supprimer",
+      "note": "Note de commande"
+    },
+    "drawer": {
+      "close": "Fermer le panier",
+      "decrease": "Diminuer la quantité",
+      "increase": "Augmenter la quantité",
+      "discount_code": "Code de réduction",
+      "discount_placeholder": "Entrer le code",
+      "discount_apply": "Appliquer",
+      "item_removed": "Article supprimé",
+      "undo": "Annuler",
+      "recommendations_title": "Vous aimerez aussi"
+    },
+    "sticky_atc": {
+      "label": "Ajouter au panier",
+      "buy_now": "Acheter maintenant"
+    },
+    "quick_buy": {
+      "add": "Ajouter {{ title }} au panier",
+      "choose_options": "Choisir les options pour {{ title }}",
+      "choose_options_short": "Choisir les options"
+    },
+    "free_shipping": {
+      "remaining": "Plus que {{ amount }} pour la livraison gratuite !",
+      "remaining_js": "Plus que {amount} pour la livraison gratuite !",
+      "reached": "Livraison gratuite débloquée !"
+    },
+    "gift_wrapping": {
+      "label": "Ajouter un emballage cadeau"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collections",
+      "no_products": "Aucun produit trouvé",
+      "items_count": "{{ count }} produits"
+    },
+    "filtering": {
+      "filter": "Filtrer",
+      "close": "Fermer les filtres",
+      "from": "De",
+      "to": "À",
+      "apply": "Appliquer",
+      "clear_all": "Tout effacer",
+      "remove": "Supprimer le filtre {{ label }}"
+    },
+    "sorting": {
+      "title": "Trier par"
+    },
+    "view_all": "Voir tout"
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher...",
+    "no_results": "Aucun résultat pour \"{{ terms }}\"",
+    "results_count": "{{ count }} résultats",
+    "view_all": "Voir tous les résultats",
+    "types": {
+      "products": "Produits",
+      "collections": "Collections",
+      "pages": "Pages",
+      "articles": "Articles"
+    }
+  },
+  "pages": {
+    "title": "Pages"
+  },
+  "sections": {
+    "header_group": {
+      "name": "Groupe d'en-tête"
+    },
+    "footer_group": {
+      "name": "Groupe de pied de page"
+    },
+    "header": {
+      "name": "En-tête",
+      "settings": {
+        "logo": {
+          "label": "Image du logo"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "sticky": {
+          "label": "En-tête fixe"
+        }
+      },
+      "blocks": {
+        "mega_featured": {
+          "name": "Méga menu vedette",
+          "settings": {
+            "parent_menu": {
+              "label": "Titre du menu parent",
+              "info": "Titre exact de l'élément de menu parent"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "heading": {
+              "label": "Titre"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "link_text": {
+              "label": "Texte du lien"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "name": "Pied de page",
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        }
+      }
+    },
+    "announcement_bar": {
+      "name": "Barre d'annonce",
+      "label": "Annonce",
+      "settings": {
+        "background_color": {
+          "label": "Couleur de fond"
+        },
+        "text_color": {
+          "label": "Couleur du texte"
+        },
+        "dismissable": {
+          "label": "Permettre de fermer"
+        },
+        "auto_rotate": {
+          "label": "Rotation automatique",
+          "info": "Secondes entre les slides. 0 = désactivé"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Annonce",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "button_text": {
+              "label": "Texte du bouton"
+            },
+            "countdown_end": {
+              "label": "Date de fin du compte à rebours",
+              "info": "Format ISO: AAAA-MM-JJTHH:MM. Vide = pas de compte à rebours."
+            }
+          }
+        }
+      },
+      "dismiss": "Fermer"
+    },
+    "main_product": {
+      "name": "Produit",
+      "blocks": {
+        "title": {
+          "name": "Titre",
+          "settings": {
+            "show_vendor": {
+              "label": "Afficher le fabricant"
+            }
+          }
+        },
+        "price": {
+          "name": "Prix"
+        },
+        "variant_picker": {
+          "name": "Sélecteur de variantes"
+        },
+        "buy_buttons": {
+          "name": "Boutons d'achat"
+        },
+        "description": {
+          "name": "Description"
+        },
+        "share": {
+          "name": "Partager"
+        },
+        "sku": {
+          "name": "Réf."
+        },
+        "custom_text": {
+          "name": "Texte personnalisé",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            }
+          }
+        }
+      }
+    },
+    "main_collection": {
+      "name": "Collection"
+    },
+    "main_collection_list": {
+      "name": "Liste de collections"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "layout": {
+          "label": "Disposition",
+          "options": {
+            "grid": "Grille",
+            "list": "Liste"
+          }
+        },
+        "show_featured": {
+          "label": "Afficher l'article vedette"
+        },
+        "show_author": {
+          "label": "Afficher l'auteur"
+        },
+        "show_sidebar": {
+          "label": "Afficher la barre latérale"
+        }
+      }
+    },
+    "main_article": {
+      "name": "Article",
+      "settings": {
+        "show_author": {
+          "label": "Afficher l'auteur"
+        },
+        "show_date": {
+          "label": "Afficher la date"
+        },
+        "show_share": {
+          "label": "Afficher les boutons de partage"
+        },
+        "show_related": {
+          "label": "Afficher les articles similaires"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Panier"
+    },
+    "main_search": {
+      "name": "Recherche"
+    },
+    "main_404": {
+      "name": "404"
+    },
+    "main_password": {
+      "name": "Mot de passe"
+    },
+    "main_account": {
+      "name": "Compte"
+    },
+    "main_login": {
+      "name": "Connexion"
+    },
+    "main_register": {
+      "name": "Inscription"
+    },
+    "main_order": {
+      "name": "Commande"
+    },
+    "main_addresses": {
+      "name": "Adresses"
+    },
+    "main_activate_account": {
+      "name": "Activer le compte"
+    },
+    "main_reset_password": {
+      "name": "Réinitialiser le mot de passe"
+    },
+    "image_banner": {
+      "name": "Bannière image",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "full_width": {
+          "label": "Pleine largeur"
+        }
+      },
+      "presets": {
+        "name": "Bannière image"
+      }
+    },
+    "cart_drawer": {
+      "name": "Tiroir panier",
+      "settings": {
+        "auto_open": {
+          "label": "Ouvrir après ajout",
+          "info": "Ouvrir automatiquement le tiroir après l'ajout d'un produit"
+        },
+        "show_discount_field": {
+          "label": "Afficher le champ code de réduction"
+        }
+      }
+    },
+    "trust_global": {
+      "name": "Badges de confiance",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "image": {
+              "label": "Logo/Image"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "alt": {
+              "label": "Texte alternatif"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Badges de confiance"
+      }
+    },
+    "cross_selling": {
+      "name": "Ventes croisées",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "max_products": {
+          "label": "Max produits"
+        }
+      },
+      "presets": {
+        "name": "Ventes croisées"
+      }
+    },
+    "image_hotspots": {
+      "name": "Points d'intérêt",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "image": {
+          "label": "Image"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Point",
+          "settings": {
+            "product": {
+              "label": "Produit"
+            },
+            "x_position": {
+              "label": "Position horizontale"
+            },
+            "y_position": {
+              "label": "Position verticale"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Points d'intérêt"
+      }
+    },
+    "before_after": {
+      "name": "Avant/Après",
+      "label": "Comparaison avant/après",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "before_image": {
+          "label": "Image avant"
+        },
+        "after_image": {
+          "label": "Image après"
+        },
+        "before_label": {
+          "label": "Texte avant"
+        },
+        "after_label": {
+          "label": "Texte après"
+        }
+      },
+      "presets": {
+        "name": "Avant/Après"
+      }
+    },
+    "lookbook": {
+      "name": "Lookbook",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "columns": {
+          "label": "Colonnes"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Élément",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "product": {
+              "label": "Produit"
+            },
+            "caption": {
+              "label": "Légende"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Lookbook"
+      }
+    },
+    "complete_look": {
+      "name": "Complétez le look",
+      "heading": "Complétez le look",
+      "total": "Total",
+      "add_all": "Tout ajouter au panier",
+      "adding": "Ajout en cours...",
+      "added": "Ajouté !",
+      "presets": {
+        "name": "Complétez le look"
+      }
+    },
+    "video_hero": {
+      "name": "Héros vidéo",
+      "settings": {
+        "video_url": {
+          "label": "URL de la vidéo",
+          "info": "Lien MP4 direct ou URL vidéo hébergée Shopify"
+        },
+        "poster_image": {
+          "label": "Image d'aperçu"
+        },
+        "mobile_static": {
+          "label": "Image statique sur mobile",
+          "info": "Afficher l'image au lieu de la vidéo sur mobile"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "overlay_color": {
+          "label": "Couleur de superposition"
+        },
+        "overlay_opacity": {
+          "label": "Opacité de superposition"
+        }
+      },
+      "presets": {
+        "name": "Héros vidéo"
+      }
+    },
+    "shoppable_video": {
+      "name": "Vidéo shopping",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "video_url": {
+          "label": "URL de la vidéo",
+          "info": "MP4 direct ou URL YouTube/Vimeo"
+        },
+        "poster_image": {
+          "label": "Image d'aperçu"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Point produit",
+          "settings": {
+            "product": {
+              "label": "Produit"
+            },
+            "timestamp_start": {
+              "label": "Afficher à partir de (secondes)",
+              "info": "Secondes (ex. 5)"
+            },
+            "timestamp_end": {
+              "label": "Afficher jusqu'à (secondes)",
+              "info": "Secondes (ex. 15)"
+            },
+            "x_position": {
+              "label": "Position horizontale"
+            },
+            "y_position": {
+              "label": "Position verticale"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Vidéo shopping"
+      }
+    },
+    "split_screen": {
+      "name": "Écran partagé",
+      "settings": {
+        "video_url": {
+          "label": "URL vidéo"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "reverse": {
+          "label": "Inverser la disposition"
+        },
+        "full_width": {
+          "label": "Pleine largeur"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Produit",
+          "settings": {
+            "product": {
+              "label": "Produit"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Écran partagé"
+      }
+    },
+    "faq_section": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        }
+      },
+      "blocks": {
+        "faq_item": {
+          "name": "Élément FAQ",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Réponse"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "FAQ"
+      }
+    },
+    "press_coverage": {
+      "name": "Couverture presse",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo presse",
+          "settings": {
+            "logo": {
+              "label": "Logo"
+            },
+            "name": {
+              "label": "Nom"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Couverture presse"
+      }
+    },
+    "editorial": {
+      "name": "Éditorial",
+      "settings": {
+        "full_width": {
+          "label": "Pleine largeur"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Bloc contenu",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "subheading": {
+              "label": "Sous-titre"
+            },
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "button_label": {
+              "label": "Texte du bouton"
+            },
+            "button_link": {
+              "label": "Lien du bouton"
+            },
+            "layout": {
+              "label": "Disposition",
+              "options": {
+                "image_left": "Image à gauche",
+                "image_right": "Image à droite",
+                "image_full": "Image pleine largeur"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Éditorial"
+      }
+    },
+    "age_verifier": {
+      "name": "Vérification d'âge",
+      "settings": {
+        "enabled": {
+          "label": "Activer la vérification d'âge"
+        },
+        "logo": {
+          "label": "Logo"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "redirect_url": {
+          "label": "URL de redirection pour 'Non'",
+          "info": "Où envoyer les visiteurs mineurs"
+        }
+      }
+    },
+    "hero_banner": {
+      "name": "Bannière hero"
+    },
+    "featured_collection": {
+      "name": "Collection vedette",
+      "collection": "Collection",
+      "product_count": "Nombre de produits",
+      "show_view_all": "Afficher 'Voir tout'"
+    },
+    "featured_product": {
+      "name": "Produit vedette",
+      "product": "Produit"
+    },
+    "testimonials": {
+      "name": "Témoignages",
+      "quote": "Citation",
+      "avatar": "Avatar",
+      "rating_label": "Note étoiles",
+      "blocks": {
+        "item": "Témoignage"
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "image_with_text": {
+      "name": "Image avec texte",
+      "image_position": "Position de l'image"
+    },
+    "multicolumn": {
+      "name": "Multicolonnes",
+      "column": "Colonne",
+      "icon": "Icône"
+    },
+    "collapsible": {
+      "name": "Contenu repliable",
+      "item": "Élément",
+      "content": "Contenu"
+    },
+    "rich_text": {
+      "name": "Texte riche"
+    },
+    "slideshow": {
+      "name": "Diaporama",
+      "auto_rotate": "Rotation auto",
+      "slide": "Diapositive"
+    },
+    "collection_list": {
+      "name": "Liste collections",
+      "collection": "Collection",
+      "collection_block": "Collection"
+    },
+    "logo_list": {
+      "name": "Liste logos",
+      "logo": "Logo",
+      "logo_image": "Image logo"
+    },
+    "map": {
+      "name": "Carte",
+      "address": "Adresse",
+      "address_info": "Adresse complète pour Google Maps"
+    },
+    "contact_form": {
+      "name": "Formulaire contact"
+    },
+    "gallery": {
+      "name": "Galerie",
+      "image": "Image",
+      "caption": "Légende"
+    },
+    "countdown": {
+      "name": "Compte à rebours",
+      "end_date": "Date de fin",
+      "end_date_info": "Format ISO: AAAA-MM-JJTHH:MM"
+    },
+    "tabs": {
+      "name": "Onglets",
+      "tab": "Onglet"
+    },
+    "timeline": {
+      "name": "Chronologie",
+      "milestone": "Jalon",
+      "year": "Année"
+    },
+    "team": {
+      "name": "Équipe",
+      "member": "Membre",
+      "photo": "Photo",
+      "role": "Rôle",
+      "bio": "Bio"
+    },
+    "store_locator": {
+      "name": "Localisateur magasin",
+      "store": "Magasin",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "hours": "Horaires"
+    },
+    "instagram": {
+      "name": "Flux Instagram",
+      "handle": "Handle Instagram (sans @)",
+      "post": "Publication"
+    },
+    "video": {
+      "name": "Vidéo",
+      "video_url": "URL vidéo",
+      "poster": "Image d'aperçu",
+      "aspect": "Ratio"
+    },
+    "banner_products": {
+      "name": "Bannière avec produits"
+    },
+    "recently_viewed": {
+      "name": "Récemment vus"
+    },
+    "custom_liquid": {
+      "name": "Liquid personnalisé",
+      "code": "Code Liquid",
+      "info": "Pour utilisateurs avancés"
+    },
+    "seo_audit": {
+      "name": "Tableau SEO",
+      "show_to_all": "Afficher à tous",
+      "show_to_all_info": "Par défaut visible uniquement pour les clients connectés"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Couleurs",
+      "settings": {
+        "primary": {
+          "label": "Primaire"
+        },
+        "secondary": {
+          "label": "Secondaire"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "background": {
+          "label": "Arrière-plan"
+        },
+        "text": {
+          "label": "Texte"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typographie",
+      "settings": {
+        "font_heading": {
+          "label": "Police des titres"
+        },
+        "font_body": {
+          "label": "Police du corps"
+        },
+        "font_body_scale": {
+          "label": "Échelle de la police"
+        }
+      }
+    },
+    "layout": {
+      "name": "Mise en page",
+      "settings": {
+        "page_width": {
+          "label": "Largeur de page"
+        },
+        "spacing_sections": {
+          "label": "Espacement entre sections"
+        }
+      }
+    },
+    "social": {
+      "name": "Réseaux sociaux",
+      "settings": {
+        "info": "URL complète (ex : https://instagram.com/votrenom)"
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "image": {
+          "label": "Image favicon",
+          "info": "32x32px .png recommandé"
+        }
+      }
+    },
+    "cart": {
+      "name": "Panier",
+      "settings": {
+        "sticky_atc_mobile": {
+          "label": "Bouton fixe (mobile)",
+          "options": {
+            "disabled": "Désactivé",
+            "button": "Bouton seul",
+            "full": "Complet"
+          }
+        },
+        "sticky_atc_desktop": {
+          "label": "Bouton fixe (desktop)"
+        },
+        "quick_buy_enabled": {
+          "label": "Achat rapide"
+        },
+        "quick_buy_style": {
+          "label": "Style achat rapide",
+          "options": {
+            "icon": "Icône",
+            "text": "Texte",
+            "both": "Icône + Texte"
+          }
+        },
+        "cart_type": {
+          "label": "Type de panier",
+          "options": {
+            "drawer": "Tiroir",
+            "page": "Page"
+          }
+        },
+        "sticky_atc_buy_now": {
+          "label": "Bouton Acheter maintenant"
+        },
+        "cart_drawer_bg": {
+          "label": "Fond du tiroir"
+        },
+        "cart_drawer_text": {
+          "label": "Texte du tiroir"
+        },
+        "free_shipping_header": "Livraison gratuite",
+        "free_shipping_enabled": {
+          "label": "Activer la barre livraison gratuite"
+        },
+        "free_shipping_threshold": {
+          "label": "Seuil livraison gratuite",
+          "info": "Montant en devise du magasin"
+        },
+        "extras_header": "Extras panier",
+        "pre_order_enabled": {
+          "label": "Activer la précommande"
+        },
+        "gift_wrapping_enabled": {
+          "label": "Activer l'emballage cadeau"
+        },
+        "gift_wrapping_price": {
+          "label": "Prix emballage cadeau",
+          "info": "Montant en devise"
+        },
+        "in_store_pickup_enabled": {
+          "label": "Activer le retrait en magasin"
+        }
+      }
+    },
+    "seo": {
+      "name": "SEO",
+      "settings": {
+        "json_ld": {
+          "label": "Activer les données structurées",
+          "info": "Balisage Schema.org"
+        },
+        "hreflang": {
+          "label": "Activer les balises hreflang",
+          "info": "SEO international"
+        },
+        "og_tags": {
+          "label": "Activer les balises Open Graph"
+        },
+        "robots_tags": {
+          "label": "Robots pages tags/fournisseurs",
+          "info": "Indexation des pages filtrées",
+          "options": {
+            "noindex": "noindex (recommandé)",
+            "index": "index"
+          }
+        },
+        "robots_vendor": {
+          "label": "Robots pages fournisseur",
+          "info": "Indexation des pages de filtre fournisseur"
+        },
+        "robots_search": {
+          "label": "Noindex résultats de recherche"
+        },
+        "internal_links_max": {
+          "label": "Liens internes par page",
+          "info": "Nombre max de liens liés"
+        },
+        "robots_disallow": {
+          "label": "Règles disallow personnalisées",
+          "info": "Chemins supplémentaires à interdire"
+        }
+      }
+    },
+    "performance": {
+      "name": "Performance",
+      "settings": {
+        "lazy_loading": {
+          "label": "Activer le chargement différé",
+          "info": "Charger les images hors écran en différé"
+        },
+        "preload_fonts": {
+          "label": "Précharger la police des titres"
+        },
+        "critical_css": {
+          "label": "CSS critique en ligne",
+          "info": "Styles au-dessus de la ligne de flottaison"
+        }
+      }
+    },
+    "navigation": {
+      "name": "Navigation",
+      "settings": {
+        "mega_menu_enabled": {
+          "label": "Activer le méga menu"
+        },
+        "predictive_search_enabled": {
+          "label": "Activer la recherche prédictive"
+        },
+        "predictive_search_max": {
+          "label": "Résultats max par type"
+        },
+        "breadcrumbs_enabled": {
+          "label": "Activer le fil d'Ariane"
+        },
+        "breadcrumbs_style": {
+          "label": "Style fil d'Ariane",
+          "options": {
+            "links": "Liens cliquables",
+            "text": "Texte simple"
+          }
+        },
+        "filter_header": "Filtrage",
+        "filter_layout": {
+          "label": "Disposition des filtres",
+          "options": {
+            "sidebar": "Barre latérale",
+            "drawer": "Tiroir",
+            "horizontal": "Horizontal"
+          }
+        },
+        "sticky_header_header": "En-tête fixe",
+        "sticky_header_enabled": {
+          "label": "Activer l'en-tête fixe"
+        },
+        "sticky_header_style": {
+          "label": "Style en-tête fixe",
+          "options": {
+            "always": "Toujours visible",
+            "scroll_up": "Visible au défilement vers le haut"
+          }
+        }
+      }
+    },
+    "trust": {
+      "name": "Confiance & Badges",
+      "settings": {
+        "enabled": {
+          "label": "Activer les badges"
+        },
+        "layout": {
+          "label": "Disposition",
+          "options": {
+            "horizontal": "Horizontal",
+            "vertical": "Vertical"
+          }
+        },
+        "secure_payment": {
+          "label": "Paiement sécurisé"
+        },
+        "free_shipping": {
+          "label": "Livraison gratuite"
+        },
+        "money_back": {
+          "label": "Garantie remboursement"
+        },
+        "fast_delivery": {
+          "label": "Livraison rapide"
+        },
+        "ssl": {
+          "label": "SSL"
+        },
+        "made_in": {
+          "label": "Fabriqué en (pays)",
+          "info": "Laisser vide pour masquer"
+        },
+        "custom_image": {
+          "label": "Icône badge personnalisé"
+        },
+        "custom_text": {
+          "label": "Texte badge personnalisé"
+        },
+        "payment_icons": {
+          "label": "Afficher les icônes de paiement"
+        },
+        "product_badges_header": "Badges produit",
+        "badge_position": {
+          "label": "Position du badge",
+          "options": {
+            "top_left": "Haut gauche",
+            "top_right": "Haut droite"
+          }
+        },
+        "new_days": {
+          "label": "Jours badge \"Nouveau\"",
+          "info": "0 = désactivé"
+        },
+        "stock_header": "Indicateur de stock",
+        "stock_enabled": {
+          "label": "Afficher le stock"
+        },
+        "stock_threshold": {
+          "label": "Seuil stock faible",
+          "info": "\"Plus que X\" quand le stock est en dessous"
+        }
+      }
+    },
+    "product": {
+      "name": "Page produit",
+      "settings": {
+        "tabs_style": {
+          "label": "Style du contenu",
+          "options": {
+            "tabs": "Onglets",
+            "accordion": "Accordéon"
+          }
+        }
+      }
+    }
+  },
+  "blog": {
+    "comments": {
+      "title": "Commentaires",
+      "form_title": "Laisser un commentaire",
+      "name": "Nom",
+      "email": "E-mail",
+      "body": "Commentaire",
+      "submit": "Publier"
+    },
+    "article": {
+      "share": "Partager",
+      "share_facebook": "Partager sur Facebook",
+      "share_x": "Partager sur X",
+      "share_email": "Partager par e-mail",
+      "navigation": "Navigation article",
+      "previous": "Article précédent",
+      "next": "Article suivant",
+      "related": "Articles similaires"
+    },
+    "sidebar": {
+      "categories": "Catégories",
+      "featured": "Articles populaires"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mon compte",
+      "welcome": "Bienvenue, {{ name }}",
+      "logout": "Se déconnecter",
+      "return": "Retour au compte"
+    },
+    "orders": {
+      "title": "Historique des commandes",
+      "order_number": "Commande",
+      "date": "Date",
+      "total": "Total",
+      "status": "Statut",
+      "none": "Vous n'avez pas encore passé de commande."
+    },
+    "order": {
+      "title": "Commande {{ name }}",
+      "date": "Date",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "total": "Total"
+    },
+    "login": {
+      "title": "Connexion",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "forgot_password": "Mot de passe oublié ?",
+      "create_account": "Créer un compte"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Créer"
+    },
+    "addresses": {
+      "title": "Vos adresses",
+      "default": "Par défaut"
+    },
+    "activate_account": {
+      "title": "Activer le compte",
+      "subtext": "Créez votre mot de passe pour activer votre compte.",
+      "password": "Mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Activer le compte"
+    },
+    "reset_password": {
+      "title": "Réinitialiser le mot de passe",
+      "password": "Mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Réinitialiser"
+    }
+  },
+  "seo": {
+    "page": "Page {{ number }}",
+    "internal_linking": {
+      "related_products": "Produits associés",
+      "related_articles": "Articles associés",
+      "other_collections": "Autres collections"
+    }
+  },
+  "header": {
+    "mobile_menu": {
+      "open": "Ouvrir le menu",
+      "close": "Fermer le menu",
+      "title": "Menu",
+      "view_all": "Voir tout {{ title }}"
+    },
+    "search": {
+      "close": "Fermer la recherche"
+    }
+  },
+  "navigation": {
+    "breadcrumbs": "Fil d'Ariane"
+  },
+  "trust": {
+    "secure_payment": "Paiement sécurisé",
+    "free_shipping": "Livraison gratuite",
+    "money_back": "Garantie remboursement",
+    "fast_delivery": "Livraison rapide",
+    "ssl": "Chiffrement SSL",
+    "made_in": "Fabriqué en {{ country }}"
+  },
+  "promotions": {
+    "countdown": {
+      "label": "Compte à rebours",
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Min",
+      "seconds": "Sec"
+    },
+    "back_in_stock": {
+      "text": "Soyez averti quand ce produit sera de nouveau disponible.",
+      "email_label": "E-mail",
+      "email_placeholder": "Votre e-mail",
+      "submit": "Me notifier",
+      "success": "Vous serez averti quand ce produit sera disponible."
+    }
+  },
+  "video": {
+    "play": "Lire la vidéo"
+  },
+  "currency": {
+    "label": "Pays/Devise",
+    "language": "Langue",
+    "update": "Mettre à jour"
+  },
+  "theme": {
+    "toggle_dark": "Passer au mode sombre",
+    "toggle_light": "Passer au mode clair"
+  },
+  "common": {
+    "enabled": "Activer la section",
+    "image": "Image",
+    "heading": "Titre",
+    "subheading": "Sous-titre",
+    "text": "Texte",
+    "title": "Titre",
+    "description": "Description",
+    "name": "Nom",
+    "button_label": "Texte du bouton",
+    "button_link": "Lien du bouton",
+    "link": "Lien",
+    "alt": "Texte alt",
+    "columns": "Colonnes",
+    "alignment": "Alignement"
+  },
+  "testimonials": {
+    "rating": "Note : {{ rating }} étoiles"
+  },
+  "newsletter": {
+    "email": "E-mail",
+    "placeholder": "Votre e-mail",
+    "submit": "S'abonner",
+    "success": "Merci de votre inscription !"
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "submit": "Envoyer",
+    "success": "Merci, nous vous recontacterons !"
+  },
+  "instagram": {
+    "post": "Publication Instagram"
+  },
+  "map": {
+    "title": "Carte"
+  },
+  "slideshow": {
+    "label": "Diaporama"
+  },
+  "recently_viewed": {
+    "empty": "Vous n'avez pas encore consulté de produits."
+  },
+  "age_verifier": {
+    "yes": "Oui, j'ai plus de 18 ans",
+    "no": "Non, j'ai moins de 18 ans"
+  },
+  "seo_audit": {
+    "title": "Tableau SEO",
+    "intro": "Vérifications SEO en temps réel pour cette page",
+    "h1": {
+      "title": "Titre H1",
+      "ok": "Exactement un H1 trouvé",
+      "warn": "Plusieurs balises H1 trouvées",
+      "fail": "Aucun H1 trouvé",
+      "rec_ok": "Chaque page doit avoir exactement un H1.",
+      "rec_fail": "Ajoutez exactement une balise H1."
+    },
+    "meta": {
+      "title": "Meta Description",
+      "ok": "Meta description présente et bien dimensionnée",
+      "warn": "Meta description trop courte ou trop longue",
+      "fail": "Meta description manquante",
+      "rec_ok": "Longueur entre 50-160 caractères est optimale.",
+      "rec_fail": "Ajoutez une meta description entre 50-160 caractères."
+    },
+    "schema": {
+      "title": "Données structurées (JSON-LD)",
+      "ok": "JSON-LD valide trouvé",
+      "fail": "Aucun JSON-LD valide trouvé",
+      "rec_ok": "Le balisage Schema.org aide les moteurs de recherche.",
+      "rec_fail": "Ajoutez des données structurées JSON-LD."
+    },
+    "alt": {
+      "title": "Textes ALT des images",
+      "ok": "Toutes les images ont un texte ALT",
+      "fail": "{count} images sans texte ALT",
+      "rec_ok": "Le texte ALT aide l'accessibilité.",
+      "rec_fail": "Ajoutez un texte ALT descriptif à toutes les images."
+    },
+    "canonical": {
+      "title": "URL canonique",
+      "ok": "URL canonique définie",
+      "fail": "URL canonique manquante",
+      "rec_ok": "Évite les problèmes de contenu dupliqué.",
+      "rec_fail": "Ajoutez une balise canonical."
+    }
+  }
+}

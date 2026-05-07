@@ -1,0 +1,60 @@
+{%- comment -%}
+  JSON-LD Review Schema (Schema.org)
+  Renders aggregateRating + individual reviews from metafields.
+  Include on product pages: {% render 'schema-review', product: product %}
+
+  Expected metafields:
+    product.metafields.reviews.rating       → { rating: "4.5", scale_min: "1", scale_max: "5" }
+    product.metafields.reviews.rating_count  → number
+    product.metafields.reviews.reviews       → JSON array of { author, rating, title, body, date }
+{%- endcomment -%}
+
+{%- if product.metafields.reviews.rating.value != blank -%}
+  {%- assign has_reviews_data = false -%}
+  {%- if product.metafields.reviews.reviews.value != blank -%}
+    {%- assign has_reviews_data = true -%}
+  {%- endif -%}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ product.metafields.reviews.rating.value.rating | json }},
+      "reviewCount": {{ product.metafields.reviews.rating_count.value | default: 1 | json }},
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+    {%- if has_reviews_data -%}
+    ,"review": [
+      {%- for review in product.metafields.reviews.reviews.value -%}
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": {{ review.author | default: 'Anonymous' | json }}
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": {{ review.rating | default: 5 | json }},
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+        {%- if review.title != blank -%}
+        ,"name": {{ review.title | json }}
+        {%- endif -%}
+        {%- if review.body != blank -%}
+        ,"reviewBody": {{ review.body | json }}
+        {%- endif -%}
+        {%- if review.date != blank -%}
+        ,"datePublished": {{ review.date | json }}
+        {%- endif -%}
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+    {%- endif -%}
+  }
+  </script>
+{%- endif -%}

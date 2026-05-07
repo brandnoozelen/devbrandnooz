@@ -1,0 +1,44 @@
+{
+  "current": {
+    "color_primary": "#1A1A1A",
+    "color_secondary": "#F5F5F5",
+    "color_accent": "#0055FF",
+    "color_background": "#FFFFFF",
+    "color_text": "#1A1A1A",
+    "font_body_scale": 100,
+    "page_width": 1200,
+    "spacing_sections": 40
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#1A1A1A",
+      "color_secondary": "#F5F5F5",
+      "color_accent": "#0055FF",
+      "color_background": "#FFFFFF",
+      "color_text": "#1A1A1A",
+      "font_body_scale": 100,
+      "page_width": 1200,
+      "spacing_sections": 40
+    },
+    "Bold": {
+      "color_primary": "#FF3B30",
+      "color_secondary": "#FFF4E6",
+      "color_accent": "#FF6B00",
+      "color_background": "#FFFBF5",
+      "color_text": "#1A1A1A",
+      "font_body_scale": 110,
+      "page_width": 1400,
+      "spacing_sections": 60
+    },
+    "Natural": {
+      "color_primary": "#3E2723",
+      "color_secondary": "#F5EFE0",
+      "color_accent": "#8B6F47",
+      "color_background": "#FAF7F2",
+      "color_text": "#3E2723",
+      "font_body_scale": 100,
+      "page_width": 1200,
+      "spacing_sections": 50
+    }
+  }
+}

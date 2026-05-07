@@ -1,0 +1,1089 @@
+{
+  "sections": {
+    "header_group": {
+      "name": "Header group"
+    },
+    "footer_group": {
+      "name": "Footer group"
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo image"
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "sticky": {
+          "label": "Sticky header"
+        }
+      },
+      "blocks": {
+        "mega_featured": {
+          "name": "Mega menu featured",
+          "settings": {
+            "parent_menu": {
+              "label": "Parent menu title",
+              "info": "Exact title of the parent menu item"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "link_text": {
+              "label": "Link text"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "announcement_bar": {
+      "name": "Announcement bar",
+      "label": "Announcement",
+      "settings": {
+        "background_color": {
+          "label": "Background color"
+        },
+        "text_color": {
+          "label": "Text color"
+        },
+        "dismissable": {
+          "label": "Allow dismiss"
+        },
+        "auto_rotate": {
+          "label": "Auto-rotate speed",
+          "info": "Seconds between slides. 0 = disabled"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Announcement",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "button_text": {
+              "label": "Button text"
+            },
+            "countdown_end": {
+              "label": "Countdown end date",
+              "info": "ISO format: YYYY-MM-DDTHH:MM (e.g. 2026-12-31T23:59). Leave empty for no countdown."
+            }
+          }
+        }
+      },
+      "dismiss": "Dismiss"
+    },
+    "main_product": {
+      "name": "Product",
+      "blocks": {
+        "title": {
+          "name": "Title",
+          "settings": {
+            "show_vendor": {
+              "label": "Show vendor"
+            }
+          }
+        },
+        "price": {
+          "name": "Price"
+        },
+        "variant_picker": {
+          "name": "Variant picker"
+        },
+        "buy_buttons": {
+          "name": "Buy buttons"
+        },
+        "description": {
+          "name": "Description"
+        },
+        "share": {
+          "name": "Share"
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "custom_text": {
+          "name": "Custom text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "main_collection": {
+      "name": "Collection"
+    },
+    "main_collection_list": {
+      "name": "Collection list"
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "grid": "Grid",
+            "list": "List"
+          }
+        },
+        "show_featured": {
+          "label": "Show featured post"
+        },
+        "show_author": {
+          "label": "Show author"
+        },
+        "show_sidebar": {
+          "label": "Show sidebar"
+        }
+      }
+    },
+    "main_article": {
+      "name": "Article",
+      "settings": {
+        "show_author": {
+          "label": "Show author"
+        },
+        "show_date": {
+          "label": "Show date"
+        },
+        "show_share": {
+          "label": "Show share buttons"
+        },
+        "show_related": {
+          "label": "Show related articles"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Cart"
+    },
+    "main_search": {
+      "name": "Search"
+    },
+    "main_404": {
+      "name": "404"
+    },
+    "main_password": {
+      "name": "Password"
+    },
+    "main_account": {
+      "name": "Account"
+    },
+    "main_login": {
+      "name": "Login"
+    },
+    "main_register": {
+      "name": "Register"
+    },
+    "main_order": {
+      "name": "Order"
+    },
+    "main_addresses": {
+      "name": "Addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    },
+    "image_banner": {
+      "name": "Image banner",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "full_width": {
+          "label": "Full width"
+        }
+      },
+      "presets": {
+        "name": "Image banner"
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer",
+      "settings": {
+        "auto_open": {
+          "label": "Open after add to cart",
+          "info": "Automatically open the cart drawer after adding a product"
+        },
+        "show_discount_field": {
+          "label": "Show discount code field"
+        }
+      }
+    },
+    "trust_global": {
+      "name": "Trust badges",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "image": {
+              "label": "Logo/Image"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "alt": {
+              "label": "Alt text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Trust badges"
+      }
+    },
+    "cross_selling": {
+      "name": "Cross-selling",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "max_products": {
+          "label": "Max products"
+        }
+      },
+      "presets": {
+        "name": "Cross-selling"
+      }
+    },
+    "image_hotspots": {
+      "name": "Image hotspots",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Image"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Hotspot pin",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x_position": {
+              "label": "Horizontal position"
+            },
+            "y_position": {
+              "label": "Vertical position"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Image hotspots"
+      }
+    },
+    "before_after": {
+      "name": "Before/After",
+      "label": "Before after comparison",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "before_image": {
+          "label": "Before image"
+        },
+        "after_image": {
+          "label": "After image"
+        },
+        "before_label": {
+          "label": "Before label"
+        },
+        "after_label": {
+          "label": "After label"
+        }
+      },
+      "presets": {
+        "name": "Before/After"
+      }
+    },
+    "lookbook": {
+      "name": "Lookbook",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "columns": {
+          "label": "Columns"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Lookbook item",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "product": {
+              "label": "Product"
+            },
+            "caption": {
+              "label": "Caption"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Lookbook"
+      }
+    },
+    "complete_look": {
+      "name": "Complete the look",
+      "heading": "Complete the look",
+      "total": "Total",
+      "add_all": "Add all to cart",
+      "adding": "Adding...",
+      "added": "Added!",
+      "presets": {
+        "name": "Complete the look"
+      }
+    },
+    "video_hero": {
+      "name": "Video hero",
+      "settings": {
+        "video_url": {
+          "label": "Video URL",
+          "info": "Direct MP4 link or Shopify hosted video URL"
+        },
+        "poster_image": {
+          "label": "Poster image"
+        },
+        "mobile_static": {
+          "label": "Static image on mobile",
+          "info": "Show poster image instead of video on mobile"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "overlay_color": {
+          "label": "Overlay color"
+        },
+        "overlay_opacity": {
+          "label": "Overlay opacity"
+        }
+      },
+      "presets": {
+        "name": "Video hero"
+      }
+    },
+    "shoppable_video": {
+      "name": "Shoppable video",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "video_url": {
+          "label": "Video URL",
+          "info": "Direct MP4 or YouTube/Vimeo URL"
+        },
+        "poster_image": {
+          "label": "Poster image"
+        }
+      },
+      "blocks": {
+        "pin": {
+          "name": "Product pin",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "timestamp_start": {
+              "label": "Show from (seconds)",
+              "info": "Seconds (e.g. 5)"
+            },
+            "timestamp_end": {
+              "label": "Show until (seconds)",
+              "info": "Seconds (e.g. 15)"
+            },
+            "x_position": {
+              "label": "Horizontal position"
+            },
+            "y_position": {
+              "label": "Vertical position"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Shoppable video"
+      }
+    },
+    "split_screen": {
+      "name": "Split screen",
+      "settings": {
+        "video_url": {
+          "label": "Video URL"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "reverse": {
+          "label": "Reverse layout"
+        },
+        "full_width": {
+          "label": "Full width"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Product",
+          "settings": {
+            "product": {
+              "label": "Product"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Split screen"
+      }
+    },
+    "faq_section": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "faq_item": {
+          "name": "FAQ item",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "FAQ"
+      }
+    },
+    "press_coverage": {
+      "name": "Press coverage",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Press logo",
+          "settings": {
+            "logo": {
+              "label": "Logo"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Press coverage"
+      }
+    },
+    "editorial": {
+      "name": "Editorial",
+      "settings": {
+        "full_width": {
+          "label": "Full width"
+        }
+      },
+      "blocks": {
+        "content": {
+          "name": "Content block",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "subheading": {
+              "label": "Subheading"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Button link"
+            },
+            "layout": {
+              "label": "Layout",
+              "options": {
+                "image_left": "Image left",
+                "image_right": "Image right",
+                "image_full": "Full width image"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Editorial"
+      }
+    },
+    "age_verifier": {
+      "name": "Age verifier",
+      "settings": {
+        "enabled": {
+          "label": "Enable age verifier"
+        },
+        "logo": {
+          "label": "Logo"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "redirect_url": {
+          "label": "Redirect URL for 'No'",
+          "info": "Where to send visitors who are under age"
+        }
+      }
+    },
+    "hero_banner": {
+      "name": "Hero banner"
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "collection": "Collection",
+      "product_count": "Number of products",
+      "show_view_all": "Show 'View all' button"
+    },
+    "featured_product": {
+      "name": "Featured product",
+      "product": "Product"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "quote": "Quote",
+      "avatar": "Avatar",
+      "rating_label": "Star rating",
+      "blocks": {
+        "item": "Testimonial"
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "image_with_text": {
+      "name": "Image with text",
+      "image_position": "Image position"
+    },
+    "multicolumn": {
+      "name": "Multicolumn",
+      "column": "Column",
+      "icon": "Icon"
+    },
+    "collapsible": {
+      "name": "Collapsible content",
+      "item": "Item",
+      "content": "Content"
+    },
+    "rich_text": {
+      "name": "Rich text"
+    },
+    "slideshow": {
+      "name": "Slideshow",
+      "auto_rotate": "Auto-rotate speed",
+      "slide": "Slide"
+    },
+    "collection_list": {
+      "name": "Collection list",
+      "collection": "Collection",
+      "collection_block": "Collection"
+    },
+    "logo_list": {
+      "name": "Logo list",
+      "logo": "Logo",
+      "logo_image": "Logo image"
+    },
+    "map": {
+      "name": "Map",
+      "address": "Address",
+      "address_info": "Full address for Google Maps embed"
+    },
+    "contact_form": {
+      "name": "Contact form"
+    },
+    "gallery": {
+      "name": "Gallery",
+      "image": "Image",
+      "caption": "Caption"
+    },
+    "countdown": {
+      "name": "Countdown",
+      "end_date": "End date",
+      "end_date_info": "ISO format: YYYY-MM-DDTHH:MM"
+    },
+    "tabs": {
+      "name": "Tabs",
+      "tab": "Tab"
+    },
+    "timeline": {
+      "name": "Timeline",
+      "milestone": "Milestone",
+      "year": "Year"
+    },
+    "team": {
+      "name": "Team",
+      "member": "Team member",
+      "photo": "Photo",
+      "role": "Role",
+      "bio": "Bio"
+    },
+    "store_locator": {
+      "name": "Store locator",
+      "store": "Store",
+      "address": "Address",
+      "phone": "Phone",
+      "hours": "Hours"
+    },
+    "instagram": {
+      "name": "Instagram feed",
+      "handle": "Instagram handle (without @)",
+      "post": "Post"
+    },
+    "video": {
+      "name": "Video",
+      "video_url": "Video URL",
+      "poster": "Poster image",
+      "aspect": "Aspect ratio"
+    },
+    "banner_products": {
+      "name": "Banner with products"
+    },
+    "recently_viewed": {
+      "name": "Recently viewed"
+    },
+    "custom_liquid": {
+      "name": "Custom Liquid",
+      "code": "Liquid code",
+      "info": "For power users only"
+    },
+    "seo_audit": {
+      "name": "SEO Audit Dashboard",
+      "show_to_all": "Show to all visitors",
+      "show_to_all_info": "By default only visible to logged-in customers"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "primary": {
+          "label": "Primary"
+        },
+        "secondary": {
+          "label": "Secondary"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "background": {
+          "label": "Background"
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "font_heading": {
+          "label": "Heading font"
+        },
+        "font_body": {
+          "label": "Body font"
+        },
+        "font_body_scale": {
+          "label": "Body font size scale"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Page width"
+        },
+        "spacing_sections": {
+          "label": "Space between sections"
+        }
+      }
+    },
+    "social": {
+      "name": "Social media",
+      "settings": {
+        "info": "Full URL (e.g. https://instagram.com/yourname)"
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "image": {
+          "label": "Favicon image",
+          "info": "32x32px .png recommended"
+        }
+      }
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "sticky_atc_mobile": {
+          "label": "Sticky add to cart (mobile)",
+          "options": {
+            "disabled": "Disabled",
+            "button": "Button only",
+            "full": "Full (image, variant, quantity)"
+          }
+        },
+        "sticky_atc_desktop": {
+          "label": "Sticky add to cart (desktop)"
+        },
+        "quick_buy_enabled": {
+          "label": "Enable quick buy"
+        },
+        "quick_buy_style": {
+          "label": "Quick buy style",
+          "options": {
+            "icon": "Icon only",
+            "text": "Text only",
+            "both": "Icon + Text"
+          }
+        },
+        "cart_type": {
+          "label": "Cart type",
+          "options": {
+            "drawer": "Drawer",
+            "page": "Page"
+          }
+        },
+        "sticky_atc_buy_now": {
+          "label": "Show Buy Now button (desktop sticky)"
+        },
+        "cart_drawer_bg": {
+          "label": "Cart drawer background"
+        },
+        "cart_drawer_text": {
+          "label": "Cart drawer text color"
+        },
+        "free_shipping_header": "Free shipping",
+        "free_shipping_enabled": {
+          "label": "Enable free shipping bar"
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "Amount in store currency (e.g. 50)"
+        },
+        "extras_header": "Cart extras",
+        "pre_order_enabled": {
+          "label": "Enable pre-order"
+        },
+        "gift_wrapping_enabled": {
+          "label": "Enable gift wrapping"
+        },
+        "gift_wrapping_price": {
+          "label": "Gift wrapping price",
+          "info": "Amount in store currency"
+        },
+        "in_store_pickup_enabled": {
+          "label": "Enable in-store pickup"
+        }
+      }
+    },
+    "seo": {
+      "name": "SEO",
+      "settings": {
+        "json_ld": {
+          "label": "Enable structured data (JSON-LD)",
+          "info": "Schema.org markup for products, breadcrumbs, organization"
+        },
+        "hreflang": {
+          "label": "Enable hreflang tags",
+          "info": "International SEO for multiple languages"
+        },
+        "og_tags": {
+          "label": "Enable Open Graph tags"
+        },
+        "robots_tags": {
+          "label": "Tag/vendor pages robots",
+          "info": "Controls indexing of tag and vendor filter pages",
+          "options": {
+            "noindex": "noindex (recommended)",
+            "index": "index"
+          }
+        },
+        "robots_vendor": {
+          "label": "Vendor pages robots",
+          "info": "Indexing of vendor filter pages"
+        },
+        "robots_search": {
+          "label": "Noindex search results"
+        },
+        "internal_links_max": {
+          "label": "Internal links per page",
+          "info": "Max related links shown on product/article/collection pages"
+        },
+        "robots_disallow": {
+          "label": "Custom disallow rules",
+          "info": "Additional paths to disallow (one per line)"
+        }
+      }
+    },
+    "performance": {
+      "name": "Performance",
+      "settings": {
+        "lazy_loading": {
+          "label": "Enable lazy loading",
+          "info": "Defer loading of below-the-fold images"
+        },
+        "preload_fonts": {
+          "label": "Preload heading font"
+        },
+        "critical_css": {
+          "label": "Inline critical CSS",
+          "info": "Inline above-the-fold styles for faster rendering"
+        }
+      }
+    },
+    "navigation": {
+      "name": "Navigation",
+      "settings": {
+        "mega_menu_enabled": {
+          "label": "Enable mega menu"
+        },
+        "predictive_search_enabled": {
+          "label": "Enable predictive search"
+        },
+        "predictive_search_max": {
+          "label": "Max search results per type"
+        },
+        "breadcrumbs_enabled": {
+          "label": "Enable breadcrumbs"
+        },
+        "breadcrumbs_style": {
+          "label": "Breadcrumbs style",
+          "options": {
+            "links": "Clickable links",
+            "text": "Plain text"
+          }
+        },
+        "filter_header": "Filtering",
+        "filter_layout": {
+          "label": "Filter layout",
+          "options": {
+            "sidebar": "Sidebar",
+            "drawer": "Drawer",
+            "horizontal": "Horizontal"
+          }
+        },
+        "sticky_header_header": "Sticky header",
+        "sticky_header_enabled": {
+          "label": "Enable sticky header"
+        },
+        "sticky_header_style": {
+          "label": "Sticky header style",
+          "options": {
+            "always": "Always visible",
+            "scroll_up": "Show on scroll up only"
+          }
+        }
+      }
+    },
+    "trust": {
+      "name": "Trust & Badges",
+      "settings": {
+        "enabled": {
+          "label": "Enable trust badges"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "horizontal": "Horizontal",
+            "vertical": "Vertical"
+          }
+        },
+        "secure_payment": {
+          "label": "Secure payment"
+        },
+        "free_shipping": {
+          "label": "Free shipping"
+        },
+        "money_back": {
+          "label": "Money-back guarantee"
+        },
+        "fast_delivery": {
+          "label": "Fast delivery"
+        },
+        "ssl": {
+          "label": "SSL encrypted"
+        },
+        "made_in": {
+          "label": "Made in (country)",
+          "info": "Leave empty to hide"
+        },
+        "custom_image": {
+          "label": "Custom badge icon"
+        },
+        "custom_text": {
+          "label": "Custom badge text"
+        },
+        "payment_icons": {
+          "label": "Show payment method icons"
+        },
+        "product_badges_header": "Product badges",
+        "badge_position": {
+          "label": "Badge position",
+          "options": {
+            "top_left": "Top left",
+            "top_right": "Top right"
+          }
+        },
+        "new_days": {
+          "label": "\"New\" badge days",
+          "info": "Products newer than X days get a New badge. 0 = disabled"
+        },
+        "stock_header": "Stock indicator",
+        "stock_enabled": {
+          "label": "Show stock indicator"
+        },
+        "stock_threshold": {
+          "label": "Low stock threshold",
+          "info": "Show \"Only X left\" when stock is at or below this number"
+        }
+      }
+    },
+    "product": {
+      "name": "Product page",
+      "settings": {
+        "tabs_style": {
+          "label": "Content style",
+          "options": {
+            "tabs": "Tabs",
+            "accordion": "Accordion"
+          }
+        }
+      }
+    }
+  },
+  "common": {
+    "enabled": "Enable section",
+    "image": "Image",
+    "heading": "Heading",
+    "subheading": "Subheading",
+    "text": "Text",
+    "title": "Title",
+    "description": "Description",
+    "name": "Name",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "link": "Link",
+    "alt": "Alt text",
+    "columns": "Columns",
+    "alignment": "Alignment"
+  }
+}
