@@ -2,3 +2,11 @@
 *.swp
 *.swo
 node_modules/
+
+# Planungs- und Konzept-Dokumente (Client-spezifisch, gehoeren laut Regel 45
+# nicht auf main/Theme-Core). Liegen nur lokal als Referenz.
+*.pdf
+*.docx
+*.xlsx
+*.ppt
+*.pptx
