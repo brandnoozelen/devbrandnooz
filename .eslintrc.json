@@ -38,9 +38,7 @@
       }
     ],
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
-    "no-console": ["warn", { "allow": ["warn", "error"] }],
-    "prefer-const": "warn",
-    "no-var": "warn"
+    "no-console": ["warn", { "allow": ["warn", "error"] }]
   },
   "overrides": [
     {

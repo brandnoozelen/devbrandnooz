@@ -14,9 +14,9 @@ pre-commit:
       run: npx eslint {staged_files}
       stage_fixed: false
 
-    theme-check-staged:
+    theme-check:
       glob: "*.{liquid,json}"
-      run: shopify theme check --fail-level error {staged_files}
+      run: shopify theme check --fail-level error
       stage_fixed: false
 
     locales-format:
