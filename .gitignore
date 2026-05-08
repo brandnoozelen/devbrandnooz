@@ -3,6 +3,13 @@
 *.swo
 node_modules/
 
+# Lokale Umgebungs-Variablen — niemals committen.
+# Die Vorlage liegt in .env.example.
+.env
+.env.local
+.env.*.local
+.shopify/
+
 # Planungs- und Konzept-Dokumente (Client-spezifisch, gehoeren laut Regel 45
 # nicht auf main/Theme-Core). Liegen nur lokal als Referenz.
 *.pdf
