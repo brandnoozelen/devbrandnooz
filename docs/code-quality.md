@@ -29,14 +29,16 @@ VS-Code-Extensions (siehe `docs/setup.md` Kap. 10) zeigen die gleichen Findings 
 ## 3. Was läuft wann?
 
 ### 3.1 Pre-Commit (Lefthook, parallel, < 10 s)
-- **`eslint`** auf staged JS-Files
-- **`theme-check-staged`** auf staged Liquid/JSON-Files (`--fail-level error`)
+- **`eslint`** auf staged JS-Files (typisch < 1 s)
 - **`locales-format`** formatiert geänderte Locale-Dateien neu (2-Space, abschließendes Newline)
+
+Theme-Check läuft hier **bewusst nicht**: die Shopify-CLI unterstützt keine Datei-Argumente, ein Vollscan dauert ~13 s und sprengt das 10-s-Budget. Theme-Check ist stattdessen pre-push und CI verdrahtet — VS-Code zeigt die gleichen Findings live im Editor, sodass nichts unentdeckt durchrutscht.
 
 Errors blockieren den Commit. Notfall-Bypass: `LEFTHOOK=0 git commit ...` — dafür gibt es niemals einen guten Grund auf `client/brandnooz` oder `main`.
 
-### 3.2 Pre-Push (Lefthook)
-- **`theme-check-full`** läuft einmal über das gesamte Theme — fängt Cross-File-Issues ab, die der staged-Lauf nicht sieht.
+### 3.2 Pre-Push (Lefthook, parallel)
+- **`theme-check-full`** läuft einmal über das gesamte Theme — fängt Liquid/JSON-Findings vor dem Remote-Push ab.
+- **`eslint-full`** Vollscan über alle JS-Files — Backstop, falls Pre-Commit umgangen wurde.
 
 ### 3.3 CI (GitHub Actions, drei parallele Jobs)
 - **`eslint`** — `npm ci && npm run lint`

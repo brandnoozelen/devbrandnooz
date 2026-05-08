@@ -4,7 +4,9 @@
 # Aktivieren via `npm install` (postinstall fuehrt `lefthook install` aus).
 # Manuell: `npx lefthook install`
 # Deaktivieren temporaer: `LEFTHOOK=0 git commit ...`
-# Ziel: Pre-Commit < 10 Sekunden (parallel, nur staged files).
+# Ziel: Pre-Commit < 10 Sekunden (nur schnelle Checks auf staged files).
+# Volle theme-check-Pruefung laeuft als pre-push, weil sie nicht per-file
+# arbeitet (Shopify-CLI unterstuetzt keine Datei-Argumente fuer theme check).
 
 pre-commit:
   parallel: true
@@ -12,11 +14,6 @@ pre-commit:
     eslint:
       glob: "*.{js,mjs,cjs}"
       run: npx eslint {staged_files}
-      stage_fixed: false
-
-    theme-check:
-      glob: "*.{liquid,json}"
-      run: shopify theme check --fail-level error
       stage_fixed: false
 
     locales-format:
@@ -32,3 +29,7 @@ pre-push:
   commands:
     theme-check-full:
       run: shopify theme check --fail-level error
+
+    eslint-full:
+      glob: "*.{js,mjs,cjs}"
+      run: npm run lint
