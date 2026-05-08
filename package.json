@@ -11,9 +11,12 @@
     "theme:dev": "shopify theme dev",
     "theme:push": "shopify theme push --development",
     "theme:check": "shopify theme check",
-    "lint": "eslint \"assets/**/*.js\""
+    "lint": "eslint \"assets/**/*.js\"",
+    "lint:fix": "eslint \"assets/**/*.js\" --fix",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
-    "eslint": "^9.0.0"
+    "eslint": "^8.57.0",
+    "lefthook": "^1.7.0"
   }
 }
