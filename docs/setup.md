@@ -1,6 +1,6 @@
 # Lokales Dev-Setup
 
-Schritt-für-Schritt-Anleitung, um `brandnoozelen/devbrandnooz` lokal lauffähig zu machen und gegen die Dev-Instanz `brandnooze.myshopify.com` zu entwickeln. Funktioniert auf **macOS**, **Linux** und **Windows**.
+Schritt-für-Schritt-Anleitung, um `brandnoozelen/devbrandnooz` lokal lauffähig zu machen und gegen die Dev-Instanz `devbrandnooz-bbcqxywm.myshopify.com` zu entwickeln. Funktioniert auf **macOS**, **Linux** und **Windows**.
 
 > Faustregel: Wer bei Schritt 8 (`shopify theme dev`) einen Preview-Link im Browser sieht, ist fertig.
 
@@ -105,8 +105,8 @@ npm run theme:dev
 
 Beim ersten Aufruf öffnet sich der Browser, dort den Brandnooz-Shopify-Account autorisieren. Anschließend gibt die CLI zwei Links aus:
 
-- **Preview-Link** (`https://brandnooze.myshopify.com/?preview_theme_id=…`)
-- **Editor-Link** (`https://brandnooze.myshopify.com/admin/themes/…/editor`)
+- **Preview-Link** (`https://devbrandnooz-bbcqxywm.myshopify.com/?preview_theme_id=…`)
+- **Editor-Link** (`https://devbrandnooz-bbcqxywm.myshopify.com/admin/themes/…/editor`)
 
 Solange `npm run theme:dev` läuft, werden lokale Änderungen automatisch ins Development-Theme synchronisiert. Beenden mit `Ctrl + C`.
 
