@@ -13,6 +13,7 @@
     "theme:check": "shopify theme check",
     "lint": "eslint \"assets/**/*.js\"",
     "lint:fix": "eslint \"assets/**/*.js\" --fix",
+    "locales:audit": "node scripts/locales-audit.js",
     "prepare": "lefthook install"
   },
   "devDependencies": {

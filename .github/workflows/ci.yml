@@ -58,45 +58,5 @@ jobs:
         with:
           node-version: 20
 
-      - name: Pruefe Schluessel-Konsistenz
-        run: |
-          node <<'EOF'
-          const fs = require('fs');
-          const path = require('path');
-          const dir = 'locales';
-          const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && !f.endsWith('.schema.json'));
-          if (files.length === 0) {
-            console.log('Kein locale-File gefunden — uebersprungen.');
-            process.exit(0);
-          }
-          const flatten = (obj, prefix = '') => {
-            const out = {};
-            for (const [k, v] of Object.entries(obj)) {
-              const key = prefix ? prefix + '.' + k : k;
-              if (v && typeof v === 'object' && !Array.isArray(v)) {
-                Object.assign(out, flatten(v, key));
-              } else {
-                out[key] = true;
-              }
-            }
-            return out;
-          };
-          const sets = files.map(f => ({
-            name: f,
-            keys: new Set(Object.keys(flatten(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))))
-          }));
-          const reference = sets[0];
-          let failed = false;
-          for (const s of sets.slice(1)) {
-            const missing = [...reference.keys].filter(k => !s.keys.has(k));
-            const extra = [...s.keys].filter(k => !reference.keys.has(k));
-            if (missing.length || extra.length) {
-              console.error(`\n${s.name} weicht von ${reference.name} ab:`);
-              if (missing.length) console.error('  fehlt:', missing.slice(0, 20).join(', ') + (missing.length > 20 ? ', ...' : ''));
-              if (extra.length) console.error('  zu viel:', extra.slice(0, 20).join(', ') + (extra.length > 20 ? ', ...' : ''));
-              failed = true;
-            }
-          }
-          if (failed) process.exit(1);
-          console.log(`OK — alle ${files.length} Locale-Dateien synchron (Regel 32).`);
-          EOF
+      - name: Locales-Audit (Storefront + Schema, Default-Locale als Referenz)
+        run: node scripts/locales-audit.js
