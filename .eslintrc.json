@@ -1,0 +1,56 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "extends": ["eslint:recommended"],
+  "globals": {
+    "Shopify": "readonly",
+    "theme": "readonly",
+    "routes": "readonly",
+    "trekkie": "readonly",
+    "PUB_SUB_EVENTS": "readonly",
+    "subscribe": "readonly",
+    "publish": "readonly"
+  },
+  "rules": {
+    "eqeqeq": ["error", "always"],
+    "no-implicit-globals": "error",
+    "no-empty": ["error", { "allowEmptyCatch": false }],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "Element",
+        "property": "innerHTML",
+        "message": "Regel 22: innerHTML mit unsanitisiertem Input ist verboten — textContent, <template>+cloneNode oder DOMParser verwenden."
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "AssignmentExpression[left.property.name='innerHTML']",
+        "message": "Regel 22: kein Schreibzugriff auf innerHTML — textContent, <template>+cloneNode oder DOMParser verwenden."
+      }
+    ],
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-console": ["warn", { "allow": ["warn", "error"] }]
+  },
+  "overrides": [
+    {
+      "files": ["assets/seo-audit.js"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules/",
+    ".shopify/",
+    "assets/*.min.js"
+  ]
+}

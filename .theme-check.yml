@@ -1,0 +1,92 @@
+# Shopify Theme Check Konfiguration
+# Doku: https://shopify.dev/docs/themes/tools/theme-check/configuration
+# Severity-Skala: error | suggestion | warning | info
+
+extends: theme-check:recommended
+
+# === Hart durchgesetzt (entsprechen Entwicklungsregeln 22-47) ===
+
+# Regel 31 / 32: Translation-Keys vollstaendig und konsistent
+TranslationKeyExists:
+  enabled: true
+  severity: error
+MatchingTranslations:
+  enabled: true
+  severity: error
+DefaultLocaleHasTranslations:
+  enabled: true
+  severity: error
+
+# Regel 24: externe Scripts ueber https
+RemoteAsset:
+  enabled: true
+  severity: error
+ParserBlockingScript:
+  enabled: true
+  severity: error
+
+# Liquid-Hygiene
+SyntaxError:
+  enabled: true
+  severity: error
+HtmlParsingError:
+  enabled: true
+  severity: error
+RequiredLayoutThemeObject:
+  enabled: true
+  severity: error
+ContentForHeaderModification:
+  enabled: true
+  severity: error
+
+# === Performance-Bewusstsein (Lighthouse-Score) ===
+ImgWidthAndHeight:
+  enabled: true
+  severity: warning
+AssetSizeJavaScript:
+  enabled: true
+  threshold_in_bytes: 200000
+  severity: warning
+AssetSizeCSS:
+  enabled: true
+  threshold_in_bytes: 200000
+  severity: warning
+AssetSizeAppBlockJavaScript:
+  enabled: true
+  threshold_in_bytes: 100000
+  severity: warning
+AssetSizeAppBlockCSS:
+  enabled: true
+  threshold_in_bytes: 100000
+  severity: warning
+
+# === Locker (Suggestion) — entsprechen Regel 27, gemaess S0-T03-Constraint ===
+# Sections > 500 Zeilen werden via Doku begleitet, nicht hart blockiert.
+TemplateLength:
+  enabled: true
+  max_length: 800
+  severity: suggestion
+NestedSnippet:
+  enabled: true
+  severity: suggestion
+UnusedAssign:
+  enabled: true
+  severity: suggestion
+UnusedSnippet:
+  enabled: true
+  severity: suggestion
+DeprecatedFilter:
+  enabled: true
+  severity: suggestion
+SpaceInsideBraces:
+  enabled: true
+  severity: suggestion
+
+# === Dawn-spezifische Anpassungen ===
+# JSON-LD-Snippets enthalten 30-77 Zeilen Inline-JS — gerechtfertigte Ausnahme,
+# weil JSON-LD inline gerendert werden muss. theme-check warnt hier nicht;
+# Liquid-Tag-Komplexitaet aus diesen Snippets ist akzeptabel.
+
+ignore:
+  - "node_modules/**"
+  - ".shopify/**"

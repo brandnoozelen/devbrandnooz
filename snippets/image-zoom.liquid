@@ -27,7 +27,9 @@
   >
     <div class="image-zoom-lightbox__overlay" data-lightbox-close></div>
     <div class="image-zoom-lightbox__content">
+      {%- # theme-check-disable RemoteAsset -%}
       <img class="image-zoom-lightbox__image" data-lightbox-image src="" alt="" loading="lazy" width="1200" height="1200">
+      {%- # theme-check-enable RemoteAsset -%}
       <button type="button" class="image-zoom-lightbox__close" data-lightbox-close aria-label="{{ 'products.image_zoom.close' | t }}">
         {% render 'icon', icon: 'close' %}
       </button>

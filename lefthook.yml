@@ -1,0 +1,35 @@
+# Lefthook — Git-Hooks fuer das devbrandnooz-Theme
+# Doku: https://lefthook.dev/configuration
+#
+# Aktivieren via `npm install` (postinstall fuehrt `lefthook install` aus).
+# Manuell: `npx lefthook install`
+# Deaktivieren temporaer: `LEFTHOOK=0 git commit ...`
+# Ziel: Pre-Commit < 10 Sekunden (nur schnelle Checks auf staged files).
+# Volle theme-check-Pruefung laeuft als pre-push, weil sie nicht per-file
+# arbeitet (Shopify-CLI unterstuetzt keine Datei-Argumente fuer theme check).
+
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      glob: "*.{js,mjs,cjs}"
+      run: npx eslint {staged_files}
+      stage_fixed: false
+
+    locales-format:
+      glob: "locales/*.json"
+      run: |
+        for f in {staged_files}; do
+          node -e "const fs=require('fs'); const j=JSON.parse(fs.readFileSync('$f','utf8')); fs.writeFileSync('$f', JSON.stringify(j, null, 2) + '\n');"
+        done
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  commands:
+    theme-check-full:
+      run: shopify theme check --fail-level error
+
+    eslint-full:
+      glob: "*.{js,mjs,cjs}"
+      run: npm run lint
