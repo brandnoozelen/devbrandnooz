@@ -1,0 +1,19 @@
+{
+  "name": "devbrandnooz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Brandnooz Shopify-Plus Relaunch — Theme auf Dawn-Basis",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "theme:dev": "shopify theme dev",
+    "theme:push": "shopify theme push --development",
+    "theme:check": "shopify theme check",
+    "lint": "eslint \"assets/**/*.js\""
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
