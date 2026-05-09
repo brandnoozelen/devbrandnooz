@@ -175,7 +175,10 @@
       "inventory_low_stock_show_count": "Preostalo malo komada: samo {{ quantity }}",
       "inventory_out_of_stock": "Nema na zalihama",
       "inventory_out_of_stock_continue_selling": "Dostupno",
-      "sku": "Inventarna šifra proizvoda (SKU)"
+      "sku": "Inventarna šifra proizvoda (SKU)",
+      "selling_plans": {
+        "one_time_purchase": ""
+      }
     },
     "modal": {
       "label": "Galerija medijskih zapisa"

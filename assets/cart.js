@@ -209,4 +209,4 @@ if (!customElements.get('cart-note')) {
       }, ON_CHANGE_DEBOUNCE_TIMER))
       }
   });
-};
+}

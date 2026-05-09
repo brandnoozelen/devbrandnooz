@@ -78,6 +78,7 @@ if (!customElements.get('media-gallery')) {
           this.elements.liveRegion.setAttribute('aria-hidden', true);
         }, 2000);
       };
+      // eslint-disable-next-line no-self-assign -- cache-bust: triggert Re-Load des Bildes im Browser
       image.src = image.src;
     }
 

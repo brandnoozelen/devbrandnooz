@@ -174,7 +174,10 @@
       "inventory_low_stock_show_count": "低库存：剩余 {{ quantity }}",
       "inventory_out_of_stock": "缺货",
       "inventory_out_of_stock_continue_selling": "现货",
-      "sku": "SKU"
+      "sku": "SKU",
+      "selling_plans": {
+        "one_time_purchase": ""
+      }
     },
     "modal": {
       "label": "媒体图库"

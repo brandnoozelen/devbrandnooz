@@ -2,7 +2,7 @@
 function createOverlay(image) {
   const overlayImage = document.createElement('img');
   overlayImage.setAttribute('src', `${image.src}`);
-  overlay = document.createElement('div');
+  const overlay = document.createElement('div');
   prepareOverlay(overlay, overlayImage);
 
   image.style.opacity = '50%';
@@ -15,7 +15,7 @@ function createOverlay(image) {
   }
 
   return overlay;
-};
+}
 
 function prepareOverlay(container, image) {
   container.setAttribute('class', 'image-magnify-full-size');
@@ -41,7 +41,7 @@ function moveWithHover(image, event, zoomRatio) {
   // determine what to show in the frame
   overlay.style.backgroundPosition = `${xPercent} ${yPercent}`;
   overlay.style.backgroundSize = `${image.width * zoomRatio}px`;
-};
+}
 
 function magnify(image, zoomRatio) {
   const overlay = createOverlay(image);

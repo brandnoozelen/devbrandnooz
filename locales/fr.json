@@ -175,7 +175,10 @@
       "inventory_low_stock_show_count": "Stock bas : {{ quantity }} restant(s)",
       "sku": "SKU",
       "inventory_out_of_stock": "En rupture de stock",
-      "inventory_out_of_stock_continue_selling": "En stock"
+      "inventory_out_of_stock_continue_selling": "En stock",
+      "selling_plans": {
+        "one_time_purchase": "Achat unique"
+      }
     },
     "modal": {
       "label": "Galerie de supports multimédias"

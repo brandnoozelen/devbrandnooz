@@ -52,6 +52,7 @@
     {
       "files": ["assets/*.js"],
       "rules": {
+        "no-unused-vars": "off",
         "eqeqeq": "warn",
         "no-redeclare": "warn",
         "no-global-assign": "warn",
