@@ -479,5 +479,95 @@
       "message": "Message",
       "max_characters": "{{ max_chars }} characters max"
     }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "Sign in",
+      "account_register": "Create account",
+      "cart_aria_label": "Open cart with {{ count }} items",
+      "menu_toggle_aria_label": "Open main menu",
+      "menu_close_aria_label": "Close main menu",
+      "search_placeholder": "Search brands, boxes, products…",
+      "skip_to_content": "Skip to content",
+      "points_balance": "{{ count }} Noozie points"
+    },
+    "footer": {
+      "newsletter_heading": "Newsletter",
+      "newsletter_incentive": "€10 voucher when you sign up for our newsletter",
+      "newsletter_email_label": "Email address",
+      "newsletter_subscribe_button": "Subscribe",
+      "newsletter_consent": "I agree to receive the brandnooz newsletter and may unsubscribe at any time.",
+      "payment_methods_heading": "Payment methods",
+      "shipping_heading": "Shipping",
+      "copyright_year": "© {{ year }} brandnooz",
+      "legal_imprint": "Imprint",
+      "legal_privacy": "Privacy",
+      "legal_terms": "Terms",
+      "legal_revocation": "Right of withdrawal",
+      "social_aria_label": "Follow brandnooz on {{ platform }}"
+    },
+    "cart": {
+      "drawer_heading": "Your cart",
+      "empty_message": "Your cart is still empty.",
+      "empty_cta": "Discover boxes",
+      "continue_shopping": "Continue shopping",
+      "upsell_heading": "Goes well with this",
+      "gift_wrap_label": "Add gift wrap (+{{ price }})",
+      "shipping_threshold_remaining": "{{ amount }} away from free shipping",
+      "shipping_threshold_reached": "You unlocked free shipping!",
+      "proceed_to_checkout": "Checkout",
+      "remove_item_aria_label": "Remove {{ product }} from cart",
+      "quantity_label": "Quantity",
+      "quantity_decrease_aria_label": "Decrease quantity of {{ product }}",
+      "quantity_increase_aria_label": "Increase quantity of {{ product }}"
+    },
+    "account": {
+      "welcome_heading": "Welcome, {{ first_name }}",
+      "points_card_heading": "Your Noozie points",
+      "points_balance_label": "{{ count }} points available",
+      "points_redeem_button": "Redeem points",
+      "subscription_card_heading": "Your subscriptions",
+      "subscription_status_active": "Active",
+      "subscription_status_paused": "Paused",
+      "subscription_status_cancelled": "Cancelled",
+      "subscription_pause_button": "Pause",
+      "subscription_resume_button": "Resume",
+      "subscription_skip_button": "Skip delivery",
+      "subscription_change_address": "Change address",
+      "address_default_label": "Default address",
+      "address_add_button": "Add new address",
+      "order_reorder_button": "Re-order",
+      "order_history_heading": "Order history",
+      "review_history_heading": "Your reviews",
+      "membership_prime_label": "Prime member",
+      "membership_classic_label": "Classic member"
+    },
+    "cool_box": {
+      "title": "Cool Box pre-purchase",
+      "description": "Reserve 3 or 4 boxes now and redeem them later – perfect as a gift or stock-up.",
+      "option_3_pack": "3-pack bundle",
+      "option_4_pack": "4-pack bundle",
+      "pin_point_date_label": "Preferred delivery date",
+      "pin_point_date_help": "You can adjust the date per delivery later.",
+      "add_to_cart_button": "Reserve Cool Box",
+      "deliveries_remaining": "{{ count }} deliveries remaining",
+      "redeem_button": "Redeem delivery",
+      "redeem_aria_label": "Redeem Cool Box delivery {{ index }}",
+      "edit_delivery_button": "Change date",
+      "savings_note": "You save {{ amount }} compared to single purchase"
+    },
+    "subscription": {
+      "frequency_monthly": "Monthly subscription",
+      "frequency_yearly": "Yearly subscription",
+      "frequency_prepaid": "Prepaid subscription",
+      "discount_label": "{{ percent }}% subscription discount",
+      "cancel_anytime_note": "Cancel anytime",
+      "next_delivery_label": "Next delivery: {{ date }}",
+      "prime_badge": "Prime member",
+      "prime_birthday_box_note": "Birthday box included",
+      "prime_early_delivery_note": "3 days before standard shipping",
+      "select_plan_aria_label": "Select subscription plan {{ plan }}",
+      "manage_in_account": "Manage subscription in customer account"
+    }
   }
 }

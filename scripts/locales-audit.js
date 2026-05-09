@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 
 /**
- * locales-audit — prueft, dass alle Locale-Dateien dieselben Schluessel haben.
+ * locales-audit — prueft, dass die Locale-Dateien dieselben Schluessel haben.
  *
- * Setzt Entwicklungsregel 32 mechanisch durch:
- *   "Jeder neue String wird sofort in allen 6 Locale-Dateien angelegt."
+ * Setzt Entwicklungsregel 32 mechanisch fuer den brandnooz.* Namespace durch:
+ *   "Jeder neue String wird sofort in allen Locale-Dateien angelegt."
  *
- * Aufruf:
- *   node scripts/locales-audit.js
- *
- * Verhalten:
+ * Verhalten (Default):
  *   - Liest alle locales/*.json
  *   - Trennt Storefront-Locales von Schema-Locales (*.schema.json)
- *   - Verwendet die *.default.json als Referenz (in beiden Sets)
- *   - Vergleicht jeweils die Schluessel-Mengen aller Dateien gegen die Referenz
- *   - exit 0 bei Erfolg, exit 1 wenn ein File fehlende oder ueberzaehlige Keys hat
+ *   - Verwendet die *.default.json als Referenz
+ *   - **Strikt:** brandnooz.*-Keys muessen in allen Files identisch sein
+ *   - **Informativ:** Standard-Dawn-Keys (alles ausser brandnooz.*) — Drift wird
+ *     gemeldet, schlaegt aber nicht fehl. Dawn hat in slawischen / asiatischen
+ *     Sprachen eigene Plural-Formen (.few, .many, .two), das ist Vendor-Drift.
+ *   - exit 0 bei Erfolg, exit 1 nur bei brandnooz-Drift.
+ *
+ * Aufruf:
+ *   node scripts/locales-audit.js          # Default
+ *   node scripts/locales-audit.js --strict # Auch Standard-Dawn-Drift hart durchsetzen
  *
  * Leere Werte (z. B. "") sind erlaubt — Schluessel duerfen aber nicht fehlen.
  */
@@ -25,6 +29,8 @@ const fs = require('fs');
 const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, '..', 'locales');
+const STRICT = process.argv.includes('--strict');
+const BRANDNOOZ_PREFIX = 'brandnooz.';
 
 /**
  * Shopify schreibt in auto-generierte Locale-Dateien einen "/* ... *\/"-Kommentarblock
@@ -60,6 +66,12 @@ function diff(reference, candidate) {
   return { missing, extra };
 }
 
+function partition(list) {
+  const brandnooz = list.filter((k) => k.startsWith(BRANDNOOZ_PREFIX));
+  const dawn = list.filter((k) => !k.startsWith(BRANDNOOZ_PREFIX));
+  return { brandnooz, dawn };
+}
+
 function format(list, max = 10) {
   if (list.length === 0) return '';
   const shown = list.slice(0, max).join(', ');
@@ -84,26 +96,44 @@ function auditGroup(label, files) {
   const referenceFile = pickReference(files);
   const reference = loaded.find((l) => path.join(LOCALES_DIR, l.file) === referenceFile);
 
-  let ok = true;
+  let brandnoozOk = true;
+  let dawnDriftCount = 0;
+
   for (const candidate of loaded) {
     if (candidate === reference) continue;
     const { missing, extra } = diff(reference, candidate);
-    if (missing.length || extra.length) {
-      ok = false;
-      console.error(`\n[${label}] ${candidate.file} weicht von ${reference.file} ab:`);
-      if (missing.length) {
-        console.error(`  fehlt:  ${format(missing)}`);
-      }
-      if (extra.length) {
-        console.error(`  zu viel: ${format(extra)}`);
-      }
+
+    const missingPart = partition(missing);
+    const extraPart = partition(extra);
+
+    if (missingPart.brandnooz.length || extraPart.brandnooz.length) {
+      brandnoozOk = false;
+      console.error(`\n[${label}] ${candidate.file} weicht im brandnooz-Namespace ab (FAIL):`);
+      if (missingPart.brandnooz.length) console.error(`  fehlt:  ${format(missingPart.brandnooz)}`);
+      if (extraPart.brandnooz.length) console.error(`  zu viel: ${format(extraPart.brandnooz)}`);
+    }
+
+    if (missingPart.dawn.length || extraPart.dawn.length) {
+      dawnDriftCount += 1;
+      const severity = STRICT ? 'FAIL' : 'INFO';
+      const stream = STRICT ? console.error : console.log;
+      stream(`\n[${label}] ${candidate.file} Standard-Dawn-Drift (${severity}):`);
+      if (missingPart.dawn.length) stream(`  fehlt:  ${format(missingPart.dawn)}`);
+      if (extraPart.dawn.length) stream(`  zu viel: ${format(extraPart.dawn)}`);
     }
   }
 
-  if (ok) {
-    console.log(`[${label}] OK — ${loaded.length} Dateien synchron, Referenz: ${reference.file} (${reference.keys.size} Keys).`);
+  if (brandnoozOk) {
+    console.log(`\n[${label}] brandnooz-Namespace OK — ${loaded.length} Dateien synchron im brandnooz.*-Bereich.`);
   }
-  return ok;
+  if (dawnDriftCount > 0) {
+    console.log(`[${label}] Standard-Dawn-Drift in ${dawnDriftCount} Dateien (Vendor-Drift, kein Fehler im Default-Modus).`);
+  }
+
+  if (STRICT) {
+    return brandnoozOk && dawnDriftCount === 0;
+  }
+  return brandnoozOk;
 }
 
 function main() {
@@ -111,6 +141,8 @@ function main() {
     console.error('locales/ nicht gefunden — script aus dem Repo-Root oder ueber package.json aufrufen.');
     process.exit(2);
   }
+
+  console.log(`Modus: ${STRICT ? 'STRICT (auch Standard-Dawn-Drift haert)' : 'DEFAULT (nur brandnooz.* haert)'}`);
 
   const all = fs
     .readdirSync(LOCALES_DIR)
@@ -124,11 +156,11 @@ function main() {
   const okSchema = auditGroup('schema    ', schema);
 
   if (!okStorefront || !okSchema) {
-    console.error('\nLocale-Audit FAILED — siehe Diffs oben. Regel 32 verlangt synchrone Keys in allen 6 Locale-Dateien.');
+    console.error('\nLocale-Audit FAILED — Drift im brandnooz-Namespace (siehe oben).');
     process.exit(1);
   }
 
-  console.log('\nLocale-Audit OK.');
+  console.log('\nLocale-Audit OK (brandnooz.*-Namespace synchron).');
 }
 
 main();

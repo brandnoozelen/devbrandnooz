@@ -16,7 +16,7 @@
       "login_form_password_placeholder": "Dein Passwort",
       "login_form_error": "Falsches Passwort!",
       "login_form_submit": "Eingeben",
-      "admin_link_html": "Bist du der Shop-Inhaber? <a href=\"\/admin\" class=\"link underlined-link\">Hier einloggen<\/a>",
+      "admin_link_html": "Bist du der Shop-Inhaber? <a href=\"/admin\" class=\"link underlined-link\">Hier einloggen</a>",
       "powered_by_shopify_html": "Dieser Shop wird unterstützt von {{ shopify }}"
     },
     "social": {
@@ -127,7 +127,7 @@
         "minimum_of": "Mindestens {{ quantity }}",
         "maximum_of": "Maximal {{ quantity }}",
         "multiples_of": "In {{ quantity }}er Schritten",
-        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}<\/span> im Warenkorb"
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> im Warenkorb"
       },
       "price": {
         "from_price_html": "Von {{ price }}",
@@ -146,8 +146,8 @@
         "view_store_info": "Shop-Informationen anzeigen",
         "check_other_stores": "Verfügbarkeit in anderen Shops überprüfen",
         "pick_up_available": "Abholung verfügbar",
-        "pick_up_available_at_html": "Abholung bei <span class=\"color-foreground\">{{ location_name }}<\/span> verfügbar",
-        "pick_up_unavailable_at_html": "Abholung bei <span class=\"color-foreground\">{{ location_name }}<\/span> derzeit nicht verfügbar",
+        "pick_up_available_at_html": "Abholung bei <span class=\"color-foreground\">{{ location_name }}</span> verfügbar",
+        "pick_up_unavailable_at_html": "Abholung bei <span class=\"color-foreground\">{{ location_name }}</span> derzeit nicht verfügbar",
         "unavailable": "Verfügbarkeit für Abholungen konnte nicht geladen werden",
         "refresh": "Aktualisieren"
       },
@@ -163,7 +163,7 @@
       },
       "view_full_details": "Vollständige Details anzeigen",
       "include_taxes": "inkl. MwSt.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Versand<\/a> wird beim Checkout berechnet",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Versand</a> wird beim Checkout berechnet",
       "choose_options": "Optionen auswählen",
       "choose_product_options": "Optionen für {{ product_name }} auswählen",
       "value_unavailable": "{{ option_value }} – nicht verfügbar",
@@ -280,9 +280,9 @@
       "empty": "Dein Warenkorb ist leer",
       "cart_error": "Beim Aktualisieren deines Warenkorbs ist ein Fehler aufgetreten. Bitte versuche es erneut.",
       "cart_quantity_error_html": "Du kannst deinem Warenkorb nur {{ quantity }} Stück dieses Artikels hinzufügen.",
-      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\">Versand<\/a> werden beim Checkout berechnet",
+      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet",
       "taxes_included_but_shipping_at_checkout": "Inklusive Steuern, Versand wird beim Checkout berechnet",
-      "taxes_included_and_shipping_policy_html": "Inklusive Steuern. <a href=\"{{ link }}\">Versand <\/a> wird beim Checkout berechnet",
+      "taxes_included_and_shipping_policy_html": "Inklusive Steuern. <a href=\"{{ link }}\">Versand </a> wird beim Checkout berechnet",
       "taxes_and_shipping_at_checkout": "Steuern und Versand werden beim Checkout berechnet",
       "headings": {
         "product": "Produkt",
@@ -294,7 +294,7 @@
       "update": "Aktualisieren",
       "login": {
         "title": "Hast du ein Konto?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logge dich ein<\/a>, damit es beim Checkout schneller geht."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logge dich ein</a>, damit es beim Checkout schneller geht."
       }
     },
     "footer": {
@@ -315,7 +315,7 @@
     "collection_template": {
       "title": "Kategorie",
       "empty": "Keine Produkte gefunden",
-      "use_fewer_filters_html": "Verwende weniger Filter oder <a class=\"{{ class }}\" href=\"{{ link }}\">entferne alle<\/a>"
+      "use_fewer_filters_html": "Verwende weniger Filter oder <a class=\"{{ class }}\" href=\"{{ link }}\">entferne alle</a>"
     },
     "video": {
       "load_video": "Video laden: {{ description }}"
@@ -334,10 +334,10 @@
     }
   },
   "localization": {
-    "country_label": "Land\/Region",
+    "country_label": "Land/Region",
     "language_label": "Sprache",
     "update_language": "Sprache aktualisieren",
-    "update_country": "Land\/Region aktualisieren"
+    "update_country": "Land/Region aktualisieren"
   },
   "customer": {
     "account": {
@@ -366,8 +366,8 @@
       "address1": "Adresse 1",
       "address2": "Adresse 2",
       "city": "Ort",
-      "country": "Land\/Region",
-      "province": "Bundesland\/Provinz",
+      "country": "Land/Region",
+      "province": "Bundesland/Provinz",
       "zip": "PLZ",
       "phone": "Telefonnummer",
       "set_default": "Als Standard-Adresse festlegen",
@@ -475,6 +475,96 @@
       "message_label": "Nachricht (optional)",
       "message": "Nachricht",
       "max_characters": "Maximal {{ max_chars }} Zeichen"
+    }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "Anmelden",
+      "account_register": "Konto erstellen",
+      "cart_aria_label": "Warenkorb mit {{ count }} Artikeln öffnen",
+      "menu_toggle_aria_label": "Hauptmenü öffnen",
+      "menu_close_aria_label": "Hauptmenü schließen",
+      "search_placeholder": "Marken, Boxen, Produkte suchen…",
+      "skip_to_content": "Zum Inhalt springen",
+      "points_balance": "{{ count }} Nooziepunkte"
+    },
+    "footer": {
+      "newsletter_heading": "Newsletter",
+      "newsletter_incentive": "10€ Gutschein bei Newsletter-Anmeldung",
+      "newsletter_email_label": "E-Mail-Adresse",
+      "newsletter_subscribe_button": "Abonnieren",
+      "newsletter_consent": "Ich willige in den Erhalt des brandnooz-Newsletters ein und kann mich jederzeit abmelden.",
+      "payment_methods_heading": "Zahlungsarten",
+      "shipping_heading": "Versand",
+      "copyright_year": "© {{ year }} brandnooz",
+      "legal_imprint": "Impressum",
+      "legal_privacy": "Datenschutz",
+      "legal_terms": "AGB",
+      "legal_revocation": "Widerrufsrecht",
+      "social_aria_label": "Folge brandnooz auf {{ platform }}"
+    },
+    "cart": {
+      "drawer_heading": "Dein Warenkorb",
+      "empty_message": "Dein Warenkorb ist noch leer.",
+      "empty_cta": "Boxen entdecken",
+      "continue_shopping": "Weiter shoppen",
+      "upsell_heading": "Passt dazu",
+      "gift_wrap_label": "Als Geschenk verpacken (+{{ price }})",
+      "shipping_threshold_remaining": "Nur noch {{ amount }} bis zur kostenlosen Lieferung",
+      "shipping_threshold_reached": "Du hast versandkostenfrei!",
+      "proceed_to_checkout": "Zur Kasse",
+      "remove_item_aria_label": "{{ product }} aus dem Warenkorb entfernen",
+      "quantity_label": "Menge",
+      "quantity_decrease_aria_label": "Menge von {{ product }} reduzieren",
+      "quantity_increase_aria_label": "Menge von {{ product }} erhöhen"
+    },
+    "account": {
+      "welcome_heading": "Willkommen, {{ first_name }}",
+      "points_card_heading": "Deine Nooziepunkte",
+      "points_balance_label": "{{ count }} Punkte verfügbar",
+      "points_redeem_button": "Punkte einlösen",
+      "subscription_card_heading": "Deine Abos",
+      "subscription_status_active": "Aktiv",
+      "subscription_status_paused": "Pausiert",
+      "subscription_status_cancelled": "Gekündigt",
+      "subscription_pause_button": "Pausieren",
+      "subscription_resume_button": "Fortsetzen",
+      "subscription_skip_button": "Lieferung überspringen",
+      "subscription_change_address": "Adresse ändern",
+      "address_default_label": "Standard-Adresse",
+      "address_add_button": "Neue Adresse hinzufügen",
+      "order_reorder_button": "Erneut bestellen",
+      "order_history_heading": "Bestellhistorie",
+      "review_history_heading": "Deine Bewertungen",
+      "membership_prime_label": "Prime-Mitglied",
+      "membership_classic_label": "Classic-Mitglied"
+    },
+    "cool_box": {
+      "title": "Cool Box Vorauskauf",
+      "description": "Sichere dir 3 oder 4 Boxen jetzt und löse sie später ein – ideal als Geschenk oder Vorrat.",
+      "option_3_pack": "3er-Bundle",
+      "option_4_pack": "4er-Bundle",
+      "pin_point_date_label": "Wunsch-Liefertermin",
+      "pin_point_date_help": "Du kannst den Termin pro Lieferung später anpassen.",
+      "add_to_cart_button": "Cool Box sichern",
+      "deliveries_remaining": "Noch {{ count }} Lieferungen offen",
+      "redeem_button": "Lieferung einlösen",
+      "redeem_aria_label": "Cool-Box-Lieferung {{ index }} einlösen",
+      "edit_delivery_button": "Termin ändern",
+      "savings_note": "Du sparst {{ amount }} gegenüber dem Einzelkauf"
+    },
+    "subscription": {
+      "frequency_monthly": "Monatliches Abo",
+      "frequency_yearly": "Jahres-Abo",
+      "frequency_prepaid": "Vorausbezahltes Abo",
+      "discount_label": "{{ percent }}% Abo-Rabatt",
+      "cancel_anytime_note": "Jederzeit kündbar",
+      "next_delivery_label": "Nächste Lieferung: {{ date }}",
+      "prime_badge": "Prime-Mitglied",
+      "prime_birthday_box_note": "Geburtstagsbox inklusive",
+      "prime_early_delivery_note": "3 Tage vor Standard-Versand",
+      "select_plan_aria_label": "Abo-Modell {{ plan }} auswählen",
+      "manage_in_account": "Abo im Kundenkonto verwalten"
     }
   }
 }

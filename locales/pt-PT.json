@@ -16,7 +16,7 @@
       "login_form_password_placeholder": "A sua palavra-passe",
       "login_form_error": "Palavra-passe errada!",
       "login_form_submit": "Entrar",
-      "admin_link_html": "É o proprietário da loja? <a href=\"\/admin\" class=\"link underlined-link\">Inicie a sessão aqui<\/a>",
+      "admin_link_html": "É o proprietário da loja? <a href=\"/admin\" class=\"link underlined-link\">Inicie a sessão aqui</a>",
       "powered_by_shopify_html": "Esta loja irá contar com tecnologia {{ shopify }}"
     },
     "social": {
@@ -128,7 +128,7 @@
         "minimum_of": "Mínimo de {{ quantity }}",
         "maximum_of": "Máximo de {{ quantity }}",
         "multiples_of": "Incrementos de {{ quantity }}",
-        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}<\/span> no carrinho"
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> no carrinho"
       },
       "price": {
         "from_price_html": "A partir de {{ price }}",
@@ -147,8 +147,8 @@
         "view_store_info": "Ver informações da loja",
         "check_other_stores": "Verificar a disponibilidade noutras lojas",
         "pick_up_available": "Recolha disponível",
-        "pick_up_available_at_html": "Recolha disponível em <span class=\"color-foreground\">{{ location_name }}<\/span>",
-        "pick_up_unavailable_at_html": "Recolha atualmente indisponível em <span class=\"color-foreground\">{{ location_name }}<\/span>",
+        "pick_up_available_at_html": "Recolha disponível em <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Recolha atualmente indisponível em <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Não foi possível carregar a disponibilidade de recolha",
         "refresh": "Atualizar"
       },
@@ -164,7 +164,7 @@
       },
       "view_full_details": "Ver detalhes completos",
       "include_taxes": "Imposto incluído.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Envio<\/a> calculado na finalização da compra.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envio</a> calculado na finalização da compra.",
       "choose_options": "Escolher opções",
       "choose_product_options": "Escolha opções para {{ product_name }}",
       "value_unavailable": "{{ option_value }} - Indisponível",
@@ -290,9 +290,9 @@
       "empty": "O seu carrinho está vazio",
       "cart_error": "Ocorreu um erro ao atualizar o seu carrinho. Tente novamente.",
       "cart_quantity_error_html": "É possível adicionar apenas {{ quantity }} unidade(s) deste item ao carrinho.",
-      "taxes_and_shipping_policy_at_checkout_html": "Impostos e <a href=\"{{ link }}\">shipping<\/a> calculados na finalização da compra",
+      "taxes_and_shipping_policy_at_checkout_html": "Impostos e <a href=\"{{ link }}\">shipping</a> calculados na finalização da compra",
       "taxes_included_but_shipping_at_checkout": "Imposto incluído e envio calculado na finalização da compra",
-      "taxes_included_and_shipping_policy_html": "Imposto incluído. <a href=\"{{ link }}\">Envio<\/a> calculado na finalização da compra.",
+      "taxes_included_and_shipping_policy_html": "Imposto incluído. <a href=\"{{ link }}\">Envio</a> calculado na finalização da compra.",
       "taxes_and_shipping_at_checkout": "Impostos e envio calculados na finalização da compra",
       "headings": {
         "product": "Produto",
@@ -304,7 +304,7 @@
       "update": "Atualizar",
       "login": {
         "title": "Tem uma conta?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Inicie sessão<\/a> para finalizar a compra mais rápido."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Inicie sessão</a> para finalizar a compra mais rápido."
       }
     },
     "footer": {
@@ -325,7 +325,7 @@
     "collection_template": {
       "title": "Coleção",
       "empty": "Nenhum produto encontrado",
-      "use_fewer_filters_html": "Utilizar menos filtros ou <a class=\"{{ class }}\" href=\"{{ link }}\">remover tudo<\/a>"
+      "use_fewer_filters_html": "Utilizar menos filtros ou <a class=\"{{ class }}\" href=\"{{ link }}\">remover tudo</a>"
     },
     "video": {
       "load_video": "Carregar vídeo: {{ description }}"
@@ -344,10 +344,10 @@
     }
   },
   "localization": {
-    "country_label": "País\/região",
+    "country_label": "País/região",
     "language_label": "Idioma",
     "update_language": "Atualizar idioma",
-    "update_country": "Atualizar país\/região"
+    "update_country": "Atualizar país/região"
   },
   "customer": {
     "account": {
@@ -376,7 +376,7 @@
       "address1": "Endereço1",
       "address2": "Endereço 2",
       "city": "Localidade",
-      "country": "País\/região",
+      "country": "País/região",
       "province": "Província",
       "zip": "Código postal",
       "phone": "Telefone",
@@ -485,6 +485,96 @@
       "message_label": "Mensagem (opcional)",
       "message": "Mensagem",
       "max_characters": "Máximo de {{ max_chars }} caracteres"
+    }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "",
+      "account_register": "",
+      "cart_aria_label": "",
+      "menu_toggle_aria_label": "",
+      "menu_close_aria_label": "",
+      "search_placeholder": "",
+      "skip_to_content": "",
+      "points_balance": ""
+    },
+    "footer": {
+      "newsletter_heading": "",
+      "newsletter_incentive": "",
+      "newsletter_email_label": "",
+      "newsletter_subscribe_button": "",
+      "newsletter_consent": "",
+      "payment_methods_heading": "",
+      "shipping_heading": "",
+      "copyright_year": "",
+      "legal_imprint": "",
+      "legal_privacy": "",
+      "legal_terms": "",
+      "legal_revocation": "",
+      "social_aria_label": ""
+    },
+    "cart": {
+      "drawer_heading": "",
+      "empty_message": "",
+      "empty_cta": "",
+      "continue_shopping": "",
+      "upsell_heading": "",
+      "gift_wrap_label": "",
+      "shipping_threshold_remaining": "",
+      "shipping_threshold_reached": "",
+      "proceed_to_checkout": "",
+      "remove_item_aria_label": "",
+      "quantity_label": "",
+      "quantity_decrease_aria_label": "",
+      "quantity_increase_aria_label": ""
+    },
+    "account": {
+      "welcome_heading": "",
+      "points_card_heading": "",
+      "points_balance_label": "",
+      "points_redeem_button": "",
+      "subscription_card_heading": "",
+      "subscription_status_active": "",
+      "subscription_status_paused": "",
+      "subscription_status_cancelled": "",
+      "subscription_pause_button": "",
+      "subscription_resume_button": "",
+      "subscription_skip_button": "",
+      "subscription_change_address": "",
+      "address_default_label": "",
+      "address_add_button": "",
+      "order_reorder_button": "",
+      "order_history_heading": "",
+      "review_history_heading": "",
+      "membership_prime_label": "",
+      "membership_classic_label": ""
+    },
+    "cool_box": {
+      "title": "",
+      "description": "",
+      "option_3_pack": "",
+      "option_4_pack": "",
+      "pin_point_date_label": "",
+      "pin_point_date_help": "",
+      "add_to_cart_button": "",
+      "deliveries_remaining": "",
+      "redeem_button": "",
+      "redeem_aria_label": "",
+      "edit_delivery_button": "",
+      "savings_note": ""
+    },
+    "subscription": {
+      "frequency_monthly": "",
+      "frequency_yearly": "",
+      "frequency_prepaid": "",
+      "discount_label": "",
+      "cancel_anytime_note": "",
+      "next_delivery_label": "",
+      "prime_badge": "",
+      "prime_birthday_box_note": "",
+      "prime_early_delivery_note": "",
+      "select_plan_aria_label": "",
+      "manage_in_account": ""
     }
   }
 }

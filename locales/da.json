@@ -16,7 +16,7 @@
       "login_form_password_placeholder": "Din adgangskode",
       "login_form_error": "Forkert adgangskode!",
       "login_form_submit": "Få adgang",
-      "admin_link_html": "Er du butiksejeren? <a href=\"\/admin\" class=\"link underlined-link\">Log ind her<\/a>",
+      "admin_link_html": "Er du butiksejeren? <a href=\"/admin\" class=\"link underlined-link\">Log ind her</a>",
       "powered_by_shopify_html": "Denne butik vil blive drevet af {{ shopify }}"
     },
     "social": {
@@ -127,7 +127,7 @@
         "minimum_of": "Minimum på {{ quantity }}",
         "maximum_of": "Maksimum på {{ quantity }}",
         "multiples_of": "Intervaller på {{ quantity }}",
-        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}<\/span> i indkøbskurven"
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> i indkøbskurven"
       },
       "price": {
         "from_price_html": "Fra {{ price }}",
@@ -146,8 +146,8 @@
         "view_store_info": "Se butiksoplysninger",
         "check_other_stores": "Kontrollér tilgængelighed i andre butikker",
         "pick_up_available": "Afhentning er tilgængelig",
-        "pick_up_available_at_html": "Afhentning er tilgængelig på <span class=\"color-foreground\">{{ location_name }}<\/span>",
-        "pick_up_unavailable_at_html": "Afhentning er ikke tilgængelig på <span class=\"color-foreground\">{{ location_name }}<\/span> i øjeblikket",
+        "pick_up_available_at_html": "Afhentning er tilgængelig på <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Afhentning er ikke tilgængelig på <span class=\"color-foreground\">{{ location_name }}</span> i øjeblikket",
         "unavailable": "Tilgængelighed for afhentning kunne ikke indlæses",
         "refresh": "Opdater"
       },
@@ -163,7 +163,7 @@
       },
       "view_full_details": "Se komplette oplysninger",
       "include_taxes": "Inklusive skat.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Levering<\/a> beregnes ved betaling.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Levering</a> beregnes ved betaling.",
       "choose_options": "Vælg muligheder",
       "choose_product_options": "Vælg muligheder for {{ product_name }}",
       "value_unavailable": "{{ option_value }} - Ikke tilgængelig",
@@ -280,9 +280,9 @@
       "empty": "Din indkøbskurv er tom",
       "cart_error": "Der opstod en fejl under opdatering af din indkøbskurv. Prøv igen.",
       "cart_quantity_error_html": "Du kan kun lægge {{ quantity }} af denne vare i indkøbskurven.",
-      "taxes_and_shipping_policy_at_checkout_html": "Afgifter og <a href=\"{{ link }}\">levering<\/a> beregnes ved betaling",
+      "taxes_and_shipping_policy_at_checkout_html": "Afgifter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling",
       "taxes_included_but_shipping_at_checkout": "Inklusive afgifter. Levering beregnes ved betaling",
-      "taxes_included_and_shipping_policy_html": "Inklusive afgifter. <a href=\"{{ link }}\">Levering<\/a> beregnes ved betaling.",
+      "taxes_included_and_shipping_policy_html": "Inklusive afgifter. <a href=\"{{ link }}\">Levering</a> beregnes ved betaling.",
       "taxes_and_shipping_at_checkout": "Afgifter og levering beregnes ved betaling",
       "headings": {
         "product": "Produkt",
@@ -294,7 +294,7 @@
       "update": "Opdater",
       "login": {
         "title": "Har du en konto?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log ind<\/a> for at betale hurtigere."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log ind</a> for at betale hurtigere."
       }
     },
     "footer": {
@@ -315,7 +315,7 @@
     "collection_template": {
       "title": "Kollektion",
       "empty": "Der blev ikke fundet nogen produkter",
-      "use_fewer_filters_html": "Brug færre filtre, eller <a class=\"{{ class }}\" href=\"{{ link }}\">fjern alle<\/a>"
+      "use_fewer_filters_html": "Brug færre filtre, eller <a class=\"{{ class }}\" href=\"{{ link }}\">fjern alle</a>"
     },
     "video": {
       "load_video": "Indlæs video: {{ description }}"
@@ -334,10 +334,10 @@
     }
   },
   "localization": {
-    "country_label": "Land\/område",
+    "country_label": "Land/område",
     "language_label": "Sprog",
     "update_language": "Opdater sprog",
-    "update_country": "Opdater land\/område"
+    "update_country": "Opdater land/område"
   },
   "customer": {
     "account": {
@@ -366,7 +366,7 @@
       "address1": "Adresse 1",
       "address2": "Adresse 2",
       "city": "By",
-      "country": "Land\/område",
+      "country": "Land/område",
       "province": "Provins",
       "zip": "Postnummer",
       "phone": "Telefon",
@@ -475,6 +475,96 @@
       "message_label": "Besked (valgfrit)",
       "message": "Besked",
       "max_characters": "Højst {{ max_chars }} tegn"
+    }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "",
+      "account_register": "",
+      "cart_aria_label": "",
+      "menu_toggle_aria_label": "",
+      "menu_close_aria_label": "",
+      "search_placeholder": "",
+      "skip_to_content": "",
+      "points_balance": ""
+    },
+    "footer": {
+      "newsletter_heading": "",
+      "newsletter_incentive": "",
+      "newsletter_email_label": "",
+      "newsletter_subscribe_button": "",
+      "newsletter_consent": "",
+      "payment_methods_heading": "",
+      "shipping_heading": "",
+      "copyright_year": "",
+      "legal_imprint": "",
+      "legal_privacy": "",
+      "legal_terms": "",
+      "legal_revocation": "",
+      "social_aria_label": ""
+    },
+    "cart": {
+      "drawer_heading": "",
+      "empty_message": "",
+      "empty_cta": "",
+      "continue_shopping": "",
+      "upsell_heading": "",
+      "gift_wrap_label": "",
+      "shipping_threshold_remaining": "",
+      "shipping_threshold_reached": "",
+      "proceed_to_checkout": "",
+      "remove_item_aria_label": "",
+      "quantity_label": "",
+      "quantity_decrease_aria_label": "",
+      "quantity_increase_aria_label": ""
+    },
+    "account": {
+      "welcome_heading": "",
+      "points_card_heading": "",
+      "points_balance_label": "",
+      "points_redeem_button": "",
+      "subscription_card_heading": "",
+      "subscription_status_active": "",
+      "subscription_status_paused": "",
+      "subscription_status_cancelled": "",
+      "subscription_pause_button": "",
+      "subscription_resume_button": "",
+      "subscription_skip_button": "",
+      "subscription_change_address": "",
+      "address_default_label": "",
+      "address_add_button": "",
+      "order_reorder_button": "",
+      "order_history_heading": "",
+      "review_history_heading": "",
+      "membership_prime_label": "",
+      "membership_classic_label": ""
+    },
+    "cool_box": {
+      "title": "",
+      "description": "",
+      "option_3_pack": "",
+      "option_4_pack": "",
+      "pin_point_date_label": "",
+      "pin_point_date_help": "",
+      "add_to_cart_button": "",
+      "deliveries_remaining": "",
+      "redeem_button": "",
+      "redeem_aria_label": "",
+      "edit_delivery_button": "",
+      "savings_note": ""
+    },
+    "subscription": {
+      "frequency_monthly": "",
+      "frequency_yearly": "",
+      "frequency_prepaid": "",
+      "discount_label": "",
+      "cancel_anytime_note": "",
+      "next_delivery_label": "",
+      "prime_badge": "",
+      "prime_birthday_box_note": "",
+      "prime_early_delivery_note": "",
+      "select_plan_aria_label": "",
+      "manage_in_account": ""
     }
   }
 }
