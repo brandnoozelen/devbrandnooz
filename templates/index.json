@@ -1,9 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "image_banner": {
       "type": "image-banner",
-      "settings": {}
+      "settings": {
+        "heading": "Image banner",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "full_width": true
+      }
+    },
+    "multicolumn_EdDTeR": {
+      "type": "multicolumn",
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "enabled": true,
+        "heading": "",
+        "columns": "3"
+      }
+    },
+    "collapsible_content_irFre8": {
+      "type": "collapsible-content",
+      "name": "t:sections.collapsible.name",
+      "settings": {
+        "enabled": true,
+        "heading": "hhhh"
+      }
     }
   },
-  "order": ["image_banner"]
+  "order": [
+    "image_banner",
+    "multicolumn_EdDTeR",
+    "collapsible_content_irFre8"
+  ]
 }
