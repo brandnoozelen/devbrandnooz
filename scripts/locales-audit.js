@@ -26,6 +26,16 @@ const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, '..', 'locales');
 
+/**
+ * Shopify schreibt in auto-generierte Locale-Dateien einen "/* ... *\/"-Kommentarblock
+ * an den Anfang. Standard-JSON.parse stolpert darueber. Wir strippen ihn vor dem
+ * Parsen weg.
+ */
+function parseShopifyJSON(content) {
+  const stripped = content.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, '');
+  return JSON.parse(stripped);
+}
+
 function flatten(obj, prefix = '') {
   const out = new Set();
   for (const [key, value] of Object.entries(obj)) {
@@ -68,7 +78,7 @@ function auditGroup(label, files) {
 
   const loaded = files.map((fp) => ({
     file: path.basename(fp),
-    keys: flatten(JSON.parse(fs.readFileSync(fp, 'utf8'))),
+    keys: flatten(parseShopifyJSON(fs.readFileSync(fp, 'utf8'))),
   }));
 
   const referenceFile = pickReference(files);

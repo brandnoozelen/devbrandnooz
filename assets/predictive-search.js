@@ -1,281 +1,293 @@
-/**
- * LenSuh — Predictive Search (S7)
- * Shopify Predictive Search API with debounce, keyboard nav, aria-combobox.
- * No innerHTML — DOM API only.
- */
+class PredictiveSearch extends SearchForm {
+  constructor() {
+    super();
+    this.cachedResults = {};
+    this.predictiveSearchResults = this.querySelector('[data-predictive-search]');
+    this.allPredictiveSearchInstances =
+      document.querySelectorAll('predictive-search');
+    this.isOpen = false;
+    this.abortController = new AbortController();
+    this.searchTerm = '';
 
-(function () {
-  'use strict';
+    this.setupEventListeners();
+  }
 
-  var DEBOUNCE_MS = 300;
+  setupEventListeners() {
+    this.input.form.addEventListener('submit', this.onFormSubmit.bind(this));
 
-  var PredictiveSearch = {
-    el: null,
-    input: null,
-    results: null,
-    viewAll: null,
-    toggleBtn: null,
-    closeBtn: null,
-    maxResults: 4,
-    activeIndex: -1,
-    items: [],
+    this.input.addEventListener('focus', this.onFocus.bind(this));
+    this.addEventListener('focusout', this.onFocusOut.bind(this));
+    this.addEventListener('keyup', this.onKeyup.bind(this));
+    this.addEventListener('keydown', this.onKeydown.bind(this));
+  }
 
-    init: function () {
-      this.el = document.querySelector('[data-predictive-search]');
-      if (!this.el) return;
+  getQuery() {
+    return this.input.value.trim();
+  }
 
-      this.input = this.el.querySelector('[data-predictive-search-input]');
-      this.results = this.el.querySelector('[data-predictive-search-results]');
-      this.viewAll = this.el.querySelector('[data-search-view-all]');
-      this.toggleBtn = document.querySelector('[data-search-toggle]');
-      this.closeBtn = this.el.querySelector('[data-search-close]');
-      this.maxResults = parseInt(this.el.getAttribute('data-max-results'), 10) || 4;
+  onChange() {
+    super.onChange();
+    const newSearchTerm = this.getQuery();
+    if (!this.searchTerm || !newSearchTerm.startsWith(this.searchTerm)) {
+      // Remove the results when they are no longer relevant for the new search term
+      // so they don't show up when the dropdown opens again
+      this.querySelector("#predictive-search-results-groups-wrapper")?.remove();
+    }
 
-      this.bindEvents();
-    },
+    // Update the term asap, don't wait for the predictive search query to finish loading
+    this.updateSearchForTerm(this.searchTerm, newSearchTerm);
 
-    bindEvents: function () {
-      var self = this;
+    this.searchTerm = newSearchTerm;
 
-      // Toggle open
-      if (this.toggleBtn) {
-        this.toggleBtn.addEventListener('click', function () {
-          var isOpen = self.el.getAttribute('aria-hidden') === 'false';
-          if (isOpen) {
-            self.close();
-          } else {
-            self.open();
+    if (!this.searchTerm.length) {
+      this.close(true);
+      return;
+    }
+
+    this.getSearchResults(this.searchTerm);
+  }
+
+  onFormSubmit(event) {
+    if (!this.getQuery().length || this.querySelector('[aria-selected="true"] a')) event.preventDefault();
+  }
+
+  onFormReset(event) {
+    super.onFormReset(event);
+    if (super.shouldResetForm()) {
+      this.searchTerm = '';
+      this.abortController.abort();
+      this.abortController = new AbortController();
+      this.closeResults(true);
+    }
+  }
+
+  onFocus() {
+    const currentSearchTerm = this.getQuery();
+
+    if (!currentSearchTerm.length) return;
+
+    if (this.searchTerm !== currentSearchTerm) {
+      // Search term was changed from other search input, treat it as a user change
+      this.onChange();
+    } else if (this.getAttribute('results') === 'true') {
+      this.open();
+    } else {
+      this.getSearchResults(this.searchTerm);
+    }
+  }
+
+  onFocusOut() {
+    setTimeout(() => {
+      if (!this.contains(document.activeElement)) this.close();
+    })
+  }
+
+  onKeyup(event) {
+    if (!this.getQuery().length) this.close(true);
+    event.preventDefault();
+
+    switch (event.code) {
+      case 'ArrowUp':
+        this.switchOption('up')
+        break;
+      case 'ArrowDown':
+        this.switchOption('down');
+        break;
+      case 'Enter':
+        this.selectOption();
+        break;
+    }
+  }
+
+  onKeydown(event) {
+    // Prevent the cursor from moving in the input when using the up and down arrow keys
+    if (
+      event.code === 'ArrowUp' ||
+      event.code === 'ArrowDown'
+    ) {
+      event.preventDefault();
+    }
+  }
+
+  updateSearchForTerm(previousTerm, newTerm) {
+    const searchForTextElement = this.querySelector(
+      "[data-predictive-search-search-for-text]"
+    );
+    const currentButtonText = searchForTextElement?.innerText;
+    if (currentButtonText) {
+      if (currentButtonText.match(new RegExp(previousTerm, "g")).length > 1) {
+        // The new term matches part of the button text and not just the search term, do not replace to avoid mistakes
+        return;
+      }
+      const newButtonText = currentButtonText.replace(previousTerm, newTerm);
+      searchForTextElement.innerText = newButtonText;
+    }
+  }
+
+  switchOption(direction) {
+    if (!this.getAttribute('open')) return;
+
+    const moveUp = direction === 'up';
+    const selectedElement = this.querySelector('[aria-selected="true"]');
+
+    // Filter out hidden elements (duplicated page and article resources) thanks
+    // to this https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetParent
+    const allVisibleElements = Array.from(
+      this.querySelectorAll("li, button.predictive-search__item")
+    ).filter((element) => element.offsetParent !== null);
+    let activeElementIndex = 0;
+
+    if (moveUp && !selectedElement) return;
+
+    let selectedElementIndex = -1;
+    let i = 0;
+
+    while (selectedElementIndex === -1 && i <= allVisibleElements.length) {
+      if (allVisibleElements[i] === selectedElement) {
+        selectedElementIndex = i;
+      }
+      i++;
+    }
+
+    this.statusElement.textContent = "";
+
+    if (!moveUp && selectedElement) {
+      activeElementIndex =
+        selectedElementIndex === allVisibleElements.length - 1
+          ? 0
+          : selectedElementIndex + 1;
+    } else if (moveUp) {
+      activeElementIndex =
+        selectedElementIndex === 0
+          ? allVisibleElements.length - 1
+          : selectedElementIndex - 1;
+    }
+
+    if (activeElementIndex === selectedElementIndex) return;
+
+    const activeElement = allVisibleElements[activeElementIndex];
+
+    activeElement.setAttribute('aria-selected', true);
+    if (selectedElement) selectedElement.setAttribute('aria-selected', false);
+
+    this.input.setAttribute('aria-activedescendant', activeElement.id);
+  }
+
+  selectOption() {
+    const selectedOption = this.querySelector(
+      '[aria-selected="true"] a, button[aria-selected="true"]'
+    );
+
+    if (selectedOption) selectedOption.click();
+  }
+
+  getSearchResults(searchTerm) {
+    const queryKey = searchTerm.replace(" ", "-").toLowerCase();
+    this.setLiveRegionLoadingState();
+
+    if (this.cachedResults[queryKey]) {
+      this.renderSearchResults(this.cachedResults[queryKey]);
+      return;
+    }
+
+    fetch(
+      `${routes.predictive_search_url}?q=${encodeURIComponent(
+        searchTerm
+      )}&section_id=predictive-search`,
+      { signal: this.abortController.signal }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          var error = new Error(response.status);
+          this.close();
+          throw error;
+        }
+
+        return response.text();
+      })
+      .then((text) => {
+        const resultsMarkup = new DOMParser().parseFromString(text, 'text/html').querySelector('#shopify-section-predictive-search').innerHTML;
+        // Save bandwidth keeping the cache in all instances synced
+        this.allPredictiveSearchInstances.forEach(
+          (predictiveSearchInstance) => {
+            predictiveSearchInstance.cachedResults[queryKey] = resultsMarkup;
           }
-        });
-      }
-
-      // Close
-      if (this.closeBtn) {
-        this.closeBtn.addEventListener('click', function () {
-          self.close();
-        });
-      }
-
-      // Input: debounced search
-      var debounced = window.theme.debounce(function () {
-        var query = self.input.value.trim();
-        if (query.length < 2) {
-          self.clearResults();
+        );
+        this.renderSearchResults(resultsMarkup);
+      })
+      .catch((error) => {
+        if (error?.code === 20) {
+          // Code 20 means the call was aborted
           return;
         }
-        self.search(query);
-      }, DEBOUNCE_MS);
-
-      this.input.addEventListener('input', debounced);
-
-      // Keyboard navigation
-      this.input.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          self.navigate(1);
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          self.navigate(-1);
-        } else if (e.key === 'Enter' && self.activeIndex >= 0) {
-          e.preventDefault();
-          if (self.items[self.activeIndex]) {
-            var link = self.items[self.activeIndex].querySelector('a');
-            if (link) link.click();
-          }
-        } else if (e.key === 'Escape') {
-          self.close();
-        }
+        this.close();
+        throw error;
       });
+  }
 
-      // Close on click outside
-      document.addEventListener('click', function (e) {
-        if (self.el.getAttribute('aria-hidden') === 'false' &&
-            !e.target.closest('[data-predictive-search]') &&
-            !e.target.closest('[data-search-toggle]')) {
-          self.close();
-        }
-      });
-    },
+  setLiveRegionLoadingState() {
+    this.statusElement = this.statusElement || this.querySelector('.predictive-search-status');
+    this.loadingText = this.loadingText || this.getAttribute('data-loading-text');
 
-    open: function () {
-      this.el.setAttribute('aria-hidden', 'false');
-      this.el.classList.add('predictive-search--open');
-      if (this.toggleBtn) {
-        this.toggleBtn.setAttribute('aria-expanded', 'true');
-      }
-      this.input.focus();
-    },
+    this.setLiveRegionText(this.loadingText);
+    this.setAttribute('loading', true);
+  }
 
-    close: function () {
-      this.el.setAttribute('aria-hidden', 'true');
-      this.el.classList.remove('predictive-search--open');
-      if (this.toggleBtn) {
-        this.toggleBtn.setAttribute('aria-expanded', 'false');
-      }
-      this.clearResults();
+  setLiveRegionText(statusText) {
+    this.statusElement.setAttribute('aria-hidden', 'false');
+    this.statusElement.textContent = statusText;
+
+    setTimeout(() => {
+      this.statusElement.setAttribute('aria-hidden', 'true');
+    }, 1000);
+  }
+
+  renderSearchResults(resultsMarkup) {
+    this.predictiveSearchResults.innerHTML = resultsMarkup;
+    this.setAttribute('results', true);
+
+    this.setLiveRegionResults();
+    this.open();
+  }
+
+  setLiveRegionResults() {
+    this.removeAttribute('loading');
+    this.setLiveRegionText(this.querySelector('[data-predictive-search-live-region-count-value]').textContent);
+  }
+
+  getResultsMaxHeight() {
+    this.resultsMaxHeight = window.innerHeight - document.querySelector('.section-header').getBoundingClientRect().bottom;
+    return this.resultsMaxHeight;
+  }
+
+  open() {
+    this.predictiveSearchResults.style.maxHeight = this.resultsMaxHeight || `${this.getResultsMaxHeight()}px`;
+    this.setAttribute('open', true);
+    this.input.setAttribute('aria-expanded', true);
+    this.isOpen = true;
+  }
+
+  close(clearSearchTerm = false) {
+    this.closeResults(clearSearchTerm);
+    this.isOpen = false;
+  }
+
+  closeResults(clearSearchTerm = false) {
+    if (clearSearchTerm) {
       this.input.value = '';
-    },
-
-    search: function (query) {
-      var self = this;
-      var url = '/search/suggest.json?q=' + encodeURIComponent(query) +
-        '&resources[type]=product,collection,page,article' +
-        '&resources[limit]=' + this.maxResults;
-
-      fetch(url)
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          self.renderResults(data.resources.results, query);
-        })
-        .catch(function (err) {
-          console.error('[PredictiveSearch] search failed:', err);
-          window.theme.Toast.show(
-            window.theme.strings.fetchError || 'Something went wrong.',
-            'error', 4000
-          );
-        });
-    },
-
-    renderResults: function (results, query) {
-      // Clear existing results safely
-      while (this.results.firstChild) {
-        this.results.removeChild(this.results.firstChild);
-      }
-      this.items = [];
-      this.activeIndex = -1;
-
-      var hasResults = false;
-      var types = ['products', 'collections', 'pages', 'articles'];
-      var typeLabels = {
-        products: window.theme.strings.searchProducts || 'Products',
-        collections: window.theme.strings.searchCollections || 'Collections',
-        pages: window.theme.strings.searchPages || 'Pages',
-        articles: window.theme.strings.searchArticles || 'Articles'
-      };
-
-      for (var i = 0; i < types.length; i++) {
-        var type = types[i];
-        var items = results[type] || [];
-        if (items.length === 0) continue;
-
-        hasResults = true;
-
-        var group = document.createElement('div');
-        group.className = 'predictive-search__group';
-
-        var heading = document.createElement('span');
-        heading.className = 'predictive-search__group-title';
-        heading.textContent = typeLabels[type];
-        group.appendChild(heading);
-
-        for (var j = 0; j < items.length; j++) {
-          var item = items[j];
-          var el = this.createResultItem(item, type);
-          group.appendChild(el);
-          this.items.push(el);
-        }
-
-        this.results.appendChild(group);
-      }
-
-      // Combobox state
-      var combobox = this.el.querySelector('[role="combobox"]');
-      if (combobox) {
-        combobox.setAttribute('aria-expanded', String(hasResults));
-      }
-
-      // View all link
-      if (this.viewAll) {
-        this.viewAll.hidden = !hasResults;
-        this.viewAll.href = '/search?q=' + encodeURIComponent(query);
-      }
-
-      if (!hasResults) {
-        var noResults = document.createElement('p');
-        noResults.className = 'predictive-search__no-results';
-        noResults.textContent = window.theme.strings.searchNoResults
-          ? window.theme.strings.searchNoResults.replace('{{ terms }}', query).replace('"', '').replace('"', '')
-          : 'No results found';
-        this.results.appendChild(noResults);
-      }
-    },
-
-    createResultItem: function (item, type) {
-      var el = document.createElement('div');
-      el.className = 'predictive-search__item';
-      el.setAttribute('role', 'option');
-
-      var link = document.createElement('a');
-      link.href = item.url;
-      link.className = 'predictive-search__item-link';
-
-      if (type === 'products' && item.featured_image && item.featured_image.url) {
-        var img = document.createElement('img');
-        img.src = item.featured_image.url.replace(/(\.\w+)(\?|$)/, '_100x$1$2');
-        img.alt = item.title || '';
-        img.width = 50;
-        img.height = 50;
-        img.loading = 'lazy';
-        img.className = 'predictive-search__item-image';
-        link.appendChild(img);
-      }
-
-      var info = document.createElement('div');
-      info.className = 'predictive-search__item-info';
-
-      var title = document.createElement('span');
-      title.className = 'predictive-search__item-title';
-      title.textContent = item.title || '';
-      info.appendChild(title);
-
-      if (type === 'products' && item.price) {
-        var price = document.createElement('span');
-        price.className = 'predictive-search__item-price';
-        price.setAttribute('data-price-wrapper', '');
-        price.textContent = item.price;
-        info.appendChild(price);
-      }
-
-      link.appendChild(info);
-      el.appendChild(link);
-      return el;
-    },
-
-    navigate: function (delta) {
-      if (this.items.length === 0) return;
-
-      // Remove active from current
-      if (this.activeIndex >= 0 && this.items[this.activeIndex]) {
-        this.items[this.activeIndex].classList.remove('predictive-search__item--active');
-      }
-
-      this.activeIndex += delta;
-      if (this.activeIndex >= this.items.length) this.activeIndex = 0;
-      if (this.activeIndex < 0) this.activeIndex = this.items.length - 1;
-
-      this.items[this.activeIndex].classList.add('predictive-search__item--active');
-      this.items[this.activeIndex].scrollIntoView({ block: 'nearest' });
-    },
-
-    clearResults: function () {
-      while (this.results.firstChild) {
-        this.results.removeChild(this.results.firstChild);
-      }
-      this.items = [];
-      this.activeIndex = -1;
-      if (this.viewAll) this.viewAll.hidden = true;
-
-      var combobox = this.el.querySelector('[role="combobox"]');
-      if (combobox) {
-        combobox.setAttribute('aria-expanded', 'false');
-      }
+      this.removeAttribute('results');
     }
-  };
+    const selected = this.querySelector('[aria-selected="true"]');
 
-  document.addEventListener('DOMContentLoaded', function () {
-    PredictiveSearch.init();
-  });
-})();
+    if (selected) selected.setAttribute('aria-selected', false);
+
+    this.input.setAttribute('aria-activedescendant', '');
+    this.removeAttribute('loading');
+    this.removeAttribute('open');
+    this.input.setAttribute('aria-expanded', false);
+    this.resultsMaxHeight = false
+    this.predictiveSearchResults.removeAttribute('style');
+  }
+}
+
+customElements.define('predictive-search', PredictiveSearch);

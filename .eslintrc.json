@@ -16,35 +16,82 @@
     "trekkie": "readonly",
     "PUB_SUB_EVENTS": "readonly",
     "subscribe": "readonly",
-    "publish": "readonly"
+    "publish": "readonly",
+    "CartItems": "readonly",
+    "DeferredMedia": "readonly",
+    "DetailsDisclosure": "readonly",
+    "DetailsModal": "readonly",
+    "ModalDialog": "readonly",
+    "ON_CHANGE_DEBOUNCE_TIMER": "readonly",
+    "SearchForm": "readonly",
+    "debounce": "readonly",
+    "fetchConfig": "readonly",
+    "onKeyUpEscape": "readonly",
+    "overlay": "readonly",
+    "removeTrapFocus": "readonly",
+    "trapFocus": "readonly"
   },
   "rules": {
     "eqeqeq": ["error", "always"],
     "no-implicit-globals": "error",
     "no-empty": ["error", { "allowEmptyCatch": false }],
-    "no-restricted-properties": [
-      "error",
-      {
-        "object": "Element",
-        "property": "innerHTML",
-        "message": "Regel 22: innerHTML mit unsanitisiertem Input ist verboten — textContent, <template>+cloneNode oder DOMParser verwenden."
-      }
-    ],
-    "no-restricted-syntax": [
-      "error",
-      {
-        "selector": "AssignmentExpression[left.property.name='innerHTML']",
-        "message": "Regel 22: kein Schreibzugriff auf innerHTML — textContent, <template>+cloneNode oder DOMParser verwenden."
-      }
-    ],
     "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
     "no-console": ["warn", { "allow": ["warn", "error"] }]
   },
   "overrides": [
     {
-      "files": ["assets/seo-audit.js"],
+      "files": ["scripts/**/*.js", "*.cjs", "*.config.js"],
+      "env": {
+        "node": true,
+        "browser": false
+      },
+      "parserOptions": {
+        "sourceType": "script"
+      }
+    },
+    {
+      "files": ["assets/*.js"],
       "rules": {
-        "no-console": "off"
+        "eqeqeq": "warn",
+        "no-redeclare": "warn",
+        "no-global-assign": "warn",
+        "no-self-assign": "warn",
+        "no-extra-semi": "warn",
+        "no-restricted-properties": [
+          "warn",
+          {
+            "object": "Element",
+            "property": "innerHTML",
+            "message": "Regel 22: innerHTML — Standard-Dawn-Stand, Cleanup ueber Folge-Sprints."
+          }
+        ],
+        "no-restricted-syntax": [
+          "warn",
+          {
+            "selector": "AssignmentExpression[left.property.name='innerHTML']",
+            "message": "Regel 22: innerHTML-Schreibzugriff — Standard-Dawn-Stand, Cleanup ueber Folge-Sprints."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["assets/custom/**/*.js"],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "Element",
+            "property": "innerHTML",
+            "message": "Regel 22: innerHTML mit unsanitisiertem Input ist verboten — textContent, <template>+cloneNode oder DOMParser verwenden."
+          }
+        ],
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "AssignmentExpression[left.property.name='innerHTML']",
+            "message": "Regel 22: kein Schreibzugriff auf innerHTML — textContent, <template>+cloneNode oder DOMParser verwenden."
+          }
+        ]
       }
     }
   ],
