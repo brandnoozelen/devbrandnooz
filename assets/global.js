@@ -215,7 +215,7 @@ function fetchConfig(type = 'json') {
  * Shopify Common JS
  *
  */
-if ((typeof window.Shopify) == 'undefined') {
+if ((typeof window.Shopify) === 'undefined') {
   window.Shopify = {};
 }
 
@@ -228,7 +228,7 @@ Shopify.bind = function(fn, scope) {
 Shopify.setSelectorByValue = function(selector, value) {
   for (var i = 0, count = selector.options.length; i < count; i++) {
     var option = selector.options[i];
-    if (value == option.value || value == option.innerHTML) {
+    if (value === option.value || value === option.innerHTML) {
       selector.selectedIndex = i;
       return i;
     }
@@ -291,11 +291,11 @@ Shopify.CountryProvinceSelector.prototype = {
     var provinces = JSON.parse(raw);
 
     this.clearOptions(this.provinceEl);
-    if (provinces && provinces.length == 0) {
+    if (provinces && provinces.length === 0) {
       this.provinceContainer.style.display = 'none';
     } else {
       for (var i = 0; i < provinces.length; i++) {
-        var opt = document.createElement('option');
+        let opt = document.createElement('option');
         opt.value = provinces[i][0];
         opt.innerHTML = provinces[i][1];
         this.provinceEl.appendChild(opt);
@@ -561,7 +561,7 @@ class DeferredMedia extends HTMLElement {
       this.setAttribute('loaded', true);
       const deferredElement = this.appendChild(content.querySelector('video, model-viewer, iframe'));
       if (focus) deferredElement.focus();
-      if (deferredElement.nodeName == 'VIDEO' && deferredElement.getAttribute('autoplay')) {
+      if (deferredElement.nodeName === 'VIDEO' && deferredElement.getAttribute('autoplay')) {
         // force autoplay for safari
         deferredElement.play();
       }
@@ -620,7 +620,7 @@ class SliderComponent extends HTMLElement {
       this.pageTotalElement.textContent = this.totalPages;
     }
 
-    if (this.currentPage != previousPage) {
+    if (this.currentPage !== previousPage) {
       this.dispatchEvent(new CustomEvent('slideChanged', { detail: {
         currentPage: this.currentPage,
         currentElement: this.sliderItemsToShow[this.currentPage - 1]

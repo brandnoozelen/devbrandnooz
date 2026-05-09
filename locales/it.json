@@ -175,7 +175,10 @@
       "inventory_low_stock_show_count": "Scorte ridotte: ne restano {{ quantity }}",
       "inventory_out_of_stock": "Esaurito",
       "inventory_out_of_stock_continue_selling": "Disponibile",
-      "sku": "SKU"
+      "sku": "SKU",
+      "selling_plans": {
+        "one_time_purchase": "Acquisto unico"
+      }
     },
     "modal": {
       "label": "Galleria contenuti multimediali"

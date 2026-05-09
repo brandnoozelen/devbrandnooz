@@ -174,7 +174,10 @@
       "inventory_low_stock_show_count": "Stok düzeyi düşük: {{ quantity }} adet kaldı",
       "inventory_out_of_stock": "Stokta yok",
       "inventory_out_of_stock_continue_selling": "Stokta",
-      "sku": "SKU"
+      "sku": "SKU",
+      "selling_plans": {
+        "one_time_purchase": ""
+      }
     },
     "modal": {
       "label": "Medya galerisi"

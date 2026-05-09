@@ -174,7 +174,10 @@
       "inventory_low_stock_show_count": "Sắp hết hàng: Còn {{ quantity }}",
       "inventory_out_of_stock": "Hết hàng",
       "inventory_out_of_stock_continue_selling": "Còn hàng",
-      "sku": "SKU"
+      "sku": "SKU",
+      "selling_plans": {
+        "one_time_purchase": ""
+      }
     },
     "modal": {
       "label": "Thư viện phương tiện"

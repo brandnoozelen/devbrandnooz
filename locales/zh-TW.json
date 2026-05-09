@@ -174,7 +174,10 @@
       "inventory_low_stock_show_count": "庫存不足：剩餘 {{ quantity }} 件",
       "inventory_out_of_stock": "無庫存",
       "inventory_out_of_stock_continue_selling": "有庫存",
-      "sku": "存貨單位 (SKU)"
+      "sku": "存貨單位 (SKU)",
+      "selling_plans": {
+        "one_time_purchase": ""
+      }
     },
     "modal": {
       "label": "媒體庫"

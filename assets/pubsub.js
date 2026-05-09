@@ -12,7 +12,7 @@ function subscribe(eventName, callback) {
       return cb !== callback
     });
   }
-};
+}
 
 function publish(eventName, data) {
   if (subscribers[eventName]) {
