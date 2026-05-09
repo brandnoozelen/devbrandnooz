@@ -48,10 +48,9 @@ cd ~/Desktop                         # macOS/Linux
 
 gh repo clone brandnoozelen/devbrandnooz
 cd devbrandnooz
-git checkout client/brandnooz
 ```
 
-`client/brandnooz` ist der Standard-Arbeitszweig. Feature-Branches werden von hier abgezweigt (siehe [`docs/branching.md`](branching.md)).
+`main` ist der Arbeitszweig — Feature-Branches werden von hier abgezweigt (siehe [`docs/branching.md`](branching.md)). `main` ist außerdem mit der Shopify-Dev-Instanz `devbrandnooz-bbcqxywm` über die Shopify-GitHub-Integration verbunden, jeder Push aktualisiert das verbundene Theme automatisch.
 
 ## 4. Live-Shop als Read-Only-Quelle (optional, empfohlen)
 
@@ -120,7 +119,7 @@ npm run theme:check
 git diff --stat
 ```
 
-Erst danach `git add` + `git commit`. Pull Request gegen `client/brandnooz` öffnen — das PR-Template lädt automatisch und enthält die Definition-of-Done-Checkliste (Regeln 22–47).
+Erst danach `git add` + `git commit`. Pull Request gegen `main` öffnen — das PR-Template lädt automatisch und enthält die Definition-of-Done-Checkliste (Regeln 22–47).
 
 ## 10. VS-Code-Empfehlungen
 

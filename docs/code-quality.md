@@ -34,7 +34,7 @@ VS-Code-Extensions (siehe `docs/setup.md` Kap. 10) zeigen die gleichen Findings 
 
 Theme-Check läuft hier **bewusst nicht**: die Shopify-CLI unterstützt keine Datei-Argumente, ein Vollscan dauert ~13 s und sprengt das 10-s-Budget. Theme-Check ist stattdessen pre-push und CI verdrahtet — VS-Code zeigt die gleichen Findings live im Editor, sodass nichts unentdeckt durchrutscht.
 
-Errors blockieren den Commit. Notfall-Bypass: `LEFTHOOK=0 git commit ...` — dafür gibt es niemals einen guten Grund auf `client/brandnooz` oder `main`.
+Errors blockieren den Commit. Notfall-Bypass: `LEFTHOOK=0 git commit ...` — dafür gibt es niemals einen guten Grund auf `main`.
 
 ### 3.2 Pre-Push (Lefthook, parallel)
 - **`theme-check-full`** läuft einmal über das gesamte Theme — fängt Liquid/JSON-Findings vor dem Remote-Push ab.
@@ -45,7 +45,7 @@ Errors blockieren den Commit. Notfall-Bypass: `LEFTHOOK=0 git commit ...` — da
 - **`theme-check`** — offizielle `shopify/theme-check-action@v2` mit `fail_level: error`
 - **`locales-audit`** — Node-Skript prüft, dass alle 6 Locale-Dateien identische Schlüssel haben (Regel 32)
 
-Alle drei Jobs müssen grün sein. Sobald Branch-Protection für `main` und `client/brandnooz` aktiviert ist (siehe `docs/branch-protection.md`), werden sie als Required Status Checks eingetragen.
+Alle drei Jobs müssen grün sein. Sobald Branch-Protection für `main` aktiviert ist (siehe `docs/branch-protection.md`), werden sie als Required Status Checks eingetragen.
 
 ## 4. Welche Regel deckt welcher Check?
 
