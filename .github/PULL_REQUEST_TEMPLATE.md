@@ -9,9 +9,9 @@
 <!-- Was ändert dieser PR und warum? Verlinke ggf. Konzept-Doku / ADR. -->
 
 ## Reuse-Check (vor jedem Sprint Pflicht)
-- [ ] Theme `devbrandnooz` durchsucht — bereits vorhandene Sections / Snippets / Utilities geprüft
-- [ ] Live-Shop `brandnooz-portal-readonly` durchsucht — bestehende Logik dokumentiert / übernommen / adaptiert
-- Reuse-Notiz (kurz): <!-- z. B. "ähnliche Logik in app/services/shipping_calculator.rb, Business-Rules übernommen, neu in Liquid umgesetzt" -->
+- [ ] Theme `devbrandnooz` (Standard-Dawn-Basis) durchsucht — vorhandene Sections / Snippets / Utilities geprüft
+- [ ] Live-Shop `brandnooz-portal-readonly` durchsucht (für Business-Logik-Vergleich; Code ist Rails+HAML, nicht 1:1 portierbar)
+- Reuse-Notiz (kurz): <!-- z. B. "Logik aus app/services/shipping_calculator.rb übernommen, neu in Liquid umgesetzt; ähnliche Section in Standard-Dawn nicht vorhanden" -->
 
 ## Test-Plan
 - [ ] Lokal getestet mit `shopify theme dev`
