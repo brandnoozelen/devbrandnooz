@@ -40,13 +40,13 @@
   },
   "overrides": [
     {
-      "files": ["scripts/**/*.js", "*.cjs", "*.config.js"],
+      "files": ["scripts/**/*.js", "tests/**/*.{js,mjs}", "*.cjs", "*.config.js"],
       "env": {
         "node": true,
         "browser": false
       },
       "parserOptions": {
-        "sourceType": "script"
+        "sourceType": "module"
       }
     },
     {
@@ -76,8 +76,14 @@
       }
     },
     {
-      "files": ["assets/custom/**/*.js"],
+      "files": ["assets/brandnooz-*.js"],
       "rules": {
+        "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+        "eqeqeq": ["error", "always"],
+        "no-redeclare": "error",
+        "no-global-assign": "error",
+        "no-self-assign": "error",
+        "no-extra-semi": "error",
         "no-restricted-properties": [
           "error",
           {
