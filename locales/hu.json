@@ -16,7 +16,7 @@
       "login_form_password_placeholder": "Saját jelszó",
       "login_form_error": "Téves jelszót írtál be.",
       "login_form_submit": "Belépés",
-      "admin_link_html": "Te vagy a webáruház tulajdonosa? <a href=\"\/admin\" class=\"link underlined-link\">Itt tudsz bejelentkezni<\/a>",
+      "admin_link_html": "Te vagy a webáruház tulajdonosa? <a href=\"/admin\" class=\"link underlined-link\">Itt tudsz bejelentkezni</a>",
       "powered_by_shopify_html": "A bolt szolgáltatója a {{ shopify }}"
     },
     "social": {
@@ -60,7 +60,7 @@
       "close": "Megosztás befejezése"
     },
     "slider": {
-      "of": "\/",
+      "of": "/",
       "next_slide": "Következő dia",
       "previous_slide": "Előző dia",
       "name": "Csúszka"
@@ -74,7 +74,7 @@
   "accessibility": {
     "skip_to_text": "Ugrás a tartalomhoz",
     "close": "Bezárás",
-    "unit_price_separator": "\/",
+    "unit_price_separator": "/",
     "vendor": "Forgalmazó:",
     "error": "Hiba",
     "refresh_page": "Ha kiválasztasz egy lehetőséget, a teljes oldal frissül.",
@@ -85,7 +85,7 @@
     "loading": "Betöltés folyamatban…",
     "skip_to_product_info": "Kihagyás, és ugrás a termékadatokra",
     "total_reviews": "összes értékelés",
-    "star_reviews_info": "{{ rating_max }}\/{{ rating_value }} csillag",
+    "star_reviews_info": "{{ rating_max }}/{{ rating_value }} csillag",
     "collapsible_content_title": "Összecsukható tartalom",
     "complementary_products": "Kiegészítő termékek"
   },
@@ -127,7 +127,7 @@
         "minimum_of": "Minimum: {{ quantity }}",
         "maximum_of": "Maximum: {{ quantity }}",
         "multiples_of": "Növekvés: {{ quantity }}",
-        "in_cart_html": "Kosárban lévő mennyiség: <span class=\"quantity-cart\">{{ quantity }}<\/span>"
+        "in_cart_html": "Kosárban lévő mennyiség: <span class=\"quantity-cart\">{{ quantity }}</span>"
       },
       "price": {
         "from_price_html": "Legalacsonyabb ár: {{ price }}",
@@ -146,8 +146,8 @@
         "view_store_info": "Webáruház adatai",
         "check_other_stores": "Kapható más webáruházakban?",
         "pick_up_available": "Személyesen átvehető",
-        "pick_up_available_at_html": "Személyesen átvehető itt: <span class=\"color-foreground\">{{ location_name }}<\/span>",
-        "pick_up_unavailable_at_html": "Személyesen egyelőre nem vehető át itt: <span class=\"color-foreground\">{{ location_name }}<\/span>",
+        "pick_up_available_at_html": "Személyesen átvehető itt: <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Személyesen egyelőre nem vehető át itt: <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Nem sikerült betölteni az átvehetőségi adatokat",
         "refresh": "Frissítés"
       },
@@ -163,7 +163,7 @@
       },
       "view_full_details": "Minden részlet megtekintése",
       "include_taxes": "Tartalmazza az adót.",
-      "shipping_policy_html": "A <a href=\"{{ link }}\">szállítási költséget<\/a> a megrendeléskor számítjuk ki.",
+      "shipping_policy_html": "A <a href=\"{{ link }}\">szállítási költséget</a> a megrendeléskor számítjuk ki.",
       "choose_options": "Válassz a lehetőségek közül",
       "choose_product_options": "Termékváltozatok – {{ product_name }}",
       "value_unavailable": "{{ option_value }} – Nincs készleten",
@@ -193,8 +193,8 @@
       },
       "max_price": "A legmagasabb ár {{ price }}",
       "product_count": {
-        "one": "{{ count }}\/{{ product_count }} termék",
-        "other": "{{ count }}\/{{ product_count }} termék"
+        "one": "{{ count }}/{{ product_count }} termék",
+        "other": "{{ count }}/{{ product_count }} termék"
       },
       "product_count_simple": {
         "one": "{{ count }} termék",
@@ -280,9 +280,9 @@
       "empty": "A kosarad üres",
       "cart_error": "Hiba történt a kosár frissítése közben. Próbálkozz újra.",
       "cart_quantity_error_html": "Ebből a termékből legfeljebb {{ quantity }} darabot rakhatsz a kosárba.",
-      "taxes_and_shipping_policy_at_checkout_html": "Az adókat és a <a href=\"{{ link }}\">szállítási költséget<\/a> a megrendeléskor számítjuk ki",
+      "taxes_and_shipping_policy_at_checkout_html": "Az adókat és a <a href=\"{{ link }}\">szállítási költséget</a> a megrendeléskor számítjuk ki",
       "taxes_included_but_shipping_at_checkout": "Tartalmazza a megrendeléskor kiszámított adót és szállítási költséget.",
-      "taxes_included_and_shipping_policy_html": "Tartalmazza az adót. A megrendeléskor kiszámított <a href=\"{{ link }}\">szállítási költség<\/a>.",
+      "taxes_included_and_shipping_policy_html": "Tartalmazza az adót. A megrendeléskor kiszámított <a href=\"{{ link }}\">szállítási költség</a>.",
       "taxes_and_shipping_at_checkout": "Az adókat és a szállítási költséget a megrendeléskor számítjuk ki",
       "headings": {
         "product": "Termék",
@@ -294,7 +294,7 @@
       "update": "Frissítés",
       "login": {
         "title": "Már van fiókod?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Jelentkezz be<\/a> a gyorsabb fizetéshez."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Jelentkezz be</a> a gyorsabb fizetéshez."
       }
     },
     "footer": {
@@ -315,7 +315,7 @@
     "collection_template": {
       "title": "Kollekció",
       "empty": "Nincs találat",
-      "use_fewer_filters_html": "Használj kevesebb szűrőt, vagy <a class=\"{{ class }}\" href=\"{{ link }}\">távolítsd el az összeset<\/a>."
+      "use_fewer_filters_html": "Használj kevesebb szűrőt, vagy <a class=\"{{ class }}\" href=\"{{ link }}\">távolítsd el az összeset</a>."
     },
     "video": {
       "load_video": "Videó betöltése: {{ description }}"
@@ -334,10 +334,10 @@
     }
   },
   "localization": {
-    "country_label": "Ország\/régió",
+    "country_label": "Ország/régió",
     "language_label": "Nyelv",
     "update_language": "Nyelv módosítása",
-    "update_country": "Ország\/régió frissítése"
+    "update_country": "Ország/régió frissítése"
   },
   "customer": {
     "account": {
@@ -366,7 +366,7 @@
       "address1": "1. cím",
       "address2": "2. cím",
       "city": "Település",
-      "country": "Ország\/régió",
+      "country": "Ország/régió",
       "province": "Megye",
       "zip": "Irányítószám",
       "phone": "Telefonszám",
@@ -475,6 +475,96 @@
       "message_label": "Üzenet (nem kötelező)",
       "message": "Üzenet",
       "max_characters": "Maximum {{ max_chars }} karakter"
+    }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "",
+      "account_register": "",
+      "cart_aria_label": "",
+      "menu_toggle_aria_label": "",
+      "menu_close_aria_label": "",
+      "search_placeholder": "",
+      "skip_to_content": "",
+      "points_balance": ""
+    },
+    "footer": {
+      "newsletter_heading": "",
+      "newsletter_incentive": "",
+      "newsletter_email_label": "",
+      "newsletter_subscribe_button": "",
+      "newsletter_consent": "",
+      "payment_methods_heading": "",
+      "shipping_heading": "",
+      "copyright_year": "",
+      "legal_imprint": "",
+      "legal_privacy": "",
+      "legal_terms": "",
+      "legal_revocation": "",
+      "social_aria_label": ""
+    },
+    "cart": {
+      "drawer_heading": "",
+      "empty_message": "",
+      "empty_cta": "",
+      "continue_shopping": "",
+      "upsell_heading": "",
+      "gift_wrap_label": "",
+      "shipping_threshold_remaining": "",
+      "shipping_threshold_reached": "",
+      "proceed_to_checkout": "",
+      "remove_item_aria_label": "",
+      "quantity_label": "",
+      "quantity_decrease_aria_label": "",
+      "quantity_increase_aria_label": ""
+    },
+    "account": {
+      "welcome_heading": "",
+      "points_card_heading": "",
+      "points_balance_label": "",
+      "points_redeem_button": "",
+      "subscription_card_heading": "",
+      "subscription_status_active": "",
+      "subscription_status_paused": "",
+      "subscription_status_cancelled": "",
+      "subscription_pause_button": "",
+      "subscription_resume_button": "",
+      "subscription_skip_button": "",
+      "subscription_change_address": "",
+      "address_default_label": "",
+      "address_add_button": "",
+      "order_reorder_button": "",
+      "order_history_heading": "",
+      "review_history_heading": "",
+      "membership_prime_label": "",
+      "membership_classic_label": ""
+    },
+    "cool_box": {
+      "title": "",
+      "description": "",
+      "option_3_pack": "",
+      "option_4_pack": "",
+      "pin_point_date_label": "",
+      "pin_point_date_help": "",
+      "add_to_cart_button": "",
+      "deliveries_remaining": "",
+      "redeem_button": "",
+      "redeem_aria_label": "",
+      "edit_delivery_button": "",
+      "savings_note": ""
+    },
+    "subscription": {
+      "frequency_monthly": "",
+      "frequency_yearly": "",
+      "frequency_prepaid": "",
+      "discount_label": "",
+      "cancel_anytime_note": "",
+      "next_delivery_label": "",
+      "prime_badge": "",
+      "prime_birthday_box_note": "",
+      "prime_early_delivery_note": "",
+      "select_plan_aria_label": "",
+      "manage_in_account": ""
     }
   }
 }

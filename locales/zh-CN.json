@@ -16,7 +16,7 @@
       "login_form_password_placeholder": "您的密码",
       "login_form_error": "密码错误！",
       "login_form_submit": "输入",
-      "admin_link_html": "您是否为店主？<a href=\"\/admin\" class=\"link underlined-link\">在此处登录<\/a>",
+      "admin_link_html": "您是否为店主？<a href=\"/admin\" class=\"link underlined-link\">在此处登录</a>",
       "powered_by_shopify_html": "此商店由 {{ shopify }} 提供支持"
     },
     "social": {
@@ -60,7 +60,7 @@
       "close": "关闭分享"
     },
     "slider": {
-      "of": "\/",
+      "of": "/",
       "next_slide": "向右滑动",
       "previous_slide": "向左滑动",
       "name": "滑块"
@@ -85,7 +85,7 @@
     "loading": "正在加载…",
     "skip_to_product_info": "跳至产品信息",
     "total_reviews": "总评论数",
-    "star_reviews_info": "{{ rating_value }}\/{{ rating_max }} 星",
+    "star_reviews_info": "{{ rating_value }}/{{ rating_max }} 星",
     "collapsible_content_title": "可折叠内容",
     "complementary_products": "互补产品"
   },
@@ -127,7 +127,7 @@
         "minimum_of": "最小值为 {{ quantity }}",
         "maximum_of": "最大值为 {{ quantity }}",
         "multiples_of": "增量为 {{ quantity }}",
-        "in_cart_html": "购物车中 <span class=\"quantity-cart\">{{ quantity }}<\/span> 件"
+        "in_cart_html": "购物车中 <span class=\"quantity-cart\">{{ quantity }}</span> 件"
       },
       "price": {
         "from_price_html": "来自 {{ price }}",
@@ -146,8 +146,8 @@
         "view_store_info": "查看商店信息",
         "check_other_stores": "查看在其他商店的可用情况",
         "pick_up_available": "提供取货服务",
-        "pick_up_available_at_html": "<span class=\"color-foreground\">{{ location_name }}<\/span> 提供取货服务",
-        "pick_up_unavailable_at_html": "<span class=\"color-foreground\">{{ location_name }}<\/span> 目前不提供取货服务",
+        "pick_up_available_at_html": "<span class=\"color-foreground\">{{ location_name }}</span> 提供取货服务",
+        "pick_up_unavailable_at_html": "<span class=\"color-foreground\">{{ location_name }}</span> 目前不提供取货服务",
         "unavailable": "无法加载取货服务可用情况",
         "refresh": "刷新"
       },
@@ -163,7 +163,7 @@
       },
       "view_full_details": "查看完整详细信息",
       "include_taxes": "含税费。",
-      "shipping_policy_html": "结账时计算的<a href=\"{{ link }}\">运费<\/a>。",
+      "shipping_policy_html": "结账时计算的<a href=\"{{ link }}\">运费</a>。",
       "choose_options": "选择选项",
       "choose_product_options": "选择用于 {{ product_name }} 的选项",
       "value_unavailable": "{{ option_value }} - 不可用",
@@ -193,8 +193,8 @@
       },
       "max_price": "最高价格为 {{ price }}",
       "product_count": {
-        "one": "{{ product_count }}\/{{ count }} 件产品",
-        "other": "{{ product_count }}\/{{ count }} 件产品"
+        "one": "{{ product_count }}/{{ count }} 件产品",
+        "other": "{{ product_count }}/{{ count }} 件产品"
       },
       "product_count_simple": {
         "one": "{{ count }} 件产品",
@@ -280,9 +280,9 @@
       "empty": "您的购物车为空",
       "cart_error": "更新购物车时出错。请重试。",
       "cart_quantity_error_html": "您只能向购物车添加 {{ quantity }} 件此商品。",
-      "taxes_and_shipping_policy_at_checkout_html": "结账时计算的税费和<a href=\"{{ link }}\">运费<\/a>",
+      "taxes_and_shipping_policy_at_checkout_html": "结账时计算的税费和<a href=\"{{ link }}\">运费</a>",
       "taxes_included_but_shipping_at_checkout": "结账时包含的税费和计算的运费",
-      "taxes_included_and_shipping_policy_html": "含税费。结账时计算的<a href=\"{{ link }}\">运费<\/a>。",
+      "taxes_included_and_shipping_policy_html": "含税费。结账时计算的<a href=\"{{ link }}\">运费</a>。",
       "taxes_and_shipping_at_checkout": "结账时计算的税费和运费",
       "headings": {
         "product": "产品",
@@ -294,7 +294,7 @@
       "update": "更新",
       "login": {
         "title": "已有账户？",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">登录<\/a>以快速结账。"
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">登录</a>以快速结账。"
       }
     },
     "footer": {
@@ -315,7 +315,7 @@
     "collection_template": {
       "title": "收藏",
       "empty": "未找到产品",
-      "use_fewer_filters_html": "减少使用的筛选条件数量或<a class=\"{{ class }}\" href=\"{{ link }}\">删除所有筛选条件<\/a>"
+      "use_fewer_filters_html": "减少使用的筛选条件数量或<a class=\"{{ class }}\" href=\"{{ link }}\">删除所有筛选条件</a>"
     },
     "video": {
       "load_video": "加载视频：{{ description }}"
@@ -334,10 +334,10 @@
     }
   },
   "localization": {
-    "country_label": "国家\/地区",
+    "country_label": "国家/地区",
     "language_label": "语言",
     "update_language": "更新语言",
-    "update_country": "更新国家\/地区"
+    "update_country": "更新国家/地区"
   },
   "customer": {
     "account": {
@@ -366,7 +366,7 @@
       "address1": "地址 1",
       "address2": "地址 2",
       "city": "城市",
-      "country": "国家\/地区",
+      "country": "国家/地区",
       "province": "省",
       "zip": "邮政编码",
       "phone": "电话",
@@ -475,6 +475,96 @@
       "message_label": "消息（可选）",
       "message": "消息",
       "max_characters": "不超过 {{ max_chars }} 个字符"
+    }
+  },
+  "brandnooz": {
+    "header": {
+      "account_login": "",
+      "account_register": "",
+      "cart_aria_label": "",
+      "menu_toggle_aria_label": "",
+      "menu_close_aria_label": "",
+      "search_placeholder": "",
+      "skip_to_content": "",
+      "points_balance": ""
+    },
+    "footer": {
+      "newsletter_heading": "",
+      "newsletter_incentive": "",
+      "newsletter_email_label": "",
+      "newsletter_subscribe_button": "",
+      "newsletter_consent": "",
+      "payment_methods_heading": "",
+      "shipping_heading": "",
+      "copyright_year": "",
+      "legal_imprint": "",
+      "legal_privacy": "",
+      "legal_terms": "",
+      "legal_revocation": "",
+      "social_aria_label": ""
+    },
+    "cart": {
+      "drawer_heading": "",
+      "empty_message": "",
+      "empty_cta": "",
+      "continue_shopping": "",
+      "upsell_heading": "",
+      "gift_wrap_label": "",
+      "shipping_threshold_remaining": "",
+      "shipping_threshold_reached": "",
+      "proceed_to_checkout": "",
+      "remove_item_aria_label": "",
+      "quantity_label": "",
+      "quantity_decrease_aria_label": "",
+      "quantity_increase_aria_label": ""
+    },
+    "account": {
+      "welcome_heading": "",
+      "points_card_heading": "",
+      "points_balance_label": "",
+      "points_redeem_button": "",
+      "subscription_card_heading": "",
+      "subscription_status_active": "",
+      "subscription_status_paused": "",
+      "subscription_status_cancelled": "",
+      "subscription_pause_button": "",
+      "subscription_resume_button": "",
+      "subscription_skip_button": "",
+      "subscription_change_address": "",
+      "address_default_label": "",
+      "address_add_button": "",
+      "order_reorder_button": "",
+      "order_history_heading": "",
+      "review_history_heading": "",
+      "membership_prime_label": "",
+      "membership_classic_label": ""
+    },
+    "cool_box": {
+      "title": "",
+      "description": "",
+      "option_3_pack": "",
+      "option_4_pack": "",
+      "pin_point_date_label": "",
+      "pin_point_date_help": "",
+      "add_to_cart_button": "",
+      "deliveries_remaining": "",
+      "redeem_button": "",
+      "redeem_aria_label": "",
+      "edit_delivery_button": "",
+      "savings_note": ""
+    },
+    "subscription": {
+      "frequency_monthly": "",
+      "frequency_yearly": "",
+      "frequency_prepaid": "",
+      "discount_label": "",
+      "cancel_anytime_note": "",
+      "next_delivery_label": "",
+      "prime_badge": "",
+      "prime_birthday_box_note": "",
+      "prime_early_delivery_note": "",
+      "select_plan_aria_label": "",
+      "manage_in_account": ""
     }
   }
 }
