@@ -489,7 +489,9 @@
       "menu_close_aria_label": "Close main menu",
       "search_placeholder": "Search brands, boxes, products…",
       "skip_to_content": "Skip to content",
-      "points_balance": "{{ count }} Noozie points"
+      "points_balance": "{{ count }} Noozie points",
+      "nav_aria_label": "Main navigation",
+      "menu_list_aria_label": "Categories"
     },
     "footer": {
       "newsletter_heading": "Newsletter",

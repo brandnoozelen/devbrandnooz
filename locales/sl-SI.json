@@ -509,7 +509,9 @@
       "menu_close_aria_label": "",
       "search_placeholder": "",
       "skip_to_content": "",
-      "points_balance": ""
+      "points_balance": "",
+      "nav_aria_label": "",
+      "menu_list_aria_label": ""
     },
     "footer": {
       "newsletter_heading": "",
