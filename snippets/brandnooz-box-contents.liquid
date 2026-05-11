@@ -1,0 +1,60 @@
+{% comment %}
+  brandnooz-box-contents — Render-Snippet fuer Box-Inhalts-Anzeige im PDP.
+  Liest product.metafields.brandnooz.box_contents (List of Product References)
+  und rendert ein Listing mit Titel, Vendor und Thumbnail.
+
+  Verwendung im PDP-Template:
+    {% render 'brandnooz-box-contents', product: product %}
+
+  Regel 22: kein innerHTML, alles via Liquid-Filter.
+  Regel 28: kein Inline-CSS - Styling via Theme-CSS-Variablen.
+  Regel 31: User-facing Strings via t-Filter (Locales).
+  Regel 37-40: semantische HTML-Struktur, native Tab-Reihenfolge.
+{% endcomment %}
+
+{%- assign contents = product.metafields.brandnooz.box_contents.value -%}
+{%- assign contents_count_meta = product.metafields.brandnooz.box_contents_count.value -%}
+{%- if contents != blank -%}
+  <section class="brandnooz-box-contents" aria-labelledby="brandnooz-box-contents-heading-{{ product.id }}">
+    <h2 id="brandnooz-box-contents-heading-{{ product.id }}" class="brandnooz-box-contents__heading">
+      {{ 'brandnooz.box.contents_heading' | t }}
+    </h2>
+
+    {%- if contents_count_meta != blank and contents_count_meta > 0 -%}
+      <p class="brandnooz-box-contents__count">
+        {{- 'brandnooz.box.contents_count' | t: count: contents_count_meta -}}
+      </p>
+    {%- endif -%}
+
+    <ul class="brandnooz-box-contents__list">
+      {%- for item in contents -%}
+        <li class="brandnooz-box-contents__item">
+          <a
+            href="{{ item.url }}"
+            class="brandnooz-box-contents__link"
+            aria-label="{{ 'brandnooz.box.content_link_aria_label' | t: product: item.title, vendor: item.vendor }}"
+          >
+            {%- if item.featured_image -%}
+              {{
+                item.featured_image
+                | image_url: width: 160
+                | image_tag:
+                    loading: 'lazy',
+                    widths: '80, 160, 240',
+                    sizes: '80px',
+                    class: 'brandnooz-box-contents__thumb',
+                    alt: item.featured_image.alt | default: item.title
+              }}
+            {%- endif -%}
+            <span class="brandnooz-box-contents__text">
+              <span class="brandnooz-box-contents__title">{{ item.title | escape }}</span>
+              {%- if item.vendor != blank -%}
+                <span class="brandnooz-box-contents__vendor">{{ item.vendor | escape }}</span>
+              {%- endif -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}

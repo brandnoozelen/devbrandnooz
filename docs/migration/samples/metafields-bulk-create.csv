@@ -1,0 +1,33 @@
+Owner Type,Namespace,Key,Name,Description,Type,Validations,Visible To Storefront
+PRODUCT,brandnooz,edition_type,Edition-Type,Alt-System-Typ (LimitedEdition / RecurringEdition / RecurringVersion),single_line_text_field,"choices: LimitedEdition; RecurringEdition; RecurringVersion; External::RecurringVersion",true
+PRODUCT,brandnooz,box_contents,Box-Inhalt,Produkt-References zu den enthaltenen Einzelprodukten,list.product_reference,"min_size: 1; max_size: 50",true
+PRODUCT,brandnooz,box_contents_count,Anzahl Box-Produkte,Anzahl Produkte in der Box,number_integer,"min: 0; max: 100",true
+PRODUCT,brandnooz,alcohol_substitutable,Alkohol-Substitution erlaubt,Customer kann beim Add-to-Cart Alkohol-Inhalt austauschen,boolean,,true
+PRODUCT,brandnooz,alcohol_substitution_map,Alkohol-Substitution-Mapping,Slot-Mapping als JSON [{slot,with,without}],json,,false
+PRODUCT,brandnooz,target_value_of_goods,Warenwert-Versprechen,Versprochener Warenwert in EUR,money,,true
+PRODUCT,brandnooz,minimum_value_of_goods,Mindestwert-Garantie,Mindestwert in EUR,money,,true
+PRODUCT,brandnooz,initial_donation,Initial-Spende,Spende beim ersten Versand,money,,true
+PRODUCT,brandnooz,donation_per_box,Spende pro Box,Spende pro versandter Box,money,,true
+PRODUCT,brandnooz,delivery_dates,Liefer-Termine,Fixe Liefer-Termine pro Edition,list.date,"min_size: 1",true
+PRODUCT,brandnooz,parcel_station_possible,Packstation erlaubt,Erlaubt DHL-Packstation als Lieferadresse,boolean,,true
+PRODUCT,brandnooz,delivery_date_selectable,Liefertermin waehlbar,Customer kann beim Kauf Liefertermin waehlen,boolean,,true
+PRODUCT,brandnooz,parcel_list_lead_days,Versand-Vorlauf-Tage,Tage Vorlauf fuer Parcel-List-Generierung,number_integer,"min: 0; max: 60",false
+PRODUCT,brandnooz,payment_due_rule,Zahlungsfrist-Regel,Zahlungsfrist relativ zum Liefertermin,single_line_text_field,,false
+PRODUCT,brandnooz,external_id,Externe ID,Verknuepfungs-ID zu Niceria / Amazon / MGT-Portal,single_line_text_field,,false
+PRODUCT,brandnooz,project_manager,Project-Manager,Verantwortliche Person im Brandnooz-Team,single_line_text_field,,false
+PRODUCT_VARIANT,brandnooz,noozie_point_reward,Noozie-Punkte-Reward,Treuepunkte pro Kauf dieser Variant,number_integer,"min: 0; max: 10000",true
+PRODUCT_VARIANT,brandnooz,subscriber_discount_cents,Subscriber-Rabatt (Cents),Rabatt fuer bestehende Abonnenten in Cent,number_integer,"min: 0; max: 100000",true
+PRODUCT_VARIANT,brandnooz,discount_first_month_only,Rabatt nur 1. Monat,Subscriber-Rabatt nur im ersten Monat des Abos,boolean,,true
+PRODUCT_VARIANT,brandnooz,offer_type,Offer-Type,BoxOffer / ProductOffer / AmazonOffer (STI-Typ),single_line_text_field,"choices: BoxOffer; ProductOffer; AmazonOffer",true
+PRODUCT_VARIANT,brandnooz,savings_label,Ersparnis-Label,Anzeige-String z.B. '5 Prozent guenstiger',single_line_text_field,,true
+PRODUCT_VARIANT,brandnooz,bullet_points,Bullet-Points,4 Stichpunkte fuer PDP-Sidebar,list.single_line_text_field,"max_size: 4",true
+PRODUCT_VARIANT,brandnooz,marketing_campaign,Marketing-Kampagne,Kampagnen-Tag fuer Reporting,single_line_text_field,,false
+CUSTOMER,brandnooz,legacy_customer_id,Legacy-Customer-ID,ID im Alt-System fuer Migration und Support,number_integer,,false
+CUSTOMER,brandnooz,reliability_score,Reliability-Score,A-F (Bewertungs-Glaubwuerdigkeit aus Alt-System),single_line_text_field,"regex: ^[A-F]$",false
+CUSTOMER,brandnooz,fraud_score,Fraud-Score,A-F (Betrugs-Risiko-Klassifikation),single_line_text_field,"regex: ^[A-F]$",false
+CUSTOMER,brandnooz,loyalty_balance_cache,Loyalty-Balance-Cache,Cache-Wert des Loyalty-Lion-Balance fuer schnellen Theme-Render,number_integer,"min: 0",true
+CUSTOMER,brandnooz,referral_code,Referral-Code,Persoenlicher Code fuer Freunde-werben,single_line_text_field,,true
+ORDER,brandnooz,alcohol_substitute,Alkohol-Substitution,Order enthaelt Boxen mit Alkohol-Substitution,boolean,,false
+ORDER,brandnooz,pin_point_dates,Pin-Point-Liefer-Daten,Cool-Box-Vorauskauf: individuelle Liefer-Daten,list.date,,false
+ORDER,brandnooz,utm_snapshot,UTM-Snapshot,UTM-Tracking-Daten zum Bestellzeitpunkt als JSON,json,,false
+ORDER,brandnooz,shop_source,Shop-Source,Channel: brandnooz / niceria / amazon,single_line_text_field,"choices: brandnooz; niceria; amazon",true

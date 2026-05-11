@@ -570,6 +570,11 @@
       "prime_early_delivery_note": "3 days before standard shipping",
       "select_plan_aria_label": "Select subscription plan {{ plan }}",
       "manage_in_account": "Manage subscription in customer account"
+    },
+    "box": {
+      "contents_heading": "Box contents",
+      "contents_count": "{{ count }} products included",
+      "content_link_aria_label": "{{ product }} by {{ vendor }} – open product page"
     }
   }
 }

@@ -570,6 +570,11 @@
       "prime_early_delivery_note": "3 Tage vor Standard-Versand",
       "select_plan_aria_label": "Abo-Modell {{ plan }} auswählen",
       "manage_in_account": "Abo im Kundenkonto verwalten"
+    },
+    "box": {
+      "contents_heading": "Box-Inhalt",
+      "contents_count": "{{ count }} Produkte enthalten",
+      "content_link_aria_label": "{{ product }} von {{ vendor }} – zur Produktseite"
     }
   }
 }
