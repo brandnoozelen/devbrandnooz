@@ -489,7 +489,9 @@
       "menu_close_aria_label": "Hauptmenü schließen",
       "search_placeholder": "Marken, Boxen, Produkte suchen…",
       "skip_to_content": "Zum Inhalt springen",
-      "points_balance": "{{ count }} Nooziepunkte"
+      "points_balance": "{{ count }} Nooziepunkte",
+      "nav_aria_label": "Hauptnavigation",
+      "menu_list_aria_label": "Kategorien"
     },
     "footer": {
       "newsletter_heading": "Newsletter",
