@@ -1,0 +1,311 @@
+{% comment %}
+  brandnooz-footer — Section S4-T02.
+
+  4-Spalten-Footer mit Trust-Elementen, Newsletter-Signup (Klaviyo-Stub),
+  Zahlungsarten-Icons, Social-Links. Wird im Theme-Editor zur Footer-Group
+  hinzugefuegt; Standard-Dawn-Footer bleibt unangetastet.
+
+  Block-Typen:
+    - link_column     : Spalte mit Heading + Linklist
+    - text_column     : Spalte mit Heading + Rich-Text
+    - newsletter      : E-Mail-Form mit DSGVO-Consent (Klaviyo-Stub)
+    - payment_icons   : Shopify-Standard-Payment-Icons
+    - social_links    : Brand-Social-Icons (URL + Plattform-Label)
+
+  Bottom-Bar (immer sichtbar):
+    - Copyright-Hinweis (brandnooz.footer.copyright_year mit {{ year }}-Variable)
+    - 4 Legal-Links (Imprint, Privacy, Terms, Revocation) aus Locales
+
+  Constraints (DoD):
+    - Regel 22: kein innerHTML, alles via Liquid
+    - Regel 28/29: kein Inline-CSS/JS (separate brandnooz-footer.css)
+    - Regel 31: alle User-Facing-Strings ueber t-Filter
+    - Regel 33: Social-Links + Form-Felder mit aria-Labels via Translation-Keys
+{% endcomment %}
+
+{{ 'brandnooz-footer.css' | asset_url | stylesheet_tag }}
+
+<footer
+  class="brandnooz-footer color-{{ section.settings.color_scheme }}"
+  role="contentinfo"
+  aria-labelledby="brandnooz-footer-heading-{{ section.id }}"
+>
+  <h2 id="brandnooz-footer-heading-{{ section.id }}" class="visually-hidden">
+    {{ 'brandnooz.footer.heading_visually_hidden' | t }}
+  </h2>
+
+  <div
+    class="brandnooz-footer__grid page-width"
+    data-columns="{{ section.blocks.size | at_most: 4 }}"
+  >
+    {%- for block in section.blocks -%}
+      <div class="brandnooz-footer__column" {{ block.shopify_attributes }}>
+        {%- case block.type -%}
+          {%- when 'link_column' -%}
+            {%- if block.settings.heading != blank -%}
+              <h3 class="brandnooz-footer__column-heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.menu != blank -%}
+              <ul class="brandnooz-footer__linklist" role="list">
+                {%- for link in block.settings.menu.links -%}
+                  <li>
+                    <a
+                      href="{{ link.url }}"
+                      class="brandnooz-footer__link"
+                      {%- if link.current %} aria-current="page"{% endif -%}
+                    >
+                      {{ link.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+          {%- when 'text_column' -%}
+            {%- if block.settings.heading != blank -%}
+              <h3 class="brandnooz-footer__column-heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="brandnooz-footer__text">{{ block.settings.text }}</div>
+            {%- endif -%}
+
+          {%- when 'newsletter' -%}
+            <h3 class="brandnooz-footer__column-heading">
+              {{ 'brandnooz.footer.newsletter_heading' | t }}
+            </h3>
+            {%- if block.settings.show_incentive -%}
+              <p class="brandnooz-footer__newsletter-incentive">
+                {{ 'brandnooz.footer.newsletter_incentive' | t }}
+              </p>
+            {%- endif -%}
+
+            {%- assign form_action = block.settings.klaviyo_form_action -%}
+            {%- assign list_id = block.settings.klaviyo_list_id -%}
+
+            {%- if form_action != blank -%}
+              <form
+                action="{{ form_action }}"
+                method="post"
+                class="brandnooz-footer__newsletter-form"
+                novalidate
+              >
+                {%- if list_id != blank -%}
+                  <input type="hidden" name="g" value="{{ list_id | escape }}">
+                {%- endif -%}
+                <label for="brandnooz-footer-newsletter-{{ section.id }}-{{ block.id }}" class="brandnooz-footer__newsletter-label">
+                  {{ 'brandnooz.footer.newsletter_email_label' | t }}
+                </label>
+                <div class="brandnooz-footer__newsletter-fieldset">
+                  <input
+                    id="brandnooz-footer-newsletter-{{ section.id }}-{{ block.id }}"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    placeholder="name@example.com"
+                    class="brandnooz-footer__newsletter-input"
+                    aria-label="{{ 'brandnooz.footer.newsletter_email_label' | t }}"
+                  >
+                  <button type="submit" class="brandnooz-footer__newsletter-button">
+                    {{ 'brandnooz.footer.newsletter_subscribe_button' | t }}
+                  </button>
+                </div>
+                <label class="brandnooz-footer__newsletter-consent">
+                  <input type="checkbox" name="consent" required>
+                  <span>{{ 'brandnooz.footer.newsletter_consent' | t }}</span>
+                </label>
+              </form>
+            {%- else -%}
+              {%- form 'customer', class: 'brandnooz-footer__newsletter-form', novalidate: 'novalidate' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <input type="hidden" name="contact[accepts_marketing]" value="true">
+                <label for="brandnooz-footer-newsletter-{{ section.id }}-{{ block.id }}" class="brandnooz-footer__newsletter-label">
+                  {{ 'brandnooz.footer.newsletter_email_label' | t }}
+                </label>
+                <div class="brandnooz-footer__newsletter-fieldset">
+                  <input
+                    id="brandnooz-footer-newsletter-{{ section.id }}-{{ block.id }}"
+                    type="email"
+                    name="contact[email]"
+                    autocomplete="email"
+                    required
+                    placeholder="name@example.com"
+                    class="brandnooz-footer__newsletter-input"
+                    aria-label="{{ 'brandnooz.footer.newsletter_email_label' | t }}"
+                  >
+                  <button type="submit" class="brandnooz-footer__newsletter-button">
+                    {{ 'brandnooz.footer.newsletter_subscribe_button' | t }}
+                  </button>
+                </div>
+                <label class="brandnooz-footer__newsletter-consent">
+                  <input type="checkbox" name="contact[accepts_marketing]" value="true" required>
+                  <span>{{ 'brandnooz.footer.newsletter_consent' | t }}</span>
+                </label>
+                {%- if form.errors -%}
+                  <p class="brandnooz-footer__newsletter-error" role="alert">
+                    {{ form.errors | default_errors }}
+                  </p>
+                {%- elsif form.posted_successfully? -%}
+                  <p class="brandnooz-footer__newsletter-success" role="status">
+                    {{ 'brandnooz.footer.newsletter_success' | t }}
+                  </p>
+                {%- endif -%}
+              {%- endform -%}
+            {%- endif -%}
+
+          {%- when 'payment_icons' -%}
+            <h3 class="brandnooz-footer__column-heading">
+              {{ 'brandnooz.footer.payment_methods_heading' | t }}
+            </h3>
+            {%- assign enabled_payment_types = shop.enabled_payment_types -%}
+            {%- if enabled_payment_types != blank -%}
+              <ul class="brandnooz-footer__payment-list" role="list" aria-label="{{ 'brandnooz.footer.payment_methods_heading' | t }}">
+                {%- for type in enabled_payment_types -%}
+                  <li class="brandnooz-footer__payment-item" aria-label="{{ type | replace: '_', ' ' | capitalize }}">
+                    {{ type | payment_type_svg_tag: class: 'brandnooz-footer__payment-icon' }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+          {%- when 'social_links' -%}
+            <h3 class="brandnooz-footer__column-heading">
+              {{ block.settings.heading | default: 'brandnooz.footer.social_heading' | t | escape }}
+            </h3>
+            <ul class="brandnooz-footer__social-list" role="list">
+              {%- if block.settings.instagram_url != blank -%}
+                <li><a
+                  href="{{ block.settings.instagram_url }}"
+                  class="brandnooz-footer__social-link"
+                  aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Instagram' }}"
+                  rel="noopener"
+                  target="_blank"
+                >Instagram</a></li>
+              {%- endif -%}
+              {%- if block.settings.facebook_url != blank -%}
+                <li><a
+                  href="{{ block.settings.facebook_url }}"
+                  class="brandnooz-footer__social-link"
+                  aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Facebook' }}"
+                  rel="noopener"
+                  target="_blank"
+                >Facebook</a></li>
+              {%- endif -%}
+              {%- if block.settings.youtube_url != blank -%}
+                <li><a
+                  href="{{ block.settings.youtube_url }}"
+                  class="brandnooz-footer__social-link"
+                  aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'YouTube' }}"
+                  rel="noopener"
+                  target="_blank"
+                >YouTube</a></li>
+              {%- endif -%}
+              {%- if block.settings.tiktok_url != blank -%}
+                <li><a
+                  href="{{ block.settings.tiktok_url }}"
+                  class="brandnooz-footer__social-link"
+                  aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'TikTok' }}"
+                  rel="noopener"
+                  target="_blank"
+                >TikTok</a></li>
+              {%- endif -%}
+            </ul>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="brandnooz-footer__legal page-width">
+    <p class="brandnooz-footer__copyright">
+      {{- 'brandnooz.footer.copyright_year' | t: year: 'now' | date: '%Y' -}}
+    </p>
+    <ul class="brandnooz-footer__legal-list" role="list">
+      <li><a href="{{ shop.url }}/policies/legal-notice" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_imprint' | t }}</a></li>
+      <li><a href="{{ shop.url }}/policies/privacy-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_privacy' | t }}</a></li>
+      <li><a href="{{ shop.url }}/policies/terms-of-service" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_terms' | t }}</a></li>
+      <li><a href="{{ shop.url }}/policies/refund-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_revocation' | t }}</a></li>
+    </ul>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Brandnooz Footer",
+  "class": "section-brandnooz-footer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Farb-Schema",
+      "options": [
+        { "value": "background-1", "label": "Background 1" },
+        { "value": "background-2", "label": "Background 2" },
+        { "value": "accent-1", "label": "Accent 1" },
+        { "value": "accent-2", "label": "Accent 2" }
+      ],
+      "default": "background-2"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Linklist-Spalte",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Hilfe" },
+        { "type": "link_list", "id": "menu", "label": "Linklist" }
+      ]
+    },
+    {
+      "type": "text_column",
+      "name": "Text-Spalte",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Über brandnooz" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter-Signup",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_incentive", "label": "Incentive-Text anzeigen (z. B. 10€-Gutschein)", "default": true },
+        { "type": "text", "id": "klaviyo_form_action", "label": "Klaviyo Form Action URL (optional)", "info": "Wenn leer: Shopify-Standard-Customer-Form" },
+        { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo Liste-ID (optional)" }
+      ]
+    },
+    {
+      "type": "payment_icons",
+      "name": "Zahlungsarten",
+      "limit": 1
+    },
+    {
+      "type": "social_links",
+      "name": "Social-Links",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Folge uns" },
+        { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+        { "type": "url", "id": "facebook_url", "label": "Facebook URL" },
+        { "type": "url", "id": "youtube_url", "label": "YouTube URL" },
+        { "type": "url", "id": "tiktok_url", "label": "TikTok URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brandnooz Footer",
+      "blocks": [
+        { "type": "link_column", "settings": { "heading": "Hilfe" } },
+        { "type": "newsletter" },
+        { "type": "social_links" },
+        { "type": "payment_icons" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

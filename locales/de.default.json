@@ -506,7 +506,10 @@
       "legal_privacy": "Datenschutz",
       "legal_terms": "AGB",
       "legal_revocation": "Widerrufsrecht",
-      "social_aria_label": "Folge brandnooz auf {{ platform }}"
+      "social_aria_label": "Folge brandnooz auf {{ platform }}",
+      "heading_visually_hidden": "Fußbereich",
+      "newsletter_success": "Vielen Dank! Bitte bestätige deine E-Mail-Adresse über den Link in der Willkommens-Mail.",
+      "social_heading": "Folge uns"
     },
     "cart": {
       "drawer_heading": "Dein Warenkorb",
