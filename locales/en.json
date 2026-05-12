@@ -506,7 +506,10 @@
       "legal_privacy": "Privacy",
       "legal_terms": "Terms",
       "legal_revocation": "Right of withdrawal",
-      "social_aria_label": "Follow brandnooz on {{ platform }}"
+      "social_aria_label": "Follow brandnooz on {{ platform }}",
+      "heading_visually_hidden": "Footer",
+      "newsletter_success": "Thanks! Please confirm your email via the link in the welcome message.",
+      "social_heading": "Follow us"
     },
     "cart": {
       "drawer_heading": "Your cart",

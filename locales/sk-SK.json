@@ -526,7 +526,10 @@
       "legal_privacy": "",
       "legal_terms": "",
       "legal_revocation": "",
-      "social_aria_label": ""
+      "social_aria_label": "",
+      "heading_visually_hidden": "",
+      "newsletter_success": "",
+      "social_heading": ""
     },
     "cart": {
       "drawer_heading": "",

@@ -1,0 +1,246 @@
+/* brandnooz-footer — Styling fuer S4-T02.
+ * Mobile-First, ab 768px Grid-Layout mit 2-4 Spalten.
+ * Nutzt Brandnooz-Preset-Variablen (color-foreground, color-background,
+ * buttons_radius, card_corner_radius) aus settings_data.json.
+ */
+
+.brandnooz-footer {
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(var(--color-foreground, 0 0 0), 0.08);
+}
+
+.brandnooz-footer__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .brandnooz-footer__grid[data-columns='2'] { grid-template-columns: repeat(2, 1fr); }
+  .brandnooz-footer__grid[data-columns='3'] { grid-template-columns: repeat(3, 1fr); }
+  .brandnooz-footer__grid[data-columns='4'] { grid-template-columns: repeat(4, 1fr); }
+}
+
+.brandnooz-footer__column-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Linklist + Text */
+.brandnooz-footer__linklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.brandnooz-footer__link,
+.brandnooz-footer__legal-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.brandnooz-footer__link:hover,
+.brandnooz-footer__link:focus,
+.brandnooz-footer__legal-link:hover,
+.brandnooz-footer__legal-link:focus {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.brandnooz-footer__link[aria-current='page'] {
+  font-weight: 600;
+  opacity: 1;
+}
+
+.brandnooz-footer__text {
+  line-height: 1.5;
+}
+
+/* Newsletter-Form */
+.brandnooz-footer__newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.brandnooz-footer__newsletter-incentive {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.brandnooz-footer__newsletter-label {
+  display: none; /* visuell versteckt, aber fuer Screen-Reader vorhanden */
+}
+
+.brandnooz-footer__newsletter-fieldset {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.brandnooz-footer__newsletter-input {
+  flex: 1 1 200px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.2);
+  border-radius: var(--inputs-radius, 8px);
+  background: rgb(var(--color-background, 255 255 255));
+  color: inherit;
+  font: inherit;
+}
+
+.brandnooz-footer__newsletter-input:focus {
+  outline: 2px solid rgb(var(--color-accent-1, 244 122 44));
+  outline-offset: 2px;
+}
+
+.brandnooz-footer__newsletter-button {
+  padding: 0.6rem 1.2rem;
+  background: rgb(var(--color-accent-1, 244 122 44));
+  color: rgb(var(--color-solid-button-labels, 255 255 255));
+  border: 0;
+  border-radius: var(--buttons-radius, 8px);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brandnooz-footer__newsletter-button:hover,
+.brandnooz-footer__newsletter-button:focus {
+  filter: brightness(0.95);
+}
+
+.brandnooz-footer__newsletter-consent {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.brandnooz-footer__newsletter-consent input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.brandnooz-footer__newsletter-error,
+.brandnooz-footer__newsletter-success {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.brandnooz-footer__newsletter-error {
+  background: rgba(220, 53, 69, 0.1);
+  color: #b02a37;
+}
+
+.brandnooz-footer__newsletter-success {
+  background: rgba(40, 167, 69, 0.1);
+  color: #1e7e34;
+}
+
+/* Payment-Icons */
+.brandnooz-footer__payment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brandnooz-footer__payment-item {
+  background: rgb(var(--color-background, 255 255 255));
+  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.1);
+  border-radius: 4px;
+  padding: 0.25rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+}
+
+.brandnooz-footer__payment-icon {
+  height: 18px;
+  width: auto;
+}
+
+/* Social-Links */
+.brandnooz-footer__social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.brandnooz-footer__social-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.brandnooz-footer__social-link:hover,
+.brandnooz-footer__social-link:focus {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Bottom Legal-Bar */
+.brandnooz-footer__legal {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(var(--color-foreground, 0 0 0), 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .brandnooz-footer__legal {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.brandnooz-footer__copyright {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.brandnooz-footer__legal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+/* Visually hidden helper */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
