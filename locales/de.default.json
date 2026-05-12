@@ -549,7 +549,11 @@
       "order_history_heading": "Bestellhistorie",
       "review_history_heading": "Deine Bewertungen",
       "membership_prime_label": "Prime-Mitglied",
-      "membership_classic_label": "Classic-Mitglied"
+      "membership_classic_label": "Classic-Mitglied",
+      "quick_link_orders": "Bestellungen",
+      "quick_link_addresses": "Adressen",
+      "quick_link_logout": "Abmelden",
+      "login_trust_subtext": "Anmeldung per E-Mail-Code – sicher und ohne Passwort."
     },
     "cool_box": {
       "title": "Cool Box Vorauskauf",
