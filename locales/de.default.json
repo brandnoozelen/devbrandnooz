@@ -618,6 +618,11 @@
       "button_save_selection": "Auswahl speichern",
       "reopen_label": "Datenschutz-Einstellungen",
       "reopen_aria_label": "Datenschutz-Einstellungen erneut öffnen"
+    },
+    "reviews": {
+      "heading": "Bewertungen",
+      "no_reviews_yet": "Noch keine Bewertungen.",
+      "write_first": "Sei der Erste, der seine Erfahrung teilt."
     }
   }
 }
