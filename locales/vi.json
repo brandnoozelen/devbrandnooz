@@ -578,6 +578,18 @@
       "contents_heading": "",
       "contents_count": "",
       "content_link_aria_label": ""
+    },
+    "hero": {
+      "role_description": "",
+      "slide_role": "",
+      "slide_label": "",
+      "prev_aria_label": "",
+      "next_aria_label": "",
+      "pager_aria_label": "",
+      "dot_aria_label": "",
+      "pause_aria_label": "",
+      "play_aria_label": "",
+      "countdown_prefix": ""
     }
   }
 }

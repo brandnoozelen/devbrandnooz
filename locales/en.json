@@ -578,6 +578,18 @@
       "contents_heading": "Box contents",
       "contents_count": "{{ count }} products included",
       "content_link_aria_label": "{{ product }} by {{ vendor }} – open product page"
+    },
+    "hero": {
+      "role_description": "Hero slideshow",
+      "slide_role": "Slide",
+      "slide_label": "Slide {{ index }} of {{ total }}",
+      "prev_aria_label": "Previous slide",
+      "next_aria_label": "Next slide",
+      "pager_aria_label": "Slide selector",
+      "dot_aria_label": "Go to slide {{ index }}",
+      "pause_aria_label": "Pause auto-rotation",
+      "play_aria_label": "Resume auto-rotation",
+      "countdown_prefix": "In"
     }
   }
 }
