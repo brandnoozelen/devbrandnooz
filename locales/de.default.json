@@ -596,6 +596,24 @@
       "body": "Melde dich für unseren Newsletter an und sichere dir <strong>10 € Gutschein</strong> für deinen ersten Einkauf.",
       "close_aria_label": "Newsletter-Popup schließen",
       "dismiss_label": "Vielleicht später"
+    },
+    "consent": {
+      "heading": "Datenschutz-Einstellungen",
+      "body_html": "Wir nutzen Cookies und ähnliche Technologien, um dein Einkaufserlebnis zu verbessern und Inhalte zu personalisieren. Details findest du in der",
+      "categories_legend": "Cookie-Kategorien",
+      "category_necessary": "Notwendig",
+      "category_necessary_description": "Pflicht für Shop-Funktionen (Warenkorb, Login, Sicherheit).",
+      "category_analytics": "Statistik",
+      "category_analytics_description": "Hilft uns, anonyme Nutzungsdaten zu erheben und den Shop zu verbessern.",
+      "category_marketing": "Marketing",
+      "category_marketing_description": "Für personalisierte Werbung auf Drittseiten (z. B. Meta, Google Ads).",
+      "category_personalize": "Personalisierung",
+      "category_personalize_description": "Erinnert sich an deine Vorlieben (Sprache, Lieblings-Boxen).",
+      "button_accept_all": "Alle akzeptieren",
+      "button_reject_all": "Nur notwendige",
+      "button_save_selection": "Auswahl speichern",
+      "reopen_label": "Datenschutz-Einstellungen",
+      "reopen_aria_label": "Datenschutz-Einstellungen erneut öffnen"
     }
   }
 }

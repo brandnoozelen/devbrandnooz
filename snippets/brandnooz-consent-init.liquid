@@ -1,0 +1,41 @@
+{%- comment -%}
+  brandnooz-consent-init — Inline-Script fuer Consent-Mode v2 Defaults.
+
+  MUSS so frueh wie moeglich im <head> stehen, vor jedem Tracking-Script
+  (GTM, GA4, Meta Pixel etc.). Einbindung in layout/theme.liquid:
+
+    {%- render 'brandnooz-consent-init' -%}
+
+  Setzt Google Consent Mode v2 auf "denied" als Default — entsprechend
+  DSGVO-Strict-Mode (Opt-In). Nach User-Choice wird per gtag('consent',
+  'update', {...}) ueberschrieben (siehe brandnooz-consent-banner.js).
+
+  Liest gespeicherten Consent aus localStorage und uebernimmt ihn, falls
+  bereits gewaehlt. Dann muss das Banner nicht nochmal erscheinen.
+
+  Inline-JS-Block ist hier eine notwendige Ausnahme zu Regel 29: der Code
+  MUSS vor dem Render aller Scripts laufen, kann also nicht aus
+  assets/*.js nachgeladen werden. Block bleibt unter 20 Zeilen (Regel 29).
+{%- endcomment -%}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem('brandnooz-consent')); } catch (e) { stored = null; }
+
+  var defaults = {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'functionality_storage': 'granted',
+    'personalization_storage': 'denied',
+    'security_storage': 'granted'
+  };
+  if (stored && stored.consent) {
+    Object.keys(stored.consent).forEach(function (k) { defaults[k] = stored.consent[k]; });
+  }
+  gtag('consent', 'default', defaults);
+</script>

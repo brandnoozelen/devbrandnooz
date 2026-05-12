@@ -606,6 +606,24 @@
       "body": "",
       "close_aria_label": "",
       "dismiss_label": ""
+    },
+    "consent": {
+      "heading": "",
+      "body_html": "",
+      "categories_legend": "",
+      "category_necessary": "",
+      "category_necessary_description": "",
+      "category_analytics": "",
+      "category_analytics_description": "",
+      "category_marketing": "",
+      "category_marketing_description": "",
+      "category_personalize": "",
+      "category_personalize_description": "",
+      "button_accept_all": "",
+      "button_reject_all": "",
+      "button_save_selection": "",
+      "reopen_label": "",
+      "reopen_aria_label": ""
     }
   }
 }
