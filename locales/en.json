@@ -590,6 +590,12 @@
       "pause_aria_label": "Pause auto-rotation",
       "play_aria_label": "Resume auto-rotation",
       "countdown_prefix": "In"
+    },
+    "newsletter_popup": {
+      "heading": "Don't miss a new box",
+      "body": "Subscribe to our newsletter and get a <strong>€10 voucher</strong> for your first order.",
+      "close_aria_label": "Close newsletter popup",
+      "dismiss_label": "Maybe later"
     }
   }
 }

@@ -1,0 +1,219 @@
+{% comment %}
+  brandnooz-newsletter-popup — Section S4-T05.
+
+  Modaler Newsletter-Signup-Popup mit konfigurierbarem Trigger:
+  - time: erscheint nach N Sekunden auf der Seite
+  - exit_intent: erscheint wenn Cursor das Viewport oben verlaesst
+  - both: beide Trigger aktiv (erster zaehlt)
+
+  Cookie-Storage via localStorage (`brandnooz-newsletter-popup-dismissed-at`),
+  Re-Display nach `cookie_duration_days` (Default 30).
+
+  Klaviyo-Stub: Form postet direkt nach klaviyo_form_action wenn gesetzt,
+  sonst Fallback auf Shopify {% form 'customer' %} mit accepts_marketing.
+
+  A11y (Regel 37-40):
+    - role="dialog" + aria-modal="true"
+    - aria-labelledby + aria-describedby
+    - Focus-Trap via brandnooz-focus-trap.js
+    - ESC schliesst Popup
+    - Initial-Focus auf Email-Input
+    - Restore-Focus auf den vorher aktiven Knoten beim Schliessen
+
+  Regel 22: kein innerHTML.
+  Regel 28/29: kein Inline-CSS/JS.
+  Regel 30: ES-Module, Custom-Element.
+  Regel 31/33: alle Strings + aria-Labels via t-Filter.
+{% endcomment %}
+
+{%- if section.settings.enabled -%}
+  {{ 'brandnooz-newsletter-popup.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'brandnooz-newsletter-popup.js' | asset_url }}" type="module" defer></script>
+
+  <brandnooz-newsletter-popup
+    class="brandnooz-newsletter-popup"
+    data-section-id="{{ section.id }}"
+    data-trigger="{{ section.settings.trigger_type }}"
+    data-delay-ms="{{ section.settings.trigger_delay_seconds | times: 1000 }}"
+    data-cookie-days="{{ section.settings.cookie_duration_days }}"
+    hidden
+  >
+    <div
+      class="brandnooz-newsletter-popup__backdrop"
+      data-popup-backdrop
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="brandnooz-newsletter-popup__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="brandnooz-newsletter-popup-heading-{{ section.id }}"
+      aria-describedby="brandnooz-newsletter-popup-body-{{ section.id }}"
+      data-popup-dialog
+    >
+      <button
+        type="button"
+        class="brandnooz-newsletter-popup__close"
+        aria-label="{{ 'brandnooz.newsletter_popup.close_aria_label' | t }}"
+        data-popup-close
+      >&times;</button>
+
+      <h2 id="brandnooz-newsletter-popup-heading-{{ section.id }}" class="brandnooz-newsletter-popup__heading">
+        {{ section.settings.heading | default: 'brandnooz.newsletter_popup.heading' | t | escape }}
+      </h2>
+
+      <p id="brandnooz-newsletter-popup-body-{{ section.id }}" class="brandnooz-newsletter-popup__body">
+        {{ section.settings.body_text | default: 'brandnooz.newsletter_popup.body' | t }}
+      </p>
+
+      {%- assign form_action = section.settings.klaviyo_form_action -%}
+      {%- assign list_id = section.settings.klaviyo_list_id -%}
+
+      {%- if form_action != blank -%}
+        <form action="{{ form_action }}" method="post" class="brandnooz-newsletter-popup__form" novalidate>
+          {%- if list_id != blank -%}
+            <input type="hidden" name="g" value="{{ list_id | escape }}">
+          {%- endif -%}
+          <label for="brandnooz-newsletter-popup-email-{{ section.id }}" class="visually-hidden">
+            {{ 'brandnooz.footer.newsletter_email_label' | t }}
+          </label>
+          <input
+            id="brandnooz-newsletter-popup-email-{{ section.id }}"
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="name@example.com"
+            class="brandnooz-newsletter-popup__input"
+            data-popup-initial-focus
+          >
+          <label class="brandnooz-newsletter-popup__consent">
+            <input type="checkbox" name="consent" required>
+            <span>{{ 'brandnooz.footer.newsletter_consent' | t }}</span>
+          </label>
+          <button type="submit" class="brandnooz-newsletter-popup__submit">
+            {{ 'brandnooz.footer.newsletter_subscribe_button' | t }}
+          </button>
+        </form>
+      {%- else -%}
+        {%- form 'customer', class: 'brandnooz-newsletter-popup__form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,popup">
+          <label for="brandnooz-newsletter-popup-email-{{ section.id }}" class="visually-hidden">
+            {{ 'brandnooz.footer.newsletter_email_label' | t }}
+          </label>
+          <input
+            id="brandnooz-newsletter-popup-email-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            required
+            placeholder="name@example.com"
+            class="brandnooz-newsletter-popup__input"
+            data-popup-initial-focus
+          >
+          <label class="brandnooz-newsletter-popup__consent">
+            <input type="checkbox" name="contact[accepts_marketing]" value="true" required>
+            <span>{{ 'brandnooz.footer.newsletter_consent' | t }}</span>
+          </label>
+          <button type="submit" class="brandnooz-newsletter-popup__submit">
+            {{ 'brandnooz.footer.newsletter_subscribe_button' | t }}
+          </button>
+          {%- if form.errors -%}
+            <p class="brandnooz-newsletter-popup__error" role="alert">
+              {{ form.errors | default_errors }}
+            </p>
+          {%- elsif form.posted_successfully? -%}
+            <p class="brandnooz-newsletter-popup__success" role="status">
+              {{ 'brandnooz.footer.newsletter_success' | t }}
+            </p>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="brandnooz-newsletter-popup__dismiss"
+        data-popup-close
+      >
+        {{ 'brandnooz.newsletter_popup.dismiss_label' | t }}
+      </button>
+    </div>
+  </brandnooz-newsletter-popup>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter-Popup",
+  "class": "section-brandnooz-newsletter-popup",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Popup aktivieren",
+      "default": false,
+      "info": "Wenn deaktiviert, wird kein Popup-Markup gerendert."
+    },
+    {
+      "type": "select",
+      "id": "trigger_type",
+      "label": "Trigger",
+      "options": [
+        { "value": "time", "label": "Nach N Sekunden" },
+        { "value": "exit_intent", "label": "Exit-Intent (Cursor verlaesst Fenster)" },
+        { "value": "both", "label": "Beide (erster zaehlt)" }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "range",
+      "id": "trigger_delay_seconds",
+      "label": "Time-Trigger Verzoegerung (Sekunden)",
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "cookie_duration_days",
+      "label": "Re-Display-Sperre (Tage)",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (optional, sonst aus Locale)",
+      "info": "Wenn leer: brandnooz.newsletter_popup.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body-Text (optional, sonst aus Locale)"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_form_action",
+      "label": "Klaviyo Form Action URL (optional)",
+      "info": "Wenn leer: Shopify-Standard-Customer-Form"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo Liste-ID (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter-Popup"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "product", "collection", "page", "blog", "article"]
+  }
+}
+{% endschema %}
