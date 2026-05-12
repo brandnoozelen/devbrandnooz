@@ -1,0 +1,164 @@
+/* brandnooz-consent-banner — Styling fuer S10-T01.
+ * Bottom-sticky-Banner (mobile + desktop).
+ * Reopen-Button fest unten links.
+ * Nutzt Brandnooz-Preset-Variablen.
+ */
+
+.brandnooz-consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1200;
+  display: none;
+  padding: 1rem;
+}
+
+.brandnooz-consent-banner.is-open {
+  display: block;
+}
+
+.brandnooz-consent-banner__panel {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgb(var(--color-background, 255 255 255));
+  color: rgb(var(--color-foreground, 0 0 0));
+  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.1);
+  border-radius: var(--card-corner-radius, 12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  padding: 1.5rem;
+}
+
+.brandnooz-consent-banner__heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brandnooz-consent-banner__body {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.brandnooz-consent-banner__link {
+  color: rgb(var(--color-accent-1, 244 122 44));
+  text-decoration: underline;
+}
+
+.brandnooz-consent-banner__categories {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .brandnooz-consent-banner__categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.5rem;
+  }
+}
+
+.brandnooz-consent-banner__category {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.brandnooz-consent-banner__category input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.brandnooz-consent-banner__category strong {
+  display: block;
+}
+
+.brandnooz-consent-banner__category small {
+  display: block;
+  opacity: 0.7;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.brandnooz-consent-banner__category--locked input {
+  cursor: not-allowed;
+}
+
+.brandnooz-consent-banner__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.brandnooz-consent-banner__button {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--buttons-radius, 8px);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.brandnooz-consent-banner__button--primary {
+  background: rgb(var(--color-accent-1, 244 122 44));
+  color: rgb(var(--color-solid-button-labels, 255 255 255));
+}
+
+.brandnooz-consent-banner__button--secondary {
+  background: transparent;
+  border-color: rgb(var(--color-foreground, 0 0 0));
+  color: rgb(var(--color-foreground, 0 0 0));
+}
+
+.brandnooz-consent-banner__button--primary:hover,
+.brandnooz-consent-banner__button--primary:focus {
+  filter: brightness(0.95);
+}
+
+.brandnooz-consent-banner__button--secondary:hover,
+.brandnooz-consent-banner__button--secondary:focus {
+  background: rgb(var(--color-foreground, 0 0 0));
+  color: rgb(var(--color-background, 255 255 255));
+}
+
+/* Reopen-Button: kleines Floating-Icon */
+.brandnooz-consent-banner__reopen {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1199;
+  background: rgb(var(--color-background, 255 255 255));
+  color: rgb(var(--color-foreground, 0 0 0));
+  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.2);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.brandnooz-consent-banner__reopen:hover,
+.brandnooz-consent-banner__reopen:focus {
+  background: rgba(var(--color-foreground, 0 0 0), 0.05);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

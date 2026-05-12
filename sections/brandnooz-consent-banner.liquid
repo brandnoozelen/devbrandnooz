@@ -1,0 +1,137 @@
+{% comment %}
+  brandnooz-consent-banner — Section S10-T01.
+
+  DSGVO-konformer Cookie-Consent-Banner mit 4 Kategorien:
+  - necessary    : Pflicht, immer granted (functionality_storage, security_storage)
+  - analytics    : analytics_storage
+  - marketing    : ad_storage, ad_user_data, ad_personalization
+  - personalize  : personalization_storage
+
+  Banner blockt nicht aktiv das Laden von Scripts (das macht der Theme-
+  Owner via Tag-Manager bedingte Trigger). Es setzt aber Google Consent
+  Mode v2 Signale via gtag('consent', 'update', {...}), die GTM / GA4 /
+  Meta Pixel respektieren.
+
+  WICHTIG (siehe docs/architecture/consent-mode.md):
+  Diese Implementation ist NICHT IAB-TCF-zertifiziert. Fuer Production
+  ist ein zertifiziertes CMP (Usercentrics oder Cookiebot) eingeplant
+  (Konzept-Doku Kap. 7). Bis dahin dient unser Banner als sichtbarer
+  Platzhalter und stellt sicher dass Consent Mode v2 funktioniert.
+
+  Constraints (DoD):
+  - Regel 22: kein innerHTML
+  - Regel 30: ES-Module
+  - Regel 31: alle Strings via t-Filter (Locales)
+  - Regel 37-40: Tab-Navigation, ESC schliesst Settings-Pane, aria-Labels
+{% endcomment %}
+
+{{ 'brandnooz-consent-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-consent-banner.js' | asset_url }}" type="module" defer></script>
+
+<brandnooz-consent-banner
+  class="brandnooz-consent-banner"
+  data-section-id="{{ section.id }}"
+  data-privacy-url="{{ shop.url }}/policies/privacy-policy"
+  hidden
+>
+  <div
+    class="brandnooz-consent-banner__panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="brandnooz-consent-banner-heading-{{ section.id }}"
+    aria-describedby="brandnooz-consent-banner-body-{{ section.id }}"
+    data-consent-panel
+  >
+    <h2 id="brandnooz-consent-banner-heading-{{ section.id }}" class="brandnooz-consent-banner__heading">
+      {{ 'brandnooz.consent.heading' | t }}
+    </h2>
+    <p id="brandnooz-consent-banner-body-{{ section.id }}" class="brandnooz-consent-banner__body">
+      {{ 'brandnooz.consent.body_html' | t }}
+      <a href="{{ shop.url }}/policies/privacy-policy" class="brandnooz-consent-banner__link">
+        {{ 'brandnooz.footer.legal_privacy' | t }}
+      </a>
+    </p>
+
+    <fieldset class="brandnooz-consent-banner__categories" data-consent-categories>
+      <legend class="visually-hidden">{{ 'brandnooz.consent.categories_legend' | t }}</legend>
+
+      <label class="brandnooz-consent-banner__category brandnooz-consent-banner__category--locked">
+        <input type="checkbox" checked disabled data-consent-key="necessary">
+        <span>
+          <strong>{{ 'brandnooz.consent.category_necessary' | t }}</strong>
+          <small>{{ 'brandnooz.consent.category_necessary_description' | t }}</small>
+        </span>
+      </label>
+
+      <label class="brandnooz-consent-banner__category">
+        <input type="checkbox" data-consent-key="analytics">
+        <span>
+          <strong>{{ 'brandnooz.consent.category_analytics' | t }}</strong>
+          <small>{{ 'brandnooz.consent.category_analytics_description' | t }}</small>
+        </span>
+      </label>
+
+      <label class="brandnooz-consent-banner__category">
+        <input type="checkbox" data-consent-key="marketing">
+        <span>
+          <strong>{{ 'brandnooz.consent.category_marketing' | t }}</strong>
+          <small>{{ 'brandnooz.consent.category_marketing_description' | t }}</small>
+        </span>
+      </label>
+
+      <label class="brandnooz-consent-banner__category">
+        <input type="checkbox" data-consent-key="personalize">
+        <span>
+          <strong>{{ 'brandnooz.consent.category_personalize' | t }}</strong>
+          <small>{{ 'brandnooz.consent.category_personalize_description' | t }}</small>
+        </span>
+      </label>
+    </fieldset>
+
+    <div class="brandnooz-consent-banner__actions">
+      <button type="button" class="brandnooz-consent-banner__button brandnooz-consent-banner__button--secondary" data-consent-action="reject-all">
+        {{ 'brandnooz.consent.button_reject_all' | t }}
+      </button>
+      <button type="button" class="brandnooz-consent-banner__button brandnooz-consent-banner__button--secondary" data-consent-action="save">
+        {{ 'brandnooz.consent.button_save_selection' | t }}
+      </button>
+      <button type="button" class="brandnooz-consent-banner__button brandnooz-consent-banner__button--primary" data-consent-action="accept-all">
+        {{ 'brandnooz.consent.button_accept_all' | t }}
+      </button>
+    </div>
+  </div>
+</brandnooz-consent-banner>
+
+<button
+  type="button"
+  class="brandnooz-consent-banner__reopen"
+  aria-label="{{ 'brandnooz.consent.reopen_aria_label' | t }}"
+  data-consent-reopen
+  hidden
+>
+  {{ 'brandnooz.consent.reopen_label' | t }}
+</button>
+
+{% schema %}
+{
+  "name": "Consent-Banner",
+  "class": "section-brandnooz-consent-banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Cookie-Consent (DSGVO + Consent Mode v2)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Banner blockt Tracking bis User-Consent. Default: alle nicht-essentiellen Kategorien 'denied'. Production-Empfehlung laut Konzept: Usercentrics oder Cookiebot."
+    }
+  ],
+  "presets": [
+    { "name": "Consent-Banner" }
+  ],
+  "enabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

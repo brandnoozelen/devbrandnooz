@@ -596,6 +596,24 @@
       "body": "Subscribe to our newsletter and get a <strong>€10 voucher</strong> for your first order.",
       "close_aria_label": "Close newsletter popup",
       "dismiss_label": "Maybe later"
+    },
+    "consent": {
+      "heading": "Privacy settings",
+      "body_html": "We use cookies and similar technologies to improve your shopping experience and personalize content. Details in our",
+      "categories_legend": "Cookie categories",
+      "category_necessary": "Necessary",
+      "category_necessary_description": "Required for shop functions (cart, login, security).",
+      "category_analytics": "Statistics",
+      "category_analytics_description": "Helps us collect anonymous usage data and improve the shop.",
+      "category_marketing": "Marketing",
+      "category_marketing_description": "For personalized ads on third-party sites (e.g. Meta, Google Ads).",
+      "category_personalize": "Personalization",
+      "category_personalize_description": "Remembers your preferences (language, favorite boxes).",
+      "button_accept_all": "Accept all",
+      "button_reject_all": "Only necessary",
+      "button_save_selection": "Save selection",
+      "reopen_label": "Privacy settings",
+      "reopen_aria_label": "Reopen privacy settings"
     }
   }
 }
