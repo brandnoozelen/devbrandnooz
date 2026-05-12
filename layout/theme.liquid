@@ -29,6 +29,8 @@
 
     {% render 'meta-tags' %}
 
+    {%- render 'brandnooz-consent-init' -%}
+
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -299,5 +301,7 @@
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    {%- section 'brandnooz-newsletter-popup' -%}
   </body>
 </html>

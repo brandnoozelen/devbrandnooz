@@ -9,6 +9,26 @@
  */
 {
   "sections": {
+    "brandnooz-hero": {
+      "type": "brandnooz-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Entdecke neue Marken in jeder Box",
+            "subline": "Snacks, Drinks, Beauty und mehr — jeden Monat neu kuratiert.",
+            "content_alignment": "left",
+            "cta_1_label": "Boxen entdecken",
+            "cta_1_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1"],
+      "settings": {
+        "color_scheme": "background-1",
+        "autorotate_seconds": 6
+      }
+    },
     "6a3bb789-ce10-45f5-ae67-e2063ef8c76b": {
       "type": "image-banner",
       "blocks": {
@@ -165,6 +185,7 @@
     }
   },
   "order": [
+    "brandnooz-hero",
     "6a3bb789-ce10-45f5-ae67-e2063ef8c76b",
     "featured_collection",
     "f1552b18-6017-4231-810d-74e61da22c37",
