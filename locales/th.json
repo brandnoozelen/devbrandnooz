@@ -590,6 +590,12 @@
       "pause_aria_label": "",
       "play_aria_label": "",
       "countdown_prefix": ""
+    },
+    "newsletter_popup": {
+      "heading": "",
+      "body": "",
+      "close_aria_label": "",
+      "dismiss_label": ""
     }
   }
 }

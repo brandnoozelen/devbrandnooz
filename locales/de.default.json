@@ -590,6 +590,12 @@
       "pause_aria_label": "Auto-Rotation pausieren",
       "play_aria_label": "Auto-Rotation fortsetzen",
       "countdown_prefix": "Noch"
+    },
+    "newsletter_popup": {
+      "heading": "Verpasse keine neue Box",
+      "body": "Melde dich für unseren Newsletter an und sichere dir <strong>10 € Gutschein</strong> für deinen ersten Einkauf.",
+      "close_aria_label": "Newsletter-Popup schließen",
+      "dismiss_label": "Vielleicht später"
     }
   }
 }
