@@ -1555,6 +1555,40 @@
         "id": "cart_drawer_collection",
         "label": "t:settings_schema.cart.settings.cart_drawer.collection.label",
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
+      },
+      {
+        "type": "header",
+        "content": "Upsells im Cart-Drawer"
+      },
+      {
+        "type": "paragraph",
+        "content": "Empfehlungen unterhalb der Warenkorb-Artikel. Quelle: Metafield product.metafields.custom.cross_sell_products (kuratiert, optional) oder Shopify Product-Recommendations als Fallback."
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_drawer_show_upsells",
+        "default": true,
+        "label": "Upsells im Cart-Drawer anzeigen"
+      },
+      {
+        "type": "select",
+        "id": "cart_drawer_upsells_intent",
+        "options": [
+          { "value": "complementary", "label": "Haeufig zusammen gekauft (Search&Discovery)" },
+          { "value": "related", "label": "Aehnliche Produkte (algorithmisch)" }
+        ],
+        "default": "complementary",
+        "label": "Empfehlungs-Quelle",
+        "info": "Greift nur wenn kein Metafield-Override gepflegt ist."
+      },
+      {
+        "type": "range",
+        "id": "cart_drawer_upsells_limit",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "label": "Maximale Anzahl Upsells"
       }
     ]
   }

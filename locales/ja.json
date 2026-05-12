@@ -524,7 +524,11 @@
       "remove_item_aria_label": "",
       "quantity_label": "",
       "quantity_decrease_aria_label": "",
-      "quantity_increase_aria_label": ""
+      "quantity_increase_aria_label": "",
+      "upsell_add": "Add to cart",
+      "upsell_add_aria": "Add {{ title }} to cart",
+      "upsell_choose_options": "Choose options",
+      "upsell_loading": "Loading recommendations"
     },
     "account": {
       "welcome_heading": "",

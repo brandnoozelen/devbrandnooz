@@ -1,0 +1,93 @@
+{% comment %}
+  Brandnooz Cart-Upsell Card
+
+  Compact one-product card for the cart-drawer upsell list:
+  image + title + price + add-button (default variant) or link (variants).
+
+  Accepts:
+    upsell_product: Product
+
+  Used by: snippets/brandnooz-cart-upsells.liquid
+{% endcomment %}
+
+{%- liquid
+  assign default_variant = upsell_product.selected_or_first_available_variant
+  assign form_id = 'BnoozUpsell-' | append: upsell_product.id
+  assign has_options = false
+  if upsell_product.has_only_default_variant == false
+    assign has_options = true
+  endif
+-%}
+
+<div class="cart-drawer__upsell-card">
+  <a href="{{ upsell_product.url }}" class="cart-drawer__upsell-link" tabindex="-1" aria-hidden="true">
+    {%- if upsell_product.featured_media -%}
+      <img
+        class="cart-drawer__upsell-image"
+        src="{{ upsell_product.featured_media | image_url: width: 120 }}"
+        alt="{{ upsell_product.featured_media.alt | escape }}"
+        loading="lazy"
+        width="60"
+        height="{{ 60 | divided_by: upsell_product.featured_media.aspect_ratio | ceil }}"
+      >
+    {%- endif -%}
+  </a>
+
+  <div class="cart-drawer__upsell-details">
+    <a href="{{ upsell_product.url }}" class="cart-drawer__upsell-title">
+      {{- upsell_product.title | escape -}}
+    </a>
+    <span class="cart-drawer__upsell-price price">
+      {{- default_variant.price | money -}}
+    </span>
+  </div>
+
+  <div class="cart-drawer__upsell-action">
+    {%- if has_options -%}
+      <a
+        href="{{ upsell_product.url }}"
+        class="button button--tertiary cart-drawer__upsell-options"
+      >
+        {{ 'brandnooz.cart.upsell_choose_options' | t }}
+      </a>
+    {%- else -%}
+      <product-form data-hide-errors="true">
+        {%- form 'product',
+          upsell_product,
+          id: form_id,
+          class: 'cart-drawer__upsell-form',
+          novalidate: 'novalidate',
+          data-type: 'add-to-cart-form'
+        -%}
+          <input type="hidden" name="id" value="{{ default_variant.id }}" disabled>
+          <button
+            type="submit"
+            name="add"
+            class="button button--tertiary cart-drawer__upsell-add"
+            aria-label="{{ 'brandnooz.cart.upsell_add_aria' | t: title: upsell_product.title | escape }}"
+            {% unless default_variant.available %}disabled{% endunless %}
+          >
+            <span class="cart-drawer__upsell-add-label">
+              {%- if default_variant.available -%}
+                {{ 'brandnooz.cart.upsell_add' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </span>
+            <div class="loading-overlay__spinner hidden">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                class="spinner"
+                viewBox="0 0 66 66"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </div>
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- endif -%}
+  </div>
+</div>

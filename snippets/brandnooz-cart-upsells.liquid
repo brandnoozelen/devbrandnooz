@@ -1,0 +1,58 @@
+{% comment %}
+  Brandnooz Cart-Drawer Upsells
+
+  Renders product recommendations inside the cart drawer based on the first cart item.
+  Source priority:
+    1. product.metafields.custom.cross_sell_products (curated list, mirrors live-shop Offer::CrossSelling)
+    2. Shopify product_recommendations_url with configured intent (complementary | related)
+
+  Usage:
+    {% render 'brandnooz-cart-upsells' %}
+
+  Settings: config/settings_schema.json (cart block)
+    settings.cart_drawer_show_upsells
+    settings.cart_drawer_upsells_intent
+    settings.cart_drawer_upsells_limit
+{% endcomment %}
+
+{%- if settings.cart_drawer_show_upsells and cart.item_count > 0 -%}
+  {%- assign source_product = cart.items.first.product -%}
+  {%- assign curated = source_product.metafields.custom.cross_sell_products.value -%}
+  {%- assign limit = settings.cart_drawer_upsells_limit | default: 4 -%}
+  {%- assign intent = settings.cart_drawer_upsells_intent | default: 'complementary' -%}
+
+  <div class="cart-drawer__upsells" data-brandnooz-cart-upsells>
+    <h3 class="cart-drawer__upsells-heading h4">
+      {{ 'brandnooz.cart.upsell_heading' | t }}
+    </h3>
+
+    {%- if curated != blank and curated.size > 0 -%}
+      <ul class="cart-drawer__upsells-list list-unstyled" role="list">
+        {%- for upsell_product in curated limit: limit -%}
+          {%- if upsell_product.available -%}
+            <li class="cart-drawer__upsell-item">
+              {% render 'brandnooz-cart-upsell-card', upsell_product: upsell_product %}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <product-recommendations
+        class="cart-drawer__upsells-recommendations"
+        data-url="{{ routes.product_recommendations_url }}?section_id=cart-drawer&product_id={{ source_product.id }}&limit={{ limit }}&intent={{ intent }}"
+      >
+        {%- if recommendations.performed and recommendations.products_count > 0 -%}
+          <ul class="cart-drawer__upsells-list list-unstyled" role="list">
+            {%- for upsell_product in recommendations.products limit: limit -%}
+              <li class="cart-drawer__upsell-item">
+                {% render 'brandnooz-cart-upsell-card', upsell_product: upsell_product %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <p class="visually-hidden" role="status">{{ 'brandnooz.cart.upsell_loading' | t }}</p>
+        {%- endif -%}
+      </product-recommendations>
+    {%- endif -%}
+  </div>
+{%- endif -%}

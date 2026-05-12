@@ -383,3 +383,17 @@ cart-drawer-items::-webkit-scrollbar-thumb {
 cart-drawer-items::-webkit-scrollbar-track-piece {
   margin-top: 31px;
 }
+
+/* Brandnooz cart-drawer upsells */
+.cart-drawer__upsells { padding: 1.2rem 1.5rem 0; border-top: 1px solid rgba(var(--color-foreground), 0.08); }
+.cart-drawer__upsells-heading { margin: 0 0 0.8rem; font-size: 1.4rem; }
+.cart-drawer__upsells-list { display: flex; flex-direction: column; gap: 0.8rem; margin: 0; padding: 0; }
+.cart-drawer__upsell-card { display: grid; grid-template-columns: 6rem 1fr auto; gap: 1rem; align-items: center; }
+.cart-drawer__upsell-link { display: block; }
+.cart-drawer__upsell-image { width: 100%; height: auto; border-radius: var(--media-radius, 0); }
+.cart-drawer__upsell-details { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.cart-drawer__upsell-title { font-size: 1.3rem; color: rgb(var(--color-foreground)); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.cart-drawer__upsell-title:hover { text-decoration: underline; }
+.cart-drawer__upsell-price { font-size: 1.2rem; color: rgba(var(--color-foreground), 0.75); }
+.cart-drawer__upsell-add,
+.cart-drawer__upsell-options { min-height: 3.6rem; padding: 0 1rem; font-size: 1.2rem; white-space: nowrap; }

@@ -524,7 +524,11 @@
       "remove_item_aria_label": "{{ product }} aus dem Warenkorb entfernen",
       "quantity_label": "Menge",
       "quantity_decrease_aria_label": "Menge von {{ product }} reduzieren",
-      "quantity_increase_aria_label": "Menge von {{ product }} erhöhen"
+      "quantity_increase_aria_label": "Menge von {{ product }} erhöhen",
+      "upsell_add": "In den Warenkorb",
+      "upsell_add_aria": "{{ title }} in den Warenkorb legen",
+      "upsell_choose_options": "Optionen waehlen",
+      "upsell_loading": "Empfehlungen werden geladen"
     },
     "account": {
       "welcome_heading": "Willkommen, {{ first_name }}",
