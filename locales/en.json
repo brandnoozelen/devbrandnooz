@@ -524,7 +524,11 @@
       "remove_item_aria_label": "Remove {{ product }} from cart",
       "quantity_label": "Quantity",
       "quantity_decrease_aria_label": "Decrease quantity of {{ product }}",
-      "quantity_increase_aria_label": "Increase quantity of {{ product }}"
+      "quantity_increase_aria_label": "Increase quantity of {{ product }}",
+      "upsell_add": "Add to cart",
+      "upsell_add_aria": "Add {{ title }} to cart",
+      "upsell_choose_options": "Choose options",
+      "upsell_loading": "Loading recommendations"
     },
     "account": {
       "welcome_heading": "Welcome, {{ first_name }}",
