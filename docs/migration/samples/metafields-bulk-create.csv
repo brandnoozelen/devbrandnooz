@@ -3,7 +3,7 @@ PRODUCT,brandnooz,edition_type,Edition-Type,Alt-System-Typ (LimitedEdition / Rec
 PRODUCT,brandnooz,box_contents,Box-Inhalt,Produkt-References zu den enthaltenen Einzelprodukten,list.product_reference,"min_size: 1; max_size: 50",true
 PRODUCT,brandnooz,box_contents_count,Anzahl Box-Produkte,Anzahl Produkte in der Box,number_integer,"min: 0; max: 100",true
 PRODUCT,brandnooz,alcohol_substitutable,Alkohol-Substitution erlaubt,Customer kann beim Add-to-Cart Alkohol-Inhalt austauschen,boolean,,true
-PRODUCT,brandnooz,alcohol_substitution_map,Alkohol-Substitution-Mapping,Slot-Mapping als JSON [{slot,with,without}],json,,false
+PRODUCT,brandnooz,alcohol_substitution_map,Alkohol-Substitution-Mapping,"Slot-Mapping als JSON [{slot, with, without}]",json,,false
 PRODUCT,brandnooz,target_value_of_goods,Warenwert-Versprechen,Versprochener Warenwert in EUR,money,,true
 PRODUCT,brandnooz,minimum_value_of_goods,Mindestwert-Garantie,Mindestwert in EUR,money,,true
 PRODUCT,brandnooz,initial_donation,Initial-Spende,Spende beim ersten Versand,money,,true
