@@ -1,0 +1,282 @@
+/*
+ * Brandnooz Box-PDP Components
+ * Wird von den vier PDP-Bloecken geladen:
+ *   - brandnooz-box-contents
+ *   - brandnooz-box-meta
+ *   - brandnooz-variant-perks
+ *   - brandnooz-vendor-logos
+ *
+ * Regel 28: keine Inline-Styles in Liquid-Snippets, alles hier zentral.
+ */
+
+/* ============ Box-Inhalt (brandnooz-box-contents) ============ */
+.brandnooz-box-contents {
+  margin: 2rem 0;
+}
+
+.brandnooz-box-contents__heading {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.brandnooz-box-contents__count {
+  margin: 0 0 1rem;
+  color: rgba(var(--color-foreground), 0.7);
+  font-size: 0.875rem;
+}
+
+.brandnooz-box-contents__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-box-contents__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .brandnooz-box-contents__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.brandnooz-box-contents__item {
+  margin: 0;
+}
+
+.brandnooz-box-contents__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+  padding: 0.5rem;
+  border-radius: var(--inputs-radius, 4px);
+  transition: background-color 0.15s ease-out;
+}
+
+.brandnooz-box-contents__link:hover,
+.brandnooz-box-contents__link:focus-visible {
+  background-color: rgba(var(--color-foreground), 0.04);
+}
+
+.brandnooz-box-contents__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--inputs-radius, 4px);
+}
+
+.brandnooz-box-contents__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.brandnooz-box-contents__title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.brandnooz-box-contents__vendor {
+  font-size: 0.75rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+/* ============ Box-Meta (brandnooz-box-meta) ============ */
+.brandnooz-box-meta {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  border-radius: var(--inputs-radius, 4px);
+  background-color: rgba(var(--color-foreground), 0.02);
+}
+
+.brandnooz-box-meta__values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-box-meta__values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.brandnooz-box-meta__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+.brandnooz-box-meta__row--donation {
+  border-top: 1px dashed rgba(var(--color-foreground), 0.16);
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.brandnooz-box-meta__label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.brandnooz-box-meta__value {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.brandnooz-box-meta__delivery {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.brandnooz-box-meta__delivery-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.brandnooz-box-meta__delivery-list {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brandnooz-box-meta__delivery-item time {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  background-color: rgba(var(--color-foreground), 0.06);
+  border-radius: var(--inputs-radius, 4px);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.brandnooz-box-meta__delivery-note {
+  margin: 0.25rem 0;
+  font-size: 0.8125rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* ============ Variant-Perks (brandnooz-variant-perks) ============ */
+.brandnooz-variant-perks {
+  margin: 1rem 0;
+}
+
+.brandnooz-variant-perks__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+}
+
+.brandnooz-variant-perks__savings {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  background-color: rgb(var(--color-accent-1, 18 191 0));
+  color: rgb(var(--color-base-solid-button-labels, 255 255 255));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--inputs-radius, 4px);
+}
+
+.brandnooz-variant-perks__bullets-heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.brandnooz-variant-perks__bullets {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.brandnooz-variant-perks__bullet {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.brandnooz-variant-perks__noozies,
+.brandnooz-variant-perks__subscriber {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+/* ============ Vendor-Logos (brandnooz-vendor-logos) ============ */
+.brandnooz-vendor-logos {
+  margin: 2rem 0;
+}
+
+.brandnooz-vendor-logos__heading {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.brandnooz-vendor-logos__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brandnooz-vendor-logos__item {
+  margin: 0;
+}
+
+.brandnooz-vendor-logos__link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brandnooz-vendor-logos__image {
+  height: 2.5rem;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(20%);
+  transition: filter 0.2s ease-out;
+}
+
+.brandnooz-vendor-logos__link:hover .brandnooz-vendor-logos__image,
+.brandnooz-vendor-logos__link:focus-visible .brandnooz-vendor-logos__image {
+  filter: grayscale(0);
+}
+
+.brandnooz-vendor-logos__name {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  background-color: rgba(var(--color-foreground), 0.06);
+  border-radius: var(--inputs-radius, 4px);
+  font-size: 0.8125rem;
+  color: rgba(var(--color-foreground), 0.85);
+}

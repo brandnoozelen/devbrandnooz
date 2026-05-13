@@ -1,0 +1,68 @@
+{% comment %}
+  brandnooz-vendor-logos — Marken-Logo-Liste der Boxen-Inhalte.
+  Aggregiert eindeutige Vendor-Namen aus product.metafields.brandnooz.box_contents
+  und versucht pro Vendor eine matchende Collection per Handle zu finden
+  (Convention: vendor-handle = handlized Vendor-Name, Collection.image = Logo).
+  Wenn keine Collection / kein Bild gefunden wird: Fallback auf Vendor-Name als Text.
+
+  Usage:
+    {% render 'brandnooz-vendor-logos', product: product %}
+
+  Regel 22: kein innerHTML.
+  Regel 28: externes CSS.
+  Regel 31: t-Filter fuer alle Strings.
+  Regel 37-40: semantische ul/li, aria-label pro Logo.
+{% endcomment %}
+
+{%- assign contents = product.metafields.brandnooz.box_contents.value -%}
+{%- if contents != blank and contents.size > 0 -%}
+  {%- assign vendor_handles = '' -%}
+  {%- for item in contents -%}
+    {%- if item.vendor != blank -%}
+      {%- assign handle = item.vendor | handle -%}
+      {%- unless vendor_handles contains handle -%}
+        {%- assign vendor_handles = vendor_handles | append: handle | append: ',' -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign vendor_list = vendor_handles | split: ',' | uniq -%}
+
+  {%- if vendor_list.size > 0 -%}
+    <section class="brandnooz-vendor-logos" aria-labelledby="brandnooz-vendor-logos-heading-{{ product.id }}">
+      <h2 id="brandnooz-vendor-logos-heading-{{ product.id }}" class="brandnooz-vendor-logos__heading">
+        {{ 'brandnooz.box.vendors_heading' | t }}
+      </h2>
+      <ul class="brandnooz-vendor-logos__list">
+        {%- for handle in vendor_list -%}
+          {%- if handle != blank -%}
+            {%- assign vendor_collection = collections[handle] -%}
+            {%- assign vendor_name = vendor_collection.title | default: handle -%}
+            <li class="brandnooz-vendor-logos__item">
+              {%- if vendor_collection.image -%}
+                <a
+                  href="{{ vendor_collection.url }}"
+                  class="brandnooz-vendor-logos__link"
+                  aria-label="{{ 'brandnooz.box.vendor_logo_aria' | t: vendor: vendor_name }}"
+                >
+                  {{
+                    vendor_collection.image
+                    | image_url: width: 240
+                    | image_tag:
+                        loading: 'lazy',
+                        widths: '120, 240, 360',
+                        sizes: '120px',
+                        class: 'brandnooz-vendor-logos__image',
+                        alt: vendor_collection.image.alt | default: vendor_name
+                  }}
+                </a>
+              {%- else -%}
+                <span class="brandnooz-vendor-logos__name">{{ vendor_name | escape }}</span>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+{%- endif -%}
