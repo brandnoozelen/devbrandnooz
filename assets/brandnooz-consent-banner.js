@@ -92,8 +92,17 @@ class BrandnoozConsentBanner extends HTMLElement {
     const gtagSignals = this.toGtagSignals(consent);
     this.persist(consent, gtagSignals);
     this.updateGtag(gtagSignals);
+    this.publishUpdate(consent, gtagSignals);
     this.hide();
     this.showReopenButton();
+  }
+
+  publishUpdate(categories, signals) {
+    // Fires a generic event so other trackers (Meta Pixel, Klaviyo, etc.)
+    // can react to consent changes without coupling to gtag's data model.
+    document.dispatchEvent(new CustomEvent('brandnooz:consent:update', {
+      detail: { categories, signals },
+    }));
   }
 
   toGtagSignals(consent) {

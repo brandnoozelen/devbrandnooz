@@ -1644,5 +1644,42 @@
         "info": "Theme triggert auf PDP-Load, beim Add-to-Cart und beim Checkout-Klick."
       }
     ]
+  },
+  {
+    "name": "Brandnooz Tracking (Meta Pixel + CAPI)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Meta (Facebook) Pixel + Conversion-API. Theme-Side feuert Client-Side-Events mit event_id; Conversion-API laeuft server-seitig ueber den Shopify-Meta-Channel oder einen eigenen CAPI-Gateway. Beide Quellen werden ueber event_id de-dupliziert. Respektiert die Marketing-Consent-Kategorie aus S10-T01: bei marketing=denied wird fbq('consent', 'revoke') gesendet, kein Tracking."
+      },
+      {
+        "type": "header",
+        "content": "Meta Pixel"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_meta_pixel",
+        "label": "Meta Pixel laden",
+        "default": false,
+        "info": "Wenn aktiv, wird das Pixel nach dem Consent-Init im <head> geladen."
+      },
+      {
+        "type": "text",
+        "id": "meta_pixel_id",
+        "label": "Pixel-ID",
+        "info": "16-stellige Numeric-ID aus Meta Events Manager."
+      },
+      {
+        "type": "header",
+        "content": "Test / Debug"
+      },
+      {
+        "type": "text",
+        "id": "meta_test_event_code",
+        "label": "Test-Event-Code (optional)",
+        "info": "Aus Meta Events Manager > Test Events. Format: TEST12345. NUR fuer Testing setzen, in Production leer lassen.",
+        "default": ""
+      }
+    ]
   }
 ]
