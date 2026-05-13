@@ -1,0 +1,73 @@
+{% comment %}
+  brandnooz-box-card — Box-Karten-Snippet fuer Showcase-Section.
+  Rendert eine einzelne Box als Karte: Bild + Titel + Vendor + Brandnooz-Specifics
+  (Warenwert + Anzahl Produkte) + Preis. Whole-card-link auf die Box-PDP.
+
+  Usage:
+    {% render 'brandnooz-box-card',
+        box: product,
+        show_target_value: true,
+        show_contents_count: true,
+        show_vendor: false
+    %}
+
+  Regel 22: kein innerHTML, alles via Liquid.
+  Regel 28: externes CSS in brandnooz-box-showcase.css.
+  Regel 31: User-facing Strings via t-Filter.
+  Regel 37-40: <article> mit Whole-Card-Link via aria-labelledby + ::after.
+{% endcomment %}
+
+{%- assign target_value = box.metafields.brandnooz.target_value_of_goods -%}
+{%- assign contents_count = box.metafields.brandnooz.box_contents_count.value -%}
+{%- assign card_title_id = 'brandnooz-box-card-title-' | append: section.id | append: '-' | append: box.id -%}
+
+<article class="brandnooz-box-card" aria-labelledby="{{ card_title_id }}">
+  <a
+    href="{{ box.url }}"
+    class="brandnooz-box-card__link"
+    aria-label="{{ 'brandnooz.box_showcase.card_link_aria' | t: title: box.title }}"
+  >
+    <div class="brandnooz-box-card__media">
+      {%- if box.featured_image -%}
+        {{
+          box.featured_image
+          | image_url: width: 600
+          | image_tag:
+              loading: 'lazy',
+              widths: '200, 400, 600, 800',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              class: 'brandnooz-box-card__image',
+              alt: box.featured_image.alt | default: box.title
+        }}
+      {%- else -%}
+        <div class="brandnooz-box-card__image brandnooz-box-card__image--placeholder" aria-hidden="true">
+          {{- 'product-apparel-1' | placeholder_svg_tag: 'brandnooz-box-card__placeholder-svg' -}}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="brandnooz-box-card__body">
+      {%- if show_vendor and box.vendor != blank -%}
+        <p class="brandnooz-box-card__vendor">{{ box.vendor | escape }}</p>
+      {%- endif -%}
+
+      <h3 id="{{ card_title_id }}" class="brandnooz-box-card__title">{{ box.title | escape }}</h3>
+
+      {%- if show_contents_count and contents_count != blank and contents_count > 0 -%}
+        <p class="brandnooz-box-card__meta">
+          {{- 'brandnooz.box.contents_count' | t: count: contents_count -}}
+        </p>
+      {%- endif -%}
+
+      {%- if show_target_value and target_value != blank -%}
+        <p class="brandnooz-box-card__meta brandnooz-box-card__meta--value">
+          {{ 'brandnooz.box.target_value_label' | t }}: <strong>{{ target_value }}</strong>
+        </p>
+      {%- endif -%}
+
+      <p class="brandnooz-box-card__price">
+        {%- render 'price', product: box, use_variant: false, show_badges: false -%}
+      </p>
+    </div>
+  </a>
+</article>

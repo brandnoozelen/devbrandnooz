@@ -599,6 +599,12 @@
       "vendors_heading": "Marken in dieser Box",
       "vendor_logo_aria": "{{ vendor }} Marken-Logo"
     },
+    "box_showcase": {
+      "cta_default": "Alle Boxen entdecken",
+      "cta_aria": "Zu allen Boxen",
+      "no_products": "Noch keine Boxen verfuegbar.",
+      "card_link_aria": "{{ title }} ansehen"
+    },
     "hero": {
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",

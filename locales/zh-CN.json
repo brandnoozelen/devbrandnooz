@@ -599,6 +599,12 @@
       "vendors_heading": "",
       "vendor_logo_aria": ""
     },
+    "box_showcase": {
+      "cta_default": "",
+      "cta_aria": "",
+      "no_products": "",
+      "card_link_aria": ""
+    },
     "hero": {
       "role_description": "",
       "slide_role": "",
