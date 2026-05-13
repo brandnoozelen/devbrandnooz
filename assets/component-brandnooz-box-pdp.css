@@ -280,3 +280,40 @@
   font-size: 0.8125rem;
   color: rgba(var(--color-foreground), 0.85);
 }
+
+/* ============ Used-in-Boxes (brandnooz-used-in-boxes) ============ */
+/* Reverse-Lookup-Section auf Einzelprodukt-PDP. Reuse brandnooz-box-card */
+.brandnooz-used-in-boxes {
+  margin: 2rem 0;
+}
+
+.brandnooz-used-in-boxes__heading {
+  font-size: 1.125rem;
+  margin: 0 0 0.875rem;
+  font-weight: 600;
+}
+
+.brandnooz-used-in-boxes__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-used-in-boxes__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .brandnooz-used-in-boxes__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.brandnooz-used-in-boxes__item {
+  margin: 0;
+}

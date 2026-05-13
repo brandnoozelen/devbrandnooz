@@ -1,0 +1,82 @@
+{% comment %}
+  brandnooz-used-in-boxes — Reverse-Lookup-Snippet fuer Einzelprodukt-PDP.
+  Zeigt Boxen, die das aktuelle Produkt im Metafield brandnooz.box_contents
+  enthalten. Iteriert ueber eine konfigurierbare Boxen-Collection und matched
+  Produkt-IDs.
+
+  Usage:
+    {% render 'brandnooz-used-in-boxes',
+        product: product,
+        collection_handle: block.settings.collection,
+        limit: block.settings.limit,
+        heading: block.settings.heading,
+        show_target_value: block.settings.show_target_value,
+        show_contents_count: block.settings.show_contents_count,
+        section: section
+    %}
+
+  Auto-Suppression: rendert nichts, wenn
+    a) Collection nicht konfiguriert/leer
+    b) keine Box das Produkt enthaelt
+
+  Regel 22: kein innerHTML.
+  Regel 26: reuse brandnooz-box-card.liquid (DRY).
+  Regel 31: t-Filter fuer alle Strings.
+  Regel 37-40: <section> mit aria-labelledby.
+{% endcomment %}
+
+{%- assign boxes_collection = collections[collection_handle] -%}
+{%- if boxes_collection != blank and boxes_collection.products_count > 0 -%}
+  {%- assign matching_ids = '' -%}
+  {%- for box in boxes_collection.products limit: 50 -%}
+    {%- if box.id == product.id -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign contents = box.metafields.brandnooz.box_contents.value -%}
+    {%- if contents != blank -%}
+      {%- for item in contents -%}
+        {%- if item.id == product.id -%}
+          {%- assign matching_ids = matching_ids | append: box.id | append: ',' -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign matching_list = matching_ids | split: ',' | uniq -%}
+
+  {%- if matching_list.size > 0 -%}
+    {%- assign heading_id = 'brandnooz-used-in-boxes-heading-' | append: section.id -%}
+    <section class="brandnooz-used-in-boxes" aria-labelledby="{{ heading_id }}">
+      <h2 id="{{ heading_id }}" class="brandnooz-used-in-boxes__heading">
+        {%- if heading != blank -%}
+          {{ heading | escape }}
+        {%- else -%}
+          {{ 'brandnooz.used_in_boxes.heading_default' | t }}
+        {%- endif -%}
+      </h2>
+
+      <ul class="brandnooz-used-in-boxes__grid" role="list">
+        {%- assign rendered = 0 -%}
+        {%- for box in boxes_collection.products limit: 50 -%}
+          {%- if rendered >= limit -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- assign box_id_str = box.id | append: '' -%}
+          {%- if matching_list contains box_id_str -%}
+            <li class="brandnooz-used-in-boxes__item">
+              {%- render 'brandnooz-box-card',
+                  box: box,
+                  show_target_value: show_target_value,
+                  show_contents_count: show_contents_count,
+                  show_vendor: false,
+                  section: section
+              -%}
+            </li>
+            {%- assign rendered = rendered | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+{%- endif -%}

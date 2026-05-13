@@ -57,6 +57,16 @@
           "type": "description",
           "settings": {}
         },
+        "brandnooz_used_in_boxes": {
+          "type": "brandnooz_used_in_boxes",
+          "settings": {
+            "collection": "all",
+            "heading": "In diesen Boxen enthalten",
+            "limit": 4,
+            "show_target_value": true,
+            "show_contents_count": true
+          }
+        },
         "brandnooz_box_meta": {
           "type": "brandnooz_box_meta",
           "settings": {}
@@ -87,6 +97,7 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "brandnooz_used_in_boxes",
         "brandnooz_box_meta",
         "brandnooz_box_contents",
         "brandnooz_vendor_logos",

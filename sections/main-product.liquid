@@ -369,6 +369,20 @@
               <div {{ block.shopify_attributes }}>
                 {%- render 'brandnooz-vendor-logos', product: product -%}
               </div>
+            {%- when 'brandnooz_used_in_boxes' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              {{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-used-in-boxes',
+                    product: product,
+                    collection_handle: block.settings.collection,
+                    limit: block.settings.limit,
+                    heading: block.settings.heading,
+                    show_target_value: block.settings.show_target_value,
+                    show_contents_count: block.settings.show_contents_count,
+                    section: section
+                -%}
+              </div>
             {%- when 'complementary' -%}
               <product-recommendations class="complementary-products quick-add-hidden no-js-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.product_list_limit }}&intent=complementary">
                 {%- if recommendations.performed and recommendations.products_count > 0 -%}
@@ -1077,6 +1091,49 @@
         {
           "type": "paragraph",
           "content": "Sammelt eindeutige Vendor-Namen aus brandnooz.box_contents und zeigt deren Collection-Image als Logo (Fallback: Vendor-Name als Text). Vendor-Collection-Handle = handle des Vendor-Namens."
+        }
+      ]
+    },
+    {
+      "type": "brandnooz_used_in_boxes",
+      "name": "Verwendet in diesen Boxen (Reverse-Lookup)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Zeigt fuer Einzelprodukte alle Boxen aus der gewaehlten Collection, die dieses Produkt in brandnooz.box_contents enthalten. Auto-suppress wenn keine Treffer oder Collection leer."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Boxen-Collection (durchsucht nach Treffern)"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Ueberschrift",
+          "default": "In diesen Boxen enthalten"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "Max. Anzahl Boxen-Karten",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "checkbox",
+          "id": "show_target_value",
+          "label": "Warenwert auf der Karte anzeigen",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_contents_count",
+          "label": "Anzahl Box-Inhalte anzeigen",
+          "default": true
         }
       ]
     },

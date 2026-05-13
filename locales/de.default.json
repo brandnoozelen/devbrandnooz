@@ -605,6 +605,11 @@
       "no_products": "Noch keine Boxen verfuegbar.",
       "card_link_aria": "{{ title }} ansehen"
     },
+    "used_in_boxes": {
+      "heading_default": "In diesen Boxen enthalten",
+      "empty_state": "Aktuell nicht Teil einer Box.",
+      "card_link_aria": "Zur Box {{ title }}"
+    },
     "hero": {
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",

@@ -605,6 +605,11 @@
       "no_products": "",
       "card_link_aria": ""
     },
+    "used_in_boxes": {
+      "heading_default": "",
+      "empty_state": "",
+      "card_link_aria": ""
+    },
     "hero": {
       "role_description": "",
       "slide_role": "",
