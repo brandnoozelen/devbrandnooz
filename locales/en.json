@@ -585,7 +585,19 @@
     "box": {
       "contents_heading": "Box contents",
       "contents_count": "{{ count }} products included",
-      "content_link_aria_label": "{{ product }} by {{ vendor }} – open product page"
+      "content_link_aria_label": "{{ product }} by {{ vendor }} – open product page",
+      "target_value_label": "Goods value",
+      "minimum_value_label": "Minimum value guaranteed",
+      "donation_per_box_label": "Donation per box",
+      "delivery_dates_heading": "Delivery dates",
+      "parcel_station_note": "Also deliverable to DHL parcel locker",
+      "delivery_date_selectable_note": "Delivery date can be selected at checkout",
+      "bullet_points_heading": "What you get",
+      "noozies_reward": "You earn {{ count }} Noozies",
+      "savings_badge_aria": "Savings highlight",
+      "subscriber_discount_note": "Subscribers save {{ amount }}",
+      "vendors_heading": "Brands in this box",
+      "vendor_logo_aria": "{{ vendor }} brand logo"
     },
     "hero": {
       "role_description": "Hero slideshow",

@@ -1,0 +1,93 @@
+{% comment %}
+  brandnooz-variant-perks — Variant-spezifische Perks-Anzeige im PDP.
+  Rendert pro Variant einen Container (hidden by default), JS toggelt
+  beim Variant-Wechsel den aktiven Container.
+
+  Quellen pro Variant-Metafield:
+    brandnooz.bullet_points (list.single_line_text_field, max 4)
+    brandnooz.savings_label (single_line_text_field, "5 % guenstiger" etc.)
+    brandnooz.noozie_point_reward (number_integer)
+    brandnooz.subscriber_discount_cents (number_integer, Cents)
+
+  Usage:
+    {% render 'brandnooz-variant-perks', product: product, section_id: section.id %}
+
+  Regel 22: kein innerHTML, JS toggelt nur 'hidden'-Attribut.
+  Regel 28: externes CSS in component-brandnooz-box-pdp.css.
+  Regel 31: User-facing Strings via t-Filter.
+  Regel 37-40: semantische Struktur, aria-live fuer Wechsel.
+{% endcomment %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign has_any_perks = false -%}
+{%- for variant in product.variants -%}
+  {%- if variant.metafields.brandnooz.bullet_points.value != blank
+      or variant.metafields.brandnooz.savings_label != blank
+      or variant.metafields.brandnooz.noozie_point_reward.value != blank
+      or variant.metafields.brandnooz.subscriber_discount_cents.value != blank -%}
+    {%- assign has_any_perks = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if has_any_perks -%}
+  <div
+    class="brandnooz-variant-perks"
+    data-brandnooz-variant-perks
+    data-section-id="{{ section_id }}"
+    aria-live="polite"
+  >
+    {%- for variant in product.variants -%}
+      {%- assign bullets = variant.metafields.brandnooz.bullet_points.value -%}
+      {%- assign savings = variant.metafields.brandnooz.savings_label -%}
+      {%- assign noozies = variant.metafields.brandnooz.noozie_point_reward.value -%}
+      {%- assign sub_discount = variant.metafields.brandnooz.subscriber_discount_cents.value -%}
+
+      {%- assign show_panel = false -%}
+      {%- if bullets != blank or savings != blank or noozies != blank or sub_discount != blank -%}
+        {%- assign show_panel = true -%}
+      {%- endif -%}
+
+      {%- if show_panel -%}
+        <div
+          class="brandnooz-variant-perks__panel"
+          data-variant-id="{{ variant.id }}"
+          {% if variant.id != current_variant.id %}hidden{% endif %}
+        >
+          {%- if savings != blank -%}
+            <p
+              class="brandnooz-variant-perks__savings"
+              aria-label="{{ 'brandnooz.box.savings_badge_aria' | t }}"
+            >
+              {{ savings | escape }}
+            </p>
+          {%- endif -%}
+
+          {%- if bullets != blank and bullets.size > 0 -%}
+            <p class="brandnooz-variant-perks__bullets-heading">
+              {{ 'brandnooz.box.bullet_points_heading' | t }}
+            </p>
+            <ul class="brandnooz-variant-perks__bullets">
+              {%- for bullet in bullets -%}
+                <li class="brandnooz-variant-perks__bullet">{{ bullet | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if noozies != blank and noozies > 0 -%}
+            <p class="brandnooz-variant-perks__noozies">
+              {{ 'brandnooz.box.noozies_reward' | t: count: noozies }}
+            </p>
+          {%- endif -%}
+
+          {%- if sub_discount != blank and sub_discount > 0 -%}
+            {%- assign sub_amount = sub_discount | money -%}
+            <p class="brandnooz-variant-perks__subscriber">
+              {{ 'brandnooz.box.subscriber_discount_note' | t: amount: sub_amount }}
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

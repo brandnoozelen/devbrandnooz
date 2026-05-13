@@ -595,7 +595,19 @@
     "box": {
       "contents_heading": "",
       "contents_count": "",
-      "content_link_aria_label": ""
+      "content_link_aria_label": "",
+      "target_value_label": "",
+      "minimum_value_label": "",
+      "donation_per_box_label": "",
+      "delivery_dates_heading": "",
+      "parcel_station_note": "",
+      "delivery_date_selectable_note": "",
+      "bullet_points_heading": "",
+      "noozies_reward": "",
+      "savings_badge_aria": "",
+      "subscriber_discount_note": "",
+      "vendors_heading": "",
+      "vendor_logo_aria": ""
     },
     "hero": {
       "role_description": "",

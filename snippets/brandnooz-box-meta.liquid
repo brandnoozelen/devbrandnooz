@@ -1,0 +1,95 @@
+{% comment %}
+  brandnooz-box-meta — Render-Snippet fuer Edition-Meta-Daten im PDP.
+  Liest PRODUCT-Metafields:
+    brandnooz.target_value_of_goods (money)
+    brandnooz.minimum_value_of_goods (money)
+    brandnooz.donation_per_box (money)
+    brandnooz.delivery_dates (list.date)
+    brandnooz.parcel_station_possible (boolean)
+    brandnooz.delivery_date_selectable (boolean)
+
+  Usage:
+    {% render 'brandnooz-box-meta', product: product %}
+
+  Regel 22: kein innerHTML, alles via Liquid-Filter.
+  Regel 28: kein Inline-CSS - Styling via component-brandnooz-box-pdp.css.
+  Regel 31: User-facing Strings via t-Filter (Locales).
+  Regel 37-40: semantische HTML-Struktur via dl/dt/dd.
+{% endcomment %}
+
+{%- assign target_value = product.metafields.brandnooz.target_value_of_goods -%}
+{%- assign minimum_value = product.metafields.brandnooz.minimum_value_of_goods -%}
+{%- assign donation = product.metafields.brandnooz.donation_per_box -%}
+{%- assign delivery_dates = product.metafields.brandnooz.delivery_dates.value -%}
+{%- assign parcel_station = product.metafields.brandnooz.parcel_station_possible.value -%}
+{%- assign date_selectable = product.metafields.brandnooz.delivery_date_selectable.value -%}
+
+{%- assign has_value_info = false -%}
+{%- if target_value != blank or minimum_value != blank or donation != blank -%}
+  {%- assign has_value_info = true -%}
+{%- endif -%}
+
+{%- assign has_delivery_info = false -%}
+{%- if delivery_dates != blank or parcel_station or date_selectable -%}
+  {%- assign has_delivery_info = true -%}
+{%- endif -%}
+
+{%- if has_value_info or has_delivery_info -%}
+  <section class="brandnooz-box-meta" aria-labelledby="brandnooz-box-meta-heading-{{ product.id }}">
+    <h2 id="brandnooz-box-meta-heading-{{ product.id }}" class="visually-hidden">
+      {{ 'brandnooz.box.contents_heading' | t }}
+    </h2>
+
+    {%- if has_value_info -%}
+      <dl class="brandnooz-box-meta__values">
+        {%- if target_value != blank -%}
+          <div class="brandnooz-box-meta__row">
+            <dt class="brandnooz-box-meta__label">{{ 'brandnooz.box.target_value_label' | t }}</dt>
+            <dd class="brandnooz-box-meta__value">{{ target_value }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if minimum_value != blank -%}
+          <div class="brandnooz-box-meta__row">
+            <dt class="brandnooz-box-meta__label">{{ 'brandnooz.box.minimum_value_label' | t }}</dt>
+            <dd class="brandnooz-box-meta__value">{{ minimum_value }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if donation != blank -%}
+          <div class="brandnooz-box-meta__row brandnooz-box-meta__row--donation">
+            <dt class="brandnooz-box-meta__label">{{ 'brandnooz.box.donation_per_box_label' | t }}</dt>
+            <dd class="brandnooz-box-meta__value">{{ donation }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if has_delivery_info -%}
+      <div class="brandnooz-box-meta__delivery">
+        {%- if delivery_dates != blank and delivery_dates.size > 0 -%}
+          <p class="brandnooz-box-meta__delivery-heading">
+            {{ 'brandnooz.box.delivery_dates_heading' | t }}
+          </p>
+          <ul class="brandnooz-box-meta__delivery-list">
+            {%- for d in delivery_dates -%}
+              <li class="brandnooz-box-meta__delivery-item">
+                <time datetime="{{ d | date: '%Y-%m-%d' }}">{{ d | date: format: 'date' }}</time>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if date_selectable -%}
+          <p class="brandnooz-box-meta__delivery-note">
+            {{ 'brandnooz.box.delivery_date_selectable_note' | t }}
+          </p>
+        {%- endif -%}
+
+        {%- if parcel_station -%}
+          <p class="brandnooz-box-meta__delivery-note">
+            {{ 'brandnooz.box.parcel_station_note' | t }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </section>
+{%- endif -%}

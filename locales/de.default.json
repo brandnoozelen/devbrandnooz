@@ -585,7 +585,19 @@
     "box": {
       "contents_heading": "Box-Inhalt",
       "contents_count": "{{ count }} Produkte enthalten",
-      "content_link_aria_label": "{{ product }} von {{ vendor }} – zur Produktseite"
+      "content_link_aria_label": "{{ product }} von {{ vendor }} – zur Produktseite",
+      "target_value_label": "Warenwert",
+      "minimum_value_label": "Mindestwert garantiert",
+      "donation_per_box_label": "Pro Box spenden wir",
+      "delivery_dates_heading": "Liefertermine",
+      "parcel_station_note": "Auch an DHL Packstation lieferbar",
+      "delivery_date_selectable_note": "Liefertermin frei waehlbar",
+      "bullet_points_heading": "Was du erhaeltst",
+      "noozies_reward": "Du sammelst {{ count }} Noozies",
+      "savings_badge_aria": "Sparhinweis",
+      "subscriber_discount_note": "Abonnenten sparen {{ amount }}",
+      "vendors_heading": "Marken in dieser Box",
+      "vendor_logo_aria": "{{ vendor }} Marken-Logo"
     },
     "hero": {
       "role_description": "Hero-Slideshow",
