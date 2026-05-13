@@ -1,6 +1,6 @@
-# Tracking (GA4 + GTM)
+# Tracking (GA4 + GTM + Meta Pixel + CAPI)
 
-> Sprint **S10-T02** — Theme-Side-Setup fuer Google Tag Manager und GA4 Event-Tracking.
+> Sprint **S10-T02** + **S10-T03** — Theme-Side-Setup fuer Google Tag Manager, GA4, Meta Pixel und Consent-koordinierte Conversion-API-Vorbereitung.
 > Baut auf [S10-T01 Consent-Banner](./consent-mode.md) auf.
 
 ## Architektur
@@ -9,16 +9,18 @@
 | --- | --- | --- |
 | **Consent-Init** | Setzt Google Consent Mode v2 Defaults (alle ad/analytics `denied`) | [snippets/brandnooz-consent-init.liquid](../../snippets/brandnooz-consent-init.liquid), in `<head>` als erstes Script |
 | **GTM-Loader** | Laedt den GTM-Container nach Consent-Init | [snippets/brandnooz-gtm-loader.liquid](../../snippets/brandnooz-gtm-loader.liquid), zweimal: `position: 'head'` + `position: 'body'` |
-| **Event-Tracker** | Pusht view_item / add_to_cart / begin_checkout in dataLayer | [assets/brandnooz-tracking.js](../../assets/brandnooz-tracking.js), defer-geladen |
+| **Meta-Pixel-Loader** | Laedt den Facebook/Meta Pixel nach Consent-Init | [snippets/brandnooz-meta-pixel.liquid](../../snippets/brandnooz-meta-pixel.liquid), in `<head>` |
+| **Event-Tracker** | Pusht GA4 (dataLayer) + Meta (fbq) Events parallel mit eventID | [assets/brandnooz-tracking.js](../../assets/brandnooz-tracking.js), defer-geladen |
 | **Product-Data** | JSON-Snippet mit Produkt-Daten auf PDPs | [snippets/brandnooz-tracking-product-data.liquid](../../snippets/brandnooz-tracking-product-data.liquid), in `main-product` |
-| **Consent-Banner** | UI fuer Customer-Choice + gtag-Update | [assets/brandnooz-consent-banner.js](../../assets/brandnooz-consent-banner.js), S10-T01 |
+| **Consent-Banner** | UI fuer Customer-Choice + gtag-Update + Brandnooz-Event-Publish | [assets/brandnooz-consent-banner.js](../../assets/brandnooz-consent-banner.js), S10-T01 |
 
 Load-Reihenfolge im `<head>` ist **kritisch**:
 
 1. `brandnooz-consent-init` (inline, < 20 LoC) — setzt `gtag('consent', 'default', { all: 'denied' })`
 2. `brandnooz-gtm-loader` (position: head) — laedt GTM-Container, der Consent-Mode v2 respektiert
-3. Restliche Theme-Scripts
-4. `brandnooz-tracking.js` (defer) — wartet auf DOMContentLoaded, pusht Events
+3. `brandnooz-meta-pixel` — laedt Meta Pixel mit initialem `fbq('consent', 'revoke')`, liest localStorage fuer existing-choice
+4. Restliche Theme-Scripts
+5. `brandnooz-tracking.js` (defer) — wartet auf DOMContentLoaded, pusht Events parallel an GA4 + Meta
 
 ## Settings
 
@@ -126,9 +128,67 @@ Voraussetzung: Chrome + [Tag Assistant Companion](https://chrome.google.com/webs
 - **PII**: Keine personenbezogenen Daten in dataLayer-Events (siehe Regel 45). Item-IDs sind Shopify-interne Produkt-IDs, keine Kunden-Daten.
 - **IP-Anonymisierung**: Bei GA4-Direct (ohne GTM): `gtag('config', ..., { anonymize_ip: true })` siehe [snippets/brandnooz-gtm-loader.liquid](../../snippets/brandnooz-gtm-loader.liquid)
 
+## Meta Pixel + CAPI (S10-T03)
+
+Meta-spezifischer Tracking-Stack parallel zu GA4/GTM. Wesentliche Designentscheidungen:
+
+### Settings (Theme-Editor → "Brandnooz Tracking (Meta Pixel + CAPI)")
+
+| Setting | Default | Zweck |
+| --- | --- | --- |
+| `enable_meta_pixel` | false | Master-Switch fuer Meta Pixel |
+| `meta_pixel_id` | `""` | 16-stellige numerische ID aus Meta Events Manager |
+| `meta_test_event_code` | `""` | Optional, fuer Test-Events im Events Manager. In Production leer lassen |
+
+### Consent-Koordination
+
+Meta Pixel hat eigene Consent-API (`fbq('consent', 'revoke' | 'grant')`), unabhaengig von Google Consent Mode v2. Das Brandnooz-Setup verbindet beide:
+
+1. **Initial-State**: `brandnooz-meta-pixel.liquid` startet mit `fbq('consent', 'revoke')` und liest dann `localStorage['brandnooz-consent']` — wenn `marketing` darin als `true` steht, sofort auf `grant`.
+2. **Live-Updates**: Bei User-Choice publiziert `brandnooz-consent-banner.js` ein `brandnooz:consent:update`-Event. Der Pixel-Snippet hat darauf einen Listener, der `fbq('consent', 'grant' | 'revoke')` ruft.
+
+### Events GA4 ↔ Meta
+
+| GA4 dataLayer event | Meta Pixel event |
+| --- | --- |
+| `view_item` | `ViewContent` |
+| `add_to_cart` | `AddToCart` |
+| `begin_checkout` | `InitiateCheckout` |
+| (purchase — Customer-Pixel) | (purchase — Customer-Pixel / CAPI) |
+
+### Event-ID-Deduplication
+
+Jedes Event bekommt eine generierte `event_id` (Format: `bn_<timestamp>_<random>`). Diese wird:
+
+- in den `dataLayer`-Payload als `ecommerce.event_id` gepusht
+- an `fbq('track', ..., { eventID: ... })` uebergeben
+
+**Wozu**: wenn das gleiche Event sowohl Client-Side (Browser-Pixel) als auch Server-Side (CAPI) gefeuert wird, kann Meta es ueber die `event_id` matchen und deduplizieren. Voraussetzung: Server-Side muss den GLEICHEN Wert senden — entweder ueber Cookie / URL-Param oder durch Auslesen des Pixels' eigenen `_fbeventID`-Cookies.
+
+### CAPI-Serverside
+
+Theme-Code feuert NUR Client-Side-Events. CAPI laeuft serverseitig ueber:
+
+**Option A — Shopify Meta-Channel (empfohlen):**
+1. Shopify-Admin → `Sales channels → Facebook & Instagram`
+2. Channel installieren, Pixel-ID + Business-Manager verknuepfen
+3. CAPI laeuft automatisch fuer Server-Side-Events (Purchase, Refund, etc.)
+4. Shopify nutzt die gleiche Pixel-ID, sodass Browser- + Server-Events sich dedupen
+
+**Option B — Eigener CAPI-Gateway:**
+1. Eigenen Endpoint hosten, der `fbq`-Events nochmal an die CAPI weiterleitet
+2. Komplexer, nur wenn Shopify-Channel nicht passt
+
+### Test mit Meta Events Manager
+
+1. `meta_test_event_code` in Theme-Settings setzen (z.B. `TEST12345`)
+2. Meta Events Manager → "Test Events" Tab oeffnen, gleiche Code eintragen
+3. Storefront aufrufen + Consent geben + durchklicken (PDP, Add-to-Cart, Checkout)
+4. Test-Events erscheinen im Events Manager mit Markierung "Browser" oder "Server"
+5. Beide Quellen sollten sich anhand `event_id` deduplizieren — sichtbar in "Deduplication"-Tab
+
 ## Naechste Schritte (Folge-Tickets)
 
-- **S10-T03** Meta Pixel + Conversion-API — analoger Setup, eigenes Snippet
 - **S10-T04** Klaviyo installieren — Customer-Sync + Welcome-Flow
 - **S10-T05** Abandoned-Cart-Flow in Klaviyo — `cart_update`-Trigger
-- **Purchase-Event** ueber Customer-Pixel oder GTM-Container konfigurieren (siehe oben "Option A/B")
+- **Purchase-Event** ueber Shopify Meta-Channel + Customer-Pixel (Google) konfigurieren

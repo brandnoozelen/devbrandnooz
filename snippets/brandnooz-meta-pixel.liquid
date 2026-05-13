@@ -1,0 +1,64 @@
+{%- comment -%}
+  brandnooz-meta-pixel — Meta (Facebook) Pixel-Loader (S10-T03).
+
+  Rendert das Meta-Pixel-Setup-Script in <head>. MUSS NACH
+  brandnooz-consent-init.liquid eingebunden werden.
+
+  Consent-Mode (Meta-native): startet mit fbq('consent', 'revoke') und
+  wird auf 'grant' geschaltet sobald die Marketing-Kategorie im
+  brandnooz-Consent-Banner zugestimmt ist (publish-event aus
+  brandnooz-consent-banner.js).
+
+  Auto-Suppression:
+    - settings.enable_meta_pixel == false → kein Output
+    - settings.meta_pixel_id blank → kein Output
+
+  Verwendung in layout/theme.liquid:
+    {%- render 'brandnooz-meta-pixel' -%}  ← im <head>, nach Consent-Init
+{%- endcomment -%}
+
+{%- if settings.enable_meta_pixel and settings.meta_pixel_id != blank -%}
+  {%- comment -%} theme-check-disable RemoteAsset {%- endcomment -%}
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq) return; n=f.fbq=function(){n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0'; n.queue=[];
+      t=b.createElement(e); t.async=!0; t.src=v; s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)
+    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    // Consent-Mode: starte revoked. Listener unten setzt auf grant bei marketing=granted.
+    fbq('consent', 'revoke');
+
+    // Versuche initialen Consent aus localStorage zu lesen (wenn bereits gewaehlt)
+    try {
+      var stored = JSON.parse(localStorage.getItem('brandnooz-consent'));
+      if (stored && stored.categories && stored.categories.marketing) {
+        fbq('consent', 'grant');
+      }
+    } catch (e) { /* no-op */ }
+
+    fbq('init', '{{ settings.meta_pixel_id }}');
+    fbq('track', 'PageView');
+
+    // Brandnooz-Consent-Event hook: reagiert auf Banner-Aenderungen ohne Reload
+    document.addEventListener('brandnooz:consent:update', function (ev) {
+      var c = ev.detail && ev.detail.categories;
+      if (c && c.marketing) {
+        window.fbq && window.fbq('consent', 'grant');
+      } else {
+        window.fbq && window.fbq('consent', 'revoke');
+      }
+    });
+  </script>
+
+  {%- comment -%} Noscript-Fallback fuer ImagePixel (basic PageView-Tracking) {%- endcomment -%}
+  <noscript>
+    <img
+      height="1"
+      width="1"
+      style="display:none"
+      src="https://www.facebook.com/tr?id={{ settings.meta_pixel_id }}&ev=PageView&noscript=1"
+      alt=""
+    >
+  </noscript>
+{%- endif -%}
