@@ -1,0 +1,60 @@
+{%- comment -%}
+  brandnooz-gtm-loader — GTM-Container-Loader (S10-T02).
+
+  Rendert den Google-Tag-Manager-Container-Script-Block. MUSS NACH
+  brandnooz-consent-init.liquid eingebunden werden, damit Consent Mode v2
+  Defaults gesetzt sind, bevor GTM Tags feuert.
+
+  Param `position`:
+    'head' → das <script>-Block fuer den <head> (Container-Init)
+    'body' → das <noscript>-Iframe fuer Body-Start (Fallback ohne JS)
+
+  Auto-Suppression:
+    - settings.enable_gtm == false → kein Output
+    - settings.gtm_container_id blank → kein Output
+
+  Verwendung in layout/theme.liquid:
+    {%- render 'brandnooz-gtm-loader', position: 'head' -%}  ← in <head>
+    {%- render 'brandnooz-gtm-loader', position: 'body' -%}  ← direkt nach <body>
+{%- endcomment -%}
+
+{%- if settings.enable_gtm and settings.gtm_container_id != blank -%}
+  {%- if position == 'head' -%}
+    <script>
+      (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','{{ settings.gtm_container_id }}');
+    </script>
+  {%- elsif position == 'body' -%}
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id={{ settings.gtm_container_id }}"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%}
+  GA4 Direct-Inject (nur wenn KEIN GTM aktiv ist + ga4_measurement_id gesetzt).
+  Wenn GTM laeuft, soll GA4 dort konfiguriert werden — kein doppeltes Loading.
+{%- endcomment -%}
+{%- if position == 'head' and settings.enable_gtm == false and settings.ga4_measurement_id != blank -%}
+  {% # theme-check-disable RemoteAsset %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4_measurement_id }}"></script>
+  {% # theme-check-enable RemoteAsset %}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = window.gtag || gtag;
+    gtag('js', new Date());
+    gtag('config', '{{ settings.ga4_measurement_id }}', { 'anonymize_ip': true });
+  </script>
+{%- endif -%}

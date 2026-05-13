@@ -1591,5 +1591,58 @@
         "label": "Maximale Anzahl Upsells"
       }
     ]
+  },
+  {
+    "name": "Brandnooz Tracking (GA4 + GTM)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Tag Manager + GA4-Event-Tracking. Respektiert den Brandnooz-Consent-Banner (S10-T01) automatisch: alle Marketing-/Analytics-Signale starten 'denied' und werden erst nach User-Choice 'granted'. Purchase-Events werden ueber Shopify-Admin > Settings > Customer events oder GTM-seitige Server-side-Container abgewickelt; die Theme-Seite triggert view_item / add_to_cart / begin_checkout im dataLayer."
+      },
+      {
+        "type": "header",
+        "content": "Google Tag Manager"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_gtm",
+        "label": "GTM-Container laden",
+        "default": false,
+        "info": "Wenn aktiv, wird der GTM-Container nach dem Consent-Init-Script im <head> geladen."
+      },
+      {
+        "type": "text",
+        "id": "gtm_container_id",
+        "label": "GTM-Container-ID",
+        "info": "Format: GTM-XXXXXXX",
+        "default": ""
+      },
+      {
+        "type": "header",
+        "content": "GA4 (Direct, optional)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Nur setzen wenn GA4 NICHT ueber GTM verwaltet wird. Wenn GTM aktiv ist, hier leer lassen — Tag Manager uebernimmt GA4 dann ueber den Container."
+      },
+      {
+        "type": "text",
+        "id": "ga4_measurement_id",
+        "label": "GA4 Measurement-ID (optional)",
+        "info": "Format: G-XXXXXXXXXX",
+        "default": ""
+      },
+      {
+        "type": "header",
+        "content": "Event-Tracking"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_dataLayer_events",
+        "label": "DataLayer-Events fuer view_item / add_to_cart / begin_checkout aktiv",
+        "default": true,
+        "info": "Theme triggert auf PDP-Load, beim Add-to-Cart und beim Checkout-Klick."
+      }
+    ]
   }
 ]
