@@ -40,7 +40,7 @@
   },
   "overrides": [
     {
-      "files": ["scripts/**/*.js", "tests/**/*.{js,mjs}", "*.cjs", "*.config.js"],
+      "files": ["scripts/**/*.{js,mjs}", "tests/**/*.{js,mjs}", "*.cjs", "*.config.js"],
       "env": {
         "node": true,
         "browser": false
