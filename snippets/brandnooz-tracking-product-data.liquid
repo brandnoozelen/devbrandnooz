@@ -1,0 +1,32 @@
+{%- comment -%}
+  brandnooz-tracking-product-data — JSON-Daten fuer GA4 view_item Event.
+
+  Rendert ein <script type="application/json" data-brandnooz-tracking-product>
+  Element mit Produkt-Basisdaten. brandnooz-tracking.js liest es beim
+  DOMContentLoaded und pusht view_item-Event in dataLayer.
+
+  Usage in sections/main-product.liquid (oder Quick-View etc.):
+    {%- render 'brandnooz-tracking-product-data', product: product -%}
+
+  Auto-Suppression wenn settings.enable_dataLayer_events == false.
+
+  Regel 22: kein innerHTML.
+  Regel 45: keine Customer-PII — nur Produkt-Public-Daten.
+{%- endcomment -%}
+
+{%- if settings.enable_dataLayer_events and product != blank -%}
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+  <script type="application/json" data-brandnooz-tracking-product>
+    {
+      "id": {{ product.id | json }},
+      "title": {{ product.title | json }},
+      "vendor": {{ product.vendor | json }},
+      "type": {{ product.type | json }},
+      "handle": {{ product.handle | json }},
+      "price": {{ current_variant.price | divided_by: 100.0 | json }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "variant_id": {{ current_variant.id | json }},
+      "available": {{ current_variant.available | json }}
+    }
+  </script>
+{%- endif -%}
