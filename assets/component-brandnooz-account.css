@@ -1,0 +1,15 @@
+/* Brandnooz Account-Greeting + Login-Trust */
+.brandnooz-account-greeting { margin: 0 0 2.4rem; padding: 1.6rem; border: 1px solid rgba(var(--color-foreground), 0.08); border-radius: var(--media-radius, 0); }
+.brandnooz-account-greeting__heading { margin: 0 0 1.2rem; }
+.brandnooz-account-greeting__tiles { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+.brandnooz-account-greeting__tile { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.4rem; background: rgba(var(--color-foreground), 0.04); color: rgb(var(--color-foreground)); text-decoration: none; border-radius: var(--media-radius, 0); min-height: 4.4rem; font-size: 1.4rem; }
+.brandnooz-account-greeting__tile:hover,
+.brandnooz-account-greeting__tile:focus { background: rgba(var(--color-foreground), 0.08); }
+.brandnooz-account-greeting__tile--logout { color: rgba(var(--color-foreground), 0.7); }
+.brandnooz-account-greeting__tile-count { display: inline-block; min-width: 2.4rem; padding: 0.2rem 0.6rem; background: rgb(var(--color-accent-1)); color: rgb(var(--color-button-text)); border-radius: 999px; font-size: 1.2rem; text-align: center; }
+
+@media screen and (min-width: 750px) {
+  .brandnooz-account-greeting__tiles { grid-template-columns: repeat(3, 1fr); }
+}
+
+.brandnooz-login-trust { margin: 0 0 1.6rem; padding: 1rem 1.2rem; background: rgba(var(--color-foreground), 0.04); border-left: 3px solid rgb(var(--color-accent-1)); font-size: 1.3rem; color: rgba(var(--color-foreground), 0.85); }

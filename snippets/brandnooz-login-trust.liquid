@@ -1,0 +1,17 @@
+{% comment %}
+  Brandnooz Login-Trust
+
+  Trust hint shown above the login form. With Customer Accounts 2.0
+  active, Shopify handles email-OTP login on shop.app; this hint
+  prepares the user for that flow when reaching the login page.
+
+  Used by: sections/main-login.liquid
+
+  Locale keys: brandnooz.account.login_trust_subtext
+{% endcomment %}
+
+{{ 'component-brandnooz-account.css' | asset_url | stylesheet_tag }}
+
+<p class="brandnooz-login-trust" role="note">
+  {{ 'brandnooz.account.login_trust_subtext' | t }}
+</p>

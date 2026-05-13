@@ -549,7 +549,11 @@
       "order_history_heading": "",
       "review_history_heading": "",
       "membership_prime_label": "",
-      "membership_classic_label": ""
+      "membership_classic_label": "",
+      "quick_link_orders": "Orders",
+      "quick_link_addresses": "Addresses",
+      "quick_link_logout": "Log out",
+      "login_trust_subtext": "Sign in with a one-time email code – secure and password-free."
     },
     "cool_box": {
       "title": "",
