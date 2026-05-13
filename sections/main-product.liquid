@@ -168,8 +168,6 @@
                   {{ product.description }}
                 </div>
               {%- endif -%}
-            {%- when 'judgeme_reviews' -%}
-              {%- render 'brandnooz-reviews-judgeme', product: product, block: block, section: section -%}
             {%- when 'sku' -%}
               <p
                 class="product__sku no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -1014,17 +1012,6 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
-        }
-      ]
-    },
-    {
-      "type": "judgeme_reviews",
-      "name": "Bewertungs-Liste (Judge.me)",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "paragraph",
-          "content": "Bindet Judge.me-Reviews-Liste ein. Funktioniert sofort als Stub mit Fallback-Text; lebt auf, sobald die Judge.me-App im Shopify-Admin installiert ist."
         }
       ]
     },

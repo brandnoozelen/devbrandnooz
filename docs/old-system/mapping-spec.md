@@ -25,7 +25,7 @@
 | `Offer::Supplement` | `Variant Add-on` (z. B. via Bundles-App) ODER `Cart-Property` | Zugaben |
 | `Offer::CrossSelling` | `Product Recommendations` (native) oder App | Standard-Shopify-Feature |
 | `OfferImage` / `OfferVideo` | `Product Media` | Direkt-Mapping |
-| `OfferRating` | Judge.me (Migration via CSV) | Bewertungs-App |
+| `OfferRating` | Reviews-App (Migration via CSV, Anbieter TBD) | Bewertungs-App — S5-T06 pausiert, Anbieter-Entscheidung offen |
 | `noozie_point_reward` | Loyalty Lion Earning Rule | Treuepunkte pro Produkt-Kauf |
 | `BoxCounter` | Shopify Inventory (`inventory_quantity`) + `sales_target_volume` als Metafield | Standard-Inventory |
 | `ProductTest` | Custom-App oder Form-Builder | Separate Sprint S9 |
@@ -57,8 +57,8 @@
 | `initial_donation_cents` | `Metafield.brandnooz.donation_initial_cents` | Spende beim ersten Versand |
 | `donation_per_box_cents` | `Metafield.brandnooz.donation_per_box_cents` | Spende pro versandter Box |
 | `closed_box_image` / `opened_box_image` | `Product.images[]` | Erst-Bild = closed_box |
-| `rating_by_dimensions` (JSONB) | Judge.me Aggregat (Migration) | Bewertungs-System wechselt |
-| `average_rating` | Judge.me `avg_rating` | Wie oben |
+| `rating_by_dimensions` (JSONB) | Reviews-App-Aggregat (Migration, Anbieter TBD) | Bewertungs-System wechselt |
+| `average_rating` | Reviews-App `avg_rating` (Anbieter TBD) | Wie oben |
 | `days_in_advance_for_parcel_list_creation` | `Metafield.brandnooz.parcel_list_lead_days` | Fulfilment-Vorlauf |
 | `adwords_tracking_label` | `Metafield.brandnooz.adwords_label` | Marketing-Reporting |
 | `weight` | Sortier-Gewicht in `Collection.sort_order` (Pseudo) | **OPEN:** Custom Liquid für Smart-Sort |
@@ -138,8 +138,8 @@
 | `product_test_id` | `Metafield.brandnooz.product_test_id` | Verknüpfung zu Produkttest |
 | `participated_at` | `Metafield.brandnooz.participated_at` | Teilnahme-Datum am Produkttest |
 | `provider_reference` | `Metafield.brandnooz.provider_reference` | Externe-System-Kopplung |
-| `rating_by_dimensions` (JSONB) | Judge.me-Aggregate | Migration auf Judge.me |
-| `rating`, `recommendation_percentage`, `overall_acceptance_percentage`, `purchase_intention_percentage` | Judge.me-Aggregate + ggf. eigener Metafield | Migration |
+| `rating_by_dimensions` (JSONB) | Reviews-App-Aggregate (Anbieter TBD) | Migration auf neue Reviews-App |
+| `rating`, `recommendation_percentage`, `overall_acceptance_percentage`, `purchase_intention_percentage` | Reviews-App-Aggregate + ggf. eigener Metafield (Anbieter TBD) | Migration |
 | `product_image` | `Product.featured_image` | Direkt |
 
 ## 5. Offene Fragen (Workshop)
@@ -183,7 +183,7 @@
    - Klärung mit Kashyap
 
 9. **Bewertungs-Migration:** `OfferRating`, `Edition::Rating`, `Product::Rating` — drei verschiedene Bewertungs-Tabellen.
-   - Vorschlag: alle auf Judge.me konsolidieren via CSV-Import; Aggregat-Werte aus alten `rating_by_dimensions` als initial-snapshot übernehmen
+   - Vorschlag: alle auf die neue Reviews-App konsolidieren via CSV-Import (Anbieter-Entscheidung offen, S5-T06 pausiert); Aggregat-Werte aus alten `rating_by_dimensions` als initial-snapshot übernehmen
 
 10. **`Voucher::Offer` und `Voucher::Order`:** Welche Mengen sind betroffen?
     - Klärung: wie viele aktive Vouchers gibt es? Migration als Discount-Code oder als Loyalty-Lion-Reward?
