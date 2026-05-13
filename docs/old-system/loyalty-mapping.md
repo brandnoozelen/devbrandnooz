@@ -78,7 +78,7 @@ Loyalty Lion definiert **Earning Rules** im Admin-UI (oder via API). Jede Rule h
 | `customer_registration` (+50) | `signup` (built-in) | Standard, Shopify Customer Create |
 | `newsletter_registration` (+50) | Custom Event `newsletter_signup` | Klaviyo-Webhook → Loyalty-Lion-API |
 | `newsletter_deregistration` (−50) | Custom Event `newsletter_unsubscribe` | Klaviyo-Webhook |
-| `rated_product` (+8/+3) | `product_review` (Judge.me-Integration) | Judge.me sendet Event |
+| `rated_product` (+8/+3) | `product_review` (Reviews-App-Integration) | Reviews-App sendet Event — Anbieter-Entscheidung offen (S5-T06 pausiert) |
 | `rated_product_in_box` (+20/+10) | Custom Event `product_review_in_box` | Theme-Side-Logic, weil „in Box" Brandnooz-Konzept ist |
 | `customer_image_upload` (+10/−10) | Custom Event `customer_media_upload` (signed) | Theme/App-seitig |
 | `customer_video_upload` (+50/−50) | Custom Event `customer_media_upload` | Wie oben, anderer Parameter |
@@ -163,7 +163,7 @@ earning_rules:
     event: "custom:newsletter_signup"
     points: 50
     enabled: true
-  - name: "Produkt bewerten (Judge.me)"
+  - name: "Produkt bewerten (Reviews-App, Anbieter TBD)"
     event: "review_created"
     points: 8
     enabled: true
@@ -234,7 +234,7 @@ Exakte Punkte-Kosten (`points_cost`) müssen aus dem Alt-System ermittelt werden
 
 Migration auf Loyalty Lion ist **moderat komplex**, aber die Plugin-Strategie hilft:
 
-- ✅ 18 Earning-Activities → 11 Loyalty-Lion-Rules (einige werden via Judge.me-Native-Integration zusammengefasst)
+- ✅ 18 Earning-Activities → 11 Loyalty-Lion-Rules (einige werden ueber Native-Integration der Reviews-App zusammengefasst — Anbieter TBD, S5-T06 pausiert)
 - ✅ Spending-Logic (Surprise-Box) → Loyalty-Lion-Free-Product-Rule
 - ✅ Customer-Balance-Migration via CSV-Bulk-Import (Loyalty-Lion-API-Standard)
 - ⚠️ Custom-Events (z. B. `customer_media_upload`, `product_test_application`) brauchen eigene Webhooks → Sprint S9 (Produkttest) und S9 (Bewertungen)

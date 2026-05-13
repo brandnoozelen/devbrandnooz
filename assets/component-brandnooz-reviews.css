@@ -1,8 +1,0 @@
-/* Brandnooz Reviews-Stub (Judge.me) */
-.brandnooz-reviews { margin: 2.4rem 0 0; padding: 1.6rem 0 0; border-top: 1px solid rgba(var(--color-foreground), 0.08); }
-.brandnooz-reviews__heading { margin: 0 0 1.2rem; }
-.brandnooz-reviews .jdgm-prev-badge { margin-bottom: 1.2rem; }
-.brandnooz-reviews .jdgm-rev-widg:empty { display: none; }
-.brandnooz-reviews__empty { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.6rem; background: rgba(var(--color-foreground), 0.04); border-radius: var(--media-radius, 0); margin: 0; }
-.brandnooz-reviews__empty-headline { font-weight: 600; color: rgb(var(--color-foreground)); }
-.brandnooz-reviews__empty-cta { font-size: 1.3rem; color: rgba(var(--color-foreground), 0.7); }
