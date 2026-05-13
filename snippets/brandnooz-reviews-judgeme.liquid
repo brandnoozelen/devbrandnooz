@@ -1,0 +1,56 @@
+{% comment %}
+  Brandnooz Reviews Stub (Judge.me)
+
+  Renders Judge.me-compatible markup on the PDP. The Judge.me app
+  injects review content into elements with these classes/data-attributes
+  once installed in the Shopify Admin. Without the app, the fallback
+  message is shown so the slot never appears empty.
+
+  Aggregate (Stars + Count) is already rendered by Standard-Dawn block
+  type 'rating' from product.metafields.reviews.rating.value. This
+  snippet adds the review-list widget and a Brandnooz-styled wrapper.
+
+  Used by: sections/main-product.liquid (block type 'judgeme_reviews')
+
+  Locale keys:
+    brandnooz.reviews.heading
+    brandnooz.reviews.no_reviews_yet
+    brandnooz.reviews.write_first
+{% endcomment %}
+
+{{ 'component-brandnooz-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- assign review_count = product.metafields.reviews.rating_count | default: 0 -%}
+
+<section
+  class="brandnooz-reviews"
+  aria-labelledby="brandnooz-reviews-heading-{{ section.id }}"
+  {{ block.shopify_attributes }}
+>
+  <h2 id="brandnooz-reviews-heading-{{ section.id }}" class="brandnooz-reviews__heading h3">
+    {{ 'brandnooz.reviews.heading' | t }}
+  </h2>
+
+  <div
+    class="jdgm-widget jdgm-prev-badge"
+    data-id="{{ product.id }}"
+    data-product-title="{{ product.title | escape }}"
+  ></div>
+
+  <div
+    class="jdgm-widget jdgm-rev-widg"
+    data-id="{{ product.id }}"
+    data-product-title="{{ product.title | escape }}"
+  ></div>
+
+  {%- if review_count == 0 -%}
+    <p class="brandnooz-reviews__empty" role="note" aria-live="polite">
+      <span class="brandnooz-reviews__empty-headline">
+        {{ 'brandnooz.reviews.no_reviews_yet' | t }}
+      </span>
+      <span class="brandnooz-reviews__empty-cta">
+        {{ 'brandnooz.reviews.write_first' | t }}
+      </span>
+    </p>
+  {%- endif -%}
+</section>
