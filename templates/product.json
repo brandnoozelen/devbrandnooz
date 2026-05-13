@@ -23,6 +23,18 @@
             "text_style": "body"
           }
         },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "brandnooz_variant_perks": {
+          "type": "brandnooz_variant_perks",
+          "settings": {}
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -32,10 +44,6 @@
         "quantity_selector": {
           "type": "quantity_selector",
           "disabled": true,
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
           "settings": {}
         },
         "buy_buttons": {
@@ -49,6 +57,18 @@
           "type": "description",
           "settings": {}
         },
+        "brandnooz_box_meta": {
+          "type": "brandnooz_box_meta",
+          "settings": {}
+        },
+        "brandnooz_box_contents": {
+          "type": "brandnooz_box_contents",
+          "settings": {}
+        },
+        "brandnooz_vendor_logos": {
+          "type": "brandnooz_vendor_logos",
+          "settings": {}
+        },
         "share": {
           "type": "share",
           "disabled": true,
@@ -60,11 +80,16 @@
       "block_order": [
         "title",
         "vendor",
+        "rating",
+        "price",
+        "brandnooz_variant_perks",
         "variant_picker",
         "quantity_selector",
-        "price",
         "buy_buttons",
         "description",
+        "brandnooz_box_meta",
+        "brandnooz_box_contents",
+        "brandnooz_vendor_logos",
         "share"
       ],
       "settings": {
