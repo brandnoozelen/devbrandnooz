@@ -614,6 +614,9 @@
       "empty_state": "Aktuell nicht Teil einer Box.",
       "card_link_aria": "Zur Box {{ title }}"
     },
+    "hero_burst": {
+      "portrait_alt": "Brandnooz Surprise-Box-Portrait"
+    },
     "hero": {
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",

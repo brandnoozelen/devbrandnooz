@@ -9,24 +9,31 @@
  */
 {
   "sections": {
-    "brandnooz-hero": {
-      "type": "brandnooz-hero",
+    "brandnooz-hero-burst": {
+      "type": "brandnooz-hero-burst",
       "blocks": {
-        "slide_1": {
-          "type": "slide",
-          "settings": {
-            "heading": "Entdecke neue Marken in jeder Box",
-            "subline": "Snacks, Drinks, Beauty und mehr — jeden Monat neu kuratiert.",
-            "content_alignment": "left",
-            "cta_1_label": "Boxen entdecken",
-            "cta_1_link": "shopify://collections/all"
-          }
-        }
+        "trust_1": { "type": "trust_item", "settings": { "text": "4.8 ★★★★★ · 1.234 Bewertungen" } },
+        "trust_2": { "type": "trust_item", "settings": { "text": "Monatlich kündbar" } },
+        "trust_3": { "type": "trust_item", "settings": { "text": "Kostenloser Versand" } }
       },
-      "block_order": ["slide_1"],
+      "block_order": ["trust_1", "trust_2", "trust_3"],
       "settings": {
-        "color_scheme": "background-1",
-        "autorotate_seconds": 6
+        "eyebrow": "→ Suprise Box",
+        "heading_lead": "Achtung:",
+        "heading_main": "Könnte dich",
+        "heading_accent": "überraschen.",
+        "subline": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.",
+        "cta_primary_label": "Classic Box wählen",
+        "cta_primary_link": "shopify://collections/all",
+        "cta_secondary_label": "So funktioniert's",
+        "cta_secondary_link": "",
+        "show_bubble": true,
+        "bubble_text": "Probier\nwas\nneues!",
+        "show_oval": true,
+        "oval_text": "Suprise Box",
+        "show_stack": true,
+        "stack_symbol": "?",
+        "stack_caption": "8–12 Produkte\nim Wert von 25€+"
       }
     },
     "6a3bb789-ce10-45f5-ae67-e2063ef8c76b": {
@@ -176,7 +183,7 @@
     }
   },
   "order": [
-    "brandnooz-hero",
+    "brandnooz-hero-burst",
     "6a3bb789-ce10-45f5-ae67-e2063ef8c76b",
     "brandnooz-box-showcase",
     "f1552b18-6017-4231-810d-74e61da22c37",

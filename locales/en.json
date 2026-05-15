@@ -614,6 +614,9 @@
       "empty_state": "Not currently part of any box.",
       "card_link_aria": "Go to box {{ title }}"
     },
+    "hero_burst": {
+      "portrait_alt": "Brandnooz surprise box portrait"
+    },
     "hero": {
       "role_description": "Hero slideshow",
       "slide_role": "Slide",
