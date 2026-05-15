@@ -405,6 +405,30 @@
     }
   },
   "sections": {
+    "brandnooz-header": {
+      "name": "",
+      "settings": {
+        "logo": {
+          "label": "",
+          "info": ""
+        },
+        "logo_width": {
+          "label": ""
+        },
+        "menu": {
+          "label": ""
+        },
+        "show_account_link": {
+          "label": ""
+        },
+        "show_cart_total": {
+          "label": ""
+        },
+        "show_cart_count": {
+          "label": ""
+        }
+      }
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Dopełnienie sekcji",

@@ -1,0 +1,235 @@
+/* Brandnooz Header — V2 Lime Brand-Refresh (BR-02) */
+
+.brandnooz-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--brandnooz-color-bg);
+  color: var(--brandnooz-color-ink);
+  border-bottom: 1px solid rgba(244, 247, 220, 0.08);
+}
+
+.brandnooz-header__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brandnooz-header__logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 0.82;
+  color: var(--brandnooz-color-accent);
+  text-decoration: none;
+  font-size: 1.4em;
+}
+
+.brandnooz-header__logo-img {
+  height: auto;
+  max-height: 48px;
+  width: auto;
+}
+
+.brandnooz-header__logo-wordmark-brand {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 0.32em;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  margin-bottom: 0.05em;
+}
+
+.brandnooz-header__logo-wordmark-nooz {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: 1em;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+.brandnooz-header__nav {
+  display: none;
+}
+
+.brandnooz-header__nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brandnooz-header__nav-link {
+  display: inline-block;
+  padding: 8px 0;
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandnooz-header__nav-link[aria-current='page']::after,
+.brandnooz-header__nav-link:hover::after,
+.brandnooz-header__nav-link:focus-visible::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.brandnooz-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandnooz-header__account-link {
+  display: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandnooz-header__cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--brandnooz-color-ink);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+.brandnooz-header__cart-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.brandnooz-header__cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--brandnooz-color-accent);
+  color: var(--brandnooz-color-bg);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.brandnooz-header__burger {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--brandnooz-color-ink);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  list-style: none;
+}
+
+.brandnooz-header__burger::-webkit-details-marker {
+  display: none;
+}
+
+.brandnooz-header__burger-line {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.brandnooz-header__burger-line--short {
+  width: 70%;
+}
+
+.brandnooz-header__mobile {
+  position: relative;
+}
+
+.brandnooz-header__mobile-drawer {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 12px;
+  min-width: 220px;
+  background: var(--brandnooz-color-surface);
+  color: var(--brandnooz-color-ink);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandnooz-header__mobile-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.brandnooz-header__mobile-link:hover,
+.brandnooz-header__mobile-link:focus-visible {
+  background: rgba(244, 247, 220, 0.08);
+}
+
+@media (min-width: 990px) {
+  .brandnooz-header__inner {
+    padding: 18px 48px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 48px;
+  }
+
+  .brandnooz-header__logo {
+    font-size: 1.8em;
+  }
+
+  .brandnooz-header__logo-img {
+    max-height: 64px;
+  }
+
+  .brandnooz-header__nav {
+    display: flex;
+    justify-self: center;
+  }
+
+  .brandnooz-header__account-link {
+    display: inline-flex;
+  }
+
+  .brandnooz-header__mobile {
+    display: none;
+  }
+}

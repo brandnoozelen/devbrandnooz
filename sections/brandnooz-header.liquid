@@ -1,0 +1,192 @@
+{{ 'brandnooz-header.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign logo = section.settings.logo
+  assign logo_width = section.settings.logo_width | default: 140
+  assign show_account = section.settings.show_account_link
+  assign show_cart_count = section.settings.show_cart_count
+  assign show_cart_total = section.settings.show_cart_total
+-%}
+
+<header class="brandnooz-header" role="banner">
+  <div class="brandnooz-header__inner">
+    <a
+      href="{{ routes.root_url }}"
+      class="brandnooz-header__logo"
+      aria-label="{{ shop.name | escape }} — {{ 'brandnooz.header.home_aria' | t }}"
+    >
+      {%- if logo != blank -%}
+        {{
+          logo
+          | image_url: width: logo_width
+          | image_tag: widths: '100, 200, 400', height: logo.height, width: logo.width, alt: shop.name, class: 'brandnooz-header__logo-img'
+        }}
+      {%- else -%}
+        <span class="brandnooz-header__logo-wordmark-brand">{{ 'brandnooz.header.wordmark_brand' | t }}</span>
+        <span class="brandnooz-header__logo-wordmark-nooz">{{ 'brandnooz.header.wordmark_nooz' | t }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- if menu != blank and menu.links.size > 0 -%}
+      <nav
+        class="brandnooz-header__nav"
+        aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
+      >
+        <ul class="brandnooz-header__nav-list" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              <a
+                href="{{ link.url }}"
+                class="brandnooz-header__nav-link"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{- link.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="brandnooz-header__actions">
+      {%- if show_account -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="brandnooz-header__account-link"
+        >
+          {%- if customer -%}
+            {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
+          {%- else -%}
+            {{ 'brandnooz.header.account_login' | t }}
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="brandnooz-header__cart"
+        id="cart-icon-bubble"
+        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+      >
+        <svg
+          class="brandnooz-header__cart-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="18" cy="20" r="1.5" />
+          <path d="M2 4h3l2.6 12.3a2 2 0 0 0 2 1.7h8.6a2 2 0 0 0 2-1.6L22 8H6" />
+        </svg>
+        {%- if show_cart_total -%}
+          <span class="brandnooz-header__cart-total">{{ cart.total_price | money }}</span>
+        {%- endif -%}
+        {%- if show_cart_count and cart.item_count > 0 -%}
+          <span
+            class="brandnooz-header__cart-count"
+            aria-hidden="true"
+          >
+            {%- if cart.item_count < 100 -%}
+              {{- cart.item_count -}}
+            {%- else -%}
+              99+
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+      </a>
+
+      {%- if menu != blank and menu.links.size > 0 -%}
+        <details class="brandnooz-header__mobile">
+          <summary
+            class="brandnooz-header__burger"
+            aria-label="{{ 'brandnooz.header.menu_toggle_aria_label' | t }}"
+          >
+            <span class="brandnooz-header__burger-line"></span>
+            <span class="brandnooz-header__burger-line brandnooz-header__burger-line--short"></span>
+            <span class="brandnooz-header__burger-line"></span>
+          </summary>
+          <nav
+            class="brandnooz-header__mobile-drawer"
+            aria-label="{{ 'brandnooz.header.menu_list_aria_label' | t }}"
+          >
+            {%- for link in menu.links -%}
+              <a
+                href="{{ link.url }}"
+                class="brandnooz-header__mobile-link"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{- link.title | escape -}}
+              </a>
+            {%- endfor -%}
+            {%- if show_account -%}
+              <a
+                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                class="brandnooz-header__mobile-link"
+              >
+                {%- if customer -%}
+                  {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
+                {%- else -%}
+                  {{ 'brandnooz.header.account_login' | t }}
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          </nav>
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-header.name",
+  "tag": "section",
+  "class": "section-brandnooz-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.brandnooz-header.settings.logo.label",
+      "info": "t:sections.brandnooz-header.settings.logo.info"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 140,
+      "label": "t:sections.brandnooz-header.settings.logo_width.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.brandnooz-header.settings.menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_link",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_account_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_total",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_cart_total.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_count",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_cart_count.label"
+    }
+  ]
+}
+{% endschema %}
