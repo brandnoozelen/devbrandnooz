@@ -54,6 +54,33 @@
         },
         "gradient_background_2": {
           "label": "Hiệu ứng chuyển màu của Nền 2"
+        },
+        "header__schemes": {
+          "content": ""
+        },
+        "scheme_background": {
+          "label": ""
+        },
+        "scheme_background_gradient": {
+          "label": ""
+        },
+        "scheme_text": {
+          "label": ""
+        },
+        "scheme_button": {
+          "label": ""
+        },
+        "scheme_button_label": {
+          "label": ""
+        },
+        "scheme_secondary_button": {
+          "label": ""
+        },
+        "scheme_secondary_button_label": {
+          "label": ""
+        },
+        "scheme_shadow": {
+          "label": ""
         }
       }
     },
