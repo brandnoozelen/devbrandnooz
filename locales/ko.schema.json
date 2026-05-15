@@ -79,6 +79,17 @@
         },
         "body_scale": {
           "label": "글꼴 크기 배율"
+        },
+        "header__3": {
+          "content": ""
+        },
+        "brand_display_font": {
+          "label": "",
+          "info": ""
+        },
+        "brand_mono_font": {
+          "label": "",
+          "info": ""
         }
       }
     },

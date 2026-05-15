@@ -79,6 +79,17 @@
         },
         "body_scale": {
           "label": "Schaal lettertypegrootte"
+        },
+        "header__3": {
+          "content": ""
+        },
+        "brand_display_font": {
+          "label": "",
+          "info": ""
+        },
+        "brand_mono_font": {
+          "label": "",
+          "info": ""
         }
       }
     },

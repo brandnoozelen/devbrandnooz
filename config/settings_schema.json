@@ -156,6 +156,24 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.typography.settings.header__3.content"
+      },
+      {
+        "type": "font_picker",
+        "id": "brand_display_font",
+        "default": "archivo_black_n9",
+        "label": "t:settings_schema.typography.settings.brand_display_font.label",
+        "info": "t:settings_schema.typography.settings.brand_display_font.info"
+      },
+      {
+        "type": "font_picker",
+        "id": "brand_mono_font",
+        "default": "dm_mono_n4",
+        "label": "t:settings_schema.typography.settings.brand_mono_font.label",
+        "info": "t:settings_schema.typography.settings.brand_mono_font.info"
       }
     ]
   },

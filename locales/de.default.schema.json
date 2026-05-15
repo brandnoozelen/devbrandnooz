@@ -79,6 +79,17 @@
         },
         "body_scale": {
           "label": "Schriftgrößenmaßstab"
+        },
+        "header__3": {
+          "content": "Brandnooz Marken-Fonts"
+        },
+        "brand_display_font": {
+          "label": "Display-Schrift",
+          "info": "Wird für große Headlines im Brandnooz-Look verwendet (z. B. Hero, Section-Titel)."
+        },
+        "brand_mono_font": {
+          "label": "Mono-Schrift",
+          "info": "Wird für Kicker, Caps und Microcopy im Brandnooz-Look verwendet."
         }
       }
     },

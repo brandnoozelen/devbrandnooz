@@ -53,6 +53,8 @@
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {{ settings.brand_display_font | font_face: font_display: 'swap' }}
+      {{ settings.brand_mono_font | font_face: font_display: 'swap' }}
 
       :root {
         --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
@@ -63,6 +65,19 @@
         --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
         --font-heading-style: {{ settings.type_header_font.style }};
         --font-heading-weight: {{ settings.type_header_font.weight }};
+
+        --brandnooz-font-display: {{ settings.brand_display_font.family }}, {{ settings.brand_display_font.fallback_families }};
+        --brandnooz-font-display-weight: {{ settings.brand_display_font.weight }};
+        --brandnooz-font-display-style: {{ settings.brand_display_font.style }};
+
+        --brandnooz-font-mono: {{ settings.brand_mono_font.family }}, {{ settings.brand_mono_font.fallback_families }};
+        --brandnooz-font-mono-weight: {{ settings.brand_mono_font.weight }};
+
+        --brandnooz-color-bg: {{ settings.colors_background_1 }};
+        --brandnooz-color-surface: {{ settings.colors_accent_2 }};
+        --brandnooz-color-accent: {{ settings.colors_accent_1 }};
+        --brandnooz-color-cream: {{ settings.colors_background_2 }};
+        --brandnooz-color-ink: {{ settings.colors_text }};
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
@@ -232,6 +247,12 @@
     {%- endunless -%}
     {%- unless settings.type_header_font.system? -%}
       <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.brand_display_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.brand_display_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.brand_mono_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.brand_mono_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless -%}
 
     {%- if settings.predictive_search_enabled -%}

@@ -226,6 +226,17 @@
         },
         "body_scale": {
           "label": "Font size scale"
+        },
+        "header__3": {
+          "content": "Brandnooz brand fonts"
+        },
+        "brand_display_font": {
+          "label": "Display font",
+          "info": "Used for large headlines in the Brandnooz look (e.g. hero, section titles)."
+        },
+        "brand_mono_font": {
+          "label": "Mono font",
+          "info": "Used for kickers, caps and microcopy in the Brandnooz look."
         }
       }
     },
