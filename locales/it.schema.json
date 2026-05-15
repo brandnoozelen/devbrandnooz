@@ -432,6 +432,35 @@
     }
   },
   "sections": {
+    "brandnooz-marquee": {
+      "name": "",
+      "presets": { "name": "" },
+      "settings": {
+        "text_primary": { "label": "" },
+        "text_secondary": { "label": "" },
+        "separator": { "label": "" },
+        "repeats": { "label": "", "info": "" },
+        "aria_label": { "label": "", "info": "" }
+      }
+    },
+    "brandnooz-press-logos": {
+      "name": "",
+      "presets": { "name": "" },
+      "settings": {
+        "heading": { "label": "" }
+      },
+      "blocks": {
+        "logo": {
+          "name": "",
+          "settings": {
+            "image": { "label": "", "info": "" },
+            "fallback_text": { "label": "", "info": "" },
+            "alt": { "label": "" },
+            "link": { "label": "" }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "",
       "presets": {

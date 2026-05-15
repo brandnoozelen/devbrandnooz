@@ -1,0 +1,76 @@
+{{ 'brandnooz-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign primary = section.settings.text_primary | default: 'NOOZ'
+  assign secondary = section.settings.text_secondary | default: 'Probier was neues'
+  assign separator = section.settings.separator | default: '→'
+  assign repeats = section.settings.repeats | default: 8
+-%}
+
+<section
+  class="brandnooz-marquee"
+  aria-label="{{ section.settings.aria_label | default: 'brandnooz.marquee.aria_label' | t }}"
+>
+  <ul class="brandnooz-marquee__track" role="list" aria-hidden="true">
+    {%- for i in (1..repeats) -%}
+      <li class="brandnooz-marquee__item">
+        <span>{{ primary | escape }}</span>
+        <span class="brandnooz-marquee__sep">{{ separator | escape }}</span>
+        <span>{{ secondary | escape }}</span>
+        <span class="brandnooz-marquee__sep">{{ separator | escape }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-marquee.name",
+  "class": "section-brandnooz-marquee",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_primary",
+      "label": "t:sections.brandnooz-marquee.settings.text_primary.label",
+      "default": "NOOZ"
+    },
+    {
+      "type": "text",
+      "id": "text_secondary",
+      "label": "t:sections.brandnooz-marquee.settings.text_secondary.label",
+      "default": "Probier was neues"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "t:sections.brandnooz-marquee.settings.separator.label",
+      "default": "→"
+    },
+    {
+      "type": "range",
+      "id": "repeats",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "default": 8,
+      "label": "t:sections.brandnooz-marquee.settings.repeats.label",
+      "info": "t:sections.brandnooz-marquee.settings.repeats.info"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "t:sections.brandnooz-marquee.settings.aria_label.label",
+      "info": "t:sections.brandnooz-marquee.settings.aria_label.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brandnooz-marquee.presets.name"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

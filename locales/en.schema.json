@@ -432,6 +432,63 @@
     }
   },
   "sections": {
+    "brandnooz-marquee": {
+      "name": "Brandnooz Marquee",
+      "presets": {
+        "name": "Brandnooz Marquee"
+      },
+      "settings": {
+        "text_primary": {
+          "label": "Primary text"
+        },
+        "text_secondary": {
+          "label": "Secondary text"
+        },
+        "separator": {
+          "label": "Separator (e.g. →)"
+        },
+        "repeats": {
+          "label": "Repeats",
+          "info": "How often the text block is repeated in the marquee. More = less visible seam on loop."
+        },
+        "aria_label": {
+          "label": "Aria-label (optional)",
+          "info": "Leave empty to use default translation."
+        }
+      }
+    },
+    "brandnooz-press-logos": {
+      "name": "Brandnooz Press-Logos",
+      "presets": {
+        "name": "Brandnooz Press-Logos"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading (e.g. \"As featured in\")"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": {
+              "label": "Logo image",
+              "info": "SVG or PNG recommended, transparent background. Rendered grayscale, becomes color on hover/focus."
+            },
+            "fallback_text": {
+              "label": "Fallback text",
+              "info": "Shown when no logo image is selected (e.g. \"BILD.de\")."
+            },
+            "alt": {
+              "label": "Alt text"
+            },
+            "link": {
+              "label": "Link (optional, opens in new tab)"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {

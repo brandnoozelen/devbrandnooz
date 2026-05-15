@@ -627,6 +627,12 @@
     "hero_burst": {
       "portrait_alt": ""
     },
+    "marquee": {
+      "aria_label": ""
+    },
+    "press_logos": {
+      "heading_default": ""
+    },
     "hero": {
       "role_description": "",
       "slide_role": "",

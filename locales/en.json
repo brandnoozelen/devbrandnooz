@@ -617,6 +617,12 @@
     "hero_burst": {
       "portrait_alt": "Brandnooz surprise box portrait"
     },
+    "marquee": {
+      "aria_label": "Brandnooz brand marquee"
+    },
+    "press_logos": {
+      "heading_default": "As featured in"
+    },
     "hero": {
       "role_description": "Hero slideshow",
       "slide_role": "Slide",
