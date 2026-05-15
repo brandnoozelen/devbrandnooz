@@ -226,6 +226,17 @@
         },
         "body_scale": {
           "label": "Font size scale"
+        },
+        "header__3": {
+          "content": "Brandnooz brand fonts"
+        },
+        "brand_display_font": {
+          "label": "Display font",
+          "info": "Used for large headlines in the Brandnooz look (e.g. hero, section titles)."
+        },
+        "brand_mono_font": {
+          "label": "Mono font",
+          "info": "Used for kickers, caps and microcopy in the Brandnooz look."
         }
       }
     },
@@ -394,6 +405,30 @@
     }
   },
   "sections": {
+    "brandnooz-header": {
+      "name": "Brandnooz Header",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Optional. If empty, the Brandnooz wordmark is shown instead."
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "menu": {
+          "label": "Main menu"
+        },
+        "show_account_link": {
+          "label": "Show account link"
+        },
+        "show_cart_total": {
+          "label": "Show cart subtotal in cart pill"
+        },
+        "show_cart_count": {
+          "label": "Show item count badge on cart pill"
+        }
+      }
+    },
     "all": {
       "animation": {
         "content": "Animations",

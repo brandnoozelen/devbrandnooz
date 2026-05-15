@@ -483,6 +483,7 @@
   "brandnooz": {
     "header": {
       "account_login": "",
+      "account_logged_in": "",
       "account_register": "",
       "cart_aria_label": "",
       "menu_toggle_aria_label": "",
@@ -491,7 +492,10 @@
       "skip_to_content": "",
       "points_balance": "",
       "nav_aria_label": "",
-      "menu_list_aria_label": ""
+      "menu_list_aria_label": "",
+      "home_aria": "",
+      "wordmark_brand": "",
+      "wordmark_nooz": ""
     },
     "footer": {
       "newsletter_heading": "",
