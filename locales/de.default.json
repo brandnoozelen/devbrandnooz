@@ -483,6 +483,7 @@
   "brandnooz": {
     "header": {
       "account_login": "Anmelden",
+      "account_logged_in": "Hi, {{ name }}",
       "account_register": "Konto erstellen",
       "cart_aria_label": "Warenkorb mit {{ count }} Artikeln öffnen",
       "menu_toggle_aria_label": "Hauptmenü öffnen",
@@ -491,7 +492,10 @@
       "skip_to_content": "Zum Inhalt springen",
       "points_balance": "{{ count }} Nooziepunkte",
       "nav_aria_label": "Hauptnavigation",
-      "menu_list_aria_label": "Kategorien"
+      "menu_list_aria_label": "Kategorien",
+      "home_aria": "Zur Startseite",
+      "wordmark_brand": "brand",
+      "wordmark_nooz": "NOOZ"
     },
     "footer": {
       "newsletter_heading": "Newsletter",

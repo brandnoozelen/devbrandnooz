@@ -29,29 +29,19 @@
       ],
       "settings": {}
     },
-    "header": {
-      "type": "header",
-      "custom_css": [
-        ".header__heading-link .h2 {font-size: 16px;}"
-      ],
+    "brandnooz-header": {
+      "type": "brandnooz-header",
       "settings": {
-        "logo_position": "middle-left",
+        "logo_width": 140,
         "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
-        "color_scheme": "background-1",
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_account_link": true,
+        "show_cart_total": true,
+        "show_cart_count": true
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "brandnooz-header"
   ]
 }

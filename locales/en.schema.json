@@ -405,6 +405,30 @@
     }
   },
   "sections": {
+    "brandnooz-header": {
+      "name": "Brandnooz Header",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Optional. If empty, the Brandnooz wordmark is shown instead."
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "menu": {
+          "label": "Main menu"
+        },
+        "show_account_link": {
+          "label": "Show account link"
+        },
+        "show_cart_total": {
+          "label": "Show cart subtotal in cart pill"
+        },
+        "show_cart_count": {
+          "label": "Show item count badge on cart pill"
+        }
+      }
+    },
     "all": {
       "animation": {
         "content": "Animations",

@@ -405,6 +405,30 @@
     }
   },
   "sections": {
+    "brandnooz-header": {
+      "name": "Brandnooz Header",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Optional. Wenn leer, wird das Brandnooz-Wordmark angezeigt."
+        },
+        "logo_width": {
+          "label": "Logo-Breite"
+        },
+        "menu": {
+          "label": "Hauptmenü"
+        },
+        "show_account_link": {
+          "label": "Account-Link anzeigen"
+        },
+        "show_cart_total": {
+          "label": "Warenkorb-Summe in Cart-Pill anzeigen"
+        },
+        "show_cart_count": {
+          "label": "Artikelzahl-Badge an Cart-Pill anzeigen"
+        }
+      }
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Abschnitts-Padding",
