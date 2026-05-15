@@ -54,6 +54,33 @@
         },
         "gradient_background_2": {
           "label": "Hintergrund 2 Farbverlauf"
+        },
+        "header__schemes": {
+          "content": "Farbschemata"
+        },
+        "scheme_background": {
+          "label": "Hintergrund"
+        },
+        "scheme_background_gradient": {
+          "label": "Hintergrund-Verlauf"
+        },
+        "scheme_text": {
+          "label": "Text"
+        },
+        "scheme_button": {
+          "label": "Primäre Schaltfläche"
+        },
+        "scheme_button_label": {
+          "label": "Primäres Schaltflächen-Label"
+        },
+        "scheme_secondary_button": {
+          "label": "Sekundäre Schaltfläche"
+        },
+        "scheme_secondary_button_label": {
+          "label": "Sekundäres Schaltflächen-Label"
+        },
+        "scheme_shadow": {
+          "label": "Schatten"
         }
       }
     },

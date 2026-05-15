@@ -165,6 +165,33 @@
         },
         "gradient_background_2": {
           "label": "Background 2 gradient"
+        },
+        "header__schemes": {
+          "content": "Color schemes"
+        },
+        "scheme_background": {
+          "label": "Background"
+        },
+        "scheme_background_gradient": {
+          "label": "Background gradient"
+        },
+        "scheme_text": {
+          "label": "Text"
+        },
+        "scheme_button": {
+          "label": "Primary button"
+        },
+        "scheme_button_label": {
+          "label": "Primary button label"
+        },
+        "scheme_secondary_button": {
+          "label": "Secondary button"
+        },
+        "scheme_secondary_button_label": {
+          "label": "Secondary button label"
+        },
+        "scheme_shadow": {
+          "label": "Shadow"
         }
       }
     },
