@@ -237,14 +237,14 @@
       {
         "type": "font_picker",
         "id": "brand_display_font",
-        "default": "archivo_black_n9",
+        "default": "archivo_n9",
         "label": "t:settings_schema.typography.settings.brand_display_font.label",
         "info": "t:settings_schema.typography.settings.brand_display_font.info"
       },
       {
         "type": "font_picker",
         "id": "brand_mono_font",
-        "default": "dm_mono_n4",
+        "default": "assistant_n4",
         "label": "t:settings_schema.typography.settings.brand_mono_font.label",
         "info": "t:settings_schema.typography.settings.brand_mono_font.info"
       }
@@ -1705,8 +1705,7 @@
         "type": "text",
         "id": "gtm_container_id",
         "label": "GTM-Container-ID",
-        "info": "Format: GTM-XXXXXXX",
-        "default": ""
+        "info": "Format: GTM-XXXXXXX"
       },
       {
         "type": "header",
@@ -1720,8 +1719,7 @@
         "type": "text",
         "id": "ga4_measurement_id",
         "label": "GA4 Measurement-ID (optional)",
-        "info": "Format: G-XXXXXXXXXX",
-        "default": ""
+        "info": "Format: G-XXXXXXXXXX"
       },
       {
         "type": "header",
@@ -1768,8 +1766,7 @@
         "type": "text",
         "id": "meta_test_event_code",
         "label": "Test-Event-Code (optional)",
-        "info": "Aus Meta Events Manager > Test Events. Format: TEST12345. NUR fuer Testing setzen, in Production leer lassen.",
-        "default": ""
+        "info": "Aus Meta Events Manager > Test Events. Format: TEST12345. NUR fuer Testing setzen, in Production leer lassen."
       }
     ]
   }
