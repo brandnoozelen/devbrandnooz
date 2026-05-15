@@ -405,6 +405,89 @@
     }
   },
   "sections": {
+    "brandnooz-hero-burst": {
+      "name": "Brandnooz Hero (Burst)",
+      "presets": {
+        "name": "Brandnooz Hero (Burst)"
+      },
+      "settings": {
+        "header_text": {
+          "content": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow (kicker above headline)"
+        },
+        "heading_lead": {
+          "label": "Headline – line 1"
+        },
+        "heading_main": {
+          "label": "Headline – line 2"
+        },
+        "heading_accent": {
+          "label": "Headline – accent word",
+          "info": "Rendered in italic lime on its own line."
+        },
+        "subline": {
+          "label": "Subline"
+        },
+        "header_ctas": {
+          "content": "Call-to-action"
+        },
+        "cta_primary_label": {
+          "label": "Primary CTA – label"
+        },
+        "cta_primary_link": {
+          "label": "Primary CTA – link"
+        },
+        "cta_secondary_label": {
+          "label": "Secondary CTA – label"
+        },
+        "cta_secondary_link": {
+          "label": "Secondary CTA – link"
+        },
+        "header_visual": {
+          "content": "Visual"
+        },
+        "portrait": {
+          "label": "Portrait image",
+          "info": "Recommended: portrait orientation, ~800×900px. Masked into a burst shape."
+        },
+        "portrait_alt": {
+          "label": "Portrait alt text"
+        },
+        "show_bubble": {
+          "label": "Show bubble"
+        },
+        "bubble_text": {
+          "label": "Bubble text (line breaks allowed)"
+        },
+        "show_oval": {
+          "label": "Show oval label"
+        },
+        "oval_text": {
+          "label": "Oval label text"
+        },
+        "show_stack": {
+          "label": "Show stack card"
+        },
+        "stack_symbol": {
+          "label": "Stack symbol (e.g. ?)"
+        },
+        "stack_caption": {
+          "label": "Stack caption (line breaks allowed)"
+        }
+      },
+      "blocks": {
+        "trust_item": {
+          "name": "Trust item",
+          "settings": {
+            "text": {
+              "label": "Text (e.g. \"4.8 ★★★★★ · 1,234 reviews\")"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-header": {
       "name": "Brandnooz Header",
       "settings": {

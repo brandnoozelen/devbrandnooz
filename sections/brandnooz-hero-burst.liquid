@@ -1,0 +1,276 @@
+{{ 'brandnooz-hero-burst.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign portrait = section.settings.portrait
+  assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
+-%}
+
+<section
+  class="brandnooz-hero-burst"
+  aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
+>
+  <div class="brandnooz-hero-burst__grid">
+    <div class="brandnooz-hero-burst__text">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brandnooz-hero-burst__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h1
+        id="brandnooz-hero-burst-heading-{{ section.id }}"
+        class="brandnooz-hero-burst__heading"
+      >
+        {%- if section.settings.heading_lead != blank -%}
+          {{ section.settings.heading_lead | escape }}<br />
+        {%- endif -%}
+        {%- if section.settings.heading_main != blank -%}
+          {{ section.settings.heading_main | escape }}<br />
+        {%- endif -%}
+        {%- if section.settings.heading_accent != blank -%}
+          <em class="brandnooz-hero-burst__heading-accent">
+            {{- section.settings.heading_accent | escape -}}
+          </em>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subline != blank -%}
+        <p class="brandnooz-hero-burst__subline">{{ section.settings.subline | escape }}</p>
+      {%- endif -%}
+
+      <div class="brandnooz-hero-burst__ctas">
+        {%- if section.settings.cta_primary_label != blank and section.settings.cta_primary_link != blank -%}
+          <a
+            href="{{ section.settings.cta_primary_link }}"
+            class="brandnooz-hero-burst__cta"
+          >
+            {{- section.settings.cta_primary_label | escape -}}
+            <span aria-hidden="true">→</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta_secondary_label != blank and section.settings.cta_secondary_link != blank -%}
+          <a
+            href="{{ section.settings.cta_secondary_link }}"
+            class="brandnooz-hero-burst__cta brandnooz-hero-burst__cta--ghost"
+          >
+            {{- section.settings.cta_secondary_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="brandnooz-hero-burst__trust" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust_item' and block.settings.text != blank -%}
+              {%- unless forloop.first -%}
+                <li class="brandnooz-hero-burst__trust-sep" aria-hidden="true">·</li>
+              {%- endunless -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="brandnooz-hero-burst__visual">
+      <div class="brandnooz-hero-burst__portrait">
+        {%- if portrait != blank -%}
+          {{
+            portrait
+            | image_url: width: 800
+            | image_tag:
+                widths: '280, 380, 560, 760',
+                sizes: '(min-width: 900px) 380px, 280px',
+                loading: 'eager',
+                fetchpriority: 'high',
+                alt: portrait_alt,
+                class: 'brandnooz-hero-burst__portrait-img'
+          }}
+        {%- else -%}
+          <span class="visually-hidden">{{ 'brandnooz.hero_burst.portrait_alt' | t }}</span>
+          <div class="brandnooz-hero-burst__portrait-placeholder" aria-hidden="true"></div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_bubble and section.settings.bubble_text != blank -%}
+        <span class="brandnooz-hero-burst__bubble" aria-hidden="true">
+          {{- section.settings.bubble_text | escape | newline_to_br -}}
+        </span>
+      {%- endif -%}
+
+      {%- if section.settings.show_oval and section.settings.oval_text != blank -%}
+        <span class="brandnooz-hero-burst__oval" aria-hidden="true">
+          {{- section.settings.oval_text | escape -}}
+        </span>
+      {%- endif -%}
+
+      {%- if section.settings.show_stack -%}
+        <div class="brandnooz-hero-burst__stack" aria-hidden="true">
+          {%- if section.settings.stack_symbol != blank -%}
+            <span class="brandnooz-hero-burst__stack-symbol">
+              {{- section.settings.stack_symbol | escape -}}
+            </span>
+          {%- endif -%}
+          {%- if section.settings.stack_caption != blank -%}
+            <span class="brandnooz-hero-burst__stack-caption">
+              {{- section.settings.stack_caption | escape | newline_to_br -}}
+            </span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-hero-burst.name",
+  "class": "section-brandnooz-hero-burst",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-hero-burst.settings.header_text.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.brandnooz-hero-burst.settings.eyebrow.label",
+      "default": "→ Suprise Box"
+    },
+    {
+      "type": "text",
+      "id": "heading_lead",
+      "label": "t:sections.brandnooz-hero-burst.settings.heading_lead.label",
+      "default": "Achtung:"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "t:sections.brandnooz-hero-burst.settings.heading_main.label",
+      "default": "Könnte dich"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "t:sections.brandnooz-hero-burst.settings.heading_accent.label",
+      "info": "t:sections.brandnooz-hero-burst.settings.heading_accent.info",
+      "default": "überraschen."
+    },
+    {
+      "type": "textarea",
+      "id": "subline",
+      "label": "t:sections.brandnooz-hero-burst.settings.subline.label",
+      "default": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-hero-burst.settings.header_ctas.content"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "t:sections.brandnooz-hero-burst.settings.cta_primary_label.label",
+      "default": "Classic Box wählen"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "t:sections.brandnooz-hero-burst.settings.cta_primary_link.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "t:sections.brandnooz-hero-burst.settings.cta_secondary_label.label",
+      "default": "So funktioniert's"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "t:sections.brandnooz-hero-burst.settings.cta_secondary_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-hero-burst.settings.header_visual.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait",
+      "label": "t:sections.brandnooz-hero-burst.settings.portrait.label",
+      "info": "t:sections.brandnooz-hero-burst.settings.portrait.info"
+    },
+    {
+      "type": "text",
+      "id": "portrait_alt",
+      "label": "t:sections.brandnooz-hero-burst.settings.portrait_alt.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bubble",
+      "default": true,
+      "label": "t:sections.brandnooz-hero-burst.settings.show_bubble.label"
+    },
+    {
+      "type": "textarea",
+      "id": "bubble_text",
+      "label": "t:sections.brandnooz-hero-burst.settings.bubble_text.label",
+      "default": "Probier\nwas\nneues!"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_oval",
+      "default": true,
+      "label": "t:sections.brandnooz-hero-burst.settings.show_oval.label"
+    },
+    {
+      "type": "text",
+      "id": "oval_text",
+      "label": "t:sections.brandnooz-hero-burst.settings.oval_text.label",
+      "default": "Suprise Box"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stack",
+      "default": true,
+      "label": "t:sections.brandnooz-hero-burst.settings.show_stack.label"
+    },
+    {
+      "type": "text",
+      "id": "stack_symbol",
+      "label": "t:sections.brandnooz-hero-burst.settings.stack_symbol.label",
+      "default": "?"
+    },
+    {
+      "type": "textarea",
+      "id": "stack_caption",
+      "label": "t:sections.brandnooz-hero-burst.settings.stack_caption.label",
+      "default": "8–12 Produkte\nim Wert von 25€+"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "t:sections.brandnooz-hero-burst.blocks.trust_item.name",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.brandnooz-hero-burst.blocks.trust_item.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brandnooz-hero-burst.presets.name",
+      "blocks": [
+        { "type": "trust_item", "settings": { "text": "4.8 ★★★★★ · 1.234 Bewertungen" } },
+        { "type": "trust_item", "settings": { "text": "Monatlich kündbar" } },
+        { "type": "trust_item", "settings": { "text": "Kostenloser Versand" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

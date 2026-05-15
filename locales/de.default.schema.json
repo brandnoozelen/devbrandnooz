@@ -405,6 +405,89 @@
     }
   },
   "sections": {
+    "brandnooz-hero-burst": {
+      "name": "Brandnooz Hero (Burst)",
+      "presets": {
+        "name": "Brandnooz Hero (Burst)"
+      },
+      "settings": {
+        "header_text": {
+          "content": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow (Kicker oberhalb der Headline)"
+        },
+        "heading_lead": {
+          "label": "Headline – Zeile 1"
+        },
+        "heading_main": {
+          "label": "Headline – Zeile 2"
+        },
+        "heading_accent": {
+          "label": "Headline – Akzent-Wort",
+          "info": "Wird kursiv in Lime auf einer eigenen Zeile gerendert."
+        },
+        "subline": {
+          "label": "Subline"
+        },
+        "header_ctas": {
+          "content": "Call-to-Action"
+        },
+        "cta_primary_label": {
+          "label": "Primärer CTA – Label"
+        },
+        "cta_primary_link": {
+          "label": "Primärer CTA – Link"
+        },
+        "cta_secondary_label": {
+          "label": "Sekundärer CTA – Label"
+        },
+        "cta_secondary_link": {
+          "label": "Sekundärer CTA – Link"
+        },
+        "header_visual": {
+          "content": "Visual"
+        },
+        "portrait": {
+          "label": "Portrait-Bild",
+          "info": "Empfohlen: hochkant, ~800×900px. Wird in eine Burst-Form maskiert."
+        },
+        "portrait_alt": {
+          "label": "Portrait Alt-Text"
+        },
+        "show_bubble": {
+          "label": "Bubble anzeigen"
+        },
+        "bubble_text": {
+          "label": "Bubble-Text (Zeilenumbruch erlaubt)"
+        },
+        "show_oval": {
+          "label": "Oval-Label anzeigen"
+        },
+        "oval_text": {
+          "label": "Oval-Label-Text"
+        },
+        "show_stack": {
+          "label": "Stack-Card anzeigen"
+        },
+        "stack_symbol": {
+          "label": "Stack-Symbol (z. B. ?)"
+        },
+        "stack_caption": {
+          "label": "Stack-Caption (Zeilenumbruch erlaubt)"
+        }
+      },
+      "blocks": {
+        "trust_item": {
+          "name": "Trust-Item",
+          "settings": {
+            "text": {
+              "label": "Text (z. B. \"4.8 ★★★★★ · 1.234 Bewertungen\")"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-header": {
       "name": "Brandnooz Header",
       "settings": {

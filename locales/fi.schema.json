@@ -405,6 +405,89 @@
     }
   },
   "sections": {
+    "brandnooz-hero-burst": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_text": {
+          "content": ""
+        },
+        "eyebrow": {
+          "label": ""
+        },
+        "heading_lead": {
+          "label": ""
+        },
+        "heading_main": {
+          "label": ""
+        },
+        "heading_accent": {
+          "label": "",
+          "info": ""
+        },
+        "subline": {
+          "label": ""
+        },
+        "header_ctas": {
+          "content": ""
+        },
+        "cta_primary_label": {
+          "label": ""
+        },
+        "cta_primary_link": {
+          "label": ""
+        },
+        "cta_secondary_label": {
+          "label": ""
+        },
+        "cta_secondary_link": {
+          "label": ""
+        },
+        "header_visual": {
+          "content": ""
+        },
+        "portrait": {
+          "label": "",
+          "info": ""
+        },
+        "portrait_alt": {
+          "label": ""
+        },
+        "show_bubble": {
+          "label": ""
+        },
+        "bubble_text": {
+          "label": ""
+        },
+        "show_oval": {
+          "label": ""
+        },
+        "oval_text": {
+          "label": ""
+        },
+        "show_stack": {
+          "label": ""
+        },
+        "stack_symbol": {
+          "label": ""
+        },
+        "stack_caption": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "trust_item": {
+          "name": "",
+          "settings": {
+            "text": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
     "brandnooz-header": {
       "name": "",
       "settings": {
