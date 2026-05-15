@@ -627,7 +627,14 @@
       "cta_default": "",
       "cta_aria": "",
       "no_products": "",
-      "card_link_aria": ""
+      "card_link_aria": "",
+      "mock_brand": "",
+      "mock_nooz": "",
+      "mock_tagline": "",
+      "value_prefix": "",
+      "value_target": "",
+      "per_month": "",
+      "cta_card": ""
     },
     "used_in_boxes": {
       "heading_default": "",
