@@ -1,0 +1,121 @@
+{{ 'brandnooz-press-logos.css' | asset_url | stylesheet_tag }}
+
+<section class="brandnooz-press-logos" aria-labelledby="brandnooz-press-logos-heading-{{ section.id }}">
+  <div class="brandnooz-press-logos__inner">
+    {%- if section.settings.heading != blank -%}
+      <p
+        id="brandnooz-press-logos-heading-{{ section.id }}"
+        class="brandnooz-press-logos__heading"
+      >
+        {{- section.settings.heading | escape -}}
+      </p>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="brandnooz-press-logos__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'logo' -%}
+              <li class="brandnooz-press-logos__item" {{ block.shopify_attributes }}>
+                {%- if block.settings.link != blank -%}
+                  <a
+                    href="{{ block.settings.link }}"
+                    class="brandnooz-press-logos__link"
+                    aria-label="{{ block.settings.alt | default: block.settings.fallback_text | escape }}"
+                    rel="noopener"
+                    target="_blank"
+                  >
+                {%- endif -%}
+
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 200
+                    | image_tag:
+                        widths: '80, 120, 200',
+                        sizes: '(min-width: 900px) 180px, 120px',
+                        loading: 'lazy',
+                        alt: block.settings.alt | default: block.settings.fallback_text,
+                        class: 'brandnooz-press-logos__img'
+                  }}
+                {%- elsif block.settings.fallback_text != blank -%}
+                  <span class="brandnooz-press-logos__text">
+                    {{- block.settings.fallback_text | escape -}}
+                  </span>
+                {%- endif -%}
+
+                {%- if block.settings.link != blank -%}
+                  </a>
+                {%- endif -%}
+              </li>
+          {%- endcase -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-press-logos.name",
+  "class": "section-brandnooz-press-logos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brandnooz-press-logos.settings.heading.label",
+      "default": "Bekannt aus"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "t:sections.brandnooz-press-logos.blocks.logo.name",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.brandnooz-press-logos.blocks.logo.settings.image.label",
+          "info": "t:sections.brandnooz-press-logos.blocks.logo.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "fallback_text",
+          "label": "t:sections.brandnooz-press-logos.blocks.logo.settings.fallback_text.label",
+          "info": "t:sections.brandnooz-press-logos.blocks.logo.settings.fallback_text.info"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "t:sections.brandnooz-press-logos.blocks.logo.settings.alt.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.brandnooz-press-logos.blocks.logo.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brandnooz-press-logos.presets.name",
+      "blocks": [
+        { "type": "logo", "settings": { "fallback_text": "BILD.de" } },
+        { "type": "logo", "settings": { "fallback_text": "Brigitte" } },
+        { "type": "logo", "settings": { "fallback_text": "DER SPIEGEL" } },
+        { "type": "logo", "settings": { "fallback_text": "EatSmarter!" } },
+        { "type": "logo", "settings": { "fallback_text": "Gala" } },
+        { "type": "logo", "settings": { "fallback_text": "GLAMOUR" } },
+        { "type": "logo", "settings": { "fallback_text": "jolie" } },
+        { "type": "logo", "settings": { "fallback_text": "RTL" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+/* Brandnooz Press-Logos — V2 Lime Brand-Refresh (BR-04) */
+
+.brandnooz-press-logos {
+  padding: 28px 20px;
+  background: var(--brandnooz-color-cream);
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-press-logos__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.brandnooz-press-logos__heading {
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0;
+  text-align: center;
+}
+
+.brandnooz-press-logos__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brandnooz-press-logos__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandnooz-press-logos__img {
+  max-height: 28px;
+  width: auto;
+  filter: grayscale(100%);
+  opacity: 0.55;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.brandnooz-press-logos__link:hover .brandnooz-press-logos__img,
+.brandnooz-press-logos__link:focus-visible .brandnooz-press-logos__img,
+.brandnooz-press-logos__item:not(:has(a)) .brandnooz-press-logos__img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.brandnooz-press-logos__text {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  opacity: 0.55;
+}
+
+.brandnooz-press-logos__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (min-width: 900px) {
+  .brandnooz-press-logos {
+    padding: 32px 48px;
+  }
+
+  .brandnooz-press-logos__list {
+    gap: 24px 32px;
+  }
+
+  .brandnooz-press-logos__img {
+    max-height: 36px;
+  }
+
+  .brandnooz-press-logos__text {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandnooz-press-logos__img {
+    transition: none;
+  }
+}

@@ -432,6 +432,63 @@
     }
   },
   "sections": {
+    "brandnooz-marquee": {
+      "name": "Brandnooz Marquee",
+      "presets": {
+        "name": "Brandnooz Marquee"
+      },
+      "settings": {
+        "text_primary": {
+          "label": "Primärer Text"
+        },
+        "text_secondary": {
+          "label": "Sekundärer Text"
+        },
+        "separator": {
+          "label": "Trenner (z. B. →)"
+        },
+        "repeats": {
+          "label": "Wiederholungen",
+          "info": "Wie oft der Text-Block in der Marquee wiederholt wird. Mehr = weniger sichtbare Lücke beim Loop."
+        },
+        "aria_label": {
+          "label": "Aria-Label (optional)",
+          "info": "Leer lassen für Default-Übersetzung."
+        }
+      }
+    },
+    "brandnooz-press-logos": {
+      "name": "Brandnooz Press-Logos",
+      "presets": {
+        "name": "Brandnooz Press-Logos"
+      },
+      "settings": {
+        "heading": {
+          "label": "Überschrift (z. B. \"Bekannt aus\")"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": {
+              "label": "Logo-Bild",
+              "info": "SVG oder PNG empfohlen, transparenter Hintergrund. Wird grayscale dargestellt, im Hover/Focus farbig."
+            },
+            "fallback_text": {
+              "label": "Fallback-Text",
+              "info": "Wird angezeigt wenn kein Logo-Bild gewählt ist (z. B. \"BILD.de\")."
+            },
+            "alt": {
+              "label": "Alt-Text"
+            },
+            "link": {
+              "label": "Link (optional, öffnet in neuem Tab)"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {
