@@ -65,53 +65,41 @@
         "stack_caption": "8–12 Produkte\nim Wert von 25€+"
       }
     },
-    "6a3bb789-ce10-45f5-ae67-e2063ef8c76b": {
-      "type": "image-banner",
+    "brandnooz-how-it-works": {
+      "type": "brandnooz-how-it-works",
       "blocks": {
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-0": {
-          "type": "heading",
+        "step_1": {
+          "type": "step",
           "settings": {
-            "heading": "Generated test data",
-            "heading_size": "h1"
+            "headline": "Abo starten",
+            "description": "Wähle dein Lieblings-Abo und konfiguriere Liefertermin und Bezahlweise. Monatlich kündbar."
           }
         },
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-1": {
-          "type": "text",
+        "step_2": {
+          "type": "step",
           "settings": {
-            "text": "A theme and populated test store by Shopify to help you test commerce primitives.",
-            "text_style": "body"
+            "headline": "Box erhalten",
+            "description": "Jeden Monat kommt eine neue Box voll handverlesener Produkte direkt zu dir nach Hause."
           }
         },
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-2": {
-          "type": "buttons",
+        "step_3": {
+          "type": "step",
           "settings": {
-            "button_label_1": "Shop products",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "headline": "Marken entdecken",
+            "description": "Lerne 8–12 neue Lieblinge aus über 500 Marken kennen — bewerten und im Shop nachkaufen."
           }
         }
       },
-      "block_order": [
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-0",
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-1",
-        "template--18309637636369__6a3bb789-ce10-45f5-ae67-e2063ef8c76b-168016437761699a6e-2"
-      ],
-      "custom_css": [],
+      "block_order": ["step_1", "step_2", "step_3"],
       "settings": {
-        "image": "shopify://shop_images/theme_cover_image.jpg",
-        "image_overlay_opacity": 0,
-        "image_height": "medium",
-        "desktop_content_position": "middle-left",
-        "show_text_box": true,
-        "desktop_content_alignment": "left",
-        "color_scheme": "background-1",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true
+        "eyebrow": "→ So funktioniert's",
+        "heading": "In drei Schritten zur Lieblings-Box",
+        "subheading": "Kein Aufwand, keine Überraschungen — außer in der Box.",
+        "color_scheme": "accent-2",
+        "cta_primary_label": "Box wählen",
+        "cta_primary_link": "shopify://collections/all",
+        "cta_secondary_label": "Mehr erfahren",
+        "cta_secondary_link": ""
       }
     },
     "brandnooz-box-showcase": {
@@ -132,82 +120,69 @@
         "cta_link": "shopify://collections/all"
       }
     },
-    "f1552b18-6017-4231-810d-74e61da22c37": {
-      "type": "image-with-text",
+    "brandnooz-testimonials": {
+      "type": "brandnooz-testimonials",
       "blocks": {
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-0": {
-          "type": "heading",
+        "stat_1": { "type": "stat", "settings": { "value": "500+", "label": "Marken" } },
+        "stat_2": { "type": "stat", "settings": { "value": "280k", "label": "Boxen verschickt" } },
+        "stat_3": { "type": "stat", "settings": { "value": "4.8 ★", "label": "Trustpilot-Rating" } },
+        "quote_1": {
+          "type": "quote",
           "settings": {
-            "heading": "Stay hydrated",
-            "heading_size": "h1"
+            "quote": "Die Box hat mir sehr gut gefallen — ich freue mich schon auf die nächsten.",
+            "author": "Sylvia S.",
+            "context": "Classic Box · Juli 2025",
+            "rating": 5
           }
         },
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-1": {
-          "type": "text",
+        "quote_2": {
+          "type": "quote",
           "settings": {
-            "text": "<p>Try our wax subscription so you can fly high, but never dry.</p>",
-            "text_style": "body"
+            "quote": "Sehr gut, sehr abwechslungsreiche Produkte, für jeden Geschmack etwas dabei.",
+            "author": "Janine N.",
+            "context": "Classic Box · Juni 2025",
+            "rating": 5
           }
         },
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-2": {
-          "type": "button",
+        "quote_3": {
+          "type": "quote",
           "settings": {
-            "button_label": "Get waxy now",
-            "button_link": "shopify://products/selling-plans-ski-wax"
+            "quote": "Mein Abo läuft schon seit einigen Jahren und ich bin immer noch begeistert. Es ist jeden Monat spannend, was drin ist.",
+            "author": "Vera (Velpke)",
+            "context": "Classic Box · seit 2022",
+            "rating": 5
+          }
+        },
+        "quote_4": {
+          "type": "quote",
+          "settings": {
+            "quote": "Sehr tolle Box mit hochwertigen Produkten — habe mich riesig über die Auswahl gefreut.",
+            "author": "BibiStef",
+            "context": "Classic Box · April 2025",
+            "rating": 5
+          }
+        },
+        "quote_5": {
+          "type": "quote",
+          "settings": {
+            "quote": "Eine gut gemischte Box. Es war für jeden was dabei.",
+            "author": "Natti",
+            "context": "Classic Box · November 2024",
+            "rating": 5
           }
         }
       },
-      "block_order": [
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-0",
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-1",
-        "template--18309637636369__f1552b18-6017-4231-810d-74e61da22c37-1680164422d7fb2efc-2"
-      ],
+      "block_order": ["stat_1", "stat_2", "stat_3", "quote_1", "quote_2", "quote_3", "quote_4", "quote_5"],
       "settings": {
-        "image": "shopify://shop_images/theme_cover_image.jpg",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "color_scheme": "accent-1",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
-    "38cdf60f-e431-43b5-aac3-7e6215447d67": {
-      "type": "collection-list",
-      "blocks": {
-        "template--18309637636369__38cdf60f-e431-43b5-aac3-7e6215447d67-1680164898782d94ce-0": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "hydrogen"
-          }
-        },
-        "template--18309637636369__38cdf60f-e431-43b5-aac3-7e6215447d67-1680164898782d94ce-1": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "automated-collection"
-          }
-        }
-      },
-      "block_order": [
-        "template--18309637636369__38cdf60f-e431-43b5-aac3-7e6215447d67-1680164898782d94ce-0",
-        "template--18309637636369__38cdf60f-e431-43b5-aac3-7e6215447d67-1680164898782d94ce-1"
-      ],
-      "settings": {
-        "title": "<strong>Collections</strong>",
-        "heading_size": "h1",
-        "image_ratio": "portrait",
-        "columns_desktop": 2,
+        "eyebrow": "★ Was unsere Kund:innen sagen",
+        "heading": "Vertraut von über 280.000 Box-Fans",
         "color_scheme": "background-1",
-        "show_view_all": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "rotation_seconds": 6,
+        "show_trustpilot": true,
+        "trustpilot_business_unit_id": "",
+        "trustpilot_template_id": "5419b732fbfb950b10de65e5",
+        "trustpilot_fallback_rating": "4.8",
+        "trustpilot_fallback_count": "1.234"
       }
     }
   },
@@ -215,9 +190,8 @@
     "brandnooz-hero-burst",
     "brandnooz-marquee",
     "brandnooz-press-logos",
+    "brandnooz-how-it-works",
     "brandnooz-box-showcase",
-    "6a3bb789-ce10-45f5-ae67-e2063ef8c76b",
-    "f1552b18-6017-4231-810d-74e61da22c37",
-    "38cdf60f-e431-43b5-aac3-7e6215447d67"
+    "brandnooz-testimonials"
   ]
 }

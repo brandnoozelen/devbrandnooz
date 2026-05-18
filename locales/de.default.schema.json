@@ -489,6 +489,140 @@
         }
       }
     },
+    "brandnooz-how-it-works": {
+      "name": "Brandnooz How-It-Works",
+      "presets": {
+        "name": "Brandnooz How-It-Works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "eyebrow": {
+          "label": "Eyebrow (Kicker oberhalb der Headline)"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "subheading": {
+          "label": "Unterzeile"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        },
+        "header_ctas": {
+          "content": "Call-to-Actions"
+        },
+        "cta_primary_label": {
+          "label": "Primärer CTA-Text"
+        },
+        "cta_primary_link": {
+          "label": "Primärer CTA-Link"
+        },
+        "cta_secondary_label": {
+          "label": "Sekundärer CTA-Text"
+        },
+        "cta_secondary_link": {
+          "label": "Sekundärer CTA-Link"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Schritt",
+          "settings": {
+            "number": {
+              "label": "Schritt-Nummer (optional)",
+              "info": "Standard: 01/02/03 automatisch nach Reihenfolge."
+            },
+            "icon": {
+              "label": "Icon (optional)",
+              "info": "Quadratisches Icon, SVG/PNG mit transparentem Hintergrund."
+            },
+            "headline": {
+              "label": "Headline"
+            },
+            "description": {
+              "label": "Beschreibung"
+            }
+          }
+        }
+      }
+    },
+    "brandnooz-testimonials": {
+      "name": "Brandnooz Testimonials",
+      "presets": {
+        "name": "Brandnooz Testimonials"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        },
+        "rotation_seconds": {
+          "label": "Rotations-Intervall (Sekunden)",
+          "info": "Wie lange jede Stimme sichtbar bleibt. Reduziert durch prefers-reduced-motion."
+        },
+        "header_trustpilot": {
+          "content": "Trustpilot"
+        },
+        "show_trustpilot": {
+          "label": "Trustpilot-Widget anzeigen"
+        },
+        "trustpilot_business_unit_id": {
+          "label": "Trustpilot Business-Unit-ID",
+          "info": "Leer lassen für Fallback-Badge mit statischem Rating."
+        },
+        "trustpilot_template_id": {
+          "label": "Trustpilot Widget-Template-ID",
+          "info": "Default ist Mini-Widget. Andere IDs siehe Trustpilot-Dashboard."
+        },
+        "trustpilot_fallback_rating": {
+          "label": "Fallback-Rating (z. B. 4.8)"
+        },
+        "trustpilot_fallback_count": {
+          "label": "Fallback-Anzahl Reviews"
+        }
+      },
+      "blocks": {
+        "stat": {
+          "name": "Kennzahl",
+          "settings": {
+            "value": {
+              "label": "Wert (z. B. 500+, 280k, 4.8 ★)"
+            },
+            "label": {
+              "label": "Bezeichnung"
+            }
+          }
+        },
+        "quote": {
+          "name": "Kunden-Stimme",
+          "settings": {
+            "quote": {
+              "label": "Zitat"
+            },
+            "author": {
+              "label": "Name"
+            },
+            "context": {
+              "label": "Kontext (z. B. Box · Datum)",
+              "info": "Optional, klein unter dem Namen angezeigt."
+            },
+            "rating": {
+              "label": "Sterne-Rating (0–5)"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {

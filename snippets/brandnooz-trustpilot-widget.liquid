@@ -1,0 +1,70 @@
+{% comment %}
+  brandnooz-trustpilot-widget — Trustpilot-Slot fuer BR-06.
+
+  Akzeptiert:
+    - business_unit_id (String) : Trustpilot Business-Unit-ID (kommt von User spaeter)
+    - template_id (String, optional) : Trustpilot Widget-Template (Default: Mini)
+    - rating (Number) : Fallback-Sterne-Rating wenn kein Widget aktiv
+    - review_count (String, optional) : Anzahl-Reviews fuer Fallback-Anzeige
+    - theme (String) : "light" oder "dark" (Default "dark")
+
+  Wenn business_unit_id leer: rendert nur das statische Fallback-Badge.
+  Wenn business_unit_id gesetzt: laedt das Trustpilot-Widget-Script.
+
+  Regel 22: kein innerHTML. Regel 31: t-Filter fuer User-Strings.
+{% endcomment %}
+
+{%- liquid
+  assign tp_theme = theme | default: 'dark'
+  assign tp_template = template_id | default: '5419b732fbfb950b10de65e5'
+  assign tp_rating = rating | default: 4.8
+  assign tp_rating_str = tp_rating | round: 1
+-%}
+
+<div
+  class="brandnooz-trustpilot"
+  data-trustpilot
+  data-theme="{{ tp_theme }}"
+>
+  {%- if business_unit_id != blank -%}
+    <div
+      class="trustpilot-widget"
+      data-locale="de-DE"
+      data-template-id="{{ tp_template }}"
+      data-businessunit-id="{{ business_unit_id }}"
+      data-style-height="24px"
+      data-style-width="100%"
+      data-theme="{{ tp_theme }}"
+    >
+      <a
+        href="https://de.trustpilot.com/review/{{ shop.permanent_domain }}"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ 'brandnooz.trustpilot.widget_fallback_link' | t }}
+      </a>
+    </div>
+    {%- # theme-check-disable RemoteAsset -%}
+    <script
+      type="text/javascript"
+      src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+      async
+    ></script>
+    {%- # theme-check-enable RemoteAsset -%}
+  {%- else -%}
+    <div class="brandnooz-trustpilot__fallback" role="img" aria-label="{{ 'brandnooz.trustpilot.fallback_aria' | t: rating: tp_rating_str }}">
+      <span class="brandnooz-trustpilot__rating" aria-hidden="true">{{ tp_rating_str }}</span>
+      <span class="brandnooz-trustpilot__stars" aria-hidden="true">
+        <span class="brandnooz-trustpilot__star">★</span>
+        <span class="brandnooz-trustpilot__star">★</span>
+        <span class="brandnooz-trustpilot__star">★</span>
+        <span class="brandnooz-trustpilot__star">★</span>
+        <span class="brandnooz-trustpilot__star">★</span>
+      </span>
+      <span class="brandnooz-trustpilot__label">{{ 'brandnooz.trustpilot.label' | t }}</span>
+      {%- if review_count != blank -%}
+        <span class="brandnooz-trustpilot__count">{{ 'brandnooz.trustpilot.review_count' | t: count: review_count }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

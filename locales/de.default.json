@@ -630,6 +630,24 @@
     "press_logos": {
       "heading_default": "Bekannt aus"
     },
+    "how_it_works": {
+      "heading_fallback": "So funktioniert's"
+    },
+    "testimonials": {
+      "heading_fallback": "Was unsere Kund:innen sagen",
+      "stats_aria": "Vertrauenskennzahlen",
+      "region_aria": "Kunden-Stimmen",
+      "region_label": "Rotierende Kundenstimmen",
+      "rating_aria": "{{ rating }} von 5 Sternen",
+      "dots_aria": "Stimmen-Auswahl",
+      "dot_aria": "Zu Stimme {{ index }} von {{ total }} wechseln"
+    },
+    "trustpilot": {
+      "label": "Trustpilot",
+      "review_count": "{{ count }} Bewertungen",
+      "fallback_aria": "Bewertet mit {{ rating }} von 5 Sternen auf Trustpilot",
+      "widget_fallback_link": "Bewertungen auf Trustpilot lesen"
+    },
     "hero": {
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",

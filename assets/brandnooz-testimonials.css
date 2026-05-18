@@ -1,0 +1,300 @@
+/* Brandnooz Testimonials — V2 Lime Brand-Refresh (BR-06) */
+
+.brandnooz-testimonials {
+  padding: 64px 20px;
+  background: var(--brandnooz-color-bg);
+  color: var(--brandnooz-color-ink);
+}
+
+.brandnooz-testimonials__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.brandnooz-testimonials__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.brandnooz-testimonials__eyebrow {
+  margin: 0;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brandnooz-color-accent);
+}
+
+.brandnooz-testimonials__heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.brandnooz-testimonials__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Stats column */
+
+.brandnooz-testimonials__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brandnooz-testimonials__trustpilot {
+  display: flex;
+  align-items: center;
+}
+
+.brandnooz-testimonials__kpi-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.brandnooz-testimonials__kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  border-top: 1px solid rgba(244, 247, 220, 0.18);
+}
+
+.brandnooz-testimonials__kpi-value {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--brandnooz-color-accent);
+}
+
+.brandnooz-testimonials__kpi-label {
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Quote-Carousel */
+
+.brandnooz-testimonials__quotes-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brandnooz-testimonials__quotes {
+  position: relative;
+  background: var(--brandnooz-color-accent);
+  color: var(--brandnooz-color-bg);
+  border-radius: 28px;
+  padding: 32px 28px;
+  overflow: hidden;
+  min-height: 280px;
+  display: grid;
+}
+
+.brandnooz-testimonials__quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.brandnooz-testimonials__quote.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.brandnooz-testimonials__quote-glyph {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: clamp(4rem, 2.5rem + 5vw, 7rem);
+  line-height: 0.7;
+  letter-spacing: -0.06em;
+  opacity: 0.88;
+}
+
+.brandnooz-testimonials__quote-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-testimonials__quote-star.is-empty {
+  opacity: 0.3;
+}
+
+.brandnooz-testimonials__quote-body {
+  margin: 0;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.brandnooz-testimonials__quote-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.brandnooz-testimonials__quote-name {
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brandnooz-testimonials__quote-context {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Dots */
+
+.brandnooz-testimonials__dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.brandnooz-testimonials__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(244, 247, 220, 0.28);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.brandnooz-testimonials__dot.is-active {
+  background: var(--brandnooz-color-accent);
+  transform: scale(1.25);
+}
+
+.brandnooz-testimonials__dot:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 2px;
+}
+
+/* Trustpilot Fallback Badge */
+
+.brandnooz-trustpilot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandnooz-trustpilot__fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(244, 247, 220, 0.08);
+  border: 1px solid rgba(244, 247, 220, 0.18);
+}
+
+.brandnooz-trustpilot__rating {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.brandnooz-trustpilot__stars {
+  color: var(--brandnooz-color-accent);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.brandnooz-trustpilot__label {
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.brandnooz-trustpilot__count {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+@media (min-width: 750px) {
+  .brandnooz-testimonials {
+    padding: 88px 40px;
+  }
+
+  .brandnooz-testimonials__inner {
+    gap: 48px;
+  }
+
+  .brandnooz-testimonials__layout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .brandnooz-testimonials__quotes {
+    padding: 44px 40px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .brandnooz-testimonials {
+    padding: 112px 48px;
+  }
+
+  .brandnooz-testimonials__quotes {
+    min-height: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandnooz-testimonials__quote {
+    transition: none;
+  }
+
+  .brandnooz-testimonials__dot {
+    transition: none;
+  }
+}

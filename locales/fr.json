@@ -640,6 +640,24 @@
     "press_logos": {
       "heading_default": ""
     },
+    "how_it_works": {
+      "heading_fallback": ""
+    },
+    "testimonials": {
+      "heading_fallback": "",
+      "stats_aria": "",
+      "region_aria": "",
+      "region_label": "",
+      "rating_aria": "",
+      "dots_aria": "",
+      "dot_aria": ""
+    },
+    "trustpilot": {
+      "label": "",
+      "review_count": "",
+      "fallback_aria": "",
+      "widget_fallback_link": ""
+    },
     "hero": {
       "role_description": "",
       "slide_role": "",
