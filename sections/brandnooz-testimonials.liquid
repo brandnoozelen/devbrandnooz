@@ -1,0 +1,324 @@
+{% comment %}
+  brandnooz-testimonials — Section BR-06 (Brand-Refresh).
+
+  2-Spalten-Layout: links Stats (3 KPI-Bloecke + Trustpilot-Widget),
+  rechts Quote-Carousel (auto-rotierend durch alle quote-Blocks).
+
+  Regel 22: kein innerHTML. Regel 28: externes CSS+JS.
+  Regel 31: t-Filter fuer User-Strings. Regel 37-40: aria-* + semantik.
+{% endcomment %}
+
+{{ 'brandnooz-testimonials.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-testimonials.js' | asset_url }}" defer></script>
+
+{%- assign heading_id = 'brandnooz-testimonials-heading-' | append: section.id -%}
+{%- assign quote_blocks = section.blocks | where: 'type', 'quote' -%}
+{%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
+
+<section
+  class="brandnooz-testimonials color-{{ section.settings.color_scheme }}"
+  aria-labelledby="{{ heading_id }}"
+  data-rotate-interval="{{ section.settings.rotation_seconds | default: 6 | times: 1000 }}"
+>
+  <div class="brandnooz-testimonials__inner">
+    <header class="brandnooz-testimonials__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brandnooz-testimonials__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="{{ heading_id }}" class="brandnooz-testimonials__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- else -%}
+        <h2 id="{{ heading_id }}" class="visually-hidden">
+          {{ 'brandnooz.testimonials.heading_fallback' | t }}
+        </h2>
+      {%- endif -%}
+    </header>
+
+    <div class="brandnooz-testimonials__layout">
+      <aside class="brandnooz-testimonials__stats" aria-label="{{ 'brandnooz.testimonials.stats_aria' | t }}">
+        {%- if section.settings.show_trustpilot -%}
+          <div class="brandnooz-testimonials__trustpilot">
+            {%- render 'brandnooz-trustpilot-widget',
+                business_unit_id: section.settings.trustpilot_business_unit_id,
+                template_id: section.settings.trustpilot_template_id,
+                rating: section.settings.trustpilot_fallback_rating,
+                review_count: section.settings.trustpilot_fallback_count,
+                theme: 'dark'
+            -%}
+          </div>
+        {%- endif -%}
+
+        {%- if stat_blocks.size > 0 -%}
+          <ul class="brandnooz-testimonials__kpi-list" role="list">
+            {%- for block in stat_blocks -%}
+              <li class="brandnooz-testimonials__kpi" {{ block.shopify_attributes }}>
+                <span class="brandnooz-testimonials__kpi-value">{{ block.settings.value | escape }}</span>
+                {%- if block.settings.label != blank -%}
+                  <span class="brandnooz-testimonials__kpi-label">{{ block.settings.label | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </aside>
+
+      <div class="brandnooz-testimonials__quotes-wrapper">
+        {%- if quote_blocks.size > 0 -%}
+          <div
+            class="brandnooz-testimonials__quotes"
+            role="region"
+            aria-roledescription="{{ 'brandnooz.testimonials.region_aria' | t }}"
+            aria-label="{{ 'brandnooz.testimonials.region_label' | t }}"
+            data-quote-list
+          >
+            {%- for block in quote_blocks -%}
+              <figure
+                class="brandnooz-testimonials__quote{% if forloop.first %} is-active{% endif %}"
+                data-quote-item
+                data-quote-index="{{ forloop.index0 }}"
+                {% unless forloop.first %}aria-hidden="true"{% endunless %}
+                {{ block.shopify_attributes }}
+              >
+                <span class="brandnooz-testimonials__quote-glyph" aria-hidden="true">"</span>
+                {%- if block.settings.rating > 0 -%}
+                  {%- assign rating_int = block.settings.rating | round -%}
+                  <div
+                    class="brandnooz-testimonials__quote-rating"
+                    role="img"
+                    aria-label="{{ 'brandnooz.testimonials.rating_aria' | t: rating: rating_int }}"
+                  >
+                    {%- for i in (1..5) -%}
+                      <span
+                        class="brandnooz-testimonials__quote-star{% if i > rating_int %} is-empty{% endif %}"
+                        aria-hidden="true"
+                      >★</span>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.quote != blank -%}
+                  <blockquote class="brandnooz-testimonials__quote-body">
+                    {{ block.settings.quote | escape }}
+                  </blockquote>
+                {%- endif -%}
+                <figcaption class="brandnooz-testimonials__quote-author">
+                  {%- if block.settings.author != blank -%}
+                    <span class="brandnooz-testimonials__quote-name">{{ block.settings.author | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.context != blank -%}
+                    <span class="brandnooz-testimonials__quote-context">{{ block.settings.context | escape }}</span>
+                  {%- endif -%}
+                </figcaption>
+              </figure>
+            {%- endfor -%}
+          </div>
+
+          {%- if quote_blocks.size > 1 -%}
+            <div class="brandnooz-testimonials__dots" role="tablist" aria-label="{{ 'brandnooz.testimonials.dots_aria' | t }}">
+              {%- for block in quote_blocks -%}
+                <button
+                  type="button"
+                  class="brandnooz-testimonials__dot{% if forloop.first %} is-active{% endif %}"
+                  role="tab"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-label="{{ 'brandnooz.testimonials.dot_aria' | t: index: forloop.index, total: quote_blocks.size }}"
+                  data-quote-dot
+                  data-quote-target="{{ forloop.index0 }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-testimonials.name",
+  "tag": "section",
+  "class": "section-brandnooz-testimonials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-testimonials.settings.header_content.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.brandnooz-testimonials.settings.eyebrow.label",
+      "default": "★ Was unsere Kund:innen sagen"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brandnooz-testimonials.settings.heading.label",
+      "default": "Vertraut von über 280.000 Box-Fans"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.brandnooz-testimonials.settings.color_scheme.label",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "rotation_seconds",
+      "label": "t:sections.brandnooz-testimonials.settings.rotation_seconds.label",
+      "info": "t:sections.brandnooz-testimonials.settings.rotation_seconds.info",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-testimonials.settings.header_trustpilot.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trustpilot",
+      "label": "t:sections.brandnooz-testimonials.settings.show_trustpilot.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trustpilot_business_unit_id",
+      "label": "t:sections.brandnooz-testimonials.settings.trustpilot_business_unit_id.label",
+      "info": "t:sections.brandnooz-testimonials.settings.trustpilot_business_unit_id.info"
+    },
+    {
+      "type": "text",
+      "id": "trustpilot_template_id",
+      "label": "t:sections.brandnooz-testimonials.settings.trustpilot_template_id.label",
+      "info": "t:sections.brandnooz-testimonials.settings.trustpilot_template_id.info",
+      "default": "5419b732fbfb950b10de65e5"
+    },
+    {
+      "type": "text",
+      "id": "trustpilot_fallback_rating",
+      "label": "t:sections.brandnooz-testimonials.settings.trustpilot_fallback_rating.label",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "trustpilot_fallback_count",
+      "label": "t:sections.brandnooz-testimonials.settings.trustpilot_fallback_count.label",
+      "default": "1.234"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "t:sections.brandnooz-testimonials.blocks.stat.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.brandnooz-testimonials.blocks.stat.settings.value.label",
+          "default": "500+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.brandnooz-testimonials.blocks.stat.settings.label.label",
+          "default": "Marken"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "t:sections.brandnooz-testimonials.blocks.quote.name",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:sections.brandnooz-testimonials.blocks.quote.settings.quote.label"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.brandnooz-testimonials.blocks.quote.settings.author.label"
+        },
+        {
+          "type": "text",
+          "id": "context",
+          "label": "t:sections.brandnooz-testimonials.blocks.quote.settings.context.label",
+          "info": "t:sections.brandnooz-testimonials.blocks.quote.settings.context.info"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:sections.brandnooz-testimonials.blocks.quote.settings.rating.label",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brandnooz-testimonials.presets.name",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "500+", "label": "Marken" } },
+        { "type": "stat", "settings": { "value": "280k", "label": "Boxen verschickt" } },
+        { "type": "stat", "settings": { "value": "4.8 ★", "label": "Trustpilot-Rating" } },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Die Box hat mir sehr gut gefallen — ich freue mich schon auf die nächsten.",
+            "author": "Sylvia S.",
+            "context": "Classic Box · Juli 2025",
+            "rating": 5
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Sehr gut, sehr abwechslungsreiche Produkte, für jeden Geschmack etwas dabei.",
+            "author": "Janine N.",
+            "context": "Classic Box · Juni 2025",
+            "rating": 5
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Mein Abo läuft schon seit einigen Jahren und ich bin immer noch begeistert. Es ist jeden Monat spannend, was drin ist.",
+            "author": "Vera (Velpke)",
+            "context": "Classic Box · seit 2022",
+            "rating": 5
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Sehr tolle Box mit hochwertigen Produkten — habe mich riesig über die Auswahl gefreut.",
+            "author": "BibiStef",
+            "context": "Classic Box · April 2025",
+            "rating": 5
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote": "Eine gut gemischte Box. Es war für jeden was dabei.",
+            "author": "Natti",
+            "context": "Classic Box · November 2024",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

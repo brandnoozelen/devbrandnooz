@@ -630,6 +630,24 @@
     "press_logos": {
       "heading_default": "As featured in"
     },
+    "how_it_works": {
+      "heading_fallback": "How it works"
+    },
+    "testimonials": {
+      "heading_fallback": "What our customers say",
+      "stats_aria": "Trust indicators",
+      "region_aria": "Customer quotes",
+      "region_label": "Rotating customer quotes",
+      "rating_aria": "{{ rating }} out of 5 stars",
+      "dots_aria": "Quote selector",
+      "dot_aria": "Switch to quote {{ index }} of {{ total }}"
+    },
+    "trustpilot": {
+      "label": "Trustpilot",
+      "review_count": "{{ count }} reviews",
+      "fallback_aria": "Rated {{ rating }} out of 5 stars on Trustpilot",
+      "widget_fallback_link": "Read reviews on Trustpilot"
+    },
     "hero": {
       "role_description": "Hero slideshow",
       "slide_role": "Slide",

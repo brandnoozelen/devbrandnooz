@@ -1,0 +1,233 @@
+{% comment %}
+  brandnooz-how-it-works — Section BR-06 (Brand-Refresh).
+
+  3 Step-Cards mit grossen Nummern-Glyphs + Icon + Headline + Description,
+  dazu 2 CTAs unten zentriert. Dark Surface als Default.
+
+  Regel 22: kein innerHTML. Regel 28: externes CSS. Regel 31: t-Filter.
+  Regel 37-40: semantische Section + aria-labelledby.
+{% endcomment %}
+
+{{ 'brandnooz-how-it-works.css' | asset_url | stylesheet_tag }}
+
+{%- assign heading_id = 'brandnooz-how-it-works-heading-' | append: section.id -%}
+
+<section
+  class="brandnooz-how-it-works color-{{ section.settings.color_scheme }}"
+  aria-labelledby="{{ heading_id }}"
+>
+  <div class="brandnooz-how-it-works__inner">
+    <header class="brandnooz-how-it-works__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brandnooz-how-it-works__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="{{ heading_id }}" class="brandnooz-how-it-works__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- else -%}
+        <h2 id="{{ heading_id }}" class="visually-hidden">
+          {{ 'brandnooz.how_it_works.heading_fallback' | t }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="brandnooz-how-it-works__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="brandnooz-how-it-works__steps" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- assign step_number = forloop.index | prepend: '00' | slice: -2, 2 -%}
+            <li class="brandnooz-how-it-works__step" {{ block.shopify_attributes }}>
+              <span class="brandnooz-how-it-works__step-number" aria-hidden="true">
+                {{- block.settings.number | default: step_number | escape -}}
+              </span>
+              {%- if block.settings.icon != blank -%}
+                <span class="brandnooz-how-it-works__step-icon" aria-hidden="true">
+                  {{
+                    block.settings.icon
+                    | image_url: width: 96
+                    | image_tag:
+                        widths: '48, 72, 96',
+                        sizes: '64px',
+                        loading: 'lazy',
+                        alt: '',
+                        class: 'brandnooz-how-it-works__step-icon-img'
+                  }}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.headline != blank -%}
+                <h3 class="brandnooz-how-it-works__step-headline">
+                  {{ block.settings.headline | escape }}
+                </h3>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="brandnooz-how-it-works__step-description">
+                  {{ block.settings.description | escape }}
+                </p>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- assign has_cta_primary = false -%}
+    {%- if section.settings.cta_primary_label != blank and section.settings.cta_primary_link != blank -%}
+      {%- assign has_cta_primary = true -%}
+    {%- endif -%}
+    {%- assign has_cta_secondary = false -%}
+    {%- if section.settings.cta_secondary_label != blank and section.settings.cta_secondary_link != blank -%}
+      {%- assign has_cta_secondary = true -%}
+    {%- endif -%}
+
+    {%- if has_cta_primary or has_cta_secondary -%}
+      <div class="brandnooz-how-it-works__ctas">
+        {%- if has_cta_primary -%}
+          <a
+            href="{{ section.settings.cta_primary_link }}"
+            class="brandnooz-how-it-works__cta brandnooz-how-it-works__cta--primary"
+          >
+            {{ section.settings.cta_primary_label | escape }}
+          </a>
+        {%- endif -%}
+        {%- if has_cta_secondary -%}
+          <a
+            href="{{ section.settings.cta_secondary_link }}"
+            class="brandnooz-how-it-works__cta brandnooz-how-it-works__cta--secondary"
+          >
+            {{ section.settings.cta_secondary_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-how-it-works.name",
+  "tag": "section",
+  "class": "section-brandnooz-how-it-works",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-how-it-works.settings.header_content.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.brandnooz-how-it-works.settings.eyebrow.label",
+      "default": "→ So funktioniert's"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brandnooz-how-it-works.settings.heading.label",
+      "default": "In drei Schritten zur Lieblings-Box"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.brandnooz-how-it-works.settings.subheading.label",
+      "default": "Kein Aufwand, keine Überraschungen — außer in der Box."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.brandnooz-how-it-works.settings.color_scheme.label",
+      "default": "accent-2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-how-it-works.settings.header_ctas.content"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "t:sections.brandnooz-how-it-works.settings.cta_primary_label.label",
+      "default": "Box wählen"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "t:sections.brandnooz-how-it-works.settings.cta_primary_link.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "t:sections.brandnooz-how-it-works.settings.cta_secondary_label.label",
+      "default": "Mehr erfahren"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "t:sections.brandnooz-how-it-works.settings.cta_secondary_link.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.brandnooz-how-it-works.blocks.step.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "t:sections.brandnooz-how-it-works.blocks.step.settings.number.label",
+          "info": "t:sections.brandnooz-how-it-works.blocks.step.settings.number.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "t:sections.brandnooz-how-it-works.blocks.step.settings.icon.label",
+          "info": "t:sections.brandnooz-how-it-works.blocks.step.settings.icon.info"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "t:sections.brandnooz-how-it-works.blocks.step.settings.headline.label"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "t:sections.brandnooz-how-it-works.blocks.step.settings.description.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brandnooz-how-it-works.presets.name",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "headline": "Abo starten",
+            "description": "Wähle dein Lieblings-Abo und konfiguriere Liefertermin und Bezahlweise. Monatlich kündbar."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "headline": "Box erhalten",
+            "description": "Jeden Monat kommt eine neue Box voll handverlesener Produkte direkt zu dir nach Hause."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "headline": "Marken entdecken",
+            "description": "Lerne 8–12 neue Lieblinge aus über 500 Marken kennen — bewerten und im Shop nachkaufen."
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}
