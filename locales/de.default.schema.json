@@ -623,6 +623,99 @@
         }
       }
     },
+    "brandnooz-footer": {
+      "name": "Brandnooz Footer",
+      "presets": {
+        "name": "Brandnooz Footer"
+      },
+      "settings": {
+        "header_masthead": {
+          "content": "Masthead (Logo + Tagline)"
+        },
+        "logo": {
+          "label": "Logo",
+          "info": "SVG oder PNG mit transparentem Hintergrund. Wird oben links im Footer angezeigt."
+        },
+        "logo_width": {
+          "label": "Logo-Maxbreite"
+        },
+        "tagline": {
+          "label": "Tagline unter dem Logo"
+        },
+        "show_masthead_pills": {
+          "label": "Social-Pills im Masthead anzeigen",
+          "info": "Zeigt die Social-Links zusätzlich oben rechts als Pill-Buttons. Erfordert einen \"Social-Links\"-Block."
+        },
+        "header_style": {
+          "content": "Stil"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "link_column": {
+          "name": "Linklist-Spalte",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "menu": {
+              "label": "Linklist"
+            }
+          }
+        },
+        "text_column": {
+          "name": "Text-Spalte",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter-Signup",
+          "settings": {
+            "show_incentive": {
+              "label": "Incentive-Text anzeigen (10€-Gutschein)"
+            },
+            "klaviyo_form_action": {
+              "label": "Klaviyo Form-Action-URL (optional)",
+              "info": "Leer lassen → Shopify-Customer-Form Fallback."
+            },
+            "klaviyo_list_id": {
+              "label": "Klaviyo Listen-ID (optional)"
+            }
+          }
+        },
+        "payment_icons": {
+          "name": "Zahlungsarten"
+        },
+        "social_links": {
+          "name": "Social-Links",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "instagram_url": {
+              "label": "Instagram-URL"
+            },
+            "facebook_url": {
+              "label": "Facebook-URL"
+            },
+            "youtube_url": {
+              "label": "YouTube-URL"
+            },
+            "tiktok_url": {
+              "label": "TikTok-URL"
+            }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {

@@ -513,7 +513,10 @@
       "social_aria_label": "",
       "heading_visually_hidden": "",
       "newsletter_success": "",
-      "social_heading": ""
+      "social_heading": "",
+      "newsletter_placeholder": "",
+      "social_aria_list": "",
+      "home_aria": ""
     },
     "cart": {
       "drawer_heading": "",
