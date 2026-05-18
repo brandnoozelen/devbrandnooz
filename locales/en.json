@@ -607,7 +607,14 @@
       "cta_default": "Discover all boxes",
       "cta_aria": "Go to all boxes",
       "no_products": "No boxes available yet.",
-      "card_link_aria": "View {{ title }}"
+      "card_link_aria": "View {{ title }}",
+      "mock_brand": "brand",
+      "mock_nooz": "NOOZ",
+      "mock_tagline": "try something new",
+      "value_prefix": "ONLY",
+      "value_target": "VALUE {{ amount }}+",
+      "per_month": " /month",
+      "cta_card": "Add to cart"
     },
     "used_in_boxes": {
       "heading_default": "Included in these boxes",
