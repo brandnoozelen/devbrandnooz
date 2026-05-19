@@ -623,6 +623,99 @@
         }
       }
     },
+    "brandnooz-footer": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_masthead": {
+          "content": ""
+        },
+        "logo": {
+          "label": "",
+          "info": ""
+        },
+        "logo_width": {
+          "label": ""
+        },
+        "tagline": {
+          "label": ""
+        },
+        "show_masthead_pills": {
+          "label": "",
+          "info": ""
+        },
+        "header_style": {
+          "content": ""
+        },
+        "color_scheme": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "link_column": {
+          "name": "",
+          "settings": {
+            "heading": {
+              "label": ""
+            },
+            "menu": {
+              "label": ""
+            }
+          }
+        },
+        "text_column": {
+          "name": "",
+          "settings": {
+            "heading": {
+              "label": ""
+            },
+            "text": {
+              "label": ""
+            }
+          }
+        },
+        "newsletter": {
+          "name": "",
+          "settings": {
+            "show_incentive": {
+              "label": ""
+            },
+            "klaviyo_form_action": {
+              "label": "",
+              "info": ""
+            },
+            "klaviyo_list_id": {
+              "label": ""
+            }
+          }
+        },
+        "payment_icons": {
+          "name": ""
+        },
+        "social_links": {
+          "name": "",
+          "settings": {
+            "heading": {
+              "label": ""
+            },
+            "instagram_url": {
+              "label": ""
+            },
+            "facebook_url": {
+              "label": ""
+            },
+            "youtube_url": {
+              "label": ""
+            },
+            "tiktok_url": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "",
       "presets": {

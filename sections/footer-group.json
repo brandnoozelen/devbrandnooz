@@ -5,16 +5,16 @@
     "brandnooz-footer": {
       "type": "brandnooz-footer",
       "blocks": {
-        "help": {
+        "shop": {
           "type": "link_column",
           "settings": {
-            "heading": "Hilfe"
+            "heading": "Shop"
           }
         },
-        "about": {
-          "type": "text_column",
+        "service": {
+          "type": "link_column",
           "settings": {
-            "heading": "Ueber brandnooz"
+            "heading": "Service"
           }
         },
         "newsletter": {
@@ -26,18 +26,24 @@
         "social": {
           "type": "social_links",
           "settings": {
-            "heading": "Folge uns"
+            "heading": "Folge uns",
+            "instagram_url": "https://www.instagram.com/brandnooz/",
+            "facebook_url": "https://www.facebook.com/brandnooz",
+            "youtube_url": "https://www.youtube.com/channel/UC0LhDej-SuXQJkmUPtvpz7Q"
           }
         }
       },
       "block_order": [
-        "help",
-        "about",
+        "shop",
+        "service",
         "newsletter",
         "social"
       ],
       "settings": {
-        "color_scheme": "background-2"
+        "tagline": "Probier was Neues. Jeden Monat.",
+        "logo_width": 280,
+        "show_masthead_pills": true,
+        "color_scheme": "background-1"
       }
     }
   },
