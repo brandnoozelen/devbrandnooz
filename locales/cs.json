@@ -656,6 +656,14 @@
     "collection": {
       "eyebrow_default": ""
     },
+    "brand_hero": {
+      "eyebrow_default": "",
+      "product_count": {
+        "one": "",
+        "other": ""
+      },
+      "website_default": ""
+    },
     "how_it_works": {
       "heading_fallback": ""
     },

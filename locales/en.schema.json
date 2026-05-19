@@ -716,6 +716,61 @@
         }
       }
     },
+    "brandnooz-brand-hero": {
+      "name": "Brandnooz Brand Hero",
+      "settings": {
+        "paragraph": {
+          "content": "Brand name, story and logo come from the vendor collection: Title, Description, Image. Edit them in Admin → Catalog → Collections → „Brand name“."
+        },
+        "header_content": {
+          "content": "Display"
+        },
+        "show_eyebrow": {
+          "label": "Show eyebrow (kicker)"
+        },
+        "eyebrow": {
+          "label": "Eyebrow text (optional)",
+          "info": "Leave empty for the default („→ Brand“)."
+        },
+        "show_logo": {
+          "label": "Show brand logo"
+        },
+        "logo_position": {
+          "label": "Logo position",
+          "options__left": {
+            "label": "Left"
+          },
+          "options__right": {
+            "label": "Right"
+          },
+          "options__top": {
+            "label": "Top"
+          }
+        },
+        "show_description": {
+          "label": "Show brand story (collection description)"
+        },
+        "show_product_count": {
+          "label": "Show product count"
+        },
+        "header_cta": {
+          "content": "Brand CTA (optional)"
+        },
+        "website_url": {
+          "label": "Brand website (URL)",
+          "info": "If set, a „Visit website“ button appears."
+        },
+        "website_label": {
+          "label": "Button label (optional)"
+        },
+        "header_style": {
+          "content": "Style"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {

@@ -1,0 +1,190 @@
+{% comment %}
+  brandnooz-brand-hero — Section S5-T05.
+
+  Marken-Hero fuer Vendor-Collection-Templates (templates/collection.vendor.json).
+  Rendert ein Brand-Logo (collection.image), den Markennamen (collection.title)
+  als italic Display-Headline und die Brand-Story (collection.description) als
+  Rich-Text. Optional: Eyebrow + Produkt-Counter.
+
+  Datenquelle: Shopify-auto-generated Vendor-Collection
+    - collection.title    : Marken-Name (= Vendor-Name)
+    - collection.image    : Marken-Logo (im Admin pro Vendor-Collection setzen)
+    - collection.description : Brand-Story (Rich-Text aus dem Admin)
+    - collection.products_count : Anzahl Produkte dieser Marke
+
+  Constraints (DoD):
+    - Regel 22: kein innerHTML, alles via Liquid
+    - Regel 28: externes CSS (brandnooz-brand-hero.css)
+    - Regel 31: t-Filter fuer alle User-Strings
+    - Regel 37-40: semantische Section + aria-labelledby
+{% endcomment %}
+
+{{ 'brandnooz-brand-hero.css' | asset_url | stylesheet_tag }}
+
+{%- assign heading_id = 'brandnooz-brand-hero-heading-' | append: section.id -%}
+{%- assign has_logo = false -%}
+{%- if collection.image != blank -%}
+  {%- assign has_logo = true -%}
+{%- endif -%}
+{%- assign has_description = false -%}
+{%- if collection.description != blank -%}
+  {%- assign has_description = true -%}
+{%- endif -%}
+
+<section
+  class="brandnooz-brand-hero color-{{ section.settings.color_scheme }}"
+  aria-labelledby="{{ heading_id }}"
+  data-logo-position="{{ section.settings.logo_position }}"
+>
+  <div class="brandnooz-brand-hero__inner page-width">
+    {%- if section.settings.show_eyebrow -%}
+      <p class="brandnooz-brand-hero__eyebrow">
+        {%- if section.settings.eyebrow != blank -%}
+          {{ section.settings.eyebrow | escape }}
+        {%- else -%}
+          {{ 'brandnooz.brand_hero.eyebrow_default' | t }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <div class="brandnooz-brand-hero__layout">
+      {%- if has_logo and section.settings.show_logo -%}
+        <div class="brandnooz-brand-hero__logo-frame">
+          {{
+            collection.image
+            | image_url: width: 600
+            | image_tag:
+                widths: '200, 320, 480, 600',
+                sizes: '(min-width: 750px) 320px, 200px',
+                loading: 'lazy',
+                alt: collection.title,
+                class: 'brandnooz-brand-hero__logo'
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="brandnooz-brand-hero__text">
+        <h1 id="{{ heading_id }}" class="brandnooz-brand-hero__title">
+          {{- collection.title | escape -}}
+        </h1>
+
+        {%- if section.settings.show_product_count -%}
+          <p class="brandnooz-brand-hero__count">
+            {{
+              'brandnooz.brand_hero.product_count'
+              | t: count: collection.products_count
+            }}
+          </p>
+        {%- endif -%}
+
+        {%- if has_description and section.settings.show_description -%}
+          <div class="brandnooz-brand-hero__story rte">
+            {{ collection.description }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.website_url != blank -%}
+          <a
+            href="{{ section.settings.website_url }}"
+            class="brandnooz-brand-hero__cta"
+            rel="noopener"
+            target="_blank"
+          >
+            {%- if section.settings.website_label != blank -%}
+              {{ section.settings.website_label | escape }}
+            {%- else -%}
+              {{ 'brandnooz.brand_hero.website_default' | t }}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brandnooz-brand-hero.name",
+  "tag": "section",
+  "class": "section-brandnooz-brand-hero",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.brandnooz-brand-hero.settings.paragraph.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-brand-hero.settings.header_content.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "t:sections.brandnooz-brand-hero.settings.show_eyebrow.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.brandnooz-brand-hero.settings.eyebrow.label",
+      "info": "t:sections.brandnooz-brand-hero.settings.eyebrow.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "t:sections.brandnooz-brand-hero.settings.show_logo.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "t:sections.brandnooz-brand-hero.settings.logo_position.label",
+      "options": [
+        { "value": "left", "label": "t:sections.brandnooz-brand-hero.settings.logo_position.options__left.label" },
+        { "value": "right", "label": "t:sections.brandnooz-brand-hero.settings.logo_position.options__right.label" },
+        { "value": "top", "label": "t:sections.brandnooz-brand-hero.settings.logo_position.options__top.label" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.brandnooz-brand-hero.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "t:sections.brandnooz-brand-hero.settings.show_product_count.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-brand-hero.settings.header_cta.content"
+    },
+    {
+      "type": "url",
+      "id": "website_url",
+      "label": "t:sections.brandnooz-brand-hero.settings.website_url.label",
+      "info": "t:sections.brandnooz-brand-hero.settings.website_url.info"
+    },
+    {
+      "type": "text",
+      "id": "website_label",
+      "label": "t:sections.brandnooz-brand-hero.settings.website_label.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brandnooz-brand-hero.settings.header_style.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.brandnooz-brand-hero.settings.color_scheme.label",
+      "default": "background-2"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["collection"]
+  }
+}
+{% endschema %}

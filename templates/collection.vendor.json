@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "brand-hero": {
+      "type": "brandnooz-brand-hero",
+      "settings": {
+        "show_eyebrow": true,
+        "eyebrow": "",
+        "show_logo": true,
+        "logo_position": "left",
+        "show_description": true,
+        "show_product_count": true,
+        "color_scheme": "background-2"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "image_ratio": "portrait",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "enable_filtering": false,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "brand-hero",
+    "product-grid"
+  ]
+}

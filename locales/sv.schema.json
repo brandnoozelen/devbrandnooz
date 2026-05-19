@@ -716,6 +716,61 @@
         }
       }
     },
+    "brandnooz-brand-hero": {
+      "name": "",
+      "settings": {
+        "paragraph": {
+          "content": ""
+        },
+        "header_content": {
+          "content": ""
+        },
+        "show_eyebrow": {
+          "label": ""
+        },
+        "eyebrow": {
+          "label": "",
+          "info": ""
+        },
+        "show_logo": {
+          "label": ""
+        },
+        "logo_position": {
+          "label": "",
+          "options__left": {
+            "label": ""
+          },
+          "options__right": {
+            "label": ""
+          },
+          "options__top": {
+            "label": ""
+          }
+        },
+        "show_description": {
+          "label": ""
+        },
+        "show_product_count": {
+          "label": ""
+        },
+        "header_cta": {
+          "content": ""
+        },
+        "website_url": {
+          "label": "",
+          "info": ""
+        },
+        "website_label": {
+          "label": ""
+        },
+        "header_style": {
+          "content": ""
+        },
+        "color_scheme": {
+          "label": ""
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "",
       "presets": {

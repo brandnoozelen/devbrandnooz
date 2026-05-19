@@ -636,6 +636,14 @@
     "collection": {
       "eyebrow_default": "→ Collection"
     },
+    "brand_hero": {
+      "eyebrow_default": "→ Brand",
+      "product_count": {
+        "one": "1 product by this brand",
+        "other": "{{ count }} products by this brand"
+      },
+      "website_default": "Visit website"
+    },
     "how_it_works": {
       "heading_fallback": "How it works"
     },

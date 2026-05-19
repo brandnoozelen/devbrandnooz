@@ -716,6 +716,61 @@
         }
       }
     },
+    "brandnooz-brand-hero": {
+      "name": "Brandnooz Marken-Hero",
+      "settings": {
+        "paragraph": {
+          "content": "Inhalte (Marken-Name, Story, Logo) kommen aus der Vendor-Collection: Title, Description, Bild. Im Admin pflegen unter Katalog → Sammlungen → „Marken-Name“."
+        },
+        "header_content": {
+          "content": "Anzeige"
+        },
+        "show_eyebrow": {
+          "label": "Eyebrow (Kicker) anzeigen"
+        },
+        "eyebrow": {
+          "label": "Eyebrow-Text (optional)",
+          "info": "Leer lassen für Default („→ Marke“)."
+        },
+        "show_logo": {
+          "label": "Marken-Logo anzeigen"
+        },
+        "logo_position": {
+          "label": "Logo-Position",
+          "options__left": {
+            "label": "Links"
+          },
+          "options__right": {
+            "label": "Rechts"
+          },
+          "options__top": {
+            "label": "Oben"
+          }
+        },
+        "show_description": {
+          "label": "Brand-Story (Collection-Description) anzeigen"
+        },
+        "show_product_count": {
+          "label": "Produkt-Anzahl anzeigen"
+        },
+        "header_cta": {
+          "content": "Marken-CTA (optional)"
+        },
+        "website_url": {
+          "label": "Marken-Website (URL)",
+          "info": "Wenn gesetzt, erscheint ein „Website besuchen“-Button."
+        },
+        "website_label": {
+          "label": "Button-Text (optional)"
+        },
+        "header_style": {
+          "content": "Stil"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      }
+    },
     "brandnooz-hero-burst": {
       "name": "Brandnooz Hero (Burst)",
       "presets": {
