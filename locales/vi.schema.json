@@ -1844,6 +1844,13 @@
         "show_collection_image": {
           "label": "Hiển thị hình ảnh bộ sưu tập",
           "info": "Để có kết quả tốt nhất, hãy sử dụng hình ảnh có tỷ lệ khung hình 16:9. [Tìm hiểu thêm](https://help.shopify.com/manual/shopify-admin/productivity-tools/image-editor#understanding-image-aspect-ratio)"
+        },
+        "show_eyebrow": {
+          "label": ""
+        },
+        "eyebrow": {
+          "label": "",
+          "info": ""
         }
       }
     },

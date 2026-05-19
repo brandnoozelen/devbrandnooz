@@ -1844,6 +1844,13 @@
         "show_collection_image": {
           "label": "Zobrazit obrázek kolekce",
           "info": "Nejlepších výsledků dosáhnete pomocí obrázku s poměrem stran 16:9. [Zjistit více](https://help.shopify.com/manual/shopify-admin/productivity-tools/image-editor#understanding-image-aspect-ratio)"
+        },
+        "show_eyebrow": {
+          "label": ""
+        },
+        "eyebrow": {
+          "label": "",
+          "info": ""
         }
       }
     },

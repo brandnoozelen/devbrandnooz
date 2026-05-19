@@ -1844,6 +1844,13 @@
         "show_collection_image": {
           "label": "Vis samlingsbilde",
           "info": "Bruk et bilde med størrelsesforhold 16:9 for best resultat. [Finn ut mer](https://help.shopify.com/manual/shopify-admin/productivity-tools/image-editor#understanding-image-aspect-ratio)"
+        },
+        "show_eyebrow": {
+          "label": ""
+        },
+        "eyebrow": {
+          "label": "",
+          "info": ""
         }
       }
     },

@@ -633,6 +633,9 @@
     "press_logos": {
       "heading_default": "Bekannt aus"
     },
+    "collection": {
+      "eyebrow_default": "→ Collection"
+    },
     "how_it_works": {
       "heading_fallback": "So funktioniert's"
     },

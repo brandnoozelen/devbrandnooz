@@ -1838,6 +1838,13 @@
         "paragraph": {
           "content": "Bearbeite deine Kategorien, um eine Beschreibung oder ein Bild hinzuzufügen. [Mehr Informationen](https://help.shopify.com/manual/products/collections/collection-layout)"
         },
+        "show_eyebrow": {
+          "label": "Eyebrow (Kicker) anzeigen"
+        },
+        "eyebrow": {
+          "label": "Eyebrow-Text (optional)",
+          "info": "Kleiner Text-Kicker oberhalb der Überschrift. Leer lassen für Default („→ Collection“)."
+        },
         "show_collection_description": {
           "label": "Kategoriebeschreibung anzeigen"
         },

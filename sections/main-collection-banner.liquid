@@ -1,5 +1,6 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-collection.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   @media screen and (max-width: 749px) {
@@ -9,16 +10,25 @@
   }
 {%- endstyle -%}
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+<div class="collection-hero brandnooz-collection-banner{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-hero__inner page-width">
     <div class="collection-hero__text-wrapper">
-      <h1 class="collection-hero__title">
+      {%- if section.settings.show_eyebrow -%}
+        <p class="brandnooz-collection-banner__eyebrow">
+          {%- if section.settings.eyebrow != blank -%}
+            {{ section.settings.eyebrow | escape }}
+          {%- else -%}
+            {{ 'brandnooz.collection.eyebrow_default' | t }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+      <h1 class="collection-hero__title brandnooz-collection-banner__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
         {{- collection.title | escape -}}
       </h1>
 
       {%- if section.settings.show_collection_description -%}
-        <div class="collection-hero__description rte">{{ collection.description }}</div>
+        <div class="collection-hero__description brandnooz-collection-banner__description rte">{{ collection.description }}</div>
       {%- endif -%}
     </div>
 
@@ -53,6 +63,18 @@
     {
       "type": "paragraph",
       "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main-collection-banner.settings.eyebrow.label",
+      "info": "t:sections.main-collection-banner.settings.eyebrow.info"
     },
     {
       "type": "checkbox",

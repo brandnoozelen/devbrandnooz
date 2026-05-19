@@ -2,6 +2,8 @@
 {{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-collection.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
 
 {%- if section.settings.enable_quick_add -%}
   {{ 'quick-add.css' | asset_url | stylesheet_tag }}
@@ -140,7 +142,7 @@
               id="product-grid"
               data-id="{{ section.id }}"
               class="
-                grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+                grid product-grid brandnooz-collection-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
                 grid--{{ section.settings.columns_desktop }}-col-desktop
               "
             >
@@ -149,17 +151,37 @@
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
-                <li class="grid__item">
-                  {% render 'card-product',
-                    card_product: product,
-                    media_aspect_ratio: section.settings.image_ratio,
-                    show_secondary_image: section.settings.show_secondary_image,
-                    show_vendor: section.settings.show_vendor,
-                    show_rating: section.settings.show_rating,
-                    lazy_load: lazy_load,
-                    show_quick_add: section.settings.enable_quick_add,
-                    section_id: section.id
-                  %}
+                {%- comment -%}
+                  Auto-Detect Box-Card: product_type 'Box' oder Tag 'box' → brandnooz-box-card (V2-Lime-Look),
+                  sonst Standard-Dawn card-product. So sehen Box-Listings konsistent mit der Homepage aus.
+                {%- endcomment -%}
+                {%- assign is_box_product = false -%}
+                {%- if product.type == 'Box' or product.type == 'Boxen' -%}
+                  {%- assign is_box_product = true -%}
+                {%- elsif product.tags contains 'box' -%}
+                  {%- assign is_box_product = true -%}
+                {%- endif -%}
+                <li class="grid__item brandnooz-collection-grid__item{% if is_box_product %} brandnooz-collection-grid__item--box{% endif %}">
+                  {%- if is_box_product -%}
+                    {% render 'brandnooz-box-card',
+                      box: product,
+                      show_target_value: true,
+                      show_contents_count: true,
+                      show_vendor: section.settings.show_vendor,
+                      section: section
+                    %}
+                  {%- else -%}
+                    {% render 'card-product',
+                      card_product: product,
+                      media_aspect_ratio: section.settings.image_ratio,
+                      show_secondary_image: section.settings.show_secondary_image,
+                      show_vendor: section.settings.show_vendor,
+                      show_rating: section.settings.show_rating,
+                      lazy_load: lazy_load,
+                      show_quick_add: section.settings.enable_quick_add,
+                      section_id: section.id
+                    %}
+                  {%- endif -%}
                 </li>
               {%- endfor -%}
             </ul>
