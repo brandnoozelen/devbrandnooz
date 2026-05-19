@@ -1844,6 +1844,13 @@
         "show_collection_image": {
           "label": "Mostra immagine collezione",
           "info": "Per un risultato ottimale utilizza un'immagine con proporzioni 16:9. [Maggiori informazioni](https://help.shopify.com/manual/shopify-admin/productivity-tools/image-editor#understanding-image-aspect-ratio)"
+        },
+        "show_eyebrow": {
+          "label": ""
+        },
+        "eyebrow": {
+          "label": "",
+          "info": ""
         }
       }
     },

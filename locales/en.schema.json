@@ -2153,6 +2153,13 @@
         "paragraph": {
           "content": "Add a description or image by editing your collection. [Learn more](https:\/\/help.shopify.com\/manual\/products\/collections\/collection-layout)"
         },
+        "show_eyebrow": {
+          "label": "Show eyebrow (kicker)"
+        },
+        "eyebrow": {
+          "label": "Eyebrow text (optional)",
+          "info": "Small text above the title. Leave empty for the default („→ Collection“)."
+        },
         "show_collection_description": {
           "label": "Show collection description"
         },

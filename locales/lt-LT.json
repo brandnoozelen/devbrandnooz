@@ -653,6 +653,9 @@
     "press_logos": {
       "heading_default": ""
     },
+    "collection": {
+      "eyebrow_default": ""
+    },
     "how_it_works": {
       "heading_fallback": ""
     },
