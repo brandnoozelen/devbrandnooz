@@ -26,7 +26,14 @@
   Regel 31/33: alle Strings + aria-Labels via t-Filter.
 {% endcomment %}
 
-{%- if section.settings.enabled -%}
+{%- liquid
+  assign customer_already_subscribed = false
+  if customer and customer.accepts_marketing
+    assign customer_already_subscribed = true
+  endif
+-%}
+
+{%- if section.settings.enabled and customer_already_subscribed == false -%}
   {{ 'brandnooz-newsletter-popup.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'brandnooz-newsletter-popup.js' | asset_url }}" type="module" defer></script>
 
@@ -36,6 +43,7 @@
     data-trigger="{{ section.settings.trigger_type }}"
     data-delay-ms="{{ section.settings.trigger_delay_seconds | times: 1000 }}"
     data-cookie-days="{{ section.settings.cookie_duration_days }}"
+    data-skip-paths="{{ section.settings.skip_paths | escape }}"
     hidden
   >
     <div
@@ -152,7 +160,7 @@
       "type": "checkbox",
       "id": "enabled",
       "label": "Popup aktivieren",
-      "default": false,
+      "default": true,
       "info": "Wenn deaktiviert, wird kein Popup-Markup gerendert."
     },
     {
@@ -205,6 +213,13 @@
       "type": "text",
       "id": "klaviyo_list_id",
       "label": "Klaviyo Liste-ID (optional)"
+    },
+    {
+      "type": "text",
+      "id": "skip_paths",
+      "label": "Pfade ohne Popup (komma-getrennt)",
+      "default": "/cart,/checkout,/account,/password,/challenge",
+      "info": "Pfade, auf denen das Popup nicht erscheinen soll (matched per startsWith)."
     }
   ],
   "presets": [

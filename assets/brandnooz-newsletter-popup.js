@@ -29,6 +29,10 @@ class BrandnoozNewsletterPopup extends HTMLElement {
     this.trigger = this.dataset.trigger || 'both';
     this.delayMs = parseInt(this.dataset.delayMs, 10) || 30000;
     this.cookieDays = parseInt(this.dataset.cookieDays, 10) || 30;
+    this.skipPaths = (this.dataset.skipPaths || '')
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean);
 
     this.dialog = this.querySelector('[data-popup-dialog]');
     this.closeButtons = Array.from(this.querySelectorAll('[data-popup-close]'));
@@ -36,6 +40,7 @@ class BrandnoozNewsletterPopup extends HTMLElement {
     this.initialFocusEl = this.querySelector('[data-popup-initial-focus]');
     this.form = this.querySelector('form');
 
+    if (this.isOnSkippedPath()) return;
     if (this.isSuppressed()) return;
 
     this.closeButtons.forEach((btn) => btn.addEventListener('click', () => this.dismiss()));
@@ -56,6 +61,12 @@ class BrandnoozNewsletterPopup extends HTMLElement {
     if (this.timeTimer) clearTimeout(this.timeTimer);
     document.removeEventListener('mouseleave', this.handleMouseLeave);
     if (this.releaseFocus) this.releaseFocus();
+  }
+
+  isOnSkippedPath() {
+    if (!this.skipPaths.length) return false;
+    const path = window.location.pathname || '/';
+    return this.skipPaths.some((skip) => path === skip || path.startsWith(skip + '/'));
   }
 
   isSuppressed() {
