@@ -535,7 +535,25 @@
       "upsell_add": "In den Warenkorb",
       "upsell_add_aria": "{{ title }} in den Warenkorb legen",
       "upsell_choose_options": "Optionen waehlen",
-      "upsell_loading": "Empfehlungen werden geladen"
+      "upsell_loading": "Empfehlungen werden geladen",
+      "page_heading": "Dein Warenkorb",
+      "page_item_count": {
+        "one": "{{ count }} Artikel bereit",
+        "other": "{{ count }} Artikel bereit"
+      },
+      "page_empty_heading": "Noch leer – aber das aendert sich gleich.",
+      "page_empty_lead": "Entdecke unsere Boxen mit handverlesenen Marken und probier dich durch.",
+      "summary_heading": "Bestelluebersicht",
+      "discount_heading": "Gutschein- oder Rabattcode",
+      "discount_placeholder": "Code eingeben",
+      "discount_apply": "Anwenden",
+      "discount_apply_aria": "Rabattcode anwenden",
+      "discount_invalid": "Code konnte nicht angewendet werden. Bitte pruefen.",
+      "note_heading": "Bestellnotiz (optional)",
+      "note_placeholder": "Anmerkungen zur Bestellung, z. B. Lieblings-Marken oder Allergien.",
+      "trust_secure_payment": "Sichere Zahlung – Apple Pay, PayPal, Klarna, Kreditkarte",
+      "trust_free_shipping_from": "Versandkostenfrei ab {{ amount }} innerhalb DE",
+      "trust_returns": "30 Tage Widerrufsrecht und faire Rueckgabe"
     },
     "account": {
       "welcome_heading": "Willkommen, {{ first_name }}",
