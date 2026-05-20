@@ -610,7 +610,14 @@
       "order_detail_summary_heading": "Summary",
       "order_detail_billing_heading": "Billing address",
       "order_detail_shipping_heading": "Shipping address",
-      "order_track_shipment": "Track shipment"
+      "order_track_shipment": "Track shipment",
+      "addresses_count": {
+        "one": "{{ count }} saved address",
+        "other": "{{ count }} saved addresses"
+      },
+      "addresses_empty_heading": "No address yet",
+      "addresses_empty_lead": "Add a shipping address so your Brandnooz box arrives on time.",
+      "field_optional": "optional"
     },
     "cool_box": {
       "title": "",

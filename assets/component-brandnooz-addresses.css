@@ -1,0 +1,459 @@
+/* Brandnooz Addresses (S7-T06) — Brand-Refresh Mehrfach-Adressen.
+   Token-Quelle: theme.liquid root --brandnooz-color-* + --brandnooz-font-* */
+
+.brandnooz-addresses {
+  background: var(--brandnooz-color-cream, #f4f7dc);
+  padding: 3.2rem 0 4.8rem;
+}
+
+.brandnooz-addresses__inner {
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: 0 1.6rem;
+}
+
+.brandnooz-addresses__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin: 0 0 2.4rem;
+}
+
+.brandnooz-addresses__heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-style: var(--brandnooz-font-display-style, normal);
+  font-weight: var(--brandnooz-font-display-weight, 700);
+  font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+  line-height: 1.1;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+}
+
+.brandnooz-addresses__subhead {
+  display: block;
+  margin: 0.4rem 0 0;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(30, 90, 77, 0.7);
+}
+
+.brandnooz-addresses__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  text-decoration: none;
+  border-bottom: 2px solid var(--brandnooz-color-accent, #d7f23b);
+  padding-bottom: 0.2rem;
+}
+
+.brandnooz-addresses__back:hover { color: var(--brandnooz-color-surface, #0f4c40); }
+
+.brandnooz-addresses__add-toggle-wrapper {
+  margin: 0 0 2.4rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.brandnooz-addresses__add-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2rem;
+  background: var(--brandnooz-color-accent, #d7f23b);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: transform 160ms ease-out;
+}
+
+.brandnooz-addresses__add-toggle:hover,
+.brandnooz-addresses__add-toggle:focus {
+  transform: translateY(-1px);
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+  outline: none;
+}
+
+.brandnooz-addresses__add-toggle[aria-expanded="true"] {
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+}
+
+/* List */
+.brandnooz-addresses__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-addresses__list { grid-template-columns: repeat(2, 1fr); }
+}
+
+.brandnooz-address-card {
+  background: #ffffff;
+  border-radius: 1.6rem;
+  padding: 2rem;
+  border: 1px solid rgba(30, 90, 77, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: relative;
+}
+
+.brandnooz-address-card--default {
+  border-color: var(--brandnooz-color-accent, #d7f23b);
+  border-width: 2px;
+}
+
+.brandnooz-address-card__default-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  background: var(--brandnooz-color-accent, #d7f23b);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  border-radius: 999px;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.brandnooz-address-card__body {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+}
+
+.brandnooz-address-card__body p { margin: 0.2rem 0; }
+
+.brandnooz-address-card__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.brandnooz-address-card__edit,
+.brandnooz-address-card__delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(30, 90, 77, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  cursor: pointer;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: background-color 160ms ease-out;
+}
+
+.brandnooz-address-card__edit:hover,
+.brandnooz-address-card__edit:focus,
+.brandnooz-address-card__edit[aria-expanded="true"] {
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+  border-color: var(--brandnooz-color-bg, #1e5a4d);
+  outline: none;
+}
+
+.brandnooz-address-card__delete {
+  border-color: rgba(214, 64, 53, 0.32);
+  color: #a33d2f;
+}
+
+.brandnooz-address-card__delete:hover,
+.brandnooz-address-card__delete:focus {
+  background: #a33d2f;
+  color: #ffffff;
+  border-color: #a33d2f;
+  outline: none;
+}
+
+/* Show/Hide forms driven by button[aria-expanded] (customer.js toggles attribute).
+   Uses :has() (>92% browser support 2026) to avoid sibling constraints. */
+.brandnooz-addresses__add-toggle-wrapper:has(> .brandnooz-addresses__add-toggle[aria-expanded='false']) > #AddAddress { display: none; }
+.brandnooz-addresses__add-toggle-wrapper:has(> .brandnooz-addresses__add-toggle[aria-expanded='true']) > #AddAddress { display: block; }
+.brandnooz-address-card:has(.brandnooz-address-card__edit[aria-expanded='false']) > .brandnooz-address-form { display: none; }
+.brandnooz-address-card:has(.brandnooz-address-card__edit[aria-expanded='true']) > .brandnooz-address-form { display: block; }
+
+/* Forms */
+.brandnooz-address-form {
+  background: #ffffff;
+  border-radius: 1.6rem;
+  padding: 2.4rem;
+  margin: 1.6rem 0;
+  border: 1px solid rgba(30, 90, 77, 0.12);
+}
+
+.brandnooz-address-form--inline {
+  margin-top: 1.2rem;
+}
+
+.brandnooz-address-form__heading {
+  margin: 0 0 1.6rem;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+}
+
+.brandnooz-address-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-address-form__grid { grid-template-columns: 1fr 1fr; }
+}
+
+.brandnooz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.brandnooz-field--full {
+  grid-column: 1 / -1;
+}
+
+.brandnooz-field__label {
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(30, 90, 77, 0.85);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brandnooz-field__optional {
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: rgba(30, 90, 77, 0.55);
+  text-transform: lowercase;
+}
+
+.brandnooz-field__input,
+.brandnooz-field__select select {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: var(--brandnooz-color-cream, #f4f7dc);
+  border: 1px solid rgba(30, 90, 77, 0.18);
+  border-radius: 0.8rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  font: inherit;
+  font-size: 1.4rem;
+  min-height: 4.4rem;
+}
+
+.brandnooz-field__input:focus,
+.brandnooz-field__select select:focus {
+  outline: 2px solid var(--brandnooz-color-accent, #d7f23b);
+  outline-offset: 0;
+  border-color: var(--brandnooz-color-bg, #1e5a4d);
+  background: #ffffff;
+}
+
+.brandnooz-field__input:invalid:not(:placeholder-shown) {
+  border-color: #a33d2f;
+}
+
+.brandnooz-field__select {
+  position: relative;
+}
+
+.brandnooz-field__select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 3rem;
+}
+
+.brandnooz-field__select-icon {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  pointer-events: none;
+}
+
+.brandnooz-field__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  cursor: pointer;
+}
+
+.brandnooz-field__checkbox input[type="checkbox"] {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: var(--brandnooz-color-bg, #1e5a4d);
+  cursor: pointer;
+}
+
+.brandnooz-address-form__actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.brandnooz-address-form__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  background: var(--brandnooz-color-accent, #d7f23b);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: transform 160ms ease-out;
+}
+
+.brandnooz-address-form__submit:hover,
+.brandnooz-address-form__submit:focus {
+  transform: translateY(-1px);
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+  outline: none;
+}
+
+.brandnooz-address-form__cancel {
+  display: inline-flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: transparent;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  border: 1px solid rgba(30, 90, 77, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.brandnooz-address-form__cancel:hover,
+.brandnooz-address-form__cancel:focus {
+  background: rgba(30, 90, 77, 0.08);
+  outline: none;
+}
+
+/* Empty state */
+.brandnooz-addresses__empty {
+  background: #ffffff;
+  border-radius: 1.6rem;
+  padding: 3.6rem 2.4rem;
+  text-align: center;
+  border: 1px solid rgba(30, 90, 77, 0.08);
+}
+
+.brandnooz-addresses__empty-heading {
+  margin: 0 0 0.8rem;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+}
+
+.brandnooz-addresses__empty-lead {
+  margin: 0 0 1.6rem;
+  color: rgba(30, 90, 77, 0.78);
+  font-size: 1.4rem;
+}
+
+/* Pagination */
+.brandnooz-addresses__pagination {
+  margin-top: 2.4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.brandnooz-addresses__pagination ul {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  background: #ffffff;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 90, 77, 0.12);
+}
+
+.brandnooz-addresses__pagination a,
+.brandnooz-addresses__pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.6rem;
+  height: 3.6rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  text-decoration: none;
+}
+
+.brandnooz-addresses__pagination a:hover { background: var(--brandnooz-color-cream, #f4f7dc); }
+
+.brandnooz-addresses__pagination [aria-current="page"] {
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+  font-weight: 700;
+}
+
+/* Visually-hidden helper if not loaded elsewhere */
+.brandnooz-addresses .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,180 @@
+{% comment %}
+  Brandnooz Address Form Fields (S7-T06)
+
+  DRY-Renderer fuer die Customer-Address-Form-Felder. Wird sowohl fuer
+  die "Add new" als auch fuer jede "Edit" Form aus main-addresses.liquid
+  aufgerufen.
+
+  Args:
+    form    — Shopify customer_address form object
+    suffix  — eindeutiger ID-Suffix (z. B. "New" oder "{{ address.id }}")
+{% endcomment %}
+
+<div class="brandnooz-address-form__grid">
+  <div class="brandnooz-field">
+    <label class="brandnooz-field__label" for="AddressFirstName_{{ suffix }}">
+      {{ 'customer.addresses.first_name' | t }}
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressFirstName_{{ suffix }}"
+      name="address[first_name]"
+      value="{{ form.first_name }}"
+      autocomplete="given-name"
+      required
+    >
+  </div>
+
+  <div class="brandnooz-field">
+    <label class="brandnooz-field__label" for="AddressLastName_{{ suffix }}">
+      {{ 'customer.addresses.last_name' | t }}
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressLastName_{{ suffix }}"
+      name="address[last_name]"
+      value="{{ form.last_name }}"
+      autocomplete="family-name"
+      required
+    >
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__label" for="AddressCompany_{{ suffix }}">
+      {{ 'customer.addresses.company' | t }}
+      <span class="brandnooz-field__optional">{{ 'brandnooz.account.field_optional' | t }}</span>
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressCompany_{{ suffix }}"
+      name="address[company]"
+      value="{{ form.company }}"
+      autocomplete="organization"
+    >
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__label" for="AddressAddress1_{{ suffix }}">
+      {{ 'customer.addresses.address1' | t }}
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressAddress1_{{ suffix }}"
+      name="address[address1]"
+      value="{{ form.address1 }}"
+      autocomplete="address-line1"
+      required
+    >
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__label" for="AddressAddress2_{{ suffix }}">
+      {{ 'customer.addresses.address2' | t }}
+      <span class="brandnooz-field__optional">{{ 'brandnooz.account.field_optional' | t }}</span>
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressAddress2_{{ suffix }}"
+      name="address[address2]"
+      value="{{ form.address2 }}"
+      autocomplete="address-line2"
+    >
+  </div>
+
+  <div class="brandnooz-field">
+    <label class="brandnooz-field__label" for="AddressZip_{{ suffix }}">
+      {{ 'customer.addresses.zip' | t }}
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressZip_{{ suffix }}"
+      name="address[zip]"
+      value="{{ form.zip }}"
+      autocapitalize="characters"
+      autocomplete="postal-code"
+      required
+    >
+  </div>
+
+  <div class="brandnooz-field">
+    <label class="brandnooz-field__label" for="AddressCity_{{ suffix }}">
+      {{ 'customer.addresses.city' | t }}
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="text"
+      id="AddressCity_{{ suffix }}"
+      name="address[city]"
+      value="{{ form.city }}"
+      autocomplete="address-level2"
+      required
+    >
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__label" for="AddressCountry_{{ suffix }}">
+      {{ 'customer.addresses.country' | t }}
+    </label>
+    <div class="brandnooz-field__select">
+      <select
+        id="AddressCountry_{{ suffix }}"
+        name="address[country]"
+        data-address-country-select
+        data-default="{{ form.country }}"
+        data-form-id="{{ suffix }}"
+        autocomplete="country"
+        required
+      >
+        {{ all_country_option_tags }}
+      </select>
+      <svg class="brandnooz-field__select-icon" aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="12" height="8">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full" id="AddressProvinceContainer_{{ suffix }}" style="display:none;">
+    <label class="brandnooz-field__label" for="AddressProvince_{{ suffix }}">
+      {{ 'customer.addresses.province' | t }}
+    </label>
+    <div class="brandnooz-field__select">
+      <select
+        id="AddressProvince_{{ suffix }}"
+        name="address[province]"
+        data-default="{{ form.province }}"
+        autocomplete="address-level1"
+      ></select>
+      <svg class="brandnooz-field__select-icon" aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="12" height="8">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__label" for="AddressPhone_{{ suffix }}">
+      {{ 'customer.addresses.phone' | t }}
+      <span class="brandnooz-field__optional">{{ 'brandnooz.account.field_optional' | t }}</span>
+    </label>
+    <input
+      class="brandnooz-field__input"
+      type="tel"
+      id="AddressPhone_{{ suffix }}"
+      name="address[phone]"
+      value="{{ form.phone }}"
+      autocomplete="tel"
+    >
+  </div>
+
+  <div class="brandnooz-field brandnooz-field--full">
+    <label class="brandnooz-field__checkbox">
+      {{ form.set_as_default_checkbox }}
+      <span>{{ 'customer.addresses.set_default' | t }}</span>
+    </label>
+  </div>
+</div>
