@@ -2,93 +2,169 @@
 {{ 'component-totals.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'component-brandnooz-cart-page.css' | asset_url | stylesheet_tag }}
 
-<div class="page-width{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
-  <div>
-    <div class="cart__footer">
-      {%- if settings.show_cart_note -%}
-        <cart-note class="cart__note field">
-          <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
-          <textarea
-            class="text-area field__input"
-            name="note"
+<script src="{{ 'brandnooz-cart-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign show_discount = section.settings.show_discount_form
+  assign show_note = section.settings.show_order_note
+  assign show_trust = section.settings.show_trust_row
+  assign trust_threshold_label = section.settings.trust_free_shipping_amount
+-%}
+
+<div class="brandnooz-cart-page-footer{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
+  <div class="brandnooz-cart-page-footer__inner">
+    <div class="brandnooz-cart-summary">
+      <h2 class="brandnooz-cart-summary__heading">{{ 'brandnooz.cart.summary_heading' | t }}</h2>
+
+      <div class="brandnooz-cart-summary__grid">
+        {%- if show_note or show_discount -%}
+          <div class="brandnooz-cart-summary__col">
+            {%- if show_note -%}
+              <div class="brandnooz-cart-summary__block">
+                <label class="brandnooz-cart-summary__label" for="Cart-note">
+                  {{ 'brandnooz.cart.note_heading' | t }}
+                </label>
+                <cart-note>
+                  <textarea
+                    class="brandnooz-cart-summary__note"
+                    name="note"
+                    form="cart"
+                    id="Cart-note"
+                    placeholder="{{ 'brandnooz.cart.note_placeholder' | t }}"
+                  >{{ cart.note }}</textarea>
+                </cart-note>
+              </div>
+            {%- endif -%}
+
+            {%- if show_discount -%}
+              <div class="brandnooz-cart-summary__block">
+                <label class="brandnooz-cart-summary__label" for="brandnooz-discount-input">
+                  {{ 'brandnooz.cart.discount_heading' | t }}
+                </label>
+                <form
+                  class="brandnooz-cart-summary__discount-row"
+                  data-brandnooz-discount-form
+                  action="/discount/"
+                  method="get"
+                  novalidate
+                >
+                  <input type="hidden" name="redirect" value="/cart">
+                  <input
+                    type="text"
+                    name="discount"
+                    id="brandnooz-discount-input"
+                    data-brandnooz-discount-input
+                    class="brandnooz-cart-summary__input"
+                    placeholder="{{ 'brandnooz.cart.discount_placeholder' | t }}"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                  >
+                  <button
+                    type="submit"
+                    class="brandnooz-cart-summary__apply"
+                    aria-label="{{ 'brandnooz.cart.discount_apply_aria' | t }}"
+                  >
+                    {{ 'brandnooz.cart.discount_apply' | t }}
+                  </button>
+                </form>
+                <p class="brandnooz-cart-summary__error" data-brandnooz-discount-error role="alert">
+                  {{ 'brandnooz.cart.discount_invalid' | t }}
+                </p>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="brandnooz-cart-summary__col">
+          <div class="js-contents">
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <ul class="brandnooz-cart-summary__discount-list" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  <li>
+                    {%- render 'icon-discount' -%}
+                    {{ discount.title }} (-{{ discount.total_allocated_amount | money }})
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            <div class="brandnooz-cart-summary__totals">
+              <div class="brandnooz-cart-summary__totals-row brandnooz-cart-summary__totals-row--main">
+                <span class="brandnooz-cart-summary__totals-label">{{ 'sections.cart.subtotal' | t }}</span>
+                <span class="brandnooz-cart-summary__totals-value">{{ cart.total_price | money_with_currency }}</span>
+              </div>
+            </div>
+
+            <small class="brandnooz-cart-summary__tax-note">
+              {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+              {%- elsif cart.taxes_included -%}
+                {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+              {%- elsif shop.shipping_policy.body != blank -%}
+                {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+              {%- else -%}
+                {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+              {%- endif -%}
+            </small>
+          </div>
+
+          <noscript>
+            <button type="submit" class="cart__update-button button button--secondary" form="cart">
+              {{ 'sections.cart.update' | t }}
+            </button>
+          </noscript>
+
+          <button
+            type="submit"
+            id="checkout"
+            class="brandnooz-cart-summary__checkout"
+            name="checkout"
+            {% if cart == empty %}disabled{% endif %}
             form="cart"
-            id="Cart-note"
-            placeholder="{{ 'sections.cart.note' | t }}"
-          >{{ cart.note }}</textarea>
-        </cart-note>
+          >
+            {{ 'brandnooz.cart.proceed_to_checkout' | t }}
+          </button>
+
+          {%- if additional_checkout_buttons -%}
+            <div class="brandnooz-cart-summary__dynamic additional-checkout-buttons">
+              {{ content_for_additional_checkout_buttons }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if show_trust -%}
+        <div class="brandnooz-cart-trust">
+          <div class="brandnooz-cart-trust__item">
+            <svg class="brandnooz-cart-trust__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>{{ 'brandnooz.cart.trust_secure_payment' | t }}</span>
+          </div>
+          <div class="brandnooz-cart-trust__item">
+            <svg class="brandnooz-cart-trust__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="6" width="15" height="13" rx="2" />
+              <path d="M16 10h4l3 3v6h-7z" />
+              <circle cx="6" cy="20" r="2" />
+              <circle cx="18" cy="20" r="2" />
+            </svg>
+            <span>{{ 'brandnooz.cart.trust_free_shipping_from' | t: amount: trust_threshold_label }}</span>
+          </div>
+          <div class="brandnooz-cart-trust__item">
+            <svg class="brandnooz-cart-trust__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+            <span>{{ 'brandnooz.cart.trust_returns' | t }}</span>
+          </div>
+        </div>
       {%- endif -%}
 
-      <div class="cart__blocks">
-        {% for block in section.blocks %}
-          {%- case block.type -%}
-            {%- when '@app' -%}
-              {% render block %}
-            {%- when 'subtotal' -%}
-              <div class="js-contents" {{ block.shopify_attributes }}>
-                <div class="totals">
-                  <h2 class="totals__subtotal">{{ 'sections.cart.subtotal' | t }}</h2>
-                  <p class="totals__subtotal-value">{{ cart.total_price | money_with_currency }}</p>
-                </div>
-
-                <div>
-                  {%- if cart.cart_level_discount_applications.size > 0 -%}
-                    <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                      {%- for discount in cart.cart_level_discount_applications -%}
-                        <li class="discounts__discount discounts__discount--position">
-                          {%- render 'icon-discount' -%}
-                          {{ discount.title }}
-                          (-{{ discount.total_allocated_amount | money }})
-                        </li>
-                      {%- endfor -%}
-                    </ul>
-                  {%- endif -%}
-                </div>
-
-                <small class="tax-note caption-large rte">
-                  {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
-                    {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                  {%- elsif cart.taxes_included -%}
-                    {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
-                  {%- elsif shop.shipping_policy.body != blank -%}
-                    {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
-                  {%- else -%}
-                    {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
-                  {%- endif -%}
-                </small>
-              </div>
-            {%- else -%}
-              <div class="cart__ctas" {{ block.shopify_attributes }}>
-                <noscript>
-                  <button type="submit" class="cart__update-button button button--secondary" form="cart">
-                    {{ 'sections.cart.update' | t }}
-                  </button>
-                </noscript>
-
-                <button
-                  type="submit"
-                  id="checkout"
-                  class="cart__checkout-button button"
-                  name="checkout"
-                  {% if cart == empty %}
-                    disabled
-                  {% endif %}
-                  form="cart"
-                >
-                  {{ 'sections.cart.checkout' | t }}
-                </button>
-              </div>
-
-              {%- if additional_checkout_buttons -%}
-                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
-                  {{ content_for_additional_checkout_buttons }}
-                </div>
-              {%- endif -%}
-          {%- endcase -%}
-        {% endfor %}
-
-        <div id="cart-errors"></div>
-      </div>
+      <div id="cart-errors" role="alert"></div>
     </div>
   </div>
 </div>
@@ -96,19 +172,17 @@
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     function isIE() {
-      const ua = window.navigator.userAgent;
-      const msie = ua.indexOf('MSIE ');
-      const trident = ua.indexOf('Trident/');
-
+      var ua = window.navigator.userAgent;
+      var msie = ua.indexOf('MSIE ');
+      var trident = ua.indexOf('Trident/');
       return msie > 0 || trident > 0;
     }
-
     if (!isIE()) return;
-    const cartSubmitInput = document.createElement('input');
+    var cartSubmitInput = document.createElement('input');
     cartSubmitInput.setAttribute('name', 'checkout');
     cartSubmitInput.setAttribute('type', 'hidden');
     document.querySelector('#cart').appendChild(cartSubmitInput);
-    document.querySelector('#checkout').addEventListener('click', function (event) {
+    document.querySelector('#checkout').addEventListener('click', function () {
       document.querySelector('#cart').submit();
     });
   });
@@ -118,19 +192,34 @@
 {
   "name": "t:sections.main-cart-footer.name",
   "class": "cart__footer-wrapper",
-  "blocks": [
+  "settings": [
     {
-      "type": "subtotal",
-      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
-      "limit": 1
+      "type": "header",
+      "content": "Brandnooz Cart-Summary"
     },
     {
-      "type": "buttons",
-      "name": "t:sections.main-cart-footer.blocks.buttons.name",
-      "limit": 1
+      "type": "checkbox",
+      "id": "show_discount_form",
+      "label": "Rabattcode-Eingabe anzeigen",
+      "default": true
     },
     {
-      "type": "@app"
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "Bestellnotiz anzeigen",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_row",
+      "label": "Trust-Reihe anzeigen (Zahlung, Versand, Rueckgabe)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_free_shipping_amount",
+      "label": "Versandkostenfrei-Hinweis (als Text, z. B. 49,00 EUR)",
+      "default": "49,00 EUR"
     }
   ]
 }

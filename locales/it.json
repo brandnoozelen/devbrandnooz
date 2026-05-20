@@ -545,7 +545,25 @@
       "upsell_add": "Add to cart",
       "upsell_add_aria": "Add {{ title }} to cart",
       "upsell_choose_options": "Choose options",
-      "upsell_loading": "Loading recommendations"
+      "upsell_loading": "Loading recommendations",
+      "page_heading": "Your cart",
+      "page_item_count": {
+        "one": "{{ count }} item ready",
+        "other": "{{ count }} items ready"
+      },
+      "page_empty_heading": "Empty for now – let's change that.",
+      "page_empty_lead": "Discover our boxes with hand-picked brands and find your favourites.",
+      "summary_heading": "Order summary",
+      "discount_heading": "Voucher or discount code",
+      "discount_placeholder": "Enter code",
+      "discount_apply": "Apply",
+      "discount_apply_aria": "Apply discount code",
+      "discount_invalid": "Code could not be applied. Please check.",
+      "note_heading": "Order note (optional)",
+      "note_placeholder": "Notes for your order, e.g. favourite brands or allergies.",
+      "trust_secure_payment": "Secure checkout – Apple Pay, PayPal, Klarna, credit card",
+      "trust_free_shipping_from": "Free shipping inside DE from {{ amount }}",
+      "trust_returns": "30-day right of withdrawal and easy returns"
     },
     "account": {
       "welcome_heading": "",
