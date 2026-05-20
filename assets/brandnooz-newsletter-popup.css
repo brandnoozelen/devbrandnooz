@@ -1,7 +1,5 @@
-/* brandnooz-newsletter-popup — Styling fuer S4-T05.
- * Centered Modal mit Backdrop, Mobile-First.
- * Nutzt Brandnooz-Preset-Variablen.
- */
+/* brandnooz-newsletter-popup — Brand-Refresh Styling fuer S4-T05.
+ * Centered Modal mit Backdrop, Mobile-First, Brand-Token-basiert. */
 
 .brandnooz-newsletter-popup {
   position: fixed;
@@ -10,159 +8,194 @@
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.6rem;
 }
 
-.brandnooz-newsletter-popup.is-open {
-  display: flex;
-}
+.brandnooz-newsletter-popup.is-open { display: flex; }
 
 .brandnooz-newsletter-popup__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(15, 76, 64, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   cursor: pointer;
 }
 
 .brandnooz-newsletter-popup__dialog {
   position: relative;
   z-index: 1;
-  background: rgb(var(--color-background, 255 255 255));
-  color: rgb(var(--color-foreground, 0 0 0));
-  padding: 2rem 1.5rem 1.5rem;
-  border-radius: var(--card-corner-radius, 12px);
-  max-width: 480px;
+  background: var(--brandnooz-color-cream, #f4f7dc);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  padding: 4rem 2.4rem 2.4rem;
+  border-radius: 1.8rem;
+  max-width: 48rem;
   width: 100%;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
-  max-height: 90vh;
+  box-shadow: 0 24px 64px rgba(15, 76, 64, 0.32);
+  max-height: 92vh;
   overflow-y: auto;
+  text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-newsletter-popup__dialog { padding: 4.8rem 3.2rem 3.2rem; }
 }
 
 .brandnooz-newsletter-popup__close {
   position: absolute;
-  top: 0.5rem;
-  right: 0.75rem;
-  width: 36px;
-  height: 36px;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  padding: 0;
   border: 0;
-  background: transparent;
-  font-size: 1.5rem;
+  background: rgba(30, 90, 77, 0.08);
+  font-size: 2rem;
   line-height: 1;
   cursor: pointer;
-  color: inherit;
+  color: var(--brandnooz-color-bg, #1e5a4d);
   border-radius: 50%;
+  transition: background-color 160ms ease-out;
 }
 
 .brandnooz-newsletter-popup__close:hover,
 .brandnooz-newsletter-popup__close:focus {
-  background: rgba(var(--color-foreground, 0 0 0), 0.08);
+  background: var(--brandnooz-color-accent, #d7f23b);
+  outline: none;
 }
 
 .brandnooz-newsletter-popup__heading {
-  margin: 0 0 0.75rem;
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-  padding-right: 2rem;
+  margin: 0 0 1rem;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-style: var(--brandnooz-font-display-style, normal);
+  font-weight: var(--brandnooz-font-display-weight, 700);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
 .brandnooz-newsletter-popup__body {
-  margin: 0 0 1.25rem;
-  font-size: 1rem;
+  margin: 0 auto 2rem;
+  max-width: 36rem;
+  font-size: 1.5rem;
   line-height: 1.5;
+  color: rgba(30, 90, 77, 0.85);
 }
 
 .brandnooz-newsletter-popup__form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 36rem;
+  text-align: left;
 }
 
 .brandnooz-newsletter-popup__input {
-  padding: 0.7rem 1rem;
-  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.25);
-  border-radius: var(--inputs-radius, 8px);
-  background: rgb(var(--color-background, 255 255 255));
-  color: inherit;
-  font: inherit;
+  padding: 1.2rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid rgba(30, 90, 77, 0.2);
+  border-radius: 0.8rem;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  font-family: inherit;
+  font-size: 1.4rem;
 }
 
 .brandnooz-newsletter-popup__input:focus {
-  outline: 2px solid rgb(var(--color-accent-1, 244 122 44));
-  outline-offset: 2px;
+  outline: 2px solid var(--brandnooz-color-accent, #d7f23b);
+  outline-offset: 0;
+  border-color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
 .brandnooz-newsletter-popup__consent {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.8rem;
   align-items: flex-start;
-  font-size: 0.85rem;
-  line-height: 1.35;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: rgba(30, 90, 77, 0.85);
 }
 
 .brandnooz-newsletter-popup__consent input {
-  margin-top: 0.2rem;
+  margin-top: 0.3rem;
   flex-shrink: 0;
+  accent-color: var(--brandnooz-color-bg, #1e5a4d);
+}
+
+.brandnooz-newsletter-popup__consent a {
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
 }
 
 .brandnooz-newsletter-popup__submit {
-  padding: 0.75rem 1.25rem;
-  background: rgb(var(--color-accent-1, 244 122 44));
-  color: rgb(var(--color-solid-button-labels, 255 255 255));
+  padding: 1.2rem 2rem;
+  background: var(--brandnooz-color-accent, #d7f23b);
+  color: var(--brandnooz-color-bg, #1e5a4d);
   border: 0;
-  border-radius: var(--buttons-radius, 8px);
-  font: inherit;
-  font-weight: 600;
+  border-radius: 999px;
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 160ms ease-out;
 }
 
 .brandnooz-newsletter-popup__submit:hover,
 .brandnooz-newsletter-popup__submit:focus {
-  filter: brightness(0.95);
+  transform: translateY(-2px);
+  background: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--brandnooz-color-accent, #d7f23b);
+  outline: none;
 }
 
 .brandnooz-newsletter-popup__error,
 .brandnooz-newsletter-popup__success {
   margin: 0;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
+  text-align: center;
 }
 
 .brandnooz-newsletter-popup__error {
-  background: rgba(220, 53, 69, 0.1);
-  color: #b02a37;
+  background: rgba(220, 53, 69, 0.12);
+  color: #a33d2f;
 }
 
 .brandnooz-newsletter-popup__success {
-  background: rgba(40, 167, 69, 0.1);
-  color: #1e7e34;
+  background: rgba(215, 242, 59, 0.32);
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  font-weight: 700;
 }
 
 .brandnooz-newsletter-popup__dismiss {
-  margin-top: 1rem;
+  display: inline-block;
+  margin-top: 1.6rem;
   background: transparent;
   border: 0;
-  color: inherit;
-  font: inherit;
-  font-size: 0.85rem;
+  padding: 0.4rem 0;
+  color: var(--brandnooz-color-bg, #1e5a4d);
+  font-family: var(--brandnooz-font-mono, inherit);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: underline;
+  text-underline-offset: 0.3rem;
   cursor: pointer;
   opacity: 0.7;
-  align-self: center;
 }
 
 .brandnooz-newsletter-popup__dismiss:hover,
-.brandnooz-newsletter-popup__dismiss:focus {
-  opacity: 1;
-}
+.brandnooz-newsletter-popup__dismiss:focus { opacity: 1; }
 
 /* Body-Scroll-Lock waehrend Popup offen */
-body.brandnooz-newsletter-popup-is-open {
-  overflow: hidden;
-}
+body.brandnooz-newsletter-popup-is-open { overflow: hidden; }
 
-.visually-hidden {
+.brandnooz-newsletter-popup .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
