@@ -1680,6 +1680,31 @@
         "step": 1,
         "default": 4,
         "label": "Maximale Anzahl Upsells"
+      },
+      {
+        "type": "header",
+        "content": "Geschenk-Verpackung (S6-T04)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Add-on-Produkt, das als Geschenk-Verpackung im Cart angeboten wird. Leer = Feature deaktiviert. Empfehlung: Produkt mit einer Variante, Lager-Tracking aus, sichtbar nur via Direkt-Link."
+      },
+      {
+        "type": "product",
+        "id": "gift_wrap_product",
+        "label": "Geschenk-Verpackung Produkt"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_wrap_show_in_drawer",
+        "default": true,
+        "label": "Im Cart-Drawer anzeigen"
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_wrap_show_in_page",
+        "default": true,
+        "label": "Auf Cart-Seite anzeigen"
       }
     ]
   },
