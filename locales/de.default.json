@@ -610,7 +610,14 @@
       "order_detail_summary_heading": "Zusammenfassung",
       "order_detail_billing_heading": "Rechnungsadresse",
       "order_detail_shipping_heading": "Lieferadresse",
-      "order_track_shipment": "Sendung verfolgen"
+      "order_track_shipment": "Sendung verfolgen",
+      "addresses_count": {
+        "one": "{{ count }} Adresse gespeichert",
+        "other": "{{ count }} Adressen gespeichert"
+      },
+      "addresses_empty_heading": "Noch keine Adresse",
+      "addresses_empty_lead": "Fuege eine Lieferadresse hinzu, damit deine Brandnooz-Box puenktlich ankommt.",
+      "field_optional": "optional"
     },
     "cool_box": {
       "title": "Cool Box Vorauskauf",
