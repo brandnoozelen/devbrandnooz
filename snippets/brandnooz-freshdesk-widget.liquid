@@ -1,0 +1,69 @@
+{%- comment -%}
+  brandnooz-freshdesk-widget — Freshdesk Support-Widget (S10-T06).
+
+  Verwendung in layout/theme.liquid (vor </body>):
+    {%- render 'brandnooz-freshdesk-widget' -%}
+
+  Auto-Suppression:
+    - settings.enable_freshdesk_widget == false → kein Output
+    - settings.freshdesk_widget_id blank → kein Output
+
+  Consent-Respekt:
+    Freshdesk braucht functionality_storage (Default 'granted' im Consent-Mode,
+    siehe brandnooz-consent-init.liquid). Das Widget setzt selbst kein Marketing-
+    Cookie; ein Suppress-Hook auf der Banner-Seite ist nicht noetig.
+    Optionaler Hard-Block: Wenn ein Customer functionality_storage explizit auf
+    'denied' setzt, laden wir das Widget nicht (siehe IIFE unten).
+
+  Customer-Context:
+    Bei eingeloggtem Customer werden Name + Email + Customer-ID an
+    FreshworksWidget('identify', 'ticketForm', {...}) uebergeben, sobald das
+    Widget geladen ist. Pre-fill aendert den Ticket-Form ohne Sichtbarkeit fuer
+    den User (Regel 38: Daten-Sparsamkeit — nur was identitaetsstiftend ist).
+
+  Regel 22: kein innerHTML — wir nutzen das vom Freshdesk-Widget gelieferte API.
+  Regel 29: Inline-Init unter 20 Zeilen.
+  Regel 30: IIFE statt globaler Funktionen.
+{%- endcomment -%}
+
+{%- if settings.enable_freshdesk_widget and settings.freshdesk_widget_id != blank -%}
+  {%- assign widget_host = settings.freshdesk_widget_url | default: 'https://widget.freshworks.com' -%}
+  {%- assign widget_id = settings.freshdesk_widget_id -%}
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Functionality-Consent respektieren (Default 'granted', siehe consent-init).
+      try {
+        var stored = JSON.parse(localStorage.getItem('brandnooz-consent'));
+        if (stored && stored.consent && stored.consent.functionality_storage === 'denied') return;
+      } catch (e) { /* localStorage unavailable — load anyway */ }
+
+      window.fwSettings = { widget_id: {{ widget_id | json }} };
+      if (typeof window.FreshworksWidget !== 'function') {
+        var n = function () { n.q.push(arguments); };
+        n.q = [];
+        window.FreshworksWidget = n;
+      }
+
+      {%- if customer -%}
+        window.FreshworksWidget('identify', 'ticketForm', {
+          name: {{ customer.name | json }},
+          email: {{ customer.email | json }}
+        });
+        window.FreshworksWidget('prefill', 'ticketForm', {
+          custom_fields: { cf_customer_id: {{ customer.id | json }} }
+        });
+      {%- endif -%}
+    })();
+  </script>
+  {% # theme-check-disable RemoteAsset %}
+  <script
+    type="text/javascript"
+    src="{{ widget_host }}/widgets/{{ widget_id }}.js"
+    async
+    defer
+  ></script>
+  {% # theme-check-enable RemoteAsset %}
+{%- endif -%}

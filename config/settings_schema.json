@@ -1794,5 +1794,38 @@
         "info": "Aus Meta Events Manager > Test Events. Format: TEST12345. NUR fuer Testing setzen, in Production leer lassen."
       }
     ]
+  },
+  {
+    "name": "Brandnooz Care (Customer-Care-Widgets)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Freshdesk Support-Widget (S10-T06). Widget laedt nach Consent-Mode functionality_storage=granted (Default) und identifiziert eingeloggte Customer automatisch via FreshworksWidget('identify', 'ticketForm', {...})."
+      },
+      {
+        "type": "header",
+        "content": "Freshdesk Support-Widget"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_freshdesk_widget",
+        "label": "Freshdesk-Widget laden",
+        "default": false,
+        "info": "Wenn aktiv und Widget-ID gesetzt: Widget wird auf allen Storefront-Seiten geladen."
+      },
+      {
+        "type": "text",
+        "id": "freshdesk_widget_id",
+        "label": "Widget-ID",
+        "info": "Numeric-ID aus Freshdesk-Admin > Channels > Widgets. Format: z. B. 80000003456."
+      },
+      {
+        "type": "text",
+        "id": "freshdesk_widget_url",
+        "label": "Widget-URL (optional)",
+        "default": "https://widget.freshworks.com",
+        "info": "Standard ist widget.freshworks.com. Bei eigener Freshdesk-Region anpassen (z. B. eu-widget.freshworks.com)."
+      }
+    ]
   }
 ]
