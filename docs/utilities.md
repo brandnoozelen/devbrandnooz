@@ -96,22 +96,21 @@ const dismiss = showToast(
 // dismiss();
 ```
 
-## 5. CSS für Toast (optional)
+## 5. CSS für Toast
 
-Das Modul rendert nur die DOM-Struktur. Für das Styling wird empfohlen, ein eigenes Stylesheet `assets/brandnooz-toast.css` anzulegen mit den Klassen:
+`assets/brandnooz-toast.css` ist Brand-styled (Forest-Border-Left, Lime-Success-Gradient, Warning-Orange, Error-Rot) und wird in `layout/theme.liquid` global eingebunden — `showToast()` funktioniert overall ohne weitere Schritte. Klassen:
 
 ```
-.brandnooz-toast-container { position: fixed; top: var(--spacing-3); right: var(--spacing-3); z-index: 1000; }
-.brandnooz-toast { /* Card-Style */ }
-.brandnooz-toast--info    { /* neutral */ }
-.brandnooz-toast--success { /* accent_1 */ }
-.brandnooz-toast--warning { /* warm */ }
-.brandnooz-toast--error   { /* error */ }
-.brandnooz-toast__text { … }
-.brandnooz-toast__close { /* unstyled button */ }
+#brandnooz-toast-container       /* fixed top-right, Stack */
+.brandnooz-toast--info           /* neutral, Forest-Border */
+.brandnooz-toast--success        /* Lime-Akzent */
+.brandnooz-toast--warning        /* warm */
+.brandnooz-toast--error          /* rot */
+.brandnooz-toast__text
+.brandnooz-toast__close
 ```
 
-Stylesheet wird in `layout/theme.liquid` via `{{ 'brandnooz-toast.css' | asset_url | stylesheet_tag }}` eingebunden.
+Respektiert `prefers-reduced-motion`.
 
 ## 6. Tests
 
