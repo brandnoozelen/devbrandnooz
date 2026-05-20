@@ -553,7 +553,14 @@
       "note_placeholder": "Notes for your order, e.g. favourite brands or allergies.",
       "trust_secure_payment": "Secure checkout – Apple Pay, PayPal, Klarna, credit card",
       "trust_free_shipping_from": "Free shipping inside DE from {{ amount }}",
-      "trust_returns": "30-day right of withdrawal and easy returns"
+      "trust_returns": "30-day right of withdrawal and easy returns",
+      "gift_wrap_hint": "Forest paper with a lime ribbon. We wrap your box with care.",
+      "gift_wrap_add": "Add",
+      "gift_wrap_add_aria": "Add gift wrap to cart",
+      "gift_wrap_added": "Gift wrap added",
+      "gift_wrap_remove": "Remove",
+      "gift_wrap_remove_aria": "Remove gift wrap from cart",
+      "gift_wrap_error": "Could not update gift wrap. Please try again."
     },
     "account": {
       "welcome_heading": "",

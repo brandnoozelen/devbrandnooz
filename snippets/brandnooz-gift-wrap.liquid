@@ -1,0 +1,104 @@
+{% comment %}
+  Brandnooz Gift-Wrap Add-on (S6-T04)
+
+  Toggle-Karte fuer Cart-Drawer + Cart-Page. Wird angezeigt wenn:
+    - settings.gift_wrap_product gesetzt ist
+    - der Standort-Toggle aktiv ist (settings.gift_wrap_show_in_drawer / _in_page)
+
+  Status-Detection: iteriert cart.items und matched product_id.
+  Bei "added" Status: Hinweis + Entfernen-Link (POST /cart/change.js).
+  Bei "not added": Lime-Toggle (POST /cart/add.js).
+
+  Used by:
+    snippets/cart-drawer.liquid
+    sections/main-cart-items.liquid
+
+  Args:
+    location: 'drawer' | 'page'
+{% endcomment %}
+
+{%- liquid
+  assign wrap_product = settings.gift_wrap_product
+  assign show = false
+  if location == 'drawer'
+    if settings.gift_wrap_show_in_drawer
+      assign show = true
+    endif
+  else
+    if settings.gift_wrap_show_in_page
+      assign show = true
+    endif
+  endif
+-%}
+
+{%- if wrap_product != blank and show -%}
+  {%- liquid
+    assign wrap_variant = wrap_product.selected_or_first_available_variant
+    assign in_cart_qty = 0
+    assign in_cart_line = 0
+    for item in cart.items
+      if item.product_id == wrap_product.id
+        assign in_cart_qty = item.quantity
+        assign in_cart_line = forloop.index
+        break
+      endif
+    endfor
+  -%}
+
+  {{ 'component-brandnooz-gift-wrap.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'brandnooz-gift-wrap.js' | asset_url }}" defer="defer"></script>
+
+  <div
+    class="brandnooz-gift-wrap brandnooz-gift-wrap--{{ location }}{% if in_cart_qty > 0 %} is-added{% endif %}"
+    data-brandnooz-gift-wrap
+    data-brandnooz-gift-wrap-location="{{ location }}"
+    data-brandnooz-gift-wrap-variant-id="{{ wrap_variant.id }}"
+    data-brandnooz-gift-wrap-line="{{ in_cart_line }}"
+  >
+    <div class="brandnooz-gift-wrap__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+        <path d="M20 12v8H4v-8"/>
+        <rect x="2" y="7" width="20" height="5"/>
+        <path d="M12 22V7"/>
+        <path d="M12 7s-1.5-3-3-3a2 2 0 1 0 0 4h6a2 2 0 1 0 0-4c-1.5 0-3 3-3 3z"/>
+      </svg>
+    </div>
+    <div class="brandnooz-gift-wrap__body">
+      {%- if in_cart_qty > 0 -%}
+        <p class="brandnooz-gift-wrap__title">
+          {{ 'brandnooz.cart.gift_wrap_added' | t }}
+        </p>
+        <p class="brandnooz-gift-wrap__hint">{{ 'brandnooz.cart.gift_wrap_hint' | t }}</p>
+      {%- else -%}
+        <p class="brandnooz-gift-wrap__title">
+          {{ 'brandnooz.cart.gift_wrap_label' | t: price: wrap_variant.price | money }}
+        </p>
+        <p class="brandnooz-gift-wrap__hint">{{ 'brandnooz.cart.gift_wrap_hint' | t }}</p>
+      {%- endif -%}
+      <p class="brandnooz-gift-wrap__error" data-brandnooz-gift-wrap-error role="alert" aria-live="polite">
+        {{ 'brandnooz.cart.gift_wrap_error' | t }}
+      </p>
+    </div>
+    <div class="brandnooz-gift-wrap__action">
+      {%- if in_cart_qty > 0 -%}
+        <button
+          type="button"
+          class="brandnooz-gift-wrap__remove"
+          data-brandnooz-gift-wrap-remove
+          aria-label="{{ 'brandnooz.cart.gift_wrap_remove_aria' | t }}"
+        >
+          {{ 'brandnooz.cart.gift_wrap_remove' | t }}
+        </button>
+      {%- else -%}
+        <button
+          type="button"
+          class="brandnooz-gift-wrap__add"
+          data-brandnooz-gift-wrap-add
+          aria-label="{{ 'brandnooz.cart.gift_wrap_add_aria' | t }}"
+        >
+          {{ 'brandnooz.cart.gift_wrap_add' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

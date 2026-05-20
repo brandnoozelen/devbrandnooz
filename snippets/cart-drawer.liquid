@@ -358,6 +358,7 @@
         </form>
       </cart-drawer-items>
       {%- if cart != empty -%}
+        {% render 'brandnooz-gift-wrap', location: 'drawer' %}
         {% render 'brandnooz-cart-upsells' %}
       {%- endif -%}
       <div class="drawer__footer">
