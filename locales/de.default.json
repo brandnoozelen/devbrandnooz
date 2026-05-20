@@ -578,7 +578,32 @@
       "quick_link_orders": "Bestellungen",
       "quick_link_addresses": "Adressen",
       "quick_link_logout": "Abmelden",
-      "login_trust_subtext": "Anmeldung per E-Mail-Code – sicher und ohne Passwort."
+      "login_trust_subtext": "Anmeldung per E-Mail-Code – sicher und ohne Passwort.",
+      "orders_count": {
+        "one": "{{ count }} Bestellung",
+        "other": "{{ count }} Bestellungen"
+      },
+      "order_empty_heading": "Noch keine Bestellung",
+      "order_empty_lead": "Sobald du deine erste Brandnooz-Box bestellst, findest du sie hier mit Tracking, Inhalt und Re-Order.",
+      "order_empty_cta": "Boxen entdecken",
+      "order_card_item_count": {
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
+      },
+      "order_card_view_details": "Details ansehen",
+      "order_card_view_details_aria": "Details zu Bestellung {{ number }} ansehen",
+      "order_reorder_button_aria": "Inhalt von Bestellung {{ number }} erneut in den Warenkorb legen",
+      "order_reorder_loading": "Wird hinzugefuegt …",
+      "order_reorder_error": "Konnte nicht erneut bestellt werden. Bitte versuche es spaeter erneut.",
+      "order_reorder_unavailable_note": "Einige Produkte sind nicht mehr verfuegbar und wurden ausgelassen.",
+      "order_reorder_none_available": "Aktuell sind keine Artikel dieser Bestellung verfuegbar.",
+      "order_detail_back": "Zurueck zum Konto",
+      "order_detail_subhead": "Bestellt am {{ date }}",
+      "order_detail_items_heading": "Bestellte Artikel",
+      "order_detail_summary_heading": "Zusammenfassung",
+      "order_detail_billing_heading": "Rechnungsadresse",
+      "order_detail_shipping_heading": "Lieferadresse",
+      "order_track_shipment": "Sendung verfolgen"
     },
     "cool_box": {
       "title": "Cool Box Vorauskauf",
