@@ -28,4 +28,4 @@ pre-push:
 
     locales-audit:
       glob: "locales/*.json"
-      run: node scripts/locales-audit.js
+      run: node scripts/locales-audit.cjs
