@@ -588,7 +588,32 @@
       "quick_link_orders": "Orders",
       "quick_link_addresses": "Addresses",
       "quick_link_logout": "Log out",
-      "login_trust_subtext": "Sign in with a one-time email code – secure and password-free."
+      "login_trust_subtext": "Sign in with a one-time email code – secure and password-free.",
+      "orders_count": {
+        "one": "{{ count }} order",
+        "other": "{{ count }} orders"
+      },
+      "order_empty_heading": "No orders yet",
+      "order_empty_lead": "Once you place your first Brandnooz box, it shows up here with tracking, contents and a re-order button.",
+      "order_empty_cta": "Discover boxes",
+      "order_card_item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "order_card_view_details": "View details",
+      "order_card_view_details_aria": "View details for order {{ number }}",
+      "order_reorder_button_aria": "Re-order contents of order {{ number }} into cart",
+      "order_reorder_loading": "Adding …",
+      "order_reorder_error": "Could not re-order. Please try again later.",
+      "order_reorder_unavailable_note": "Some products are no longer available and were skipped.",
+      "order_reorder_none_available": "None of this order's items are currently available.",
+      "order_detail_back": "Back to account",
+      "order_detail_subhead": "Placed on {{ date }}",
+      "order_detail_items_heading": "Ordered items",
+      "order_detail_summary_heading": "Summary",
+      "order_detail_billing_heading": "Billing address",
+      "order_detail_shipping_heading": "Shipping address",
+      "order_track_shipment": "Track shipment"
     },
     "cool_box": {
       "title": "",
