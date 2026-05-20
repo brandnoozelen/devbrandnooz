@@ -4,6 +4,7 @@
   "private": true,
   "description": "Brandnooz Shopify-Plus Relaunch — Theme auf Dawn-Basis",
   "license": "UNLICENSED",
+  "type": "module",
   "engines": {
     "node": ">=20"
   },
