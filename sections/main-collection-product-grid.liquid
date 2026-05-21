@@ -4,6 +4,9 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'brandnooz-collection.css' | asset_url | stylesheet_tag }}
 {{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-product-filter.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
 
 {%- if section.settings.enable_quick_add -%}
   {{ 'quick-add.css' | asset_url | stylesheet_tag }}
@@ -99,24 +102,17 @@
       </facet-filters-form>
     {%- endif -%}
 
-    <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
-      {{ 'component-facets.css' | asset_url | stylesheet_tag }}
-      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+    <div>
       {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-        <aside
-          aria-labelledby="verticalTitle"
-          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
-          id="main-collection-filters"
-          data-id="{{ section.id }}"
-        >
-          {% render 'facets',
+        <div class="page-width">
+          {% render 'brandnooz-product-filter',
             results: collection,
             enable_filtering: section.settings.enable_filtering,
             enable_sorting: section.settings.enable_sorting,
-            filter_type: section.settings.filter_type,
-            paginate: paginate
+            paginate: paginate,
+            section_id: section.id
           %}
-        </aside>
+        </div>
       {%- endif -%}
 
       <div class="product-grid-container" id="ProductGridContainer">
@@ -147,41 +143,12 @@
               "
             >
               {%- for product in collection.products -%}
-                {% assign lazy_load = false %}
-                {%- if forloop.index > 2 -%}
-                  {%- assign lazy_load = true -%}
-                {%- endif -%}
-                {%- comment -%}
-                  Auto-Detect Box-Card: product_type 'Box' oder Tag 'box' → brandnooz-box-card (V2-Lime-Look),
-                  sonst Standard-Dawn card-product. So sehen Box-Listings konsistent mit der Homepage aus.
-                {%- endcomment -%}
-                {%- assign is_box_product = false -%}
-                {%- if product.type == 'Box' or product.type == 'Boxen' -%}
-                  {%- assign is_box_product = true -%}
-                {%- elsif product.tags contains 'box' -%}
-                  {%- assign is_box_product = true -%}
-                {%- endif -%}
-                <li class="grid__item brandnooz-collection-grid__item{% if is_box_product %} brandnooz-collection-grid__item--box{% endif %}">
-                  {%- if is_box_product -%}
-                    {% render 'brandnooz-box-card',
-                      box: product,
-                      show_target_value: true,
-                      show_contents_count: true,
-                      show_vendor: section.settings.show_vendor,
-                      section: section
-                    %}
-                  {%- else -%}
-                    {% render 'card-product',
-                      card_product: product,
-                      media_aspect_ratio: section.settings.image_ratio,
-                      show_secondary_image: section.settings.show_secondary_image,
-                      show_vendor: section.settings.show_vendor,
-                      show_rating: section.settings.show_rating,
-                      lazy_load: lazy_load,
-                      show_quick_add: section.settings.enable_quick_add,
-                      section_id: section.id
-                    %}
-                  {%- endif -%}
+                <li class="grid__item brandnooz-collection-grid__item">
+                  {% render 'brandnooz-product-card',
+                    product: product,
+                    card_index: forloop.index0,
+                    section_id: section.id
+                  %}
                 </li>
               {%- endfor -%}
             </ul>

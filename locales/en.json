@@ -686,6 +686,38 @@
       "per_month": " /month",
       "cta_card": "Add to cart"
     },
+    "product_card": {
+      "link_aria": "{{ title }} – view product",
+      "wishlist_add_aria": "Add {{ title }} to wishlist",
+      "wishlist_remove_aria": "Remove {{ title }} from wishlist",
+      "add_to_cart_aria": "Add {{ title }} to cart",
+      "quick_add_aria": "Quick-add {{ title }}",
+      "badge_new": "New",
+      "badge_free_shipping": "Free shipping",
+      "badge_notice": "Notice",
+      "badge_bio": "Organic",
+      "badge_sale": "Sale",
+      "badge_sold_out": "Sold out",
+      "from_price_html": "from <strong>{{ price }}</strong>"
+    },
+    "filter": {
+      "properties_label": "Properties",
+      "price_label": "Price",
+      "rating_label": "Min. rating",
+      "free_shipping_label": "Free shipping",
+      "free_shipping_aria": "Show only products with free shipping",
+      "sort_by_label": "Sort",
+      "sort_by_aria": "Sort product list",
+      "sort_default": "Newest first",
+      "apply_button": "Apply",
+      "clear_button": "Reset filters",
+      "mobile_open_button": "Filter & sort",
+      "mobile_close_aria": "Close filters",
+      "dropdown_open_aria": "{{ filter_name }} – open options",
+      "active_filters_label": "Active filters:",
+      "result_count": "{{ count }} products",
+      "no_results": "No products found."
+    },
     "used_in_boxes": {
       "heading_default": "Included in these boxes",
       "empty_state": "Not currently part of any box.",

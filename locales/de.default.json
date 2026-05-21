@@ -686,6 +686,38 @@
       "per_month": " /Monat",
       "cta_card": "In den Warenkorb"
     },
+    "product_card": {
+      "link_aria": "{{ title }} – zur Produktseite",
+      "wishlist_add_aria": "{{ title }} zu Favoriten hinzufügen",
+      "wishlist_remove_aria": "{{ title }} aus Favoriten entfernen",
+      "add_to_cart_aria": "{{ title }} in den Warenkorb",
+      "quick_add_aria": "{{ title }} schnell hinzufügen",
+      "badge_new": "Neu",
+      "badge_free_shipping": "Gratis Versand",
+      "badge_notice": "Hinweis",
+      "badge_bio": "Bio",
+      "badge_sale": "Sale",
+      "badge_sold_out": "Ausverkauft",
+      "from_price_html": "ab <strong>{{ price }}</strong>"
+    },
+    "filter": {
+      "properties_label": "Eigenschaften",
+      "price_label": "Preis",
+      "rating_label": "Bewertung mind.",
+      "free_shipping_label": "Versandkostenfrei",
+      "free_shipping_aria": "Nur versandkostenfreie Produkte zeigen",
+      "sort_by_label": "Sortieren",
+      "sort_by_aria": "Produktliste sortieren",
+      "sort_default": "Erscheinungsdatum",
+      "apply_button": "Anwenden",
+      "clear_button": "Filter zurücksetzen",
+      "mobile_open_button": "Filter & Sortierung",
+      "mobile_close_aria": "Filter schließen",
+      "dropdown_open_aria": "{{ filter_name }} – Optionen öffnen",
+      "active_filters_label": "Aktive Filter:",
+      "result_count": "{{ count }} Produkte",
+      "no_results": "Keine Produkte gefunden."
+    },
     "used_in_boxes": {
       "heading_default": "In diesen Boxen enthalten",
       "empty_state": "Aktuell nicht Teil einer Box.",

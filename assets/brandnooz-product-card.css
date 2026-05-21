@@ -1,0 +1,340 @@
+/* Brandnooz Product-Card — KoRo-Style (BR-08).
+ *
+ * Pastell-BG pro Karte, Badge-Stack top-left, Bio-Siegel + Wishlist-Heart
+ * (top-left + top-right), Floating-Cart-Button unten rechts.
+ *
+ * Pastell-Quellen:
+ *   1. Tag bg:<color> mit color ∈ {lavender, peach, olive, cream, mint}
+ *   2. Sonst rotierend ueber forloop.index0 (Liquid)
+ */
+
+/* --- Pastell-Farb-Tokens (Card-spezifisch, sanftere Toene als Brand-Surface) --- */
+
+.brandnooz-product-card--bg-lavender { --brandnooz-card-bg: #E0D6F0; }
+.brandnooz-product-card--bg-peach    { --brandnooz-card-bg: #E8C9BE; }
+.brandnooz-product-card--bg-olive    { --brandnooz-card-bg: #C9CC78; }
+.brandnooz-product-card--bg-cream    { --brandnooz-card-bg: #F4F7DC; }
+.brandnooz-product-card--bg-mint     { --brandnooz-card-bg: #BFE3D2; }
+
+/* --- Container --- */
+
+.brandnooz-product-card {
+  --brandnooz-card-bg: #E0D6F0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+  color: var(--brandnooz-color-bg);
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+}
+
+.brandnooz-product-card__art {
+  position: relative;
+  display: block;
+  border-radius: 28px;
+  background: var(--brandnooz-card-bg);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.brandnooz-product-card__media-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.brandnooz-product-card__image {
+  display: block;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.brandnooz-product-card__image-placeholder {
+  width: 60%;
+  height: 60%;
+  opacity: 0.4;
+}
+
+/* --- Badge-Stack (oben links) --- */
+
+.brandnooz-product-card__badge-stack {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+.brandnooz-product-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--brandnooz-color-bg);
+  width: max-content;
+}
+
+.brandnooz-product-card__badge--new {
+  background: #2F7B3F;
+  color: #fff;
+}
+
+.brandnooz-product-card__badge--free-shipping {
+  background: #ECE2F4;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-card__badge--notice {
+  background: #D5E8F4;
+  color: #1F5C7F;
+}
+
+.brandnooz-product-card__hinweis-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- Bio-Siegel (unter dem Badge-Stack, etwas tiefer) --- */
+
+.brandnooz-product-card__bio {
+  position: absolute;
+  top: 90px;
+  left: 16px;
+  z-index: 2;
+}
+
+.brandnooz-product-card__bio-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* --- Wishlist-Heart (oben rechts) --- */
+
+.brandnooz-product-card__wishlist {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--brandnooz-color-bg);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.brandnooz-product-card__wishlist:hover {
+  transform: scale(1.08);
+}
+
+.brandnooz-product-card__wishlist:focus-visible {
+  outline: 2px solid var(--brandnooz-color-bg);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.brandnooz-product-card__wishlist-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.brandnooz-product-card__wishlist-fill {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.brandnooz-product-card__wishlist--active .brandnooz-product-card__wishlist-outline {
+  opacity: 0;
+}
+
+.brandnooz-product-card__wishlist--active .brandnooz-product-card__wishlist-fill {
+  opacity: 1;
+  color: #E0394C;
+}
+
+/* --- State-Badges (Sale / Sold-Out) — oben mittig im Bild --- */
+
+.brandnooz-product-card__state-badges {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.brandnooz-product-card__state-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+.brandnooz-product-card__state-badge--sale {
+  background: var(--brandnooz-color-accent);
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-card__state-badge--sold-out {
+  background: var(--brandnooz-color-bg);
+  color: #fff;
+}
+
+/* --- Floating Add-to-Cart-Button (unten rechts) --- */
+
+.brandnooz-product-card__add-wrap {
+  position: absolute;
+  bottom: -22px;
+  right: 16px;
+  z-index: 3;
+}
+
+.brandnooz-product-card__add-form {
+  margin: 0;
+}
+
+.brandnooz-product-card__add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #2F7B3F;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(30, 90, 77, 0.22);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.brandnooz-product-card__add-button:hover {
+  background: var(--brandnooz-color-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(30, 90, 77, 0.32);
+}
+
+.brandnooz-product-card__add-button:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 3px;
+}
+
+.brandnooz-product-card__add-button .icon-cart {
+  width: 26px;
+  height: 26px;
+  color: #fff;
+}
+
+.brandnooz-product-card__add-button--disabled {
+  background: rgba(30, 90, 77, 0.35);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --- Meta (Card-Footer mit Title / Vendor / Price) --- */
+
+.brandnooz-product-card__meta {
+  padding: 28px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandnooz-product-card__vendor {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brandnooz-color-bg);
+  opacity: 0.7;
+}
+
+.brandnooz-product-card__title {
+  margin: 0;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandnooz-product-card__title-link:hover,
+.brandnooz-product-card__title-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.brandnooz-product-card__price {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--brandnooz-color-bg);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brandnooz-product-card__price strong {
+  font-weight: 700;
+}
+
+.brandnooz-product-card__compare-at {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 749px) {
+  .brandnooz-product-card__art {
+    border-radius: 22px;
+  }
+  .brandnooz-product-card__add-button {
+    width: 48px;
+    height: 48px;
+  }
+  .brandnooz-product-card__add-button .icon-cart {
+    width: 22px;
+    height: 22px;
+  }
+  .brandnooz-product-card__badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  .brandnooz-product-card__bio {
+    top: 78px;
+  }
+}

@@ -784,6 +784,38 @@
       "button_save_selection": "",
       "reopen_label": "",
       "reopen_aria_label": ""
+    },
+    "product_card": {
+      "link_aria": "",
+      "wishlist_add_aria": "",
+      "wishlist_remove_aria": "",
+      "add_to_cart_aria": "",
+      "quick_add_aria": "",
+      "badge_new": "",
+      "badge_free_shipping": "",
+      "badge_notice": "",
+      "badge_bio": "",
+      "badge_sale": "",
+      "badge_sold_out": "",
+      "from_price_html": ""
+    },
+    "filter": {
+      "properties_label": "",
+      "price_label": "",
+      "rating_label": "",
+      "free_shipping_label": "",
+      "free_shipping_aria": "",
+      "sort_by_label": "",
+      "sort_by_aria": "",
+      "sort_default": "",
+      "apply_button": "",
+      "clear_button": "",
+      "mobile_open_button": "",
+      "mobile_close_aria": "",
+      "dropdown_open_aria": "",
+      "active_filters_label": "",
+      "result_count": "",
+      "no_results": ""
     }
   }
 }
