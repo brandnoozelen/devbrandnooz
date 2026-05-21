@@ -644,7 +644,17 @@
       "prime_birthday_box_note": "Birthday box included",
       "prime_early_delivery_note": "3 days before standard shipping",
       "select_plan_aria_label": "Select subscription plan {{ plan }}",
-      "manage_in_account": "Manage subscription in customer account"
+      "manage_in_account": "Manage subscription in customer account",
+      "picker_legend": "Choose purchase option",
+      "purchase_option_label": "Purchase option",
+      "subscription_default_label": "Subscription",
+      "delivery_interval_label": "Delivery interval",
+      "delivery_interval_aria_label": "Select delivery interval",
+      "benefits_heading": "Subscription benefits",
+      "benefit_shipping": "Shipping included",
+      "benefit_flexible": "Pause or cancel anytime",
+      "benefit_save_html": "Save up to <strong>{{ percent }}%</strong>",
+      "save_percent_html": "<span>Save {{ percent }}%</span>"
     },
     "box": {
       "contents_heading": "Box contents",

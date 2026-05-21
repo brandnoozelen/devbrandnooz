@@ -644,7 +644,17 @@
       "prime_birthday_box_note": "Geburtstagsbox inklusive",
       "prime_early_delivery_note": "3 Tage vor Standard-Versand",
       "select_plan_aria_label": "Abo-Modell {{ plan }} auswählen",
-      "manage_in_account": "Abo im Kundenkonto verwalten"
+      "manage_in_account": "Abo im Kundenkonto verwalten",
+      "picker_legend": "Kaufoption wählen",
+      "purchase_option_label": "Kaufoption",
+      "subscription_default_label": "Abonnement",
+      "delivery_interval_label": "Lieferrhythmus",
+      "delivery_interval_aria_label": "Lieferrhythmus auswählen",
+      "benefits_heading": "Deine Abo-Vorteile",
+      "benefit_shipping": "Versand inklusive",
+      "benefit_flexible": "Jederzeit pausieren oder beenden",
+      "benefit_save_html": "Bis zu <strong>{{ percent }}%</strong> sparen",
+      "save_percent_html": "<span>{{ percent }}% sparen</span>"
     },
     "box": {
       "contents_heading": "Box-Inhalt",
