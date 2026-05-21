@@ -1,0 +1,33 @@
+{%- comment -%}
+  Benefits-Microcopy unter dem Selling-Plans-Picker.
+  Erwartet: max_savings_percent (int, kann 0 sein).
+{%- endcomment -%}
+
+<div class="brandnooz-selling-plans__benefits">
+  <p class="brandnooz-selling-plans__benefits-heading">
+    {{ 'brandnooz.subscription.benefits_heading' | t }}
+  </p>
+  <ul class="brandnooz-selling-plans__benefits-list">
+    <li class="brandnooz-selling-plans__benefit">
+      <svg class="brandnooz-selling-plans__benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 7h13l3 4v6h-3a2 2 0 11-4 0H8a2 2 0 11-4 0H3V7zm13 1v3h3l-2.4-3H16z" fill="currentColor"/>
+      </svg>
+      <span>{{ 'brandnooz.subscription.benefit_shipping' | t }}</span>
+    </li>
+    <li class="brandnooz-selling-plans__benefit">
+      <svg class="brandnooz-selling-plans__benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span>{{ 'brandnooz.subscription.benefit_flexible' | t }}</span>
+    </li>
+    {%- if max_savings_percent > 0 -%}
+      <li class="brandnooz-selling-plans__benefit">
+        <svg class="brandnooz-selling-plans__benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19 5L5 19M9 7a2 2 0 110 4 2 2 0 010-4zm6 6a2 2 0 110 4 2 2 0 010-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>{{ 'brandnooz.subscription.benefit_save_html' | t: percent: max_savings_percent }}</span>
+      </li>
+    {%- endif -%}
+  </ul>
+</div>

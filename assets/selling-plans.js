@@ -1,37 +1,83 @@
-class ProductSubscriptions extends HTMLElement {
-  constructor() {
-    super()
+/**
+ * <product-subscriptions> — Custom-Element fuer den Selling-Plans-Picker.
+ *
+ * Verdrahtet Radio-Buttons (Kaufoption: einmalig vs. Abo-Group) und einen optionalen
+ * Lieferrhythmus-Select pro Abo-Group mit einem hidden <input name="selling_plan">.
+ *
+ * product-form.js liest das via window.getCurrentSellingPlanId() (Bridge bis
+ * S8-T02 das product-form direkt verdrahtet).
+ */
 
-    this.input = this.querySelector('input[name="selling_plan"]')
-    this.options = this.querySelectorAll('input[name="purchase_option"]')
-    this.select = this.querySelector('select[name="purchase_option_values"]')
+(function () {
+  'use strict';
 
-    this.initialise()
+  class ProductSubscriptions extends HTMLElement {
+    constructor() {
+      super();
+      this.input = this.querySelector('input[name="selling_plan"]');
+      this.radios = Array.from(this.querySelectorAll('input[name="purchase_option"]'));
+      this.selects = Array.from(this.querySelectorAll('select[data-group-id]'));
+      this.attachListeners();
+    }
+
+    attachListeners() {
+      this.radios.forEach((radio) => {
+        radio.addEventListener('change', this.onRadioChange.bind(this));
+      });
+      this.selects.forEach((select) => {
+        select.addEventListener('change', this.onSelectChange.bind(this));
+      });
+    }
+
+    onRadioChange(event) {
+      const radio = event.target;
+      if (!radio.checked) return;
+      const selectId = radio.getAttribute('data-select-id');
+      if (selectId) {
+        const linkedSelect = this.querySelector('#' + CSS.escape(selectId));
+        if (linkedSelect && linkedSelect.value) {
+          this.setSellingPlan(linkedSelect.value);
+          return;
+        }
+      }
+      this.setSellingPlan(radio.value || '');
+    }
+
+    onSelectChange(event) {
+      const select = event.target;
+      const groupId = select.getAttribute('data-group-id');
+      const linkedRadio = this.querySelector(
+        'input[name="purchase_option"][data-group-id="' + CSS.escape(groupId) + '"]'
+      );
+      if (linkedRadio) {
+        linkedRadio.checked = true;
+        linkedRadio.setAttribute('data-plan-id', select.value);
+      }
+      this.setSellingPlan(select.value);
+    }
+
+    setSellingPlan(value) {
+      if (!this.input) return;
+      this.input.value = value || '';
+      this.dispatchEvent(
+        new CustomEvent('selling-plan-change', {
+          bubbles: true,
+          detail: { sellingPlanId: this.input.value },
+        })
+      );
+    }
+
+    getCurrentSellingPlanId() {
+      return this.input ? this.input.value : '';
+    }
   }
 
-  initialise() {
-    this.options.forEach((option) =>
-      option.addEventListener('click', this.onRadioChange.bind(this))
-    )
-    this.select.addEventListener('change', this.onSelectChange.bind(this))
+  if (!customElements.get('product-subscriptions')) {
+    customElements.define('product-subscriptions', ProductSubscriptions);
   }
 
-  onRadioChange(e) {
-    this.input.value = e.target.value;
-  }
-  
-  getCurrentSellingPlanId() {
-    return this.input.value;
-  }
-}
-
-if (!customElements.get('product-subscriptions')) {
-  customElements.define('product-subscriptions', ProductSubscriptions)
-}
-
-window.ProductSubscriptions = ProductSubscriptions;
-
-window.getCurrentSellingPlanId = function() {
-  const productSubscriptions = document.querySelector('product-subscriptions');
-  return productSubscriptions ? productSubscriptions.getCurrentSellingPlanId() : '';
-};
+  window.getCurrentSellingPlanId = function () {
+    const element = document.querySelector('product-subscriptions');
+    return element ? element.getCurrentSellingPlanId() : '';
+  };
+})();

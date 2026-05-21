@@ -654,7 +654,17 @@
       "prime_birthday_box_note": "",
       "prime_early_delivery_note": "",
       "select_plan_aria_label": "",
-      "manage_in_account": ""
+      "manage_in_account": "",
+      "picker_legend": "",
+      "purchase_option_label": "",
+      "subscription_default_label": "",
+      "delivery_interval_label": "",
+      "delivery_interval_aria_label": "",
+      "benefits_heading": "",
+      "benefit_shipping": "",
+      "benefit_flexible": "",
+      "benefit_save_html": "",
+      "save_percent_html": ""
     },
     "box": {
       "contents_heading": "",
