@@ -1,0 +1,381 @@
+/* Brandnooz Product-Filter — Horizontal-Bar (BR-08).
+ *
+ * Desktop: inline-Dropdowns als <details>. Mobile: horizontal scrollbar.
+ * Sort-Dropdown rechts. Versandkostenfrei als Inline-Checkbox.
+ */
+
+.brandnooz-product-filter {
+  display: block;
+  margin: 0 0 32px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+}
+
+.brandnooz-product-filter__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.brandnooz-product-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.brandnooz-product-filter__item {
+  position: relative;
+}
+
+/* --- Dropdown-Trigger --- */
+
+.brandnooz-product-filter__dropdown {
+  position: relative;
+}
+
+.brandnooz-product-filter__trigger {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1.5px solid rgba(30, 90, 77, 0.2);
+  border-radius: 12px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brandnooz-color-bg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.brandnooz-product-filter__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.brandnooz-product-filter__trigger:hover,
+.brandnooz-product-filter__dropdown[open] > .brandnooz-product-filter__trigger {
+  border-color: var(--brandnooz-color-bg);
+  background: var(--brandnooz-color-cream);
+}
+
+.brandnooz-product-filter__trigger:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 2px;
+}
+
+.brandnooz-product-filter__trigger-count {
+  font-weight: 700;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-filter__caret {
+  width: 12px;
+  height: 12px;
+  transition: transform 150ms ease;
+}
+
+.brandnooz-product-filter__dropdown[open] .brandnooz-product-filter__caret {
+  transform: rotate(180deg);
+}
+
+/* --- Dropdown-Panel --- */
+
+.brandnooz-product-filter__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 240px;
+  max-width: min(360px, 90vw);
+  padding: 14px 16px;
+  background: #fff;
+  border: 1.5px solid rgba(30, 90, 77, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(30, 90, 77, 0.12);
+}
+
+.brandnooz-product-filter__values {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.brandnooz-product-filter__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 14px;
+  color: var(--brandnooz-color-bg);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.brandnooz-product-filter__check:hover {
+  background: rgba(30, 90, 77, 0.06);
+}
+
+.brandnooz-product-filter__check input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--brandnooz-color-bg);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.brandnooz-product-filter__check input[type='checkbox']:checked {
+  background: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-filter__check input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--brandnooz-color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.brandnooz-product-filter__check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 2px;
+}
+
+.brandnooz-product-filter__check--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.brandnooz-product-filter__check-count {
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* --- Price-Range --- */
+
+.brandnooz-product-filter__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.brandnooz-product-filter__price-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--brandnooz-color-bg);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--brandnooz-color-bg);
+  flex: 1 1 0;
+}
+
+.brandnooz-product-filter__price-field input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  -moz-appearance: textfield;
+}
+
+.brandnooz-product-filter__price-field input::-webkit-outer-spin-button,
+.brandnooz-product-filter__price-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* --- Actions im Dropdown --- */
+
+.brandnooz-product-filter__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(30, 90, 77, 0.12);
+}
+
+.brandnooz-product-filter__clear {
+  font-size: 13px;
+  color: var(--brandnooz-color-bg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brandnooz-product-filter__apply {
+  padding: 8px 18px;
+  background: var(--brandnooz-color-bg);
+  color: var(--brandnooz-color-accent);
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* --- Versandkostenfrei-Switch --- */
+
+.brandnooz-product-filter__shipping {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1.5px solid rgba(30, 90, 77, 0.2);
+  border-radius: 12px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brandnooz-color-bg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.brandnooz-product-filter__shipping:hover {
+  border-color: var(--brandnooz-color-bg);
+  background: var(--brandnooz-color-cream);
+}
+
+.brandnooz-product-filter__shipping input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--brandnooz-color-bg);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+}
+
+.brandnooz-product-filter__shipping input:checked {
+  background: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-filter__shipping input:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--brandnooz-color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.brandnooz-product-filter__shipping input:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 2px;
+}
+
+/* --- Sort-Dropdown --- */
+
+.brandnooz-product-filter__sort {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.brandnooz-product-filter__sort-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandnooz-product-filter__sort-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 10px 36px 10px 18px;
+  background: #fff;
+  border: 1.5px solid rgba(30, 90, 77, 0.2);
+  border-radius: 12px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brandnooz-color-bg);
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.brandnooz-product-filter__sort-select:hover {
+  border-color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-filter__sort-select:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent);
+  outline-offset: 2px;
+}
+
+.brandnooz-product-filter__sort-wrap .brandnooz-product-filter__caret {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+}
+
+/* --- Mobile: horizontaler Scroll-Strip --- */
+
+@media (max-width: 749px) {
+  .brandnooz-product-filter__inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .brandnooz-product-filter__inner > * {
+    scroll-snap-align: start;
+  }
+  .brandnooz-product-filter__list {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+  .brandnooz-product-filter__sort {
+    margin-left: 0;
+  }
+  .brandnooz-product-filter__sort-select {
+    min-width: 160px;
+  }
+  .brandnooz-product-filter__panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: none;
+    border-radius: 18px 18px 0 0;
+    z-index: 100;
+  }
+}

@@ -1,0 +1,187 @@
+{%- comment -%}
+  Horizontale Filter-Bar im KoRo-Style (BR-08).
+  Desktop: inline-Dropdowns mit `<details>`. Mobile: collapse zu Drawer-Trigger.
+
+  Erwartet:
+    results        — collection ODER search-Results (mit .filters / .sort_options)
+    enable_filtering (bool)
+    enable_sorting  (bool)
+    paginate       — pagination-Objekt (fuer hidden inputs)
+    section_id     — fuer eindeutige IDs
+
+  Nutzt Shopify Storefront-Filter-API (results.filters). Standardisierte
+  Filter-Typen werden gerendert: boolean / list / price_range.
+
+  Versandkostenfrei ist ein virtueller Filter, der auf Product-Tag
+  "versandkostenfrei" filtert (URL-Param filter.p.tag=versandkostenfrei).
+{%- endcomment -%}
+
+{%- liquid
+  assign filter_form_id = 'BrandnoozFilterForm-' | append: section_id
+  assign current_url = '/collections/' | append: results.handle
+  if results == blank or results.url
+    assign current_url = results.url | default: current_url
+  endif
+
+  assign current_tags_param = ''
+  for filter in results.filters
+    if filter.param_name == 'filter.p.tag'
+      for value in filter.active_values
+        if value.value == 'versandkostenfrei'
+          assign current_tags_param = 'versandkostenfrei'
+        endif
+      endfor
+    endif
+  endfor
+
+  assign sort_by = results.sort_by | default: results.default_sort_by
+-%}
+
+<form
+  class="brandnooz-product-filter"
+  id="{{ filter_form_id }}"
+  data-section-id="{{ section_id }}"
+>
+  <div class="brandnooz-product-filter__inner">
+    {%- if enable_filtering -%}
+      <ul class="brandnooz-product-filter__list" role="list">
+        {%- for filter in results.filters -%}
+          {%- if filter.type == 'list' or filter.type == 'boolean' or filter.type == 'price_range' -%}
+            {%- if filter.param_name == 'filter.p.tag' -%}
+              {%- comment -%}Tag-Filter wird unten als sichtbarer Switch gerendert, hier ueberspringen.{%- endcomment -%}
+              {%- continue -%}
+            {%- endif -%}
+            <li class="brandnooz-product-filter__item">
+              <details class="brandnooz-product-filter__dropdown" data-filter-key="{{ filter.param_name }}">
+                <summary
+                  class="brandnooz-product-filter__trigger"
+                  aria-label="{{ 'brandnooz.filter.dropdown_open_aria' | t: filter_name: filter.label }}"
+                >
+                  <span class="brandnooz-product-filter__trigger-label">
+                    {%- if filter.param_name == 'filter.v.price' -%}
+                      {{- 'brandnooz.filter.price_label' | t -}}
+                    {%- else -%}
+                      {{- filter.label | escape -}}
+                    {%- endif -%}
+                  </span>
+                  {%- if filter.active_values.size > 0 -%}
+                    <span class="brandnooz-product-filter__trigger-count">({{ filter.active_values.size }})</span>
+                  {%- endif -%}
+                  <svg class="brandnooz-product-filter__caret" viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" d="M14.77 5.36a1 1 0 0 0-1.41-.13L8 9.7 2.64 5.23A1 1 0 1 0 1.36 6.77l6 5a1 1 0 0 0 1.28 0l6-5a1 1 0 0 0 .13-1.41Z"/>
+                  </svg>
+                </summary>
+                <div class="brandnooz-product-filter__panel">
+                  {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+                    <ul class="brandnooz-product-filter__values" role="list">
+                      {%- for value in filter.values -%}
+                        <li>
+                          <label class="brandnooz-product-filter__check{% if value.count == 0 and value.active == false %} brandnooz-product-filter__check--disabled{% endif %}">
+                            <input
+                              type="checkbox"
+                              name="{{ value.param_name }}"
+                              value="{{ value.value | escape }}"
+                              {% if value.active %}checked{% endif %}
+                              {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                            >
+                            <span class="brandnooz-product-filter__check-label">
+                              {{- value.label | escape -}}
+                              {%- if value.count > 0 and value.active == false -%}
+                                <span class="brandnooz-product-filter__check-count">({{ value.count }})</span>
+                              {%- endif -%}
+                            </span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- elsif filter.type == 'price_range' -%}
+                    <div class="brandnooz-product-filter__price">
+                      <label class="brandnooz-product-filter__price-field">
+                        <span>{{ filter.min_value.currency.symbol }}</span>
+                        <input
+                          type="number"
+                          name="{{ filter.min_value.param_name }}"
+                          inputmode="decimal"
+                          min="0"
+                          placeholder="0"
+                          value="{{ filter.min_value.value | money_without_currency | replace: ',', '.' }}"
+                          aria-label="Min"
+                        >
+                      </label>
+                      <span aria-hidden="true">–</span>
+                      <label class="brandnooz-product-filter__price-field">
+                        <span>{{ filter.max_value.currency.symbol }}</span>
+                        <input
+                          type="number"
+                          name="{{ filter.max_value.param_name }}"
+                          inputmode="decimal"
+                          min="0"
+                          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '.' }}"
+                          value="{{ filter.max_value.value | money_without_currency | replace: ',', '.' }}"
+                          aria-label="Max"
+                        >
+                      </label>
+                    </div>
+                  {%- endif -%}
+
+                  <div class="brandnooz-product-filter__actions">
+                    <a href="{{ filter.url_to_remove }}" class="brandnooz-product-filter__clear">
+                      {{- 'brandnooz.filter.clear_button' | t -}}
+                    </a>
+                    <button type="submit" class="brandnooz-product-filter__apply">
+                      {{- 'brandnooz.filter.apply_button' | t -}}
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <li class="brandnooz-product-filter__item brandnooz-product-filter__item--free-shipping">
+          <label class="brandnooz-product-filter__shipping">
+            <input
+              type="checkbox"
+              name="filter.p.tag"
+              value="versandkostenfrei"
+              {% if current_tags_param == 'versandkostenfrei' %}checked{% endif %}
+              aria-label="{{ 'brandnooz.filter.free_shipping_aria' | t }}"
+              onchange="this.form.requestSubmit()"
+            >
+            <span class="brandnooz-product-filter__shipping-box" aria-hidden="true"></span>
+            <span class="brandnooz-product-filter__shipping-label">
+              {{- 'brandnooz.filter.free_shipping_label' | t -}}
+            </span>
+          </label>
+        </li>
+      </ul>
+    {%- endif -%}
+
+    {%- if enable_sorting and results.sort_options.size > 0 -%}
+      <div class="brandnooz-product-filter__sort">
+        <label for="BrandnoozSort-{{ section_id }}" class="visually-hidden">
+          {{ 'brandnooz.filter.sort_by_aria' | t }}
+        </label>
+        <div class="brandnooz-product-filter__sort-wrap">
+          <select
+            id="BrandnoozSort-{{ section_id }}"
+            name="sort_by"
+            class="brandnooz-product-filter__sort-select"
+            aria-label="{{ 'brandnooz.filter.sort_by_aria' | t }}"
+            onchange="this.form.requestSubmit()"
+          >
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>
+                {{- option.name | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          <svg class="brandnooz-product-filter__caret" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M14.77 5.36a1 1 0 0 0-1.41-.13L8 9.7 2.64 5.23A1 1 0 1 0 1.36 6.77l6 5a1 1 0 0 0 1.28 0l6-5a1 1 0 0 0 .13-1.41Z"/>
+          </svg>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+</form>

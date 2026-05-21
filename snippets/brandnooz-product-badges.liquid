@@ -1,0 +1,74 @@
+{%- comment -%}
+  Multi-Badge-Stack oben links auf der Produkt-Karte (BR-08).
+
+  Reihenfolge oben → unten (gleiche Reihenfolge wie auf KoRo-Referenz):
+    1. Neu (gruen)            — Tag "neu" ODER created_at < 30 Tage
+    2. Gratis Versand (lila)  — Tag "versandkostenfrei"
+    3. Hinweis (blau)         — Tag "hinweis:<text>" (text = Tag-Inhalt nach ":")
+    4. Bio (oben rechts kleines Siegel) — Tag "bio"
+
+  Sale/Sold-Out-Badges sind separate Anzeigen unten ueber dem Add-Button.
+
+  Erwartet: product im Liquid-Scope.
+{%- endcomment -%}
+
+{%- liquid
+  assign product_tags_downcase = product.tags | join: '|' | downcase
+  assign tag_list = product_tags_downcase | split: '|'
+
+  assign show_new = false
+  if tag_list contains 'neu'
+    assign show_new = true
+  else
+    assign days_since_created = 'now' | date: '%s' | minus: product.created_at | date: '%s' | divided_by: 86400
+    if days_since_created > 0 and days_since_created < 30
+      assign show_new = true
+    endif
+  endif
+
+  assign show_free_shipping = false
+  if tag_list contains 'versandkostenfrei'
+    assign show_free_shipping = true
+  endif
+
+  assign notice_text = ''
+  for raw_tag in product.tags
+    assign raw_lower = raw_tag | downcase
+    if raw_lower contains 'hinweis:'
+      assign notice_text = raw_tag | remove_first: 'hinweis:' | remove_first: 'Hinweis:' | strip
+      break
+    endif
+  endfor
+
+  assign show_bio = false
+  if tag_list contains 'bio'
+    assign show_bio = true
+  endif
+-%}
+
+{%- if show_new or show_free_shipping or notice_text != '' -%}
+  <ul class="brandnooz-product-card__badge-stack" aria-label="{{ 'brandnooz.product_card.link_aria' | t: title: product.title }}">
+    {%- if show_new -%}
+      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--new">
+        {{- 'brandnooz.product_card.badge_new' | t -}}
+      </li>
+    {%- endif -%}
+    {%- if show_free_shipping -%}
+      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--free-shipping">
+        {{- 'brandnooz.product_card.badge_free_shipping' | t -}}
+      </li>
+    {%- endif -%}
+    {%- if notice_text != '' -%}
+      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--notice" title="{{ notice_text | escape }}">
+        {%- render 'icon-hinweis' -%}
+        {{- 'brandnooz.product_card.badge_notice' | t -}}
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{%- if show_bio -%}
+  <div class="brandnooz-product-card__bio" aria-label="{{ 'brandnooz.product_card.badge_bio' | t }}">
+    {%- render 'icon-bio' -%}
+  </div>
+{%- endif -%}

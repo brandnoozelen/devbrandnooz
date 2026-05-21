@@ -1,0 +1,33 @@
+{%- comment -%}
+  Wishlist-Heart-Button oben rechts auf der Produkt-Karte (BR-08).
+  Persistenz via localStorage (kein Backend). Hydration durch brandnooz-wishlist.js.
+
+  Erwartet: product im Liquid-Scope.
+{%- endcomment -%}
+
+<button
+  type="button"
+  class="brandnooz-product-card__wishlist"
+  data-brandnooz-wishlist
+  data-product-id="{{ product.id }}"
+  data-label-add="{{ 'brandnooz.product_card.wishlist_add_aria' | t: title: product.title | escape }}"
+  data-label-remove="{{ 'brandnooz.product_card.wishlist_remove_aria' | t: title: product.title | escape }}"
+  aria-label="{{ 'brandnooz.product_card.wishlist_add_aria' | t: title: product.title }}"
+  aria-pressed="false"
+>
+  <svg class="brandnooz-product-card__wishlist-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path
+      class="brandnooz-product-card__wishlist-outline"
+      d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1.1 4 2.5C12.6 5.1 14 4 16 4c3.5 0 6.5 3.5 5 7.5C19 16.65 12 21 12 21z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path
+      class="brandnooz-product-card__wishlist-fill"
+      d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1.1 4 2.5C12.6 5.1 14 4 16 4c3.5 0 6.5 3.5 5 7.5C19 16.65 12 21 12 21z"
+      fill="currentColor"
+    />
+  </svg>
+</button>

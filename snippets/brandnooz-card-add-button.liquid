@@ -1,0 +1,51 @@
+{%- comment -%}
+  Floating Add-to-Cart-Button unten rechts auf der Produkt-Karte (BR-08).
+
+  Verhalten:
+    - Single-Variant + verfuegbar  → <form> mit direct POST /cart/add
+    - Multi-Variant ODER not avail → <a> zur PDP
+    - Ausverkauft                  → disabled-Look + Link zur PDP
+
+  Erwartet: product im Liquid-Scope. Optional: section_id (fuer aria scoping).
+{%- endcomment -%}
+
+{%- liquid
+  assign default_variant = product.selected_or_first_available_variant
+  assign can_direct_add = false
+  if product.available
+    if product.has_only_default_variant
+      assign can_direct_add = true
+    endif
+  endif
+-%}
+
+{%- if can_direct_add -%}
+  <form
+    method="post"
+    action="{{ routes.cart_add_url }}"
+    accept-charset="UTF-8"
+    enctype="multipart/form-data"
+    class="brandnooz-product-card__add-form"
+    novalidate
+  >
+    <input type="hidden" name="form_type" value="product">
+    <input type="hidden" name="utf8" value="✓">
+    <input type="hidden" name="id" value="{{ default_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <button
+      type="submit"
+      class="brandnooz-product-card__add-button"
+      aria-label="{{ 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title }}"
+    >
+      {%- render 'icon-cart' -%}
+    </button>
+  </form>
+{%- else -%}
+  <a
+    href="{{ product.url | default: '#' }}"
+    class="brandnooz-product-card__add-button{% unless product.available %} brandnooz-product-card__add-button--disabled{% endunless %}"
+    aria-label="{{ 'brandnooz.product_card.quick_add_aria' | t: title: product.title }}"
+  >
+    {%- render 'icon-cart' -%}
+  </a>
+{%- endif -%}
