@@ -316,6 +316,109 @@
   opacity: 0.55;
 }
 
+/* --- Box-Spezifika: Value-Badge (Warenwert), Wordmark-Fallback, Subline --- */
+
+.brandnooz-product-card__value-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #E0394C;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 7px;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(8deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  padding: 6px;
+}
+
+.brandnooz-product-card__value-badge strong {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.brandnooz-product-card__value-prefix,
+.brandnooz-product-card__value-suffix {
+  display: block;
+}
+
+.brandnooz-product-card__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.85;
+  transform: rotate(-4deg);
+  text-align: center;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-card__wordmark-brand {
+  font-family: var(--font-body-family);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+
+.brandnooz-product-card__wordmark-nooz {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: 44px;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+
+.brandnooz-product-card__wordmark-tagline {
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+.brandnooz-product-card__wordmark-glyph {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: 44px;
+  opacity: 0.25;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.brandnooz-product-card__subline {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.75;
+  color: var(--brandnooz-color-bg);
+}
+
+.brandnooz-product-card__price-suffix {
+  margin-left: 2px;
+  font-weight: 400;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
 /* --- Responsive --- */
 
 @media (max-width: 749px) {

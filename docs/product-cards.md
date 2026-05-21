@@ -1,106 +1,121 @@
-# Produkt-Karten & Filter-Bar (BR-08)
+# Produkt-Karten & Filter-Bar (BR-08 + BR-08.1)
 
-KoRo-inspirierter Produkt-Karten-Look (Pastell-BG, Badge-Stack, Wishlist-Heart, Floating-Cart-Button) plus horizontale Filter-Bar fuer Collection- und Search-Pages.
+KoRo-inspirierter Produkt-Karten-Look (Pastell-BG, Badge-Stack, Wishlist-Heart, Floating-Cart-Button) plus horizontale Filter-Bar fuer Collection-, Search- und Homepage-Box-Showcase.
+
+> **Konsolidiert (BR-08.1):** Eine einzige Karten-Komponente `brandnooz-box-card.liquid` greift fuer alle drei Listings. Das in BR-08 zwischenzeitlich parallel gebaute `brandnooz-product-card.liquid` ist entfernt. CSS-Source-of-Truth: [assets/brandnooz-product-card.css](../assets/brandnooz-product-card.css).
 
 ## 1. Architektur-Ueberblick
 
 ```
-brandnooz-product-card.liquid
-├── brandnooz-product-badges.liquid    (Neu / Gratis Versand / Hinweis / Bio)
-├── brandnooz-wishlist-button.liquid   (Heart-Toggle, localStorage)
-└── brandnooz-card-add-button.liquid   (Floating Cart-Button)
-    └── icon-cart.liquid
+brandnooz-box-card.liquid          ← universal Karte
+├── brandnooz-product-badges       (Neu / Gratis Versand / Hinweis / Bio)
+├── brandnooz-wishlist-button      (Heart-Toggle, localStorage)
+└── brandnooz-card-add-button      (Floating Cart-Button)
 
-brandnooz-product-filter.liquid
-└── nutzt Shopify-Storefront-Filter-API (results.filters)
+brandnooz-product-filter.liquid    ← horizontale Filter-Bar
 
-brandnooz-wishlist.js                  (localStorage Hydration)
-brandnooz-product-card.css             (Pastell-BGs + Badges + Heart + Add-Button)
-brandnooz-product-filter.css           (Horizontal-Bar + Dropdowns)
+assets/brandnooz-product-card.css   ← Card-Styling (Pastell-BGs, Badges, Heart, Add-Button, Box-Spezifika)
+assets/brandnooz-product-filter.css ← Filter-Bar-Styling
+assets/brandnooz-wishlist.js        ← localStorage-Hydration
+assets/brandnooz-box-showcase.css   ← NUR Section-Container (Header/Grid/Empty/CTA)
 ```
 
 ## 2. Wo greift's
 
-| Section | Status |
-| --- | --- |
-| [sections/main-collection-product-grid.liquid](../sections/main-collection-product-grid.liquid) | KoRo-Style aktiv |
-| [sections/main-search.liquid](../sections/main-search.liquid) | KoRo-Style aktiv |
-| [sections/brandnooz-box-showcase.liquid](../sections/brandnooz-box-showcase.liquid) | **bleibt BR-05-Look** (dunkles Forest-Storytelling, eigene Identitaet) |
-| [sections/featured-collection.liquid](../sections/featured-collection.liquid) | Standard-Dawn `card-product` (Folge-Ticket) |
-| [sections/related-products.liquid](../sections/related-products.liquid) | Standard-Dawn `card-product` (Folge-Ticket) |
+| Section | Karte | Filter-Bar |
+| --- | --- | --- |
+| [sections/main-collection-product-grid.liquid](../sections/main-collection-product-grid.liquid) | brandnooz-box-card | brandnooz-product-filter |
+| [sections/main-search.liquid](../sections/main-search.liquid) | brandnooz-box-card | brandnooz-product-filter |
+| [sections/brandnooz-box-showcase.liquid](../sections/brandnooz-box-showcase.liquid) | brandnooz-box-card (`show_target_value`, `show_contents_count`, `show_vendor`) | — (Section hat globalen CTA) |
+| [sections/featured-collection.liquid](../sections/featured-collection.liquid) | Standard-Dawn `card-product` (Folge-Ticket) | — |
+| [sections/related-products.liquid](../sections/related-products.liquid) | Standard-Dawn `card-product` (Folge-Ticket) | — |
 
-**Warum Box-Showcase Homepage anders bleibt:** Der Homepage-Block ist als dark-Forest-Storytelling-Section konzipiert (BR-05 Identitaet, alternierender Surface-Color, Wordmark-Fallback). Wenn eine Box-Collection-Page geoeffnet wird (`/collections/boxen`), erscheinen die Boxen aber als `brandnooz-product-card` im KoRo-Style.
+## 3. brandnooz-box-card Param-Signatur
 
-## 3. Tag-Konventionen (Editor pflegt im Produkt)
+```liquid
+{% render 'brandnooz-box-card',
+    box: product,                  {%- comment -%} oder product: product {%- endcomment -%}
+    show_target_value: true,       {%- comment -%} Box-Showcase: Value-Badge anzeigen {%- endcomment -%}
+    show_contents_count: true,     {%- comment -%} Box-Showcase: contents-count-Subline {%- endcomment -%}
+    show_vendor: false,            {%- comment -%} Vendor-Zeile ueber Title {%- endcomment -%}
+    card_index: forloop.index0,    {%- comment -%} fuer Pastell-Rotation {%- endcomment -%}
+    section_id: section.id,        {%- comment -%} fuer eindeutige IDs {%- endcomment -%}
+    section: section               {%- comment -%} optional (Backward-Compat) {%- endcomment -%}
+%}
+```
+
+Box-Spezifika werden NUR gerendert wenn die Boolean-Params gesetzt sind und das Produkt die entsprechenden Metafelder hat:
+- `brandnooz.target_value_of_goods` → Value-Badge (nur wenn Wert > Preis)
+- `brandnooz.box_contents_count.value` → Subline „X Produkte enthalten"
+- `brandnooz.box_subline` ODER `brandnooz.short_description` → Subline-Override
+
+## 4. Tag-Konventionen (Editor pflegt im Produkt)
 
 | Tag | Wirkung |
 | --- | --- |
-| `bg:lavender` / `bg:peach` / `bg:olive` / `bg:cream` / `bg:mint` | Setzt den Pastell-Hintergrund der Karte. Ohne Tag: rotiert automatisch ueber `forloop.index0`. |
+| `bg:lavender` / `bg:peach` / `bg:olive` / `bg:cream` / `bg:mint` | Setzt den Pastell-Hintergrund. Ohne Tag: rotiert automatisch ueber `card_index`. |
 | `neu` | Erzwingt den „Neu"-Badge (auch wenn Produkt aelter als 30 Tage). |
-| `versandkostenfrei` | Zeigt „Gratis Versand"-Badge. Wird auch vom Filter-Bar-Checkbox erfasst. |
-| `hinweis:<text>` | Zeigt „Hinweis"-Badge. `<text>` landet im `title`-Attribut (Tooltip). Beispiel: `hinweis:Allergiker beachten` |
+| `versandkostenfrei` | Zeigt „Gratis Versand"-Badge + wird vom Filter-Bar-Checkbox erfasst. |
+| `hinweis:<text>` | Zeigt „Hinweis"-Badge. `<text>` landet im `title`-Attribut (Tooltip). |
 | `bio` | Zeigt das Bio-Siegel oben links unter dem Badge-Stack. |
 
 Automatisches „Neu" ohne Tag: Produkte mit `created_at < 30 Tage` bekommen den Badge automatisch.
 
-## 4. Pastell-Farben
+## 5. Pastell-Farben
 
-In [assets/brandnooz-product-card.css](../assets/brandnooz-product-card.css) als CSS-Custom-Properties:
+In [assets/brandnooz-product-card.css](../assets/brandnooz-product-card.css):
 
-| Tag | Hex | Verwendung |
+| Tag | Hex | Rotation-Position |
 | --- | --- | --- |
-| `bg:lavender` | `#E0D6F0` | Lavendel — Default-Rotation Position 0 |
-| `bg:peach` | `#E8C9BE` | Sanftes Pfirsich — Position 1 |
-| `bg:olive` | `#C9CC78` | Olivgrün-Pastell — Position 2 |
-| `bg:cream` | `#F4F7DC` | Cream (Brand-Token) — Position 3 |
-| `bg:mint` | `#BFE3D2` | Mint — Position 4 |
+| `bg:lavender` | `#E0D6F0` | 0 |
+| `bg:peach` | `#E8C9BE` | 1 |
+| `bg:olive` | `#C9CC78` | 2 |
+| `bg:cream` | `#F4F7DC` | 3 |
+| `bg:mint` | `#BFE3D2` | 4 |
 
 Neue Farbe? CSS-Klasse `.brandnooz-product-card--bg-<name>` ergaenzen + im Liquid-Palette-Array unter `bg_palette` mitfuehren.
 
-## 5. Wishlist-Heart (localStorage)
+## 6. Wishlist-Heart (localStorage)
 
 - Persistenz: `localStorage['brandnooz-wishlist']` → JSON-Array von Product-IDs.
 - Kein Backend, kein Customer-Login noetig. **Geraete-/Browser-spezifisch**.
-- Hydration: [assets/brandnooz-wishlist.js](../assets/brandnooz-wishlist.js) bei `DOMContentLoaded` und bei `brandnooz:section-reload` (z.B. nach Filter-Wechsel).
-- Event: `brandnooz:wishlist-change` wird beim Toggle gefeuert (fuer spaetere Wishlist-Page).
+- Hydration: [assets/brandnooz-wishlist.js](../assets/brandnooz-wishlist.js) bei `DOMContentLoaded` und bei `brandnooz:section-reload`.
+- Event: `brandnooz:wishlist-change` wird beim Toggle gefeuert.
 
-**Was noch fehlt (Folge-Ticket):** /wishlist-Page mit gesavten Items, Customer-Account-Sync, Migration auf Customer-Metafeld.
+**Folge-Ticket:** /wishlist-Page mit gesavten Items, Customer-Account-Sync, Migration auf Customer-Metafeld.
 
-## 6. Floating-Cart-Button
+## 7. Floating-Cart-Button
 
 - Single-Variant + verfuegbar → `<form>` mit direct `POST /cart/add` (kein JS noetig)
 - Multi-Variant oder ausverkauft → `<a>` Link zur PDP
 
-Quick-Add-Modal-Refactor ist out-of-scope (Folge-Ticket).
+## 8. Filter-Bar
 
-## 7. Filter-Bar
-
-Verdrahtet ueber [snippets/brandnooz-product-filter.liquid](../snippets/brandnooz-product-filter.liquid) anstelle des Standard-Dawn `facets.liquid` Drawer-Patterns.
+Verdrahtet ueber [snippets/brandnooz-product-filter.liquid](../snippets/brandnooz-product-filter.liquid).
 
 **Layout:**
 - Desktop: horizontale Buttons mit `<details>` Dropdowns
 - Mobile: horizontal scrollbar (Snap)
 
-**Unterstuetzte Filter-Typen:** `list`, `boolean`, `price_range` (Shopify-Storefront-Filter-API).
+**Filter-Typen:** `list`, `boolean`, `price_range` (Shopify-Storefront-Filter-API).
 
 **Versandkostenfrei-Checkbox:** virtuell — setzt `?filter.p.tag=versandkostenfrei`. Editor muss Produkten den Tag `versandkostenfrei` zuweisen.
 
-**Sort-Dropdown:** Rechts neben den Filter-Buttons. Auto-Submit beim Wechsel (`this.form.requestSubmit()`).
+**Sort-Dropdown:** Rechts. Auto-Submit beim Wechsel.
 
 **Konfiguration im Theme-Editor:**
 - Section-Settings: `enable_filtering` (default true), `enable_sorting` (default true)
-- Filter-Optionen werden im Shopify-Admin unter **Online Store → Navigation → Filter** gepflegt (Standard-Shopify).
+- Filter-Optionen werden im Shopify-Admin unter **Online Store → Navigation → Filter** gepflegt.
 
-## 8. Locales
+## 9. Locales
 
-Alle UI-Strings unter zwei Namespaces:
-
+Zwei Namespaces:
 - `brandnooz.product_card.*` — Badge-Labels, Heart-ARIA, Add-to-Cart-ARIA
 - `brandnooz.filter.*` — Filter-Labels, Sort, Versandkostenfrei
 
 DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-Audit strikt fuer `brandnooz.*`.
 
-## 9. Test-Plan (manuelle QA)
+## 10. Test-Plan (manuelle QA)
 
 ### Case 1 — Collection-Page Standard
 1. `/collections/all` oeffnen.
@@ -110,7 +125,7 @@ DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-
 
 ### Case 2 — Tag-gesteuerte Badges
 1. Ein Test-Produkt mit Tags `neu, versandkostenfrei, bio, bg:peach, hinweis:Allergen` versehen.
-2. Auf Collection-Page erscheint die Karte mit:
+2. Karte mit:
    - Peach-Hintergrund
    - „Neu" + „Gratis Versand" + „Hinweis" im Stack oben links
    - Bio-Siegel direkt darunter
@@ -119,33 +134,39 @@ DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-
 
 ### Case 3 — Wishlist-Heart
 1. Heart auf Karte klicken → Filled-State.
-2. Reload der Seite → Heart bleibt Filled (localStorage).
+2. Reload → Heart bleibt Filled.
 3. Anderes Browser/Inkognito → Heart wieder leer.
 4. ✅ Pass.
 
 ### Case 4 — Filter-Bar Anwenden
-1. „Versandkostenfrei" Checkbox aktivieren → Seite reloaded automatisch, URL `?filter.p.tag=versandkostenfrei`.
-2. Dropdown „Preis" oeffnen, Werte eingeben, „Anwenden" → URL enthaelt `filter.v.price.gte`/`lte`.
-3. Sort-Dropdown auf „Bestseller" → Liste reordered.
+1. „Versandkostenfrei" Checkbox aktivieren → URL `?filter.p.tag=versandkostenfrei`.
+2. Dropdown „Preis" oeffnen, Werte eingeben, „Anwenden" → URL enthaelt Filter.
+3. Sort-Dropdown → Liste reordered.
 4. ✅ Pass.
 
-### Case 5 — Search-Results
-1. Suchbegriff eingeben (z.B. „box").
-2. Same KoRo-Look + Filter-Bar.
+### Case 5 — Box-Showcase Homepage
+1. Homepage `/` aufrufen.
+2. Box-Showcase-Section zeigt Karten im **gleichen** KoRo-Look (Pastell-BG rotierend, Badge-Stack, Heart, Floating-Cart).
+3. Falls Boxen `brandnooz.target_value_of_goods`-Metafeld haben → Value-Badge unten links auf Karte.
+4. Falls kein Featured-Image → Wordmark-Fallback (brand/nooz/tagline) statt Bild.
+5. ✅ Pass.
+
+### Case 6 — Search-Results
+1. Suchbegriff eingeben.
+2. Gleicher KoRo-Look + Filter-Bar.
 3. ✅ Pass.
 
-### Case 6 — Mobile
-1. Auf 375px Viewport: Filter-Strip ist horizontal scrollbar.
-2. Karten gestapelt 1- bzw. 2-spaltig.
+### Case 7 — Mobile
+1. 375px Viewport: Filter-Strip horizontal scrollbar.
+2. Karten gestapelt 1-spaltig.
 3. Heart + Add-Button gut tappable (44px+).
 4. ✅ Pass.
 
-## 10. Bekannte Limits / Folge-Tickets
+## 11. Bekannte Limits / Folge-Tickets
 
 | Limit | Folge-Ticket |
 | --- | --- |
-| `featured-collection` + `related-products` nutzen noch Standard-Dawn `card-product` | Card-Refresh PDP |
-| Box-Showcase Homepage bleibt BR-05-Look | Bewusst — Folge-Ticket falls Refresh gewuenscht |
-| Wishlist persistiert nur in localStorage | Wishlist-Backend (Customer-Metafeld oder App) |
-| Quick-Add-Modal-Trigger ist out-of-scope | Quick-Add-Refactor |
-| Bewertungs-Filter (Sterne) noch nicht implementiert | blockiert durch S9 (Reviews-Anbieter TBD) |
+| `featured-collection` + `related-products` nutzen noch Dawn `card-product` | Card-Refresh PDP |
+| Wishlist persistiert nur in localStorage | Wishlist-Backend |
+| Quick-Add-Modal-Refactor | Quick-Add-Refresh |
+| Bewertungs-Filter | blockiert durch S9 (Reviews-Anbieter TBD) |

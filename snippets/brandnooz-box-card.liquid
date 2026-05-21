@@ -1,126 +1,182 @@
-{% comment %}
-  brandnooz-box-card — Box-Karten-Snippet im V2-Lime-Look (BR-05).
-  Rendert eine Box als Karte mit: optionalem Tag-Badge (aus Produkt-Tag
-  `badge:Text`), Wordmark-Fallback wenn kein Bild, dekorativem ?-Glyph,
-  optionalem Value-Badge (Warenwert) und CTA-Pill.
+{%- comment -%}
+  Universal Produkt-/Box-Karte (BR-08.1 — konsolidiert aus brandnooz-product-card + brandnooz-box-card).
 
-  Usage:
+  KoRo-Look (Pastell-BG, Multi-Badge-Stack, Wishlist-Heart, Floating-Cart) plus
+  optionale Box-Spezifika (target-value-Badge, contents-count-Subline, vendor,
+  wordmark-fallback bei fehlendem Bild).
+
+  Param-Signatur abwaertskompatibel zu beiden Vorgaengern:
+
     {% render 'brandnooz-box-card',
-        box: product,
+        box: product,                  # OR product: product
         show_target_value: true,
         show_contents_count: true,
         show_vendor: false,
+        card_index: forloop.index0,
+        section_id: section.id,
         section: section
     %}
 
-  Regel 22: kein innerHTML.
-  Regel 28: externes CSS in brandnooz-box-showcase.css.
-  Regel 31: alle User-facing-Strings via t-Filter oder Liquid-escape.
-  Regel 37-40: <article> mit aria-labelledby + whole-card-link.
-{% endcomment %}
+  Pastell-BG-Quelle:
+    1. Tag bg:<color> (lavender|peach|olive|cream|mint)
+    2. Sonst rotierend ueber card_index
+{%- endcomment -%}
 
 {%- liquid
-  assign target_value = box.metafields.brandnooz.target_value_of_goods
-  assign contents_count = box.metafields.brandnooz.box_contents_count.value
-  assign subline = box.metafields.brandnooz.box_subline | default: box.metafields.brandnooz.short_description
+  assign card_product = box | default: product
+  assign show_box_meta = show_box_meta | default: false
 
-  assign card_title_id = 'brandnooz-box-card-title-' | append: section.id | append: '-' | append: box.id
-
-  assign box_badge = ''
-  for tag in box.tags
-    if tag contains 'badge:'
-      assign box_badge = tag | remove_first: 'badge:'
+  assign bg_palette = 'lavender,peach,olive,cream,mint' | split: ','
+  assign bg_color = ''
+  for tag in card_product.tags
+    assign tag_lower = tag | downcase
+    if tag_lower contains 'bg:'
+      assign bg_color = tag_lower | remove_first: 'bg:' | strip
       break
     endif
   endfor
-
-  assign is_subscription = false
-  if box.selling_plan_groups.size > 0
-    assign is_subscription = true
+  if bg_color == ''
+    assign rotation_index = card_index | default: 0 | modulo: bg_palette.size
+    assign bg_color = bg_palette[rotation_index]
   endif
 
-  assign current_price_amount = box.price | divided_by: 100.0
+  assign effective_section_id = section_id | default: section.id | default: 'card'
+  assign card_title_id = 'brandnooz-product-card-title-' | append: effective_section_id | append: '-' | append: card_product.id
+
+  assign target_value_metafield = card_product.metafields.brandnooz.target_value_of_goods
+  assign contents_count = card_product.metafields.brandnooz.box_contents_count.value
+  assign subline = card_product.metafields.brandnooz.box_subline | default: card_product.metafields.brandnooz.short_description
+
+  assign current_price_amount = card_product.price | divided_by: 100.0
   assign target_value_amount = 0
-  if target_value != blank
-    if target_value.value.amount
-      assign target_value_amount = target_value.value.amount | times: 1.0
+  if target_value_metafield != blank
+    if target_value_metafield.value.amount
+      assign target_value_amount = target_value_metafield.value.amount | times: 1.0
     endif
   endif
   assign show_value_badge = false
-  if target_value_amount > current_price_amount
+  if show_target_value and target_value_amount > current_price_amount
     assign show_value_badge = true
+  endif
+
+  assign is_on_sale = false
+  if card_product.compare_at_price > card_product.price
+    assign is_on_sale = true
+  endif
+
+  assign is_sold_out = false
+  unless card_product.available
+    assign is_sold_out = true
+  endunless
+
+  assign show_from_price = false
+  if card_product.price_varies
+    assign show_from_price = true
+  endif
+
+  assign is_subscription = false
+  if card_product.selling_plan_groups.size > 0
+    assign is_subscription = true
   endif
 -%}
 
-<article class="brandnooz-box-card" aria-labelledby="{{ card_title_id }}">
-  <a
-    href="{{ box.url }}"
-    class="brandnooz-box-card__link"
-    aria-label="{{ 'brandnooz.box_showcase.card_link_aria' | t: title: box.title }}"
-  >
-    <div class="brandnooz-box-card__art">
-      {%- if box_badge != blank -%}
-        <span class="brandnooz-box-card__tag">{{ box_badge | escape }}</span>
-      {%- endif -%}
+<article
+  class="brandnooz-product-card brandnooz-product-card--bg-{{ bg_color | escape }}"
+  data-product-id="{{ card_product.id }}"
+  aria-labelledby="{{ card_title_id }}"
+>
+  <div class="brandnooz-product-card__art">
+    {%- render 'brandnooz-product-badges', product: card_product -%}
 
-      {%- if box.featured_image -%}
+    {%- render 'brandnooz-wishlist-button', product: card_product -%}
+
+    <a
+      href="{{ card_product.url }}"
+      class="brandnooz-product-card__media-link"
+      aria-label="{{ 'brandnooz.product_card.link_aria' | t: title: card_product.title }}"
+      tabindex="-1"
+    >
+      {%- if card_product.featured_image -%}
         {{
-          box.featured_image
+          card_product.featured_image
           | image_url: width: 600
           | image_tag:
               loading: 'lazy',
-              widths: '200, 400, 600, 800',
+              widths: '240, 400, 600, 800',
               sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
-              class: 'brandnooz-box-card__image',
-              alt: box.featured_image.alt | default: box.title
+              class: 'brandnooz-product-card__image',
+              alt: card_product.featured_image.alt | default: card_product.title
         }}
       {%- else -%}
-        <div class="brandnooz-box-card__mock" aria-hidden="true">
-          <span class="brandnooz-box-card__mock-brand">{{ 'brandnooz.box_showcase.mock_brand' | t }}</span>
-          <span class="brandnooz-box-card__mock-nooz">{{ 'brandnooz.box_showcase.mock_nooz' | t }}</span>
-          <span class="brandnooz-box-card__mock-tagline">{{ 'brandnooz.box_showcase.mock_tagline' | t }}</span>
+        <div class="brandnooz-product-card__wordmark" aria-hidden="true">
+          <span class="brandnooz-product-card__wordmark-brand">{{ 'brandnooz.box_showcase.mock_brand' | t }}</span>
+          <span class="brandnooz-product-card__wordmark-nooz">{{ 'brandnooz.box_showcase.mock_nooz' | t }}</span>
+          <span class="brandnooz-product-card__wordmark-tagline">{{ 'brandnooz.box_showcase.mock_tagline' | t }}</span>
         </div>
-        <span class="brandnooz-box-card__glyph" aria-hidden="true">?</span>
+        <span class="brandnooz-product-card__wordmark-glyph" aria-hidden="true">?</span>
       {%- endif -%}
+    </a>
 
-      {%- if show_value_badge and show_target_value -%}
-        <span class="brandnooz-box-card__value" aria-hidden="true">
-          <span class="brandnooz-box-card__value-prefix">{{ 'brandnooz.box_showcase.value_prefix' | t }}</span>
-          <strong>{{ box.price | money_without_trailing_zeros }}</strong>
-          <span class="brandnooz-box-card__value-suffix">
-            {{- 'brandnooz.box_showcase.value_target' | t: amount: target_value -}}
+    {%- if show_value_badge -%}
+      <span class="brandnooz-product-card__value-badge" aria-hidden="true">
+        <span class="brandnooz-product-card__value-prefix">{{ 'brandnooz.box_showcase.value_prefix' | t }}</span>
+        <strong>{{ card_product.price | money_without_trailing_zeros }}</strong>
+        <span class="brandnooz-product-card__value-suffix">
+          {{- 'brandnooz.box_showcase.value_target' | t: amount: target_value_metafield -}}
+        </span>
+      </span>
+    {%- endif -%}
+
+    {%- if is_sold_out or is_on_sale -%}
+      <div class="brandnooz-product-card__state-badges" aria-hidden="true">
+        {%- if is_sold_out -%}
+          <span class="brandnooz-product-card__state-badge brandnooz-product-card__state-badge--sold-out">
+            {{- 'brandnooz.product_card.badge_sold_out' | t -}}
           </span>
-        </span>
-      {%- endif -%}
-    </div>
-
-    <div class="brandnooz-box-card__meta">
-      {%- if show_vendor and box.vendor != blank -%}
-        <p class="brandnooz-box-card__vendor">{{ box.vendor | escape }}</p>
-      {%- endif -%}
-
-      <h3 id="{{ card_title_id }}" class="brandnooz-box-card__title">{{ box.title | escape }}</h3>
-
-      {%- if subline != blank -%}
-        <p class="brandnooz-box-card__subline">{{ subline | escape }}</p>
-      {%- elsif show_contents_count and contents_count != blank and contents_count > 0 -%}
-        <p class="brandnooz-box-card__subline">
-          {{- 'brandnooz.box.contents_count' | t: count: contents_count -}}
-        </p>
-      {%- endif -%}
-
-      <div class="brandnooz-box-card__row">
-        <span class="brandnooz-box-card__price">
-          {{- box.price | money -}}
-          {%- if is_subscription -%}
-            <small>{{ 'brandnooz.box_showcase.per_month' | t }}</small>
-          {%- endif -%}
-        </span>
-        <span class="brandnooz-box-card__cta" aria-hidden="true">
-          {{- 'brandnooz.box_showcase.cta_card' | t -}}
-          <span class="brandnooz-box-card__cta-arrow">→</span>
-        </span>
+        {%- elsif is_on_sale -%}
+          <span class="brandnooz-product-card__state-badge brandnooz-product-card__state-badge--sale">
+            {{- 'brandnooz.product_card.badge_sale' | t -}}
+          </span>
+        {%- endif -%}
       </div>
+    {%- endif -%}
+
+    <div class="brandnooz-product-card__add-wrap">
+      {%- render 'brandnooz-card-add-button', product: card_product -%}
     </div>
-  </a>
+  </div>
+
+  <div class="brandnooz-product-card__meta">
+    {%- if show_vendor and card_product.vendor != blank -%}
+      <p class="brandnooz-product-card__vendor">{{ card_product.vendor | escape }}</p>
+    {%- endif -%}
+
+    <h3 id="{{ card_title_id }}" class="brandnooz-product-card__title">
+      <a href="{{ card_product.url }}" class="brandnooz-product-card__title-link">
+        {{- card_product.title | escape -}}
+      </a>
+    </h3>
+
+    {%- if subline != blank -%}
+      <p class="brandnooz-product-card__subline">{{ subline | escape }}</p>
+    {%- elsif show_contents_count and contents_count != blank and contents_count > 0 -%}
+      <p class="brandnooz-product-card__subline">
+        {{- 'brandnooz.box.contents_count' | t: count: contents_count -}}
+      </p>
+    {%- endif -%}
+
+    <p class="brandnooz-product-card__price">
+      {%- if show_from_price -%}
+        {{ 'brandnooz.product_card.from_price_html' | t: price: card_product.price_min | money }}
+      {%- else -%}
+        <strong>{{ card_product.price | money }}</strong>
+      {%- endif -%}
+      {%- if is_subscription -%}
+        <small class="brandnooz-product-card__price-suffix">{{ 'brandnooz.box_showcase.per_month' | t }}</small>
+      {%- endif -%}
+      {%- if is_on_sale -%}
+        <s class="brandnooz-product-card__compare-at">{{ card_product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+  </div>
 </article>
