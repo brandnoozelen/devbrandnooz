@@ -144,10 +144,11 @@
             >
               {%- for product in collection.products -%}
                 <li class="grid__item brandnooz-collection-grid__item">
-                  {% render 'brandnooz-product-card',
-                    product: product,
+                  {% render 'brandnooz-box-card',
+                    box: product,
                     card_index: forloop.index0,
-                    section_id: section.id
+                    section_id: section.id,
+                    section: section
                   %}
                 </li>
               {%- endfor -%}

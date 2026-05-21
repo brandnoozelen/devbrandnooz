@@ -225,10 +225,11 @@
                   <li class="grid__item">
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {% render 'brandnooz-product-card',
-                          product: item,
+                        {% render 'brandnooz-box-card',
+                          box: item,
                           card_index: forloop.index0,
-                          section_id: section.id
+                          section_id: section.id,
+                          section: section
                         %}
                       {%- when 'article' -%}
                         {% render 'article-card',
