@@ -1,25 +1,16 @@
-/* Brandnooz Product-Card — KoRo-Style (BR-08).
+/* Brandnooz Product-Card — KoRo-Style (BR-08 / BR-08.2).
  *
- * Pastell-BG pro Karte, Badge-Stack top-left, Bio-Siegel + Wishlist-Heart
- * (top-left + top-right), Floating-Cart-Button unten rechts.
+ * Hochkantes Studio-Foto fuellt die Karte komplett (4:5, object-fit: cover).
+ * Badge-Stack top-left, Bio-Siegel + Wishlist-Heart (top-left + top-right),
+ * grosser Floating-Cart-Button in der unteren rechten Bild-Ecke.
  *
- * Pastell-Quellen:
- *   1. Tag bg:<color> mit color ∈ {lavender, peach, olive, cream, mint}
- *   2. Sonst rotierend ueber forloop.index0 (Liquid)
+ * Der Karten-Hintergrund ist weiss — der pastellfarbige Look kommt aus dem
+ * Produktfoto selbst (Studio-Setup mit Pastell-Sockel/Boden), nicht aus CSS.
  */
-
-/* --- Pastell-Farb-Tokens (Card-spezifisch, sanftere Toene als Brand-Surface) --- */
-
-.brandnooz-product-card--bg-lavender { --brandnooz-card-bg: #E0D6F0; }
-.brandnooz-product-card--bg-peach    { --brandnooz-card-bg: #E8C9BE; }
-.brandnooz-product-card--bg-olive    { --brandnooz-card-bg: #C9CC78; }
-.brandnooz-product-card--bg-cream    { --brandnooz-card-bg: #F4F7DC; }
-.brandnooz-product-card--bg-mint     { --brandnooz-card-bg: #BFE3D2; }
 
 /* --- Container --- */
 
 .brandnooz-product-card {
-  --brandnooz-card-bg: #E0D6F0;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -33,15 +24,13 @@
   position: relative;
   display: block;
   border-radius: 28px;
-  background: var(--brandnooz-card-bg);
+  background: #fff;
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
 }
 
 .brandnooz-product-card__media-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: 100%;
   text-decoration: none;
@@ -49,10 +38,9 @@
 
 .brandnooz-product-card__image {
   display: block;
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .brandnooz-product-card__image-placeholder {
@@ -206,11 +194,11 @@
   color: #fff;
 }
 
-/* --- Floating Add-to-Cart-Button (unten rechts) --- */
+/* --- Floating Add-to-Cart-Button (in der unteren rechten Bild-Ecke, KoRo-Style) --- */
 
 .brandnooz-product-card__add-wrap {
   position: absolute;
-  bottom: -22px;
+  bottom: 16px;
   right: 16px;
   z-index: 3;
 }
@@ -223,8 +211,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -248,8 +236,8 @@
 }
 
 .brandnooz-product-card__add-button .icon-cart {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: #fff;
 }
 
@@ -262,7 +250,7 @@
 /* --- Meta (Card-Footer mit Title / Vendor / Price) --- */
 
 .brandnooz-product-card__meta {
-  padding: 28px 4px 0;
+  padding: 16px 4px 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -357,8 +345,12 @@
 }
 
 .brandnooz-product-card__wordmark {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   line-height: 0.85;
   transform: rotate(-4deg);
   text-align: center;
@@ -425,13 +417,17 @@
   .brandnooz-product-card__art {
     border-radius: 22px;
   }
+  .brandnooz-product-card__add-wrap {
+    bottom: 12px;
+    right: 12px;
+  }
   .brandnooz-product-card__add-button {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
   }
   .brandnooz-product-card__add-button .icon-cart {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .brandnooz-product-card__badge {
     font-size: 11px;

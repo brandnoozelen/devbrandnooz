@@ -1,9 +1,13 @@
 {%- comment -%}
   Universal Produkt-/Box-Karte (BR-08.1 — konsolidiert aus brandnooz-product-card + brandnooz-box-card).
 
-  KoRo-Look (Pastell-BG, Multi-Badge-Stack, Wishlist-Heart, Floating-Cart) plus
-  optionale Box-Spezifika (target-value-Badge, contents-count-Subline, vendor,
-  wordmark-fallback bei fehlendem Bild).
+  KoRo-Look: hochkantes Studio-Foto fuellt die Karte komplett (4:5, object-fit: cover),
+  Multi-Badge-Stack oben links, Wishlist-Heart oben rechts, grosser Floating-Cart-Button
+  in der unteren rechten Bild-Ecke. Optionale Box-Spezifika (target-value-Badge,
+  contents-count-Subline, vendor, wordmark-fallback bei fehlendem Bild).
+
+  Der Karten-Hintergrund ist weiss — der pastellfarbige Look kommt aus dem Produktfoto
+  selbst (Studio-Setup mit Pastell-Sockel/Boden), nicht aus CSS.
 
   Param-Signatur abwaertskompatibel zu beiden Vorgaengern:
 
@@ -12,33 +16,14 @@
         show_target_value: true,
         show_contents_count: true,
         show_vendor: false,
-        card_index: forloop.index0,
         section_id: section.id,
         section: section
     %}
-
-  Pastell-BG-Quelle:
-    1. Tag bg:<color> (lavender|peach|olive|cream|mint)
-    2. Sonst rotierend ueber card_index
 {%- endcomment -%}
 
 {%- liquid
   assign card_product = box | default: product
   assign show_box_meta = show_box_meta | default: false
-
-  assign bg_palette = 'lavender,peach,olive,cream,mint' | split: ','
-  assign bg_color = ''
-  for tag in card_product.tags
-    assign tag_lower = tag | downcase
-    if tag_lower contains 'bg:'
-      assign bg_color = tag_lower | remove_first: 'bg:' | strip
-      break
-    endif
-  endfor
-  if bg_color == ''
-    assign rotation_index = card_index | default: 0 | modulo: bg_palette.size
-    assign bg_color = bg_palette[rotation_index]
-  endif
 
   assign effective_section_id = section_id | default: section.id | default: 'card'
   assign card_title_id = 'brandnooz-product-card-title-' | append: effective_section_id | append: '-' | append: card_product.id
@@ -81,7 +66,7 @@
 -%}
 
 <article
-  class="brandnooz-product-card brandnooz-product-card--bg-{{ bg_color | escape }}"
+  class="brandnooz-product-card"
   data-product-id="{{ card_product.id }}"
   aria-labelledby="{{ card_title_id }}"
 >

@@ -1,8 +1,10 @@
-# Produkt-Karten & Filter-Bar (BR-08 + BR-08.1)
+# Produkt-Karten & Filter-Bar (BR-08 + BR-08.1 + BR-08.2)
 
-KoRo-inspirierter Produkt-Karten-Look (Pastell-BG, Badge-Stack, Wishlist-Heart, Floating-Cart-Button) plus horizontale Filter-Bar fuer Collection-, Search- und Homepage-Box-Showcase.
+KoRo-inspirierter Produkt-Karten-Look: hochkantes Studio-Foto fuellt die Karte komplett (4:5, `object-fit: cover`), Badge-Stack oben links, Wishlist-Heart oben rechts, grosser Floating-Cart-Button in der unteren rechten Bild-Ecke. Plus horizontale Filter-Bar fuer Collection-, Search- und Homepage-Box-Showcase.
 
 > **Konsolidiert (BR-08.1):** Eine einzige Karten-Komponente `brandnooz-box-card.liquid` greift fuer alle drei Listings. Das in BR-08 zwischenzeitlich parallel gebaute `brandnooz-product-card.liquid` ist entfernt. CSS-Source-of-Truth: [assets/brandnooz-product-card.css](../assets/brandnooz-product-card.css).
+
+> **Foto-Konvention (BR-08.2):** Der pastellfarbige Look kommt aus dem Produktfoto selbst (Studio-Setup mit Pastell-Sockel/Boden, siehe KoRo-Shop), **nicht** aus CSS. Karten-Hintergrund ist weiss. Wirkt das Foto isoliert (weisser BG), sieht es deshalb auch isoliert in der Karte aus — Loesung ist Foto-Job, nicht Theme-Job.
 
 ## 1. Architektur-Ueberblick
 
@@ -14,7 +16,7 @@ brandnooz-box-card.liquid          ← universal Karte
 
 brandnooz-product-filter.liquid    ← horizontale Filter-Bar
 
-assets/brandnooz-product-card.css   ← Card-Styling (Pastell-BGs, Badges, Heart, Add-Button, Box-Spezifika)
+assets/brandnooz-product-card.css   ← Card-Styling (4:5 hochkant, weisser BG, Badges, Heart, Add-Button, Box-Spezifika)
 assets/brandnooz-product-filter.css ← Filter-Bar-Styling
 assets/brandnooz-wishlist.js        ← localStorage-Hydration
 assets/brandnooz-box-showcase.css   ← NUR Section-Container (Header/Grid/Empty/CTA)
@@ -38,7 +40,6 @@ assets/brandnooz-box-showcase.css   ← NUR Section-Container (Header/Grid/Empty
     show_target_value: true,       {%- comment -%} Box-Showcase: Value-Badge anzeigen {%- endcomment -%}
     show_contents_count: true,     {%- comment -%} Box-Showcase: contents-count-Subline {%- endcomment -%}
     show_vendor: false,            {%- comment -%} Vendor-Zeile ueber Title {%- endcomment -%}
-    card_index: forloop.index0,    {%- comment -%} fuer Pastell-Rotation {%- endcomment -%}
     section_id: section.id,        {%- comment -%} fuer eindeutige IDs {%- endcomment -%}
     section: section               {%- comment -%} optional (Backward-Compat) {%- endcomment -%}
 %}
@@ -53,7 +54,6 @@ Box-Spezifika werden NUR gerendert wenn die Boolean-Params gesetzt sind und das 
 
 | Tag | Wirkung |
 | --- | --- |
-| `bg:lavender` / `bg:peach` / `bg:olive` / `bg:cream` / `bg:mint` | Setzt den Pastell-Hintergrund. Ohne Tag: rotiert automatisch ueber `card_index`. |
 | `neu` | Erzwingt den „Neu"-Badge (auch wenn Produkt aelter als 30 Tage). |
 | `versandkostenfrei` | Zeigt „Gratis Versand"-Badge + wird vom Filter-Bar-Checkbox erfasst. |
 | `hinweis:<text>` | Zeigt „Hinweis"-Badge. `<text>` landet im `title`-Attribut (Tooltip). |
@@ -61,19 +61,19 @@ Box-Spezifika werden NUR gerendert wenn die Boolean-Params gesetzt sind und das 
 
 Automatisches „Neu" ohne Tag: Produkte mit `created_at < 30 Tage` bekommen den Badge automatisch.
 
-## 5. Pastell-Farben
+## 5. Produktfoto-Konvention
 
-In [assets/brandnooz-product-card.css](../assets/brandnooz-product-card.css):
+Karten-Layout: `aspect-ratio: 4/5` (hochkant), Karten-BG weiss, Bild fuellt mit `object-fit: cover`.
 
-| Tag | Hex | Rotation-Position |
-| --- | --- | --- |
-| `bg:lavender` | `#E0D6F0` | 0 |
-| `bg:peach` | `#E8C9BE` | 1 |
-| `bg:olive` | `#C9CC78` | 2 |
-| `bg:cream` | `#F4F7DC` | 3 |
-| `bg:mint` | `#BFE3D2` | 4 |
+KoRo macht den pastellfarbenen Karten-Look ueber die **Foto-Produktion**, nicht ueber CSS:
+- Studio-Setup mit pastellfarbenem Hintergrund (Sockel/Boden in Rosa, Mint, Olive, Lavender, …)
+- Produkt mittig, hochkantes Format (~4:5)
+- Foto-BG fuellt das ganze Frame → keine weisse Randzone in der Karte
 
-Neue Farbe? CSS-Klasse `.brandnooz-product-card--bg-<name>` ergaenzen + im Liquid-Palette-Array unter `bg_palette` mitfuehren.
+Brandnooz-Empfehlung fuer Produktfoto-Pflege:
+- Lieferantenfotos mit weissem BG: **nicht ideal** — sehen isoliert in der Karte aus. Pragmatisch ok, kosmetisch nicht KoRo.
+- Eigene Box-Fotos: hochkant 4:5 mit Studio-BG aufnehmen (z.B. Forest-Surface oder Cream-Karton-Boden), dann passt der Look automatisch.
+- Bei nicht-hochkantem Foto wird per `object-fit: cover` oben/unten beschnitten — Hauptmotiv mittig platzieren.
 
 ## 6. Wishlist-Heart (localStorage)
 
@@ -119,14 +119,14 @@ DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-
 
 ### Case 1 — Collection-Page Standard
 1. `/collections/all` oeffnen.
-2. Karten haben rotierende Pastell-BGs.
+2. Karten sind hochkant (4:5), Foto fuellt komplett, Karten-BG weiss.
 3. Filter-Bar oben mit Dropdowns + Versandkostenfrei-Checkbox + Sort rechts.
-4. ✅ Pass.
+4. Floating-Cart-Button (gruen, 60px) sitzt rechts unten IM Bild, leicht ueberlappend.
+5. ✅ Pass.
 
 ### Case 2 — Tag-gesteuerte Badges
-1. Ein Test-Produkt mit Tags `neu, versandkostenfrei, bio, bg:peach, hinweis:Allergen` versehen.
+1. Ein Test-Produkt mit Tags `neu, versandkostenfrei, bio, hinweis:Allergen` versehen.
 2. Karte mit:
-   - Peach-Hintergrund
    - „Neu" + „Gratis Versand" + „Hinweis" im Stack oben links
    - Bio-Siegel direkt darunter
    - Heart oben rechts
@@ -146,9 +146,9 @@ DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-
 
 ### Case 5 — Box-Showcase Homepage
 1. Homepage `/` aufrufen.
-2. Box-Showcase-Section zeigt Karten im **gleichen** KoRo-Look (Pastell-BG rotierend, Badge-Stack, Heart, Floating-Cart).
+2. Box-Showcase-Section zeigt Karten im **gleichen** KoRo-Look (4:5 hochkant, weisser BG, Badge-Stack, Heart, Floating-Cart).
 3. Falls Boxen `brandnooz.target_value_of_goods`-Metafeld haben → Value-Badge unten links auf Karte.
-4. Falls kein Featured-Image → Wordmark-Fallback (brand/nooz/tagline) statt Bild.
+4. Falls kein Featured-Image → Wordmark-Fallback (brand/nooz/tagline) zentriert statt Bild.
 5. ✅ Pass.
 
 ### Case 6 — Search-Results
