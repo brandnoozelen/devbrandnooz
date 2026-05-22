@@ -29,8 +29,9 @@ assets/brandnooz-box-showcase.css   ← NUR Section-Container (Header/Grid/Empty
 | [sections/main-collection-product-grid.liquid](../sections/main-collection-product-grid.liquid) | brandnooz-box-card | brandnooz-product-filter |
 | [sections/main-search.liquid](../sections/main-search.liquid) | brandnooz-box-card | brandnooz-product-filter |
 | [sections/brandnooz-box-showcase.liquid](../sections/brandnooz-box-showcase.liquid) | brandnooz-box-card (`show_target_value`, `show_contents_count`, `show_vendor`) | — (Section hat globalen CTA) |
-| [sections/featured-collection.liquid](../sections/featured-collection.liquid) | Standard-Dawn `card-product` (Folge-Ticket) | — |
-| [sections/related-products.liquid](../sections/related-products.liquid) | Standard-Dawn `card-product` (Folge-Ticket) | — |
+| [sections/featured-collection.liquid](../sections/featured-collection.liquid) | brandnooz-box-card | — (Slider statt Filter) |
+| [sections/related-products.liquid](../sections/related-products.liquid) | brandnooz-box-card | — |
+| [sections/main-product.liquid](../sections/main-product.liquid) `complementary-products`-Block | Standard-Dawn `card-product` (Folge-Ticket: horizontale Slider-Variante) | — |
 
 ## 3. brandnooz-box-card Param-Signatur
 
@@ -166,7 +167,7 @@ DE + EN voll gepflegt, 25 weitere Storefront-Locales als Skelett (`""`). Locale-
 
 | Limit | Folge-Ticket |
 | --- | --- |
-| `featured-collection` + `related-products` nutzen noch Dawn `card-product` | Card-Refresh PDP |
+| `main-product.liquid` complementary-products-Block nutzt noch Dawn `card-product` (horizontale Slider-Variante) | Card-Refresh complementary-products |
 | Wishlist persistiert nur in localStorage | Wishlist-Backend |
 | Quick-Add-Modal-Refactor | Quick-Add-Refresh |
 | Bewertungs-Filter | blockiert durch S9 (Reviews-Anbieter TBD) |

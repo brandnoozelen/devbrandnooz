@@ -1,6 +1,6 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-product-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -31,12 +31,11 @@
       >
         {% for recommendation in recommendations.products %}
           <li class="grid__item">
-            {% render 'card-product',
-              card_product: recommendation,
-              media_aspect_ratio: section.settings.image_ratio,
-              show_secondary_image: section.settings.show_secondary_image,
+            {% render 'brandnooz-box-card',
+              box: recommendation,
               show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating
+              section_id: section.id,
+              section: section
             %}
           </li>
         {% endfor %}
@@ -133,43 +132,10 @@
       "content": "t:sections.related-products.settings.header__2.content"
     },
     {
-      "type": "select",
-      "id": "image_ratio",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.related-products.settings.image_ratio.options__1.label"
-        },
-        {
-          "value": "portrait",
-          "label": "t:sections.related-products.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.related-products.settings.image_ratio.options__3.label"
-        }
-      ],
-      "default": "adapt",
-      "label": "t:sections.related-products.settings.image_ratio.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_secondary_image.label"
-    },
-    {
       "type": "checkbox",
       "id": "show_vendor",
       "default": false,
       "label": "t:sections.related-products.settings.show_vendor.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.related-products.settings.show_rating.label",
-      "info": "t:sections.related-products.settings.show_rating.info"
     },
     {
       "type": "header",
