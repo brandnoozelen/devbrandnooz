@@ -1,6 +1,8 @@
 # Lokales Dev-Setup
 
-Schritt-für-Schritt-Anleitung, um `brandnoozelen/devbrandnooz` lokal lauffähig zu machen und gegen die Dev-Instanz `devbrandnooz-bbcqxywm.myshopify.com` zu entwickeln. Funktioniert auf **macOS**, **Linux** und **Windows**.
+Schritt-für-Schritt-Anleitung, um `brandnoozelen/devbrandnooz` lokal lauffähig zu machen und gegen den Shopify-Plus-Store `brandnooz-de.myshopify.com` zu entwickeln. Funktioniert auf **macOS**, **Linux** und **Windows**.
+
+> Der historische Dev-Store `devbrandnooz-bbcqxywm.myshopify.com` (45 Tickets durch BR-Refresh) wurde am 2026-05-26 als Sandbox eingefroren. Aktive Theme-Arbeit läuft seitdem ausschließlich gegen den Plus-Store.
 
 > Faustregel: Wer bei Schritt 8 (`shopify theme dev`) einen Preview-Link im Browser sieht, ist fertig.
 
@@ -50,7 +52,7 @@ gh repo clone brandnoozelen/devbrandnooz
 cd devbrandnooz
 ```
 
-`main` ist der Arbeitszweig — Feature-Branches werden von hier abgezweigt (siehe [`docs/branching.md`](branching.md)). `main` ist außerdem mit der Shopify-Dev-Instanz `devbrandnooz-bbcqxywm` über die Shopify-GitHub-Integration verbunden, jeder Push aktualisiert das verbundene Theme automatisch.
+`main` ist der Arbeitszweig — Feature-Branches werden von hier abgezweigt (siehe [`docs/branching.md`](branching.md)). Theme-Push erfolgt **manuell via Shopify CLI** (siehe Abschnitt 7) — es gibt **keine** automatische Shopify-GitHub-Integration mehr. Hintergrund: am 2026-05-15 hat ein GitHub-synced Theme-Draft destruktive Bot-Commits gegen `main` gepusht (u.a. `config/settings_schema.json` von 1777 auf 0 Zeilen reduziert). Seitdem ist Git die Source-of-Truth, der CLI-Push erfolgt parallel zum Merge.
 
 ## 4. Live-Shop als Read-Only-Quelle (optional, empfohlen)
 
@@ -104,8 +106,8 @@ npm run theme:dev
 
 Beim ersten Aufruf öffnet sich der Browser, dort den Brandnooz-Shopify-Account autorisieren. Anschließend gibt die CLI zwei Links aus:
 
-- **Preview-Link** (`https://devbrandnooz-bbcqxywm.myshopify.com/?preview_theme_id=…`)
-- **Editor-Link** (`https://devbrandnooz-bbcqxywm.myshopify.com/admin/themes/…/editor`)
+- **Preview-Link** (`https://brandnooz-de.myshopify.com/?preview_theme_id=…`)
+- **Editor-Link** (`https://brandnooz-de.myshopify.com/admin/themes/…/editor`)
 
 Solange `npm run theme:dev` läuft, werden lokale Änderungen automatisch ins Development-Theme synchronisiert. Beenden mit `Ctrl + C`.
 
