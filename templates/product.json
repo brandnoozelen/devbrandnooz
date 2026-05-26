@@ -31,10 +31,6 @@
           "type": "price",
           "settings": {}
         },
-        "brandnooz_variant_perks": {
-          "type": "brandnooz_variant_perks",
-          "settings": {}
-        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -57,28 +53,6 @@
           "type": "description",
           "settings": {}
         },
-        "brandnooz_used_in_boxes": {
-          "type": "brandnooz_used_in_boxes",
-          "settings": {
-            "collection": "all",
-            "heading": "In diesen Boxen enthalten",
-            "limit": 4,
-            "show_target_value": true,
-            "show_contents_count": true
-          }
-        },
-        "brandnooz_box_meta": {
-          "type": "brandnooz_box_meta",
-          "settings": {}
-        },
-        "brandnooz_box_contents": {
-          "type": "brandnooz_box_contents",
-          "settings": {}
-        },
-        "brandnooz_vendor_logos": {
-          "type": "brandnooz_vendor_logos",
-          "settings": {}
-        },
         "share": {
           "type": "share",
           "disabled": true,
@@ -92,15 +66,10 @@
         "vendor",
         "rating",
         "price",
-        "brandnooz_variant_perks",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
         "description",
-        "brandnooz_used_in_boxes",
-        "brandnooz_box_meta",
-        "brandnooz_box_contents",
-        "brandnooz_vendor_logos",
         "share"
       ],
       "settings": {
