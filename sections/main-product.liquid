@@ -371,7 +371,7 @@
               <div {{ block.shopify_attributes }}>
                 {%- render 'brandnooz-vendor-logos', product: product -%}
               </div>
-            {%- when 'brandnooz_used_in_boxes' -%}
+            {%- when 'used_in_boxes' -%}
               {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
               {{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
               <div {{ block.shopify_attributes }}>
@@ -1097,7 +1097,7 @@
       ]
     },
     {
-      "type": "brandnooz_used_in_boxes",
+      "type": "used_in_boxes",
       "name": "Verwendet in diesen Boxen (Reverse-Lookup)",
       "limit": 1,
       "settings": [
