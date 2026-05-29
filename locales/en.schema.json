@@ -2386,6 +2386,61 @@
     "main-product": {
       "name": "Product information",
       "blocks": {
+        "brandnooz_box_contents": {
+          "name": "Box contents (Brandnooz)",
+          "settings": {
+            "info": {
+              "content": "Reads product.metafields.brandnooz.box_contents (List of Product References) and renders a listing with image, title and vendor. Auto-hides when the metafield is empty."
+            }
+          }
+        },
+        "brandnooz_box_meta": {
+          "name": "Box meta (target value + delivery)",
+          "settings": {
+            "info": {
+              "content": "Renders target value, minimum value, donation per box and delivery windows + parcel-station notice from the brandnooz.* metafields on the product. Empty fields are auto-hidden."
+            }
+          }
+        },
+        "brandnooz_variant_perks": {
+          "name": "Variant perks (bullets + Noozies)",
+          "settings": {
+            "info": {
+              "content": "Per variant: bullet points, savings label, Noozie points and subscriber discount from the brandnooz.* metafields on the variant. Switches in sync with the variant picker."
+            }
+          }
+        },
+        "brandnooz_vendor_logos": {
+          "name": "Vendor logos (from box contents)",
+          "settings": {
+            "info": {
+              "content": "Collects unique vendor names from brandnooz.box_contents and shows their collection image as a logo (fallback: vendor name as text). Vendor collection handle = handle of the vendor name."
+            }
+          }
+        },
+        "used_in_boxes": {
+          "name": "Used in these boxes (reverse lookup)",
+          "settings": {
+            "info": {
+              "content": "Shows for single products all boxes from the chosen collection that include this product in brandnooz.box_contents. Auto-suppresses on no matches or empty collection."
+            },
+            "collection": {
+              "label": "Box collection (searched for matches)"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "limit": {
+              "label": "Max number of box cards"
+            },
+            "show_target_value": {
+              "label": "Show target value on the card"
+            },
+            "show_contents_count": {
+              "label": "Show number of box contents"
+            }
+          }
+        },
         "text": {
           "name": "Text",
           "settings": {

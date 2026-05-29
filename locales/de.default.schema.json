@@ -2064,6 +2064,61 @@
     },
     "main-product": {
       "blocks": {
+        "brandnooz_box_contents": {
+          "name": "Box-Inhalt (Brandnooz)",
+          "settings": {
+            "info": {
+              "content": "Liest product.metafields.brandnooz.box_contents (List of Product References) und rendert ein Listing mit Bild, Titel und Vendor. Renderhinweis: wird automatisch ausgeblendet, wenn das Metafield leer ist."
+            }
+          }
+        },
+        "brandnooz_box_meta": {
+          "name": "Box-Meta (Warenwert + Lieferung)",
+          "settings": {
+            "info": {
+              "content": "Zeigt Warenwert, Mindestwert, Spende pro Box sowie Liefertermine + Packstation-Hinweis aus den brandnooz.*-Metafields auf Produkt-Ebene. Blendet leere Felder automatisch aus."
+            }
+          }
+        },
+        "brandnooz_variant_perks": {
+          "name": "Variant-Perks (Bullet-Points + Noozies)",
+          "settings": {
+            "info": {
+              "content": "Pro Variant: Bullet-Points, Savings-Label, Noozie-Points und Abonnenten-Rabatt aus den brandnooz.*-Metafields auf Variant-Ebene. Wechselt synchron mit dem Variant-Picker."
+            }
+          }
+        },
+        "brandnooz_vendor_logos": {
+          "name": "Marken-Logos (aus Box-Inhalt)",
+          "settings": {
+            "info": {
+              "content": "Sammelt eindeutige Vendor-Namen aus brandnooz.box_contents und zeigt deren Collection-Image als Logo (Fallback: Vendor-Name als Text). Vendor-Collection-Handle = handle des Vendor-Namens."
+            }
+          }
+        },
+        "used_in_boxes": {
+          "name": "Verwendet in diesen Boxen (Reverse-Lookup)",
+          "settings": {
+            "info": {
+              "content": "Zeigt fuer Einzelprodukte alle Boxen aus der gewaehlten Collection, die dieses Produkt in brandnooz.box_contents enthalten. Auto-suppress wenn keine Treffer oder Collection leer."
+            },
+            "collection": {
+              "label": "Boxen-Collection (durchsucht nach Treffern)"
+            },
+            "heading": {
+              "label": "Ueberschrift"
+            },
+            "limit": {
+              "label": "Max. Anzahl Boxen-Karten"
+            },
+            "show_target_value": {
+              "label": "Warenwert auf der Karte anzeigen"
+            },
+            "show_contents_count": {
+              "label": "Anzahl Box-Inhalte anzeigen"
+            }
+          }
+        },
         "text": {
           "name": "Text",
           "settings": {
