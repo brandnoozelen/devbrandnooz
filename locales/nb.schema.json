@@ -2064,6 +2064,61 @@
     },
     "main-product": {
       "blocks": {
+        "brandnooz_box_contents": {
+          "name": "",
+          "settings": {
+            "info": {
+              "content": ""
+            }
+          }
+        },
+        "brandnooz_box_meta": {
+          "name": "",
+          "settings": {
+            "info": {
+              "content": ""
+            }
+          }
+        },
+        "brandnooz_variant_perks": {
+          "name": "",
+          "settings": {
+            "info": {
+              "content": ""
+            }
+          }
+        },
+        "brandnooz_vendor_logos": {
+          "name": "",
+          "settings": {
+            "info": {
+              "content": ""
+            }
+          }
+        },
+        "used_in_boxes": {
+          "name": "",
+          "settings": {
+            "info": {
+              "content": ""
+            },
+            "collection": {
+              "label": ""
+            },
+            "heading": {
+              "label": ""
+            },
+            "limit": {
+              "label": ""
+            },
+            "show_target_value": {
+              "label": ""
+            },
+            "show_contents_count": {
+              "label": ""
+            }
+          }
+        },
         "text": {
           "name": "Tekst",
           "settings": {

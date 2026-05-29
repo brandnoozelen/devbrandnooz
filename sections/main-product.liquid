@@ -350,6 +350,41 @@
                   </span>
                 </p>
               {%- endif -%}
+            {%- when 'brandnooz_box_contents' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-box-contents', product: product -%}
+              </div>
+            {%- when 'brandnooz_box_meta' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-box-meta', product: product -%}
+              </div>
+            {%- when 'brandnooz_variant_perks' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              <script src="{{ 'brandnooz-variant-perks.js' | asset_url }}" defer="defer"></script>
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-variant-perks', product: product, section_id: section.id -%}
+              </div>
+            {%- when 'brandnooz_vendor_logos' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-vendor-logos', product: product -%}
+              </div>
+            {%- when 'used_in_boxes' -%}
+              {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
+              {{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'brandnooz-used-in-boxes',
+                    product: product,
+                    collection_handle: block.settings.collection,
+                    limit: block.settings.limit,
+                    heading: block.settings.heading,
+                    show_target_value: block.settings.show_target_value,
+                    show_contents_count: block.settings.show_contents_count,
+                    section: section
+                -%}
+              </div>
             {%- when 'complementary' -%}
               <product-recommendations class="complementary-products quick-add-hidden no-js-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.product_list_limit }}&intent=complementary">
                 {%- if recommendations.performed and recommendations.products_count > 0 -%}
@@ -1014,6 +1049,93 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
+        }
+      ]
+    },
+    {
+      "type": "brandnooz_box_contents",
+      "name": "t:sections.main-product.blocks.brandnooz_box_contents.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.brandnooz_box_contents.settings.info.content"
+        }
+      ]
+    },
+    {
+      "type": "brandnooz_box_meta",
+      "name": "t:sections.main-product.blocks.brandnooz_box_meta.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.brandnooz_box_meta.settings.info.content"
+        }
+      ]
+    },
+    {
+      "type": "brandnooz_variant_perks",
+      "name": "t:sections.main-product.blocks.brandnooz_variant_perks.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.brandnooz_variant_perks.settings.info.content"
+        }
+      ]
+    },
+    {
+      "type": "brandnooz_vendor_logos",
+      "name": "t:sections.main-product.blocks.brandnooz_vendor_logos.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.brandnooz_vendor_logos.settings.info.content"
+        }
+      ]
+    },
+    {
+      "type": "used_in_boxes",
+      "name": "t:sections.main-product.blocks.used_in_boxes.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.used_in_boxes.settings.info.content"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.main-product.blocks.used_in_boxes.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.used_in_boxes.settings.heading.label",
+          "default": "In diesen Boxen enthalten"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "t:sections.main-product.blocks.used_in_boxes.settings.limit.label",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "checkbox",
+          "id": "show_target_value",
+          "label": "t:sections.main-product.blocks.used_in_boxes.settings.show_target_value.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_contents_count",
+          "label": "t:sections.main-product.blocks.used_in_boxes.settings.show_contents_count.label",
+          "default": true
         }
       ]
     },
