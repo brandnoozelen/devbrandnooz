@@ -1,7 +1,7 @@
 # ADR-007: Okendo-Klärung Loyalty — Migration, Custom Events, Auswertungs-Tool, Trial, Surveys
 
-**Stand:** 2026-06-01
-**Status:** In Evaluation (Entscheidungsgrundlage, keine Festschreibung)
+**Stand:** 2026-06-02
+**Status:** Accepted — Okendo (Loyalty + Reviews), entschieden 2026-06-02; App installiert, Umsetzung gestartet
 **Kontext-Ticket:** Treueprogramm-App-Auswahl (Setup-ToDo Nr. 50, Konzept Kap. 7)
 **Zuständig (Entscheidung):** Kashyap
 **Verwandte Dokumente:** [`adr-001-cool-box.md`](../architecture/adr-001-cool-box.md) (ADR-Format), Konzept Kap. 1.4 + Kap. 7
@@ -13,6 +13,7 @@
 | Datum | Status | Änderung |
 | --- | --- | --- |
 | 2026-06-01 | In Evaluation | Okendo-Klärungsantworten dokumentiert, GREEN/YELLOW/RED-Bewertung erstellt |
+| 2026-06-02 | Accepted | Entscheidung für Okendo (Loyalty + Reviews) gefallen, App installiert; Umsetzung gestartet (Theme-Embeds + Config) |
 
 ## Context
 
@@ -54,13 +55,13 @@ Die folgenden Fragen wurden Okendo gestellt (sinngemäß 1:1 aus dem Sales-Mail-
 | 4 | 60 Tage Free | 🟡 **YELLOW** | 60 Tage gelten für **Implementation/Onboarding**, nicht für eine **Live-Validierung** mit echtem Volumen. Wir können in der Free-Phase aufsetzen, aber nicht „60 Tage live gegen echte Bestellungen testen, dann entscheiden". Planung muss das berücksichtigen. |
 | 5 | Surveys | 🟢 **GREEN** | 4 Kanäle decken die Use-Cases (Produkt-Feedback, Attribution, Post-Purchase) ab. Kein Blocker. |
 
-## Decision (Empfehlung — nicht final)
+## Decision
 
-**Noch offen.** Die Entscheidung liegt bei Kashyap und ist **pending die Auswertungs-Tool-Klärung** (Punkt 3 / RED).
+**Entschieden (2026-06-02): Okendo für Loyalty + Reviews.** Die App ist installiert, die Umsetzung beginnt.
 
-- Custom Events (GREEN) und Surveys (GREEN) sprechen für Okendo — zusammen mit dem Ein-Vendor-Vorteil Reviews+Loyalty.
-- Punkte-Migration (YELLOW) ist mit einem geplanten CSV-Dry-Run beherrschbar.
-- **Der entscheidende offene Punkt ist das Auswertungs-Tool (RED):** Wenn der produktbild-gestützte Produkttest-Report geschäftskritisch ist, braucht es entweder eine Custom-Lösung gegen die MGT-API oder ein separates Auswertungs-Tool — unabhängig davon, ob Loyalty bei Okendo oder LoyaltyLion landet.
+- Custom Events (GREEN) und Surveys (GREEN) sowie der **Ein-Vendor-Vorteil Reviews + Loyalty** gaben den Ausschlag.
+- Punkte-Migration (YELLOW) wird über einen geplanten CSV-Dry-Run mit dem Okendo-Onboarding-Manager abgefedert (Task 79).
+- **Bewusst in Kauf genommen:** Der RED-Punkt Auswertungs-Tool wird **nicht** durch Okendo gelöst. Der produktbild-gestützte Produkttest-Report (heute MGT-Portal) bleibt als **separater Arbeitsstrang** offen (Custom-Lösung gegen MGT-API oder eigenes Auswertungs-Tool) — Tasks 77/78. Dieser Punkt ist von der Loyalty-Vendor-Wahl entkoppelt.
 
 ## Consequences
 
@@ -71,8 +72,8 @@ Die folgenden Fragen wurden Okendo gestellt (sinngemäß 1:1 aus dem Sales-Mail-
 
 ## Open Questions
 
-- **LoyaltyLion-Quote** für Plus-Tier mit **echtem Bestellvolumen** einholen, um Vergleichbarkeit zur Okendo-Indikation herzustellen.
-- **Okendo-Demo des Backend-Auswertungs-Workflows** anfordern, um zu prüfen, wie groß die Lücke zum MGT-Portal-Report tatsächlich ist (Dashboards vs. fertiger Präsentations-Report).
+- ~~**LoyaltyLion-Quote** für Plus-Tier einholen~~ — **obsolet** seit Entscheidung für Okendo (2026-06-02).
+- **Okendo-Demo des Backend-Auswertungs-Workflows** anfordern, um zu prüfen, wie groß die Lücke zum MGT-Portal-Report tatsächlich ist (Dashboards vs. fertiger Präsentations-Report) — Input für die separate Auswertungs-Tool-Entscheidung.
 - Klären: Ist die **Custom-Reward-Campaign-API** im Y1-Pricing-Range enthalten oder ein Upgrade-Trigger?
 
 ## Appendix — Original (English)
