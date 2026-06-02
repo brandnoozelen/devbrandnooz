@@ -16,7 +16,7 @@
         "image_ratio": "portrait",
         "show_secondary_image": false,
         "show_vendor": false,
-        "show_rating": false,
+        "show_rating": true,
         "enable_filtering": false,
         "filter_type": "horizontal",
         "enable_sorting": false,
