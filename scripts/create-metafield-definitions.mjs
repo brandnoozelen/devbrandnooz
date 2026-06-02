@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import readline from 'node:readline';
 
 const DEFAULT_DOMAIN = 'devbrandnooz-bbcqxywm.myshopify.com';
 const API_VERSION = '2024-10';
@@ -189,7 +190,54 @@ async function createDefinition(row) {
   return { status: 'unknown', definition };
 }
 
+const ARGS = process.argv.slice(2);
+const SKIP_CONFIRM = ARGS.includes('--yes') || ARGS.includes('-y');
+const ALLOW_FROZEN_DEV = ARGS.includes('--allow-frozen-dev');
+
+function storeHandle(domain) {
+  return domain.replace(/\.myshopify\.com$/, '');
+}
+
+// Sicherheits-Guard: verhindert versehentliches Anlegen im falschen/eingefrorenen Store.
+async function confirmTarget() {
+  const handle = storeHandle(DOMAIN);
+  console.log('────────────────────────────────────────────');
+  console.log(`ZIEL-STORE: ${DOMAIN}`);
+  console.log('Es werden Metafield-Definitionen in DIESEM Store angelegt.');
+  console.log('────────────────────────────────────────────');
+
+  // DEFAULT_DOMAIN = Dev-Store, seit 2026-05-26 eingefroren -> hart blocken.
+  if (DOMAIN === DEFAULT_DOMAIN && !ALLOW_FROZEN_DEV) {
+    console.error(`ABBRUCH: ${DOMAIN} ist der eingefrorene Dev-Store.`);
+    console.error('Fuer den echten Store: SHOPIFY_STORE_DOMAIN=brandnooz-de.myshopify.com setzen.');
+    console.error('Falls wirklich der Dev-Store gemeint ist: --allow-frozen-dev anhaengen.');
+    process.exit(1);
+  }
+
+  if (SKIP_CONFIRM) {
+    console.log('(--yes gesetzt, Rueckfrage uebersprungen)');
+    console.log('');
+    return;
+  }
+
+  if (!process.stdin.isTTY) {
+    console.error('ABBRUCH: keine interaktive Sitzung. Zum Bestaetigen --yes anhaengen.');
+    process.exit(1);
+  }
+
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await new Promise(resolve =>
+    rl.question(`Zum Fortfahren Store-Handle tippen ("${handle}"): `, resolve));
+  rl.close();
+  if (answer.trim() !== handle && answer.trim() !== DOMAIN) {
+    console.error('ABBRUCH: Eingabe stimmt nicht mit dem Ziel-Store ueberein.');
+    process.exit(1);
+  }
+  console.log('');
+}
+
 async function main() {
+  await confirmTarget();
   console.log(`Store: ${DOMAIN}`);
   console.log(`API: ${API_VERSION}`);
   console.log('');
