@@ -432,6 +432,26 @@
     }
   },
   "sections": {
+    "product_test": {
+      "name": "Product test",
+      "settings": {
+        "eyebrow": "Kicker / eyebrow",
+        "headline": "Heading",
+        "about": "Description",
+        "application_ends_on": "Application deadline",
+        "application_ends_on_info": "Date in format YYYY-MM-DD, e.g. 2026-07-15",
+        "products_collection": "Test products (collection)",
+        "products_limit": "Max. number of products",
+        "winnings": "What you can win",
+        "terms_page": "Terms of participation (page)"
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": { "title": "Title", "text": "Text" }
+        }
+      }
+    },
     "brandnooz-marquee": {
       "name": "",
       "presets": {

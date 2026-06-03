@@ -1,0 +1,152 @@
+/* brandnooz-product-test — Section S9-T03 (Produkttest-Landingpage + Bewerbung) */
+
+.brandnooz-product-test__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.brandnooz-product-test__intro {
+  max-width: 72rem;
+}
+
+.brandnooz-product-test__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  font-size: 1.3rem;
+  margin: 0 0 0.8rem;
+  opacity: 0.75;
+}
+
+.brandnooz-product-test__title {
+  margin: 0 0 1.6rem;
+}
+
+.brandnooz-product-test__deadline {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  margin: 1.6rem 0;
+  font-weight: 600;
+}
+
+.brandnooz-product-test__deadline-label {
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+.brandnooz-product-test__subtitle {
+  margin: 0 0 2rem;
+}
+
+.brandnooz-product-test__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.brandnooz-product-test__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pt-step;
+}
+
+.brandnooz-product-test__step {
+  counter-increment: pt-step;
+  position: relative;
+  padding: 2.4rem 2rem 2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.12);
+  border-radius: var(--inputs-radius, 0.8rem);
+}
+
+.brandnooz-product-test__step::before {
+  content: counter(pt-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+.brandnooz-product-test__step-title {
+  margin: 0 0 0.8rem;
+}
+
+.brandnooz-product-test__application {
+  max-width: 64rem;
+  width: 100%;
+}
+
+.brandnooz-product-test__field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: 1.6rem;
+}
+
+.brandnooz-product-test__field {
+  margin-bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.brandnooz-product-test__field input,
+.brandnooz-product-test__field textarea {
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.3);
+  border-radius: var(--inputs-radius, 0.4rem);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  font-size: 1.5rem;
+}
+
+.brandnooz-product-test__field textarea {
+  resize: vertical;
+}
+
+.brandnooz-product-test__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1.6rem 0 2.4rem;
+}
+
+.brandnooz-product-test__consent input {
+  margin-top: 0.3rem;
+  flex: 0 0 auto;
+}
+
+.brandnooz-product-test__form-status {
+  padding: 1.6rem;
+  border-radius: var(--inputs-radius, 0.4rem);
+  background: rgba(var(--color-foreground), 0.06);
+  font-weight: 600;
+}
+
+.brandnooz-product-test__form-errors {
+  padding: 1.2rem 1.6rem;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: var(--inputs-radius, 0.4rem);
+  margin-bottom: 2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .brandnooz-product-test__inner {
+    gap: 3.6rem;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "product_test": {
+      "type": "brandnooz-product-test",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Bewerben",
+            "text": "<p>Fülle das Bewerbungsformular aus und erzähl uns, warum du testen möchtest.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Testpaket erhalten",
+            "text": "<p>Wenn du ausgewählt wirst, schicken wir dir das Produkt kostenlos nach Hause.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Bewerten & Punkte sammeln",
+            "text": "<p>Teste in Ruhe, schreibe deine Bewertung und sammle NooziePoints.</p>"
+          }
+        }
+      },
+      "block_order": ["step-1", "step-2", "step-3"],
+      "settings": {
+        "color_scheme": "background-1"
+      }
+    }
+  },
+  "order": ["main", "product_test"]
+}

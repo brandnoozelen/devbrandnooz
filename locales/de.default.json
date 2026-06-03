@@ -264,6 +264,23 @@
     }
   },
   "sections": {
+    "product_test": {
+      "default_headline": "Werde Produkttester:in",
+      "application_deadline": "Bewerbungsschluss",
+      "apply_cta": "Jetzt bewerben",
+      "test_package": "Das Test-Paket",
+      "winnings": "Das kannst du gewinnen",
+      "how_it_works": "So funktioniert's",
+      "form_heading": "Deine Bewerbung",
+      "form_success": "Danke! Deine Bewerbung ist eingegangen. Wir melden uns, sobald die Auswahl steht.",
+      "field_name": "Name",
+      "field_email": "E-Mail",
+      "field_motivation": "Warum moechtest du dieses Produkt testen?",
+      "field_experience": "Hast du Erfahrung mit aehnlichen Produkten? (optional)",
+      "consent": "Ich bin mit der Verarbeitung meiner Daten zur Bearbeitung der Bewerbung einverstanden.",
+      "consent_html": "Ich habe die <a href=\"{{ terms_url }}\" target=\"_blank\" rel=\"noopener\">Teilnahmebedingungen</a> gelesen und bin einverstanden.",
+      "submit": "Bewerbung absenden"
+    },
     "header": {
       "announcement": "Ankündigung",
       "menu": "Menü",
