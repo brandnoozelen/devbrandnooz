@@ -264,6 +264,14 @@
     }
   },
   "sections": {
+    "brand_page": {
+      "logo_alt": "{{ brand }} logo",
+      "website": "Website",
+      "wikipedia": "Wikipedia",
+      "products_heading": "Products by {{ brand }}",
+      "products_cta_hint": "Discover all products from this brand in our shop.",
+      "products_cta": "Shop all {{ brand }} products"
+    },
     "product_test": {
       "default_headline": "Become a product tester",
       "application_deadline": "Application deadline",

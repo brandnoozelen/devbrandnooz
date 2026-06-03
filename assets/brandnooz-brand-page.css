@@ -1,0 +1,61 @@
+/* brandnooz-brand-page — Markenseite via Brand-Metaobjekt (S2-T04 / S5-T05) */
+
+.brandnooz-brand-page__inner {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.brandnooz-brand-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  max-width: 72rem;
+  margin: 0 auto 4.8rem;
+}
+
+.brandnooz-brand-page__logo img {
+  width: auto;
+  max-width: 20rem;
+  max-height: 12rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.brandnooz-brand-page__title {
+  margin: 0;
+}
+
+.brandnooz-brand-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.brandnooz-brand-page__subtitle {
+  margin: 0 0 2.4rem;
+  text-align: center;
+}
+
+.brandnooz-brand-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.brandnooz-brand-page__products {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brandnooz-brand-page__products-empty {
+  margin: 0 0 1.6rem;
+  opacity: 0.8;
+}

@@ -1,0 +1,122 @@
+{% comment %}
+  brandnooz-brand-page — Section S2-T04 / S5-T05 (Markenseite via Brand-Metaobjekt).
+
+  Rendert ein Brand-Metaobjekt (Type "brand") als Seite. Wird ueber
+  templates/metaobject.brand.json verdrahtet; im Template-Kontext steht das
+  globale Objekt `metaobject` zur Verfuegung.
+
+  Brand-Felder (aus der Live-Definition): name, logo (url), website (url),
+  wikipedia (url). Es gibt KEIN Produkt-Listen-Feld am Brand-Metaobjekt und
+  Produkte verweisen nur per Text-Metafield `custom.brand` (kein Reference) —
+  ein echtes Produkt-Grid ist daher in Liquid nicht direkt abfragbar. Loesung:
+  - Falls die Definition spaeter ein `products`-Feld (list.product_reference)
+    bekommt, wird es hier automatisch als Grid gerendert (reuse card-product).
+  - Sonst: CTA-Link auf eine nach `custom.brand` gefilterte Collection
+    (Search-&-Discovery-Filter store-seitig vorausgesetzt).
+
+  A11y: <section> mit aria-labelledby; Logo mit alt; externe Links mit
+  rel="noopener" + Hinweis. i18n: alle Strings via t:-Keys.
+{% endcomment %}
+
+{{ 'brandnooz-brand-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign brand_name = metaobject.name.value | default: metaobject.system.handle
+  assign logo = metaobject.logo.value
+  assign website = metaobject.website.value
+  assign wikipedia = metaobject.wikipedia.value
+  assign heading_id = 'brand-heading-' | append: section.id
+-%}
+
+<section
+  class="brandnooz-brand-page color-{{ section.settings.color_scheme }} gradient"
+  aria-labelledby="{{ heading_id }}"
+>
+  <div class="brandnooz-brand-page__inner page-width">
+
+    <header class="brandnooz-brand-page__header">
+      {%- if section.settings.show_logo and logo != blank -%}
+        <div class="brandnooz-brand-page__logo">
+          <img
+            src="{{ logo }}"
+            alt="{{ 'sections.brand_page.logo_alt' | t: brand: brand_name }}"
+            loading="eager"
+            width="200"
+            height="200"
+          >
+        </div>
+      {%- endif -%}
+
+      <h1 id="{{ heading_id }}" class="brandnooz-brand-page__title">{{ brand_name }}</h1>
+
+      {%- if section.settings.intro != blank -%}
+        <div class="brandnooz-brand-page__intro rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.show_links and website != blank or wikipedia != blank -%}
+        <ul class="brandnooz-brand-page__links list-unstyled" role="list">
+          {%- if section.settings.show_links and website != blank -%}
+            <li>
+              <a href="{{ website }}" class="link" target="_blank" rel="noopener nofollow">
+                {{ 'sections.brand_page.website' | t }}
+                <span class="visually-hidden">{{ 'accessibility.link_messages.new_window' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.show_links and wikipedia != blank -%}
+            <li>
+              <a href="{{ wikipedia }}" class="link" target="_blank" rel="noopener nofollow">
+                {{ 'sections.brand_page.wikipedia' | t }}
+                <span class="visually-hidden">{{ 'accessibility.link_messages.new_window' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+    </header>
+
+    {%- comment -%} Produkte der Marke {%- endcomment -%}
+    <div class="brandnooz-brand-page__products">
+      <h2 class="brandnooz-brand-page__subtitle">{{ 'sections.brand_page.products_heading' | t: brand: brand_name }}</h2>
+
+      {%- if metaobject.products.value != blank -%}
+        {%- comment -%} Zukunftssicher: falls die Definition ein products-Feld bekommt {%- endcomment -%}
+        <ul class="brandnooz-brand-page__grid list-unstyled" role="list">
+          {%- for product in metaobject.products.value limit: section.settings.products_limit -%}
+            <li>{%- render 'card-product', card_product: product, media_aspect_ratio: 'adapt' -%}</li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        {%- assign brand_filter_url = section.settings.products_url_base | append: brand_name | url_encode -%}
+        <p class="brandnooz-brand-page__products-empty">
+          {{ 'sections.brand_page.products_cta_hint' | t }}
+        </p>
+        <a href="{{ brand_filter_url }}" class="button brandnooz-brand-page__products-cta">
+          {{ 'sections.brand_page.products_cta' | t: brand: brand_name }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brand_page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "t:sections.all.colors.label",
+      "options": [
+        { "value": "background-1", "label": "t:sections.all.colors.background_1" },
+        { "value": "background-2", "label": "t:sections.all.colors.background_2" },
+        { "value": "accent-1", "label": "t:sections.all.colors.accent_1" }
+      ],
+      "default": "background-1" },
+    { "type": "checkbox", "id": "show_logo", "default": true, "label": "t:sections.brand_page.settings.show_logo" },
+    { "type": "checkbox", "id": "show_links", "default": true, "label": "t:sections.brand_page.settings.show_links" },
+    { "type": "richtext", "id": "intro", "label": "t:sections.brand_page.settings.intro" },
+    { "type": "range", "id": "products_limit", "min": 4, "max": 24, "step": 4, "default": 12, "label": "t:sections.brand_page.settings.products_limit" },
+    { "type": "text", "id": "products_url_base", "default": "/collections/all?filter.p.m.custom.brand=", "label": "t:sections.brand_page.settings.products_url_base", "info": "t:sections.brand_page.settings.products_url_base_info" }
+  ]
+}
+{% endschema %}
