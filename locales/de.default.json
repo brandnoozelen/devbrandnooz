@@ -264,6 +264,14 @@
     }
   },
   "sections": {
+    "brand_page": {
+      "logo_alt": "{{ brand }} Logo",
+      "website": "Website",
+      "wikipedia": "Wikipedia",
+      "products_heading": "Produkte von {{ brand }}",
+      "products_cta_hint": "Entdecke alle Produkte dieser Marke in unserem Shop.",
+      "products_cta": "Alle {{ brand }}-Produkte ansehen"
+    },
     "product_test": {
       "default_headline": "Werde Produkttester:in",
       "application_deadline": "Bewerbungsschluss",
