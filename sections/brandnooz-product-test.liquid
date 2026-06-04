@@ -28,6 +28,7 @@
   assign deadline = section.settings.application_ends_on
   assign products_collection = section.settings.products_collection
   assign heading_id = 'pt-heading-' | append: section.id
+  assign form_id = 'pt-form-' | append: section.id
 -%}
 
 <section
@@ -116,7 +117,7 @@
     <div class="brandnooz-product-test__application" id="pt-application-{{ section.id }}">
       <h3 class="brandnooz-product-test__subtitle">{{ 'sections.product_test.form_heading' | t }}</h3>
 
-      {%- form 'contact', class: 'brandnooz-product-test__form', id: 'pt-form-' | append: section.id -%}
+      {%- form 'contact', id: form_id, class: 'brandnooz-product-test__form' -%}
         {%- if form.posted_successfully? -%}
           <p class="brandnooz-product-test__form-status" role="status" tabindex="-1">
             {{ 'sections.product_test.form_success' | t }}
