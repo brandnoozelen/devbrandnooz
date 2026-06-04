@@ -432,6 +432,40 @@
     }
   },
   "sections": {
+    "brand_page": {
+      "name": "Brand page",
+      "settings": {
+        "show_logo": "Show logo",
+        "show_links": "Show links (website, Wikipedia)",
+        "intro": "Intro text (optional)",
+        "products_limit": "Max. number of products",
+        "products_url_base": "Product filter URL (base)",
+        "products_url_base_info": "Brand name is appended. Requires custom.brand as a filter in Search & Discovery."
+      }
+    },
+    "product_test": {
+      "name": "Product test",
+      "settings": {
+        "eyebrow": "Kicker / eyebrow",
+        "headline": "Heading",
+        "about": "Description",
+        "application_ends_on": "Application deadline",
+        "application_ends_on_info": "Date in format YYYY-MM-DD, e.g. 2026-07-15",
+        "products_collection": "Test products (collection)",
+        "products_limit": "Max. number of products",
+        "winnings": "What you can win",
+        "terms_page": "Terms of participation (page)"
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "title": "Title",
+            "text": "Text"
+          }
+        }
+      }
+    },
     "brandnooz-marquee": {
       "name": "Brandnooz Marquee",
       "presets": {

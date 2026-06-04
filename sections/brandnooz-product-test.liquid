@@ -1,0 +1,257 @@
+{% comment %}
+  brandnooz-product-test — Section S9-T03 (Produkttest-Landingpage + Bewerbung).
+
+  Stellt einen Produkttest dar (Alt-System-Modell ProductTest) und nimmt
+  Bewerbungen entgegen. MVP ohne eigenes Backend:
+
+  - Inhalt (Headline, Beschreibung, Test-Paket, Gewinn, Ablauf-Schritte,
+    Bewerbungsschluss) wird im Theme-Editor konfiguriert (Settings + Blocks),
+    da es das ProductTest-Datenmodell in Shopify noch nicht gibt.
+  - Test-Produkte werden aus einer gewaehlten Collection gerendert (reuse
+    snippet `card-product`).
+  - Bewerbung laeuft ueber Shopify {% form 'contact' %} → landet als
+    Shop-Benachrichtigung. Upgrade-Pfad (Metaobject/App) spaeter.
+
+  A11y (Regel 37-41):
+    - <section> mit aria-labelledby
+    - Ablauf-Schritte als <ol>
+    - Formular: <label> pro Feld, required + aria-required, Fehler/Erfolg via
+      role="status" / role="alert" (aria-live)
+    - Kein onclick-Handler im Markup
+
+  i18n (Regel 31-33): keine hardcoded User-Facing-Strings — alle ueber t:-Keys.
+{% endcomment %}
+
+{{ 'brandnooz-product-test.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign deadline = section.settings.application_ends_on
+  assign products_collection = section.settings.products_collection
+  assign heading_id = 'pt-heading-' | append: section.id
+  assign form_id = 'pt-form-' | append: section.id
+-%}
+
+<section
+  class="brandnooz-product-test color-{{ section.settings.color_scheme }} gradient"
+  aria-labelledby="{{ heading_id }}"
+>
+  <div class="brandnooz-product-test__inner page-width">
+
+    {%- comment -%} --- Intro / Hero --- {%- endcomment -%}
+    <header class="brandnooz-product-test__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="brandnooz-product-test__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="{{ heading_id }}" class="brandnooz-product-test__title">
+        {%- if section.settings.headline != blank -%}
+          {{ section.settings.headline }}
+        {%- else -%}
+          {{ 'sections.product_test.default_headline' | t }}
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.about != blank -%}
+        <div class="brandnooz-product-test__about rte">{{ section.settings.about }}</div>
+      {%- endif -%}
+
+      {%- if deadline != blank -%}
+        <p class="brandnooz-product-test__deadline">
+          <span class="brandnooz-product-test__deadline-label">
+            {{ 'sections.product_test.application_deadline' | t }}
+          </span>
+          <time datetime="{{ deadline }}">{{ deadline | date: format: 'date' }}</time>
+        </p>
+      {%- endif -%}
+
+      <a href="#pt-application-{{ section.id }}" class="button brandnooz-product-test__cta">
+        {{ 'sections.product_test.apply_cta' | t }}
+      </a>
+    </header>
+
+    {%- comment -%} --- Test-Paket (Produkte aus Collection, reuse card-product) --- {%- endcomment -%}
+    {%- if products_collection != blank and products_collection.products_count > 0 -%}
+      <div class="brandnooz-product-test__package">
+        <h3 class="brandnooz-product-test__subtitle">{{ 'sections.product_test.test_package' | t }}</h3>
+        <ul class="brandnooz-product-test__grid list-unstyled" role="list">
+          {%- for product in products_collection.products limit: section.settings.products_limit -%}
+            <li>
+              {%- render 'card-product',
+                card_product: product,
+                media_aspect_ratio: 'adapt',
+                show_rating: false
+              -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} --- Was du gewinnst --- {%- endcomment -%}
+    {%- if section.settings.winnings != blank -%}
+      <div class="brandnooz-product-test__winnings">
+        <h3 class="brandnooz-product-test__subtitle">{{ 'sections.product_test.winnings' | t }}</h3>
+        <div class="rte">{{ section.settings.winnings }}</div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} --- So funktioniert's (Schritte als Blocks) --- {%- endcomment -%}
+    {%- assign step_blocks = section.blocks | where: 'type', 'step' -%}
+    {%- if step_blocks.size > 0 -%}
+      <div class="brandnooz-product-test__how">
+        <h3 class="brandnooz-product-test__subtitle">{{ 'sections.product_test.how_it_works' | t }}</h3>
+        <ol class="brandnooz-product-test__steps">
+          {%- for block in step_blocks -%}
+            <li class="brandnooz-product-test__step" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}
+                <h4 class="brandnooz-product-test__step-title">{{ block.settings.title }}</h4>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="brandnooz-product-test__step-text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} --- Bewerbungs-Formular --- {%- endcomment -%}
+    <div class="brandnooz-product-test__application" id="pt-application-{{ section.id }}">
+      <h3 class="brandnooz-product-test__subtitle">{{ 'sections.product_test.form_heading' | t }}</h3>
+
+      {%- form 'contact', id: form_id, class: 'brandnooz-product-test__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="brandnooz-product-test__form-status" role="status" tabindex="-1">
+            {{ 'sections.product_test.form_success' | t }}
+          </p>
+        {%- elsif form.errors -%}
+          <div class="brandnooz-product-test__form-errors" role="alert">
+            <h4>{{ 'templates.contact.form.error_heading' | t }}</h4>
+            <ul>
+              {%- for field in form.errors -%}
+                <li>
+                  {%- if field == 'form' -%}
+                    {{ form.errors.messages[field] }}
+                  {%- else -%}
+                    {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Produkttest-Bezug (versteckt, fuer die Shop-Benachrichtigung) {%- endcomment -%}
+        <input
+          type="hidden"
+          name="contact[Produkttest]"
+          value="{{ section.settings.headline | default: page.title | escape }}"
+        >
+
+        <div class="brandnooz-product-test__field-grid">
+          <div class="brandnooz-product-test__field">
+            <label for="pt-name-{{ section.id }}">{{ 'sections.product_test.field_name' | t }}</label>
+            <input
+              type="text"
+              id="pt-name-{{ section.id }}"
+              name="contact[Name]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              autocomplete="name"
+              required
+              aria-required="true"
+            >
+          </div>
+
+          <div class="brandnooz-product-test__field">
+            <label for="pt-email-{{ section.id }}">{{ 'sections.product_test.field_email' | t }}</label>
+            <input
+              type="email"
+              id="pt-email-{{ section.id }}"
+              name="contact[email]"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+              aria-required="true"
+            >
+          </div>
+        </div>
+
+        <div class="brandnooz-product-test__field">
+          <label for="pt-motivation-{{ section.id }}">{{ 'sections.product_test.field_motivation' | t }}</label>
+          <textarea
+            id="pt-motivation-{{ section.id }}"
+            name="contact[Motivation]"
+            rows="4"
+            required
+            aria-required="true"
+          ></textarea>
+        </div>
+
+        <div class="brandnooz-product-test__field">
+          <label for="pt-experience-{{ section.id }}">{{ 'sections.product_test.field_experience' | t }}</label>
+          <textarea
+            id="pt-experience-{{ section.id }}"
+            name="contact[Erfahrung]"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="brandnooz-product-test__consent">
+          <input type="checkbox" id="pt-consent-{{ section.id }}" name="contact[Einwilligung]" value="ja" required aria-required="true">
+          <label for="pt-consent-{{ section.id }}">
+            {%- if section.settings.terms_page != blank -%}
+              {{ 'sections.product_test.consent_html' | t: terms_url: section.settings.terms_page.url }}
+            {%- else -%}
+              {{ 'sections.product_test.consent' | t }}
+            {%- endif -%}
+          </label>
+        </div>
+
+        <button type="submit" class="button brandnooz-product-test__submit">
+          {{ 'sections.product_test.submit' | t }}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.product_test.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "t:sections.all.colors.label",
+      "options": [
+        { "value": "background-1", "label": "t:sections.all.colors.background_1" },
+        { "value": "background-2", "label": "t:sections.all.colors.background_2" },
+        { "value": "accent-1", "label": "t:sections.all.colors.accent_1" }
+      ],
+      "default": "background-1" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.product_test.settings.eyebrow" },
+    { "type": "text", "id": "headline", "label": "t:sections.product_test.settings.headline" },
+    { "type": "richtext", "id": "about", "label": "t:sections.product_test.settings.about" },
+    { "type": "text", "id": "application_ends_on", "label": "t:sections.product_test.settings.application_ends_on", "info": "t:sections.product_test.settings.application_ends_on_info" },
+    { "type": "collection", "id": "products_collection", "label": "t:sections.product_test.settings.products_collection" },
+    { "type": "range", "id": "products_limit", "min": 1, "max": 12, "step": 1, "default": 4, "label": "t:sections.product_test.settings.products_limit" },
+    { "type": "richtext", "id": "winnings", "label": "t:sections.product_test.settings.winnings" },
+    { "type": "page", "id": "terms_page", "label": "t:sections.product_test.settings.terms_page" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.product_test.blocks.step.name",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:sections.product_test.blocks.step.settings.title" },
+        { "type": "richtext", "id": "text", "label": "t:sections.product_test.blocks.step.settings.text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_test.name",
+      "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ]
+    }
+  ]
+}
+{% endschema %}

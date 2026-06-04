@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "brand": {
+      "type": "brandnooz-brand-page",
+      "settings": {
+        "color_scheme": "background-1",
+        "show_logo": true,
+        "show_links": true,
+        "products_limit": 12,
+        "products_url_base": "/collections/all?filter.p.m.custom.brand="
+      }
+    }
+  },
+  "order": ["brand"]
+}

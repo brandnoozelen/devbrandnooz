@@ -264,6 +264,31 @@
     }
   },
   "sections": {
+    "brand_page": {
+      "logo_alt": "{{ brand }} logo",
+      "website": "Website",
+      "wikipedia": "Wikipedia",
+      "products_heading": "Products by {{ brand }}",
+      "products_cta_hint": "Discover all products from this brand in our shop.",
+      "products_cta": "Shop all {{ brand }} products"
+    },
+    "product_test": {
+      "default_headline": "Become a product tester",
+      "application_deadline": "Application deadline",
+      "apply_cta": "Apply now",
+      "test_package": "The test package",
+      "winnings": "What you can win",
+      "how_it_works": "How it works",
+      "form_heading": "Your application",
+      "form_success": "Thanks! Your application has been received. We'll be in touch once the selection is made.",
+      "field_name": "Name",
+      "field_email": "Email",
+      "field_motivation": "Why do you want to test this product?",
+      "field_experience": "Do you have experience with similar products? (optional)",
+      "consent": "I agree to my data being processed to handle this application.",
+      "consent_html": "I have read and agree to the <a href=\"{{ terms_url }}\" target=\"_blank\" rel=\"noopener\">terms of participation</a>.",
+      "submit": "Submit application"
+    },
     "header": {
       "announcement": "告知",
       "menu": "メニュー",
