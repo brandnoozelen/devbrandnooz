@@ -2046,7 +2046,13 @@
       }
     },
     "main-page": {
-      "name": "Stránka"
+      "name": "Stránka",
+      "settings": {
+        "custom_heading": "Custom heading",
+        "custom_heading_info": "Overrides the page title. Empty = automatic page title.",
+        "show_heading": "Show heading",
+        "show_content": "Show page content"
+      }
     },
     "main-password-footer": {
       "name": "Zápatí hesla"
