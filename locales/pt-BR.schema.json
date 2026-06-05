@@ -2542,6 +2542,17 @@
         }
       },
       "settings": {
+        "media_background": {
+          "label": "Product image background",
+          "info": "Background colour behind the product image. White = light card-like frame. Empty/transparent = no background/radius."
+        },
+        "media_corner_radius": {
+          "label": "Product image corner radius"
+        },
+        "media_inner_padding": {
+          "label": "Product image inner padding",
+          "info": "Spacing between image and edge — makes the coloured frame visible."
+        },
         "header": {
           "content": "Mídia",
           "info": "Saiba mais sobre [tipos de mídia.](https://help.shopify.com/manual/products/product-media)"
