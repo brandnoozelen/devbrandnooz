@@ -32,6 +32,15 @@
         padding: {{ section.settings.media_inner_padding }}px;
         overflow: hidden;
       }
+      /* Bild-Element selbst (Dawn .global-media-settings) traegt sonst den
+         gruenen Sektions-Hintergrund (rgb(var(--color-background))), der bei
+         freigestellten PNGs durchscheint. Hier auf die gewuenschte Farbe
+         setzen, Rahmen entfernen -> ganze Flaeche, kein Rahmen. */
+      #MainProduct-{{ section.id }} .product__media-wrapper .product__media-item .global-media-settings {
+        background: {{ section.settings.media_background }};
+        border: none;
+        border-radius: {{ section.settings.media_corner_radius }}px;
+      }
     {%- endif -%}
   {%- endstyle -%}
 
@@ -2072,7 +2081,7 @@
       "max": 48,
       "step": 2,
       "unit": "px",
-      "default": 16,
+      "default": 0,
       "label": "t:sections.main-product.settings.media_inner_padding.label",
       "info": "t:sections.main-product.settings.media_inner_padding.info"
     },
