@@ -435,6 +435,8 @@
     "category_tiles": {
       "name": "Brandnooz Kategorien",
       "settings": {
+        "show_section": "Bereich anzeigen",
+        "show_section_info": "Aus = die Kategorie-Kacheln werden auf diesem Template ausgeblendet (kein leeres Padding).",
         "title": "Ueberschrift",
         "menu": "Menue (Datenquelle)",
         "menu_info": "Jeder Link wird zu einer Kachel. Reihenfolge und Beschriftung kommen aus dem Menue.",
