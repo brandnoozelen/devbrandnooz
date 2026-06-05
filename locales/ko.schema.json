@@ -1925,6 +1925,10 @@
     "main-collection-banner": {
       "name": "컬렉션 배너",
       "settings": {
+        "show_banner": {
+          "label": "Show banner",
+          "info": "Off = the entire category banner (heading/eyebrow/image) is hidden."
+        },
         "paragraph": {
           "content": "컬렉션을 편집하여 설명 또는 이미지를 추가하십시오. [자세히 알아보기](https://help.shopify.com/manual/products/collections/collection-layout)"
         },

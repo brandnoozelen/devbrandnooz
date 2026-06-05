@@ -10,6 +10,7 @@
   }
 {%- endstyle -%}
 
+{%- if section.settings.show_banner -%}
 <div class="collection-hero brandnooz-collection-banner{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-hero__inner page-width">
     <div class="collection-hero__text-wrapper">
@@ -54,12 +55,20 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "t:sections.main-collection-banner.name",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_banner.label",
+      "info": "t:sections.main-collection-banner.settings.show_banner.info"
+    },
     {
       "type": "paragraph",
       "content": "t:sections.main-collection-banner.settings.paragraph.content"
