@@ -449,6 +449,13 @@
         "show_overlay": "Lesbarkeits-Verlauf unter dem Label"
       },
       "blocks": {
+        "show_on_page": {
+          "name": "Anzeigen auf Seite",
+          "paragraph": "Diese Section nur auf den hier gewaehlten Seiten anzeigen. Pro Seite einen Block. Keine Bloecke = ueberall.",
+          "settings": {
+            "page": "Seite"
+          }
+        },
         "tile_image": {
           "name": "Kachel-Bild",
           "settings": {

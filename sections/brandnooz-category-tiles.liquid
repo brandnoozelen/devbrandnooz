@@ -26,6 +26,22 @@
 {%- liquid
   assign menu = section.settings.menu
   assign heading_id = 'bct-heading-' | append: section.id
+
+  # Master-Schalter
+  assign show_here = section.settings.show_section
+
+  # Seiten-Scoping: Sind "Anzeigen auf Seite"-Bloecke vorhanden, nur auf
+  # den dort gewaehlten Seiten rendern. Keine Bloecke = ueberall (wie bisher).
+  assign page_blocks = section.blocks | where: 'type', 'show_on_page'
+  if show_here and page_blocks.size > 0
+    assign show_here = false
+    for pb in page_blocks
+      if pb.settings.page != blank and pb.settings.page.handle == page.handle
+        assign show_here = true
+        break
+      endif
+    endfor
+  endif
 -%}
 
 {%- style -%}
@@ -48,7 +64,7 @@
   }
 {%- endstyle -%}
 
-{%- if section.settings.show_section -%}
+{%- if show_here -%}
 <div class="brandnooz-category-tiles color-{{ section.settings.color_scheme }} gradient">
   <div class="brandnooz-category-tiles__inner page-width section-{{ section.id }}-padding{% if section.settings.show_overlay %} brandnooz-category-tiles--overlay{% endif %}">
 
@@ -230,6 +246,21 @@
         },
         { "type": "image_picker", "id": "image", "label": "t:sections.category_tiles.blocks.tile_image.settings.image" },
         { "type": "text", "id": "image_alt", "label": "t:sections.category_tiles.blocks.tile_image.settings.image_alt" }
+      ]
+    },
+    {
+      "type": "show_on_page",
+      "name": "t:sections.category_tiles.blocks.show_on_page.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.category_tiles.blocks.show_on_page.paragraph"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.category_tiles.blocks.show_on_page.settings.page"
+        }
       ]
     }
   ],

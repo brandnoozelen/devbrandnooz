@@ -449,6 +449,13 @@
         "show_overlay": "Readability gradient behind the label"
       },
       "blocks": {
+        "show_on_page": {
+          "name": "Show on page",
+          "paragraph": "Show this section only on the pages selected here. One block per page. No blocks = everywhere.",
+          "settings": {
+            "page": "Page"
+          }
+        },
         "tile_image": {
           "name": "Tile image",
           "settings": {
