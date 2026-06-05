@@ -1925,6 +1925,10 @@
     "main-collection-banner": {
       "name": "Kategoriebanner",
       "settings": {
+        "show_banner": {
+          "label": "Banner anzeigen",
+          "info": "Aus = der ganze Kategoriebanner (Ueberschrift/Eyebrow/Bild) wird ausgeblendet."
+        },
         "paragraph": {
           "content": "Bearbeite deine Kategorien, um eine Beschreibung oder ein Bild hinzuzufügen. [Mehr Informationen](https://help.shopify.com/manual/products/collections/collection-layout)"
         },

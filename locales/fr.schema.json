@@ -1925,6 +1925,10 @@
     "main-collection-banner": {
       "name": "Bannière de collection",
       "settings": {
+        "show_banner": {
+          "label": "Show banner",
+          "info": "Off = the entire category banner (heading/eyebrow/image) is hidden."
+        },
         "paragraph": {
           "content": "Pour ajouter une description ou une image, modifiez votre collection. [En savoir plus](https://help.shopify.com/manual/products/collections/collection-layout)"
         },
