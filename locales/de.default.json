@@ -264,6 +264,11 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "nav_aria_label": "Unterkategorien",
+      "onboarding_title": "Kategorie-Kacheln",
+      "onboarding_text": "Waehle im Theme-Editor ein Menue als Datenquelle und lade pro Kategorie ein Bild hoch."
+    },
     "header": {
       "announcement": "Ankündigung",
       "menu": "Menü",

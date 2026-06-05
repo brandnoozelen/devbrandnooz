@@ -432,6 +432,32 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "name": "Brandnooz Kategorien",
+      "settings": {
+        "title": "Ueberschrift",
+        "menu": "Menue (Datenquelle)",
+        "menu_info": "Jeder Link wird zu einer Kachel. Reihenfolge und Beschriftung kommen aus dem Menue.",
+        "columns_desktop": "Spalten (Desktop)",
+        "columns_mobile": "Spalten (Mobil)",
+        "tile_ratio": "Kachel-Format",
+        "tile_ratio_options__1": "Breit (3:1)",
+        "tile_ratio_options__2": "Standard (2:1)",
+        "tile_ratio_options__3": "Quadratisch (1:1)",
+        "show_overlay": "Lesbarkeits-Verlauf unter dem Label"
+      },
+      "blocks": {
+        "tile_image": {
+          "name": "Kachel-Bild",
+          "settings": {
+            "collection": "Zugeordnete Collection",
+            "collection_info": "Wird mit dem Menue-Link verglichen. Bei Uebereinstimmung erscheint dieses Bild auf der Kachel.",
+            "image": "Bild",
+            "image_alt": "Bild-Alt-Text (optional)"
+          }
+        }
+      }
+    },
     "brandnooz-marquee": {
       "name": "Brandnooz Marquee",
       "presets": {

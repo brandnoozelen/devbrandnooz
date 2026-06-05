@@ -432,6 +432,32 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "name": "Brandnooz Category tiles",
+      "settings": {
+        "title": "Heading",
+        "menu": "Menu (data source)",
+        "menu_info": "Each link becomes a tile. Order and label come from the menu.",
+        "columns_desktop": "Columns (desktop)",
+        "columns_mobile": "Columns (mobile)",
+        "tile_ratio": "Tile ratio",
+        "tile_ratio_options__1": "Wide (3:1)",
+        "tile_ratio_options__2": "Standard (2:1)",
+        "tile_ratio_options__3": "Square (1:1)",
+        "show_overlay": "Readability gradient behind the label"
+      },
+      "blocks": {
+        "tile_image": {
+          "name": "Tile image",
+          "settings": {
+            "collection": "Linked collection",
+            "collection_info": "Matched against the menu link. On a match, this image is shown on the tile.",
+            "image": "Image",
+            "image_alt": "Image alt text (optional)"
+          }
+        }
+      }
+    },
     "brandnooz-marquee": {
       "name": "",
       "presets": {

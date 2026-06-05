@@ -1,0 +1,234 @@
+{% comment %}
+  brandnooz-category-tiles — Kategorie-Kacheln als Unter-Navigation auf Collection-Seiten.
+
+  Datenquelle: ein Menue (link_list). Jeder Link wird zu einer Kachel
+  (Label + URL stammen aus dem Menue, zentral in der Navigation pflegbar —
+  selbe Quelle wie das Mega-Menue S4-T01).
+
+  Bild: pro Kachel ueber "Kachel-Bild"-Bloecke hochgeladen. In der Link-
+  Schleife wird das Bild der Kachel zugeordnet, deren Menue-Link auf
+  dieselbe Collection zeigt (Match ueber collection.handle). Robust gegen
+  Umsortieren im Menue. Kacheln ohne passendes Bild fallen auf eine Brand-
+  Farbflaeche + Label zurueck.
+
+  Platzierung: bewusst NICHT global verdrahtet — wird per Theme-Editor auf
+  einzelnen Collection-Seiten hinzugefuegt (Preset + enabled_on collection).
+
+  A11y (Regel 37-41): <nav aria-label/-labelledby>, <ul role="list">,
+  sprechender Link-Name = Label, Bild dekorativ (alt leer sofern kein
+  eigener Alt-Text, da Label schon im Link steht), kein onclick.
+  i18n (Regel 31-33): keine hardcoded User-Facing-Strings — alle ueber t:-Keys.
+{% endcomment %}
+
+{{ 'brandnooz-category-tiles.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign heading_id = 'bct-heading-' | append: section.id
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --bct-cols: {{ section.settings.columns_desktop }};
+    --bct-cols-mobile: {{ section.settings.columns_mobile }};
+    --bct-ratio: {{ section.settings.tile_ratio }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="brandnooz-category-tiles color-{{ section.settings.color_scheme }} gradient">
+  <div class="brandnooz-category-tiles__inner page-width section-{{ section.id }}-padding{% if section.settings.show_overlay %} brandnooz-category-tiles--overlay{% endif %}">
+
+    {%- if section.settings.title != blank -%}
+      <h2 id="{{ heading_id }}" class="brandnooz-category-tiles__title inline-richtext {{ section.settings.heading_size }}">
+        {{ section.settings.title }}
+      </h2>
+    {%- endif -%}
+
+    {%- if menu != blank and menu.links.size > 0 -%}
+      <nav
+        class="brandnooz-category-tiles__nav"
+        {% if section.settings.title != blank %}aria-labelledby="{{ heading_id }}"{% else %}aria-label="{{ 'sections.category_tiles.nav_aria_label' | t }}"{% endif %}
+      >
+        <ul class="brandnooz-category-tiles__grid" role="list">
+          {%- for link in menu.links -%}
+            {%- liquid
+              assign tile_image = blank
+              assign tile_alt = blank
+              assign tile_attrs = ''
+              if link.type == 'collection_link' and link.object != blank
+                for block in section.blocks
+                  if block.type == 'tile_image' and block.settings.collection != blank and block.settings.collection.handle == link.object.handle
+                    assign tile_image = block.settings.image
+                    assign tile_alt = block.settings.image_alt
+                    assign tile_attrs = block.shopify_attributes
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            <li class="brandnooz-category-tiles__item">
+              <a
+                href="{{ link.url }}"
+                class="brandnooz-category-tiles__tile{% if tile_image == blank %} brandnooz-category-tiles__tile--noimage{% endif %}"
+                {{ tile_attrs }}
+              >
+                {%- if tile_image != blank -%}
+                  {{
+                    tile_image
+                    | image_url: width: 1100
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'brandnooz-category-tiles__img',
+                      widths: '300, 500, 700, 900, 1100',
+                      sizes: '(min-width: 750px) 22vw, 50vw',
+                      alt: tile_alt
+                  }}
+                {%- endif -%}
+                <span class="brandnooz-category-tiles__label">{{ link.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- elsif request.design_mode -%}
+      <div class="brandnooz-category-tiles__onboarding">
+        <p class="brandnooz-category-tiles__onboarding-title">{{ 'sections.category_tiles.onboarding_title' | t }}</p>
+        <p>{{ 'sections.category_tiles.onboarding_text' | t }}</p>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.category_tiles.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "options": [
+        { "value": "background-1", "label": "t:sections.all.colors.background_1.label" },
+        { "value": "background-2", "label": "t:sections.all.colors.background_2.label" },
+        { "value": "accent-1", "label": "t:sections.all.colors.accent_1.label" },
+        { "value": "accent-2", "label": "t:sections.all.colors.accent_2.label" }
+      ],
+      "default": "background-1"
+    },
+    { "type": "inline_richtext", "id": "title", "label": "t:sections.category_tiles.settings.title" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h2", "label": "t:sections.all.heading_size.options__1.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__2.label" },
+        { "value": "h0", "label": "t:sections.all.heading_size.options__3.label" },
+        { "value": "hxl", "label": "t:sections.all.heading_size.options__4.label" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.category_tiles.settings.menu",
+      "info": "t:sections.category_tiles.settings.menu_info"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "t:sections.category_tiles.settings.columns_desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.category_tiles.settings.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "tile_ratio",
+      "label": "t:sections.category_tiles.settings.tile_ratio",
+      "options": [
+        { "value": "3 / 1", "label": "t:sections.category_tiles.settings.tile_ratio_options__1" },
+        { "value": "2 / 1", "label": "t:sections.category_tiles.settings.tile_ratio_options__2" },
+        { "value": "1 / 1", "label": "t:sections.category_tiles.settings.tile_ratio_options__3" }
+      ],
+      "default": "3 / 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "t:sections.category_tiles.settings.show_overlay",
+      "default": true
+    },
+    { "type": "header", "content": "t:sections.all.padding.section_padding_heading" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile_image",
+      "name": "t:sections.category_tiles.blocks.tile_image.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.category_tiles.blocks.tile_image.settings.collection",
+          "info": "t:sections.category_tiles.blocks.tile_image.settings.collection_info"
+        },
+        { "type": "image_picker", "id": "image", "label": "t:sections.category_tiles.blocks.tile_image.settings.image" },
+        { "type": "text", "id": "image_alt", "label": "t:sections.category_tiles.blocks.tile_image.settings.image_alt" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.category_tiles.name",
+      "blocks": [ { "type": "tile_image" }, { "type": "tile_image" }, { "type": "tile_image" } ]
+    }
+  ],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}
