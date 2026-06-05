@@ -11,8 +11,9 @@
   Umsortieren im Menue. Kacheln ohne passendes Bild fallen auf eine Brand-
   Farbflaeche + Label zurueck.
 
-  Platzierung: bewusst NICHT global verdrahtet — wird per Theme-Editor auf
-  einzelnen Collection-Seiten hinzugefuegt (Preset + enabled_on collection).
+  Platzierung: bewusst NICHT global verdrahtet — wird per Theme-Editor
+  hinzugefuegt (Preset, auf allen Templates verfuegbar). Gedacht primaer
+  fuer Collection-Seiten, aber ueberall einbindbar.
 
   A11y (Regel 37-41): <nav aria-label/-labelledby>, <ul role="list">,
   sprechender Link-Name = Label, Bild dekorativ (alt leer sofern kein
@@ -228,7 +229,6 @@
       "name": "t:sections.category_tiles.name",
       "blocks": [ { "type": "tile_image" }, { "type": "tile_image" }, { "type": "tile_image" } ]
     }
-  ],
-  "enabled_on": { "templates": ["collection"] }
+  ]
 }
 {% endschema %}
