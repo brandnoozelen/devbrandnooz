@@ -435,6 +435,8 @@
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {
+        "show_section": "Show section",
+        "show_section_info": "Off = the category tiles are hidden on this template (no empty padding).",
         "title": "Heading",
         "menu": "Menu (data source)",
         "menu_info": "Each link becomes a tile. Order and label come from the menu.",
