@@ -2072,7 +2072,13 @@
       }
     },
     "main-page": {
-      "name": "Seite"
+      "name": "Seite",
+      "settings": {
+        "custom_heading": "Eigene Ueberschrift",
+        "custom_heading_info": "Ueberschreibt den Seitentitel. Leer = automatischer Seitentitel.",
+        "show_heading": "Ueberschrift anzeigen",
+        "show_content": "Seiteninhalt anzeigen"
+      }
     },
     "main-password-footer": {
       "name": "Passwort-Fußzeile"
