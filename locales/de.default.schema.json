@@ -2542,6 +2542,17 @@
         }
       },
       "settings": {
+        "media_background": {
+          "label": "Produktbild-Hintergrund",
+          "info": "Hintergrundfarbe hinter dem Produktbild. Weiss = heller Rahmen wie eine Karte. Leer/transparent = kein Hintergrund/Radius."
+        },
+        "media_corner_radius": {
+          "label": "Eck-Radius Produktbild"
+        },
+        "media_inner_padding": {
+          "label": "Innenabstand Produktbild",
+          "info": "Abstand zwischen Bild und Rand — macht den farbigen Rahmen sichtbar."
+        },
         "header": {
           "content": "Medien",
           "info": "Mehr Informationen über [Medienarten](https://help.shopify.com/manual/products/product-media)."
