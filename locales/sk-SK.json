@@ -282,6 +282,11 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "nav_aria_label": "Subcategories",
+      "onboarding_title": "Category tiles",
+      "onboarding_text": "Choose a menu as the data source in the theme editor and upload an image per category."
+    },
     "header": {
       "announcement": "Oznámenie",
       "menu": "Ponuka",
