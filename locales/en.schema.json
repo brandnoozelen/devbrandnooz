@@ -2873,7 +2873,7 @@
         },
         "media_inner_padding": {
           "label": "Product image inner padding",
-          "info": "Spacing between image and edge — makes the coloured frame visible."
+          "info": "Optional spacing between image and card edge (0 = image fills the area)."
         },
         "header": {
           "content": "Media",

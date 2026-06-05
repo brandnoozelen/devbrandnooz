@@ -2551,7 +2551,7 @@
         },
         "media_inner_padding": {
           "label": "Innenabstand Produktbild",
-          "info": "Abstand zwischen Bild und Rand — macht den farbigen Rahmen sichtbar."
+          "info": "Optionaler Abstand zwischen Bild und Kartenrand (0 = Bild fuellt die Flaeche)."
         },
         "header": {
           "content": "Medien",
