@@ -51,15 +51,25 @@
         >
           <div class="brandnooz-hero__media">
             {%- if block.settings.image != blank -%}
+              {%- liquid
+                if is_first
+                  assign hero_loading = 'eager'
+                  assign hero_priority = 'high'
+                else
+                  assign hero_loading = 'lazy'
+                  assign hero_priority = 'auto'
+                endif
+                assign hero_alt = block.settings.image_alt | default: block.settings.heading
+              -%}
               {{
                 block.settings.image
                 | image_url: width: 1800
                 | image_tag:
-                    loading: is_first | default: 'eager' | replace: false, 'lazy',
-                    fetchpriority: is_first | default: 'high' | replace: false, 'auto',
+                    loading: hero_loading,
+                    fetchpriority: hero_priority,
                     widths: '480, 800, 1200, 1800',
                     sizes: '100vw',
-                    alt: block.settings.image_alt | default: block.settings.heading,
+                    alt: hero_alt,
                     class: 'brandnooz-hero__image'
               }}
             {%- else -%}
