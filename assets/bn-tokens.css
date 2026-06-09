@@ -1,0 +1,54 @@
+/* ---------------------------------------------------------------------------
+ * bn-tokens.css — brandnooz Marken-Farbpalette (Single Source of Truth).
+ *
+ * Aufgabe 1a: Zentrales Token-Set als CSS-Custom-Properties. Grün = primär,
+ * Blau = sekundär, Lila = Akzent. Im gesamten Theme werden NUR die semantischen
+ * --bn-color-*-Aliase verwendet (nicht die rohen Skalen-Werte).
+ *
+ * Editor-Override: Die im Theme-Editor konfigurierbaren Werte werden in
+ * layout/theme.liquid als Inline-:root nach diesem Stylesheet ausgegeben und
+ * gewinnen damit gegen die hier definierten Defaults (gleiche Spezifität,
+ * spätere Regel siegt).
+ *
+ * Die bestehenden --brandnooz-color-*-Aliase (theme.liquid) sind auf diese
+ * Tokens gebrückt — kein paralleles Farbsystem (Reuse-Regel).
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* GRÜN – Primär */
+  --bn-green-900: #01322c;  /* Dunkelgrün – Card-BG dunkel, Headlines auf hell */
+  --bn-green-800: #00362c;
+  --bn-green-700: #004d43;
+  --bn-green-600: #1d886c;  /* Teal mittel */
+  --bn-green-500: #27b491;  /* Mint – Cart-Button, Highlights, Sterne */
+  --bn-green-400: #3b9d86;
+  --bn-green-100: #eff8e7;  /* Cream – heller Hintergrund */
+
+  /* BLAU – Sekundär */
+  --bn-blue-700: #1b65ac;   /* Dunkelblau – Card-BG dunkel */
+  --bn-blue-600: #1c6dbf;
+  --bn-blue-500: #2286e6;
+  --bn-blue-400: #3f96e5;
+  --bn-blue-300: #5eb1e5;
+  --bn-blue-200: #84d2e6;   /* Hellblau */
+
+  /* AKZENT – Lila/Magenta (Badges, Sprechblasen) — Figma BZ Dunkel Lilla */
+  --bn-purple-400: #5d279e; /* kräftiges Violett – Card-BG/Badges */
+  --bn-purple-300: #dc9df6;
+
+  /* Funktionale Hilfsfarben (vormals verstreute Hex-Werte) */
+  --bn-color-white: #ffffff;
+  --bn-off-white: #f6f6ec;        /* Figma BZ Off White – Section-BG, On-Card-Text */
+  --bn-color-sale: #e0394c;       /* Sale-/Wishlist-Aktiv-Rot */
+
+  /* Semantische Aliase – im gesamten Theme NUR diese verwenden */
+  --bn-color-primary: var(--bn-green-600);
+  --bn-color-primary-dark: var(--bn-green-900);
+  --bn-color-primary-light: var(--bn-green-100);
+  --bn-color-accent: var(--bn-green-500);
+  --bn-color-secondary: var(--bn-blue-500);
+  --bn-color-secondary-dark: var(--bn-blue-700);
+  --bn-color-secondary-light: var(--bn-blue-200);
+  --bn-color-purple: var(--bn-purple-400);
+  --bn-color-purple-light: var(--bn-purple-300);
+}
