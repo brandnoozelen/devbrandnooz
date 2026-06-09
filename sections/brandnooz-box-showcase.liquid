@@ -58,12 +58,74 @@
       </h2>
     {%- endif -%}
 
-    {%- if collection != blank and collection.products_count > 0 -%}
+    {%- if section.blocks.size > 0 -%}
+      <ul class="brandnooz-box-showcase__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'card' and block.settings.product != blank -%}
+            {%- liquid
+              assign block_format = block.settings.card_format
+              if block_format == blank or block_format == 'inherit'
+                assign block_format = section.settings.card_format
+              endif
+            -%}
+            <li class="brandnooz-box-showcase__item" {{ block.shopify_attributes }}>
+              {%- render 'brandnooz-box-card',
+                  box: block.settings.product,
+                  card_scheme: block.settings.color_scheme,
+                  card_format: block_format,
+                  block_badge_text: block.settings.badge_text,
+                  block_badge_color: block.settings.badge_color,
+                  card_disclaimer: section.settings.card_disclaimer,
+                  show_rating: section.settings.show_rating,
+                  offer_headline: section.settings.offer_headline,
+                  show_target_value: section.settings.show_target_value,
+                  show_contents_count: section.settings.show_contents_count,
+                  show_vendor: section.settings.show_vendor,
+                  section_id: section.id,
+                  section: section
+              -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.settings.show_cta and section.settings.cta_link != blank -%}
+        <div class="brandnooz-box-showcase__cta-wrapper">
+          <a
+            href="{{ section.settings.cta_link }}"
+            class="brandnooz-box-showcase__cta"
+            aria-label="{{ 'brandnooz.box_showcase.cta_aria' | t }}"
+          >
+            {%- if section.settings.cta_text != blank -%}
+              {{ section.settings.cta_text | escape }}
+            {%- else -%}
+              {{ 'brandnooz.box_showcase.cta_default' | t }}
+            {%- endif -%}
+          </a>
+        </div>
+      {%- endif -%}
+    {%- elsif collection != blank and collection.products_count > 0 -%}
+      {%- liquid
+        comment
+          Collection-Modus: grünes Schema automatisch (Vorlagen-Look), Töne
+          alternieren für Rhythmus wie in der Vorlage.
+        endcomment
+        assign auto_schemes = section.settings.collection_scheme | default: 'gruen,gruen-alt' | split: ','
+      -%}
       <ul class="brandnooz-box-showcase__grid" role="list">
         {%- for product in collection.products limit: limit -%}
+          {%- liquid
+            assign scheme_index = forloop.index0 | modulo: auto_schemes.size
+            assign auto_scheme = auto_schemes[scheme_index] | strip
+          -%}
           <li class="brandnooz-box-showcase__item">
             {%- render 'brandnooz-box-card',
                 box: product,
+                card_scheme: auto_scheme,
+                card_format: section.settings.card_format,
+                card_disclaimer: section.settings.card_disclaimer,
+                show_rating: section.settings.show_rating,
+                offer_headline: section.settings.offer_headline,
                 show_target_value: section.settings.show_target_value,
                 show_contents_count: section.settings.show_contents_count,
                 show_vendor: section.settings.show_vendor,
@@ -119,8 +181,8 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Boxen-Collection",
-      "info": "Pflichtfeld. Section liest aus der gewaehlten Collection."
+      "label": "Boxen-Collection (Fallback)",
+      "info": "Wird nur genutzt, wenn keine Karten-Blocks hinzugefügt sind. Mit Karten-Blocks wählst du Produkte + Farbschema je Karte einzeln."
     },
     {
       "type": "range",
@@ -157,8 +219,58 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Farbschema",
+      "label": "Farbschema (Section-Hintergrund)",
       "default": "background-1"
+    },
+    {
+      "type": "select",
+      "id": "card_format",
+      "label": "Produktformat (Karten)",
+      "info": "Gilt für Karten mit Farbschema. Pro Karte überschreibbar.",
+      "options": [
+        { "value": "quadrat", "label": "Quadratisch (≈ Figma 4er)" },
+        { "value": "hoch", "label": "Hochformat (3:4)" }
+      ],
+      "default": "quadrat"
+    },
+    {
+      "type": "header",
+      "content": "Karte: Vorlagen-Layout"
+    },
+    {
+      "type": "paragraph",
+      "content": "Diese Texte gelten für alle Karten (Titel + Bild kommen pro Produkt). Pro Produkt kann das Metafeld brandnooz.savings_label die Angebots-Headline überschreiben."
+    },
+    {
+      "type": "select",
+      "id": "collection_scheme",
+      "label": "Auto-Farbschema (Collection-Modus)",
+      "info": "Wird genutzt, wenn keine Karten-Blocks gesetzt sind.",
+      "options": [
+        { "value": "gruen,gruen-alt", "label": "Grün (Töne wechseln)" },
+        { "value": "gruen", "label": "Grün (dunkel)" },
+        { "value": "gruen-alt", "label": "Grün (mittel)" },
+        { "value": "gruen,blau,lila", "label": "Bunt (grün/blau/lila)" }
+      ],
+      "default": "gruen,gruen-alt"
+    },
+    {
+      "type": "text",
+      "id": "offer_headline",
+      "label": "Angebots-Headline",
+      "default": "Eine Box gratis!"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Bewertungs-Sterne anzeigen (Okendo)",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "card_disclaimer",
+      "label": "Disclaimer-Text (in der Karte)",
+      "default": "Nur gültig für Neu-Abonnenten. Mindestabnahme von 2 Boxen, danach monatlich kündbar."
     },
     {
       "type": "header",
@@ -204,9 +316,66 @@
       "label": "CTA-Link"
     }
   ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Box-Karte",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt / Box"
+        },
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "label": "Farbschema der Karte",
+          "options": [
+            { "value": "gruen", "label": "Grün" },
+            { "value": "blau", "label": "Blau" },
+            { "value": "lila", "label": "Lila" }
+          ],
+          "default": "gruen"
+        },
+        {
+          "type": "select",
+          "id": "card_format",
+          "label": "Produktformat",
+          "options": [
+            { "value": "inherit", "label": "Von Section übernehmen" },
+            { "value": "hoch", "label": "Hochformat (3:4)" },
+            { "value": "quadrat", "label": "Quadratisch (1:1)" }
+          ],
+          "default": "inherit"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge-Text (optional)"
+        },
+        {
+          "type": "select",
+          "id": "badge_color",
+          "label": "Badge-Farbe",
+          "options": [
+            { "value": "gruen", "label": "Grün" },
+            { "value": "blau", "label": "Blau" },
+            { "value": "lila", "label": "Lila" }
+          ],
+          "default": "lila"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Brandnooz Box-Showcase"
+      "name": "Brandnooz Box-Showcase",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
     }
   ]
 }

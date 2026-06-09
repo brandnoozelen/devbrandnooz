@@ -1709,6 +1709,45 @@
     ]
   },
   {
+    "name": "brandnooz Farben",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Markenfarben. Leer lassen = Default aus bn-tokens.css (Grün primär, Blau sekundär, Lila Akzent). Diese Werte überschreiben die Theme-weiten brandnooz-Tokens."
+      },
+      {
+        "type": "color",
+        "id": "bn_color_primary_dark",
+        "label": "Primär dunkel (Grün)",
+        "default": "#01322c"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_accent",
+        "label": "Akzent / Mint (Cart-Button, Sterne)",
+        "default": "#27b491"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_secondary",
+        "label": "Sekundär (Blau)",
+        "default": "#2286e6"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_secondary_light",
+        "label": "Sekundär hell (Hellblau)",
+        "default": "#84d2e6"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_purple",
+        "label": "Akzent Lila (Badges)",
+        "default": "#c46ee8"
+      }
+    ]
+  },
+  {
     "name": "Brandnooz Tracking (GA4 + GTM)",
     "settings": [
       {

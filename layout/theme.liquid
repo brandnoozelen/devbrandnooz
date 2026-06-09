@@ -47,6 +47,8 @@
       assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
     %}
 
+    {{ 'bn-tokens.css' | asset_url | stylesheet_tag }}
+
     {% style %}
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
@@ -75,9 +77,32 @@
 
         --brandnooz-color-bg: {{ settings.colors_background_1 }};
         --brandnooz-color-surface: {{ settings.colors_accent_2 }};
-        --brandnooz-color-accent: {{ settings.colors_accent_1 }};
         --brandnooz-color-cream: {{ settings.colors_background_2 }};
         --brandnooz-color-ink: {{ settings.colors_text }};
+
+        {%- comment -%}
+          brandnooz Farbsystem (Aufgabe 1b/1c): Editor-Werte überschreiben die
+          Defaults aus bn-tokens.css. Nur gesetzte Settings ausgeben, sonst
+          greifen die Palette-Defaults. Grün ist der Standard-Akzent.
+        {%- endcomment -%}
+        {%- if settings.bn_color_primary_dark != blank -%}
+          --bn-color-primary-dark: {{ settings.bn_color_primary_dark }};
+        {%- endif -%}
+        {%- if settings.bn_color_accent != blank -%}
+          --bn-color-accent: {{ settings.bn_color_accent }};
+        {%- endif -%}
+        {%- if settings.bn_color_secondary != blank -%}
+          --bn-color-secondary: {{ settings.bn_color_secondary }};
+        {%- endif -%}
+        {%- if settings.bn_color_secondary_light != blank -%}
+          --bn-color-secondary-light: {{ settings.bn_color_secondary_light }};
+        {%- endif -%}
+        {%- if settings.bn_color_purple != blank -%}
+          --bn-color-purple: {{ settings.bn_color_purple }};
+        {%- endif -%}
+
+        {%- comment -%} Bridge: Theme-Akzent läuft über die grüne Palette (Aufgabe 1c). {%- endcomment -%}
+        --brandnooz-color-accent: var(--bn-color-accent);
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};

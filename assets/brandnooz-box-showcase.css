@@ -8,7 +8,7 @@
   --box-showcase-columns-desktop: 4;
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
-  background: var(--brandnooz-color-cream);
+  background: var(--bn-off-white); /* Figma BZ Off White #f6f6ec */
   color: var(--brandnooz-color-bg);
 }
 
@@ -91,7 +91,7 @@
 
 @media (min-width: 1000px) {
   .brandnooz-box-showcase {
-    padding: 96px 48px;
+    padding: 60px 84px; /* Figma px-84 py-60 */
   }
 
   .brandnooz-box-showcase__header {
@@ -104,6 +104,6 @@
 
   .brandnooz-box-showcase__grid {
     grid-template-columns: repeat(var(--box-showcase-columns-desktop, 4), 1fr);
-    gap: 32px;
+    gap: 24px; /* Figma Grid-Gutter */
   }
 }
