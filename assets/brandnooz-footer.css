@@ -9,9 +9,15 @@
  */
 
 .brandnooz-footer {
+  /* Figma: Mint-BG #25b590, dunkelgrüner Text. Lokale Token-Overrides flippen
+   * alle bestehenden var()-Referenzen (Text→dunkel, Button-Text→hell). */
+  --brandnooz-color-ink: var(--bn-green-900);
+  --brandnooz-color-accent: var(--bn-green-900);
+  --brandnooz-color-bg: var(--bn-off-white);
+  --brandnooz-color-cream: var(--bn-green-700);
   padding: 64px 20px 32px;
-  background: var(--brandnooz-color-bg);
-  color: var(--brandnooz-color-ink);
+  background: var(--bn-green-500);
+  color: var(--bn-green-900);
 }
 
 .brandnooz-footer__inner {
@@ -29,7 +35,7 @@
   flex-direction: column;
   gap: 24px;
   padding-bottom: 32px;
-  border-bottom: 1px solid rgba(244, 247, 220, 0.18);
+  border-bottom: 1px solid rgba(1, 50, 44, 0.18);
 }
 
 .brandnooz-footer__brand {
@@ -77,7 +83,7 @@
   align-items: center;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(244, 247, 220, 0.08);
+  background: rgba(1, 50, 44, 0.08);
   color: var(--brandnooz-color-ink);
   font-family: var(--brandnooz-font-mono);
   font-weight: var(--brandnooz-font-mono-weight);
@@ -85,7 +91,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid rgba(244, 247, 220, 0.22);
+  border: 1px solid rgba(1, 50, 44, 0.22);
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
@@ -222,9 +228,9 @@
 .brandnooz-footer__newsletter-input {
   flex: 1 1 200px;
   padding: 12px 16px;
-  border: 1px solid rgba(244, 247, 220, 0.28);
+  border: 1px solid rgba(1, 50, 44, 0.28);
   border-radius: 999px;
-  background: rgba(244, 247, 220, 0.08);
+  background: rgba(1, 50, 44, 0.08);
   color: var(--brandnooz-color-ink);
   font: inherit;
   font-size: 0.95rem;
@@ -232,13 +238,13 @@
 }
 
 .brandnooz-footer__newsletter-input::placeholder {
-  color: rgba(244, 247, 220, 0.55);
+  color: rgba(1, 50, 44, 0.55);
 }
 
 .brandnooz-footer__newsletter-input:focus {
   outline: none;
   border-color: var(--brandnooz-color-accent);
-  background: rgba(244, 247, 220, 0.14);
+  background: rgba(1, 50, 44, 0.14);
 }
 
 .brandnooz-footer__newsletter-button {
@@ -307,7 +313,7 @@
 }
 
 .brandnooz-footer__payment-item {
-  background: rgba(244, 247, 220, 0.92);
+  background: var(--bn-off-white);
   border-radius: 6px;
   padding: 4px 6px;
   display: inline-flex;
@@ -335,7 +341,7 @@
 
 .brandnooz-footer__legal {
   padding-top: 24px;
-  border-top: 1px solid rgba(244, 247, 220, 0.18);
+  border-top: 1px solid rgba(1, 50, 44, 0.18);
   display: flex;
   flex-direction: column;
   gap: 12px;
