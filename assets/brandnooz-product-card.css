@@ -555,7 +555,7 @@
   margin: 0;
   font-family: var(--brandnooz-font-display);
   font-weight: var(--brandnooz-font-display-weight);
-  font-size: clamp(20px, 2vw, 27px); /* Figma 27px */
+  font-size: var(--card-title-size, clamp(20px, 2vw, 27px)); /* skalierbar via Setting, Figma-Default 27px */
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--card-fg, var(--bn-color-white));
@@ -578,22 +578,6 @@
 
 .brandnooz-product-card--scheme .brandnooz-product-card__wishlist:focus-visible {
   outline-color: var(--card-fg, var(--bn-color-white));
-}
-
-/* Disclaimer unten links (lässt rechts Platz für die Button-Kerbe). */
-.brandnooz-product-card__disclaimer {
-  position: absolute;
-  left: 24px;
-  bottom: 14px;
-  right: 50%; /* Figma: nur linke Hälfte, hält Abstand zur Button-Kerbe */
-  z-index: 3;
-  margin: 0;
-  font-family: var(--font-body-family);
-  font-size: 10px;
-  line-height: 1.3;
-  letter-spacing: 0.18px;
-  color: var(--card-fg, var(--brandnooz-color-bg));
-  opacity: 0.92;
 }
 
 /* Button konzentrisch ins Notch-Loch zentrieren (Offset = 0.4242·Notch − Button/2).

@@ -36,12 +36,31 @@
   assign card_format = card_format | default: ''
   assign block_badge_text = block_badge_text | default: ''
   assign block_badge_color = block_badge_color | default: 'gruen'
-  assign card_disclaimer = card_disclaimer | default: ''
   assign show_rating = show_rating | default: false
 
+  comment
+    Frei wählbare Karten-Farben (Section-Settings) überschreiben das Schema.
+    card_bg/card_fg/card_dome sind Hex-Werte aus color-Settings.
+  endcomment
+  assign card_bg = card_bg | default: ''
+  assign card_fg = card_fg | default: ''
+  assign card_dome = card_dome | default: ''
+
+  comment
+    Titel-Überschrift: Tag H1–H6 frei wählbar, 'none' = ausblenden.
+    card_title_size (px) skaliert die Schrift.
+  endcomment
+  assign card_title_tag = card_title_tag | default: 'h3'
+  assign card_title_size = card_title_size | default: ''
+
   assign is_scheme = false
-  if card_scheme != blank
+  if card_scheme != blank or card_bg != blank
     assign is_scheme = true
+  endif
+
+  assign show_card_title = true
+  if card_title_tag == 'none'
+    assign show_card_title = false
   endif
 
   comment
@@ -51,14 +70,33 @@
   assign offer_headline = card_product.metafields.brandnooz.savings_label.value | default: offer_headline
 
   assign card_modifiers = ''
+  if is_scheme
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--scheme'
+  endif
   if card_scheme != blank
-    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--scheme brandnooz-product-card--' | append: card_scheme
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--' | append: card_scheme
   endif
   if card_format == 'quadrat'
     assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--quadrat'
   elsif card_format == 'hoch'
     assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--hoch'
   endif
+
+  # Inline-Style für frei gewählte Farben + Titel-Größe (überschreibt Schema-Tokens).
+  capture card_inline_style
+    if card_bg != blank
+      echo '--card-bg:' | append: card_bg | append: ';--card-bg-2:' | append: card_bg | append: ';--card-button-fg:' | append: card_bg | append: ';'
+    endif
+    if card_fg != blank
+      echo '--card-fg:' | append: card_fg | append: ';--card-button-bg:' | append: card_fg | append: ';'
+    endif
+    if card_dome != blank
+      echo '--card-arch:' | append: card_dome | append: ';'
+    endif
+    if card_title_size != blank
+      echo '--card-title-size:' | append: card_title_size | append: 'px;'
+    endif
+  endcapture
 
   assign target_value_metafield = card_product.metafields.brandnooz.target_value_of_goods
   assign contents_count = card_product.metafields.brandnooz.box_contents_count.value
@@ -100,7 +138,8 @@
 <article
   class="brandnooz-product-card{{ card_modifiers }}"
   data-product-id="{{ card_product.id }}"
-  aria-labelledby="{{ card_title_id }}"
+  {% if show_card_title %}aria-labelledby="{{ card_title_id }}"{% else %}aria-label="{{ card_product.title | escape }}"{% endif %}
+  {% if card_inline_style != blank %}style="{{ card_inline_style | strip }}"{% endif %}
 >
   <div class="brandnooz-product-card__art">
     {%- comment -%}
@@ -108,12 +147,12 @@
       Geschwister daneben, damit ihn die Maske NICHT mit ausstanzt.
     {%- endcomment -%}
     <div class="brandnooz-product-card__media">
-    {%- if is_scheme -%}
-      <h3 id="{{ card_title_id }}" class="brandnooz-product-card__card-title">
+    {%- if is_scheme and show_card_title -%}
+      <{{ card_title_tag }} id="{{ card_title_id }}" class="brandnooz-product-card__card-title">
         <a href="{{ card_product.url }}" class="brandnooz-product-card__card-title-link">
           {{- card_product.title | escape -}}
         </a>
-      </h3>
+      </{{ card_title_tag }}>
     {%- endif -%}
 
     {%- if block_badge_text != blank -%}
@@ -175,10 +214,6 @@
           </span>
         {%- endif -%}
       </div>
-    {%- endif -%}
-
-    {%- if is_scheme and card_disclaimer != blank -%}
-      <p class="brandnooz-product-card__disclaimer">{{ card_disclaimer | escape | newline_to_br }}</p>
     {%- endif -%}
     </div>
 

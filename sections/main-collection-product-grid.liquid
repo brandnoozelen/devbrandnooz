@@ -135,10 +135,13 @@
 
             {%- liquid
               comment
-                Gleicher Vorlagen-Look wie der Box-Showcase: farbiges Schema
-                (Töne wechseln), Hochformat (3:4) für die 3-Spalten-Collection.
+                Gleicher Vorlagen-Look wie der Box-Showcase: frei wählbare
+                Farbvarianten A/B (wechseln), Titel-Tag/Größe, kein Disclaimer.
               endcomment
-              assign auto_schemes = section.settings.collection_scheme | default: 'gruen,gruen-alt' | split: ','
+              assign resolved_title_size = ''
+              if section.settings.card_title_size > 0
+                assign resolved_title_size = section.settings.card_title_size
+              endif
             -%}
             <ul
               id="product-grid"
@@ -150,15 +153,26 @@
             >
               {%- for product in collection.products -%}
                 {%- liquid
-                  assign scheme_index = forloop.index0 | modulo: auto_schemes.size
-                  assign auto_scheme = auto_schemes[scheme_index] | strip
+                  assign variant = forloop.index0 | modulo: 2
+                  if variant == 0
+                    assign v_bg = section.settings.card_a_bg
+                    assign v_fg = section.settings.card_a_fg
+                    assign v_dome = section.settings.card_a_dome
+                  else
+                    assign v_bg = section.settings.card_b_bg
+                    assign v_fg = section.settings.card_b_fg
+                    assign v_dome = section.settings.card_b_dome
+                  endif
                 -%}
                 <li class="grid__item brandnooz-collection-grid__item">
                   {% render 'brandnooz-box-card',
                     box: product,
-                    card_scheme: auto_scheme,
+                    card_bg: v_bg,
+                    card_fg: v_fg,
+                    card_dome: v_dome,
                     card_format: section.settings.card_format,
-                    card_disclaimer: section.settings.card_disclaimer,
+                    card_title_tag: section.settings.card_title_tag,
+                    card_title_size: resolved_title_size,
                     show_rating: section.settings.show_rating,
                     offer_headline: section.settings.offer_headline,
                     section_id: section.id,
@@ -256,15 +270,30 @@
     },
     {
       "type": "select",
-      "id": "collection_scheme",
-      "label": "Farbschema (Töne wechseln)",
+      "id": "card_title_tag",
+      "label": "Produktname-Überschrift",
+      "info": "Tag/Größe der fetten Überschrift. „Ausblenden\" entfernt sie ganz.",
       "options": [
-        { "value": "gruen,gruen-alt", "label": "Grün (Töne wechseln)" },
-        { "value": "gruen", "label": "Grün (dunkel)" },
-        { "value": "gruen-alt", "label": "Grün (mittel)" },
-        { "value": "gruen,blau,lila", "label": "Bunt (grün/blau/lila)" }
+        { "value": "none", "label": "Ausblenden" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
       ],
-      "default": "gruen,gruen-alt"
+      "default": "h3"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Titel-Größe",
+      "info": "0 = automatisch/responsiv.",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "select",
@@ -280,14 +309,48 @@
       "type": "text",
       "id": "offer_headline",
       "label": "Angebots-Headline",
-      "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar.",
+      "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar. Leer = aus.",
       "default": "Eine Box gratis!"
     },
     {
-      "type": "textarea",
-      "id": "card_disclaimer",
-      "label": "Disclaimer-Text (in der Karte)",
-      "default": "Nur gültig für Neu-Abonnenten. Mindestabnahme von 2 Boxen, danach monatlich kündbar."
+      "type": "header",
+      "content": "Karten-Hintergrund (Farbvarianten A/B)"
+    },
+    {
+      "type": "color",
+      "id": "card_a_bg",
+      "label": "Variante A — Hintergrund",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_a_fg",
+      "label": "Variante A — Text / Button",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_dome",
+      "label": "Variante A — Bogen",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_bg",
+      "label": "Variante B — Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_fg",
+      "label": "Variante B — Text / Button",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_dome",
+      "label": "Variante B — Bogen",
+      "default": "#004d43"
     },
     {
       "type": "header",

@@ -58,6 +58,13 @@
       </h2>
     {%- endif -%}
 
+    {%- liquid
+      assign resolved_title_size = ''
+      if section.settings.card_title_size > 0
+        assign resolved_title_size = section.settings.card_title_size
+      endif
+    -%}
+
     {%- if section.blocks.size > 0 -%}
       <ul class="brandnooz-box-showcase__grid" role="list">
         {%- for block in section.blocks -%}
@@ -73,9 +80,10 @@
                   box: block.settings.product,
                   card_scheme: block.settings.color_scheme,
                   card_format: block_format,
+                  card_title_tag: section.settings.card_title_tag,
+                  card_title_size: resolved_title_size,
                   block_badge_text: block.settings.badge_text,
                   block_badge_color: block.settings.badge_color,
-                  card_disclaimer: section.settings.card_disclaimer,
                   show_rating: section.settings.show_rating,
                   offer_headline: section.settings.offer_headline,
                   show_target_value: section.settings.show_target_value,
@@ -105,25 +113,29 @@
         </div>
       {%- endif -%}
     {%- elsif collection != blank and collection.products_count > 0 -%}
-      {%- liquid
-        comment
-          Collection-Modus: grünes Schema automatisch (Vorlagen-Look), Töne
-          alternieren für Rhythmus wie in der Vorlage.
-        endcomment
-        assign auto_schemes = section.settings.collection_scheme | default: 'gruen,gruen-alt' | split: ','
-      -%}
       <ul class="brandnooz-box-showcase__grid" role="list">
         {%- for product in collection.products limit: limit -%}
           {%- liquid
-            assign scheme_index = forloop.index0 | modulo: auto_schemes.size
-            assign auto_scheme = auto_schemes[scheme_index] | strip
+            assign variant = forloop.index0 | modulo: 2
+            if variant == 0
+              assign v_bg = section.settings.card_a_bg
+              assign v_fg = section.settings.card_a_fg
+              assign v_dome = section.settings.card_a_dome
+            else
+              assign v_bg = section.settings.card_b_bg
+              assign v_fg = section.settings.card_b_fg
+              assign v_dome = section.settings.card_b_dome
+            endif
           -%}
           <li class="brandnooz-box-showcase__item">
             {%- render 'brandnooz-box-card',
                 box: product,
-                card_scheme: auto_scheme,
+                card_bg: v_bg,
+                card_fg: v_fg,
+                card_dome: v_dome,
                 card_format: section.settings.card_format,
-                card_disclaimer: section.settings.card_disclaimer,
+                card_title_tag: section.settings.card_title_tag,
+                card_title_size: resolved_title_size,
                 show_rating: section.settings.show_rating,
                 offer_headline: section.settings.offer_headline,
                 show_target_value: section.settings.show_target_value,
@@ -235,29 +247,40 @@
     },
     {
       "type": "header",
-      "content": "Karte: Vorlagen-Layout"
-    },
-    {
-      "type": "paragraph",
-      "content": "Diese Texte gelten für alle Karten (Titel + Bild kommen pro Produkt). Pro Produkt kann das Metafeld brandnooz.savings_label die Angebots-Headline überschreiben."
+      "content": "Karte: Titel + Angebot"
     },
     {
       "type": "select",
-      "id": "collection_scheme",
-      "label": "Auto-Farbschema (Collection-Modus)",
-      "info": "Wird genutzt, wenn keine Karten-Blocks gesetzt sind.",
+      "id": "card_title_tag",
+      "label": "Produktname-Überschrift",
+      "info": "Tag/Größe der fetten Überschrift in der Karte. „Ausblenden\" entfernt sie ganz.",
       "options": [
-        { "value": "gruen,gruen-alt", "label": "Grün (Töne wechseln)" },
-        { "value": "gruen", "label": "Grün (dunkel)" },
-        { "value": "gruen-alt", "label": "Grün (mittel)" },
-        { "value": "gruen,blau,lila", "label": "Bunt (grün/blau/lila)" }
+        { "value": "none", "label": "Ausblenden" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
       ],
-      "default": "gruen,gruen-alt"
+      "default": "h3"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Titel-Größe",
+      "info": "0 = automatisch/responsiv.",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "text",
       "id": "offer_headline",
       "label": "Angebots-Headline",
+      "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar. Leer = aus.",
       "default": "Eine Box gratis!"
     },
     {
@@ -267,10 +290,48 @@
       "default": true
     },
     {
-      "type": "textarea",
-      "id": "card_disclaimer",
-      "label": "Disclaimer-Text (in der Karte)",
-      "default": "Nur gültig für Neu-Abonnenten. Mindestabnahme von 2 Boxen, danach monatlich kündbar."
+      "type": "header",
+      "content": "Karte: Hintergrund-Farbvarianten"
+    },
+    {
+      "type": "paragraph",
+      "content": "Karten wechseln automatisch zwischen Variante A und B. Frei wählbare Farben pro Variante."
+    },
+    {
+      "type": "color",
+      "id": "card_a_bg",
+      "label": "Variante A — Hintergrund",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_a_fg",
+      "label": "Variante A — Text / Button",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_dome",
+      "label": "Variante A — Bogen",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_bg",
+      "label": "Variante B — Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_fg",
+      "label": "Variante B — Text / Button",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_dome",
+      "label": "Variante B — Bogen",
+      "default": "#004d43"
     },
     {
       "type": "header",
