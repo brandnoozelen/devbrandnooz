@@ -26,7 +26,7 @@
 <section
   class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
   aria-labelledby="{{ heading_id }}"
-  style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};"
+  style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};{% if section.settings.section_bg != blank %} --section-bg: {{ section.settings.section_bg }};{% endif %}"
 >
   <div class="page-width">
     {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
@@ -231,8 +231,15 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Farbschema (Section-Hintergrund)",
+      "label": "Farbschema (Dawn-Standard)",
       "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Hintergrund der Section",
+      "info": "Fläche hinter den Karten.",
+      "default": "#f6f6ec"
     },
     {
       "type": "select",

@@ -8,7 +8,7 @@
   --box-showcase-columns-desktop: 4;
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
-  background: var(--bn-off-white); /* Figma BZ Off White #f6f6ec */
+  background: var(--section-bg, var(--bn-off-white)); /* Setting; Default Figma Off-White #f6f6ec */
   color: var(--brandnooz-color-bg);
 }
 

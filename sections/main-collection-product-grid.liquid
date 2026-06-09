@@ -15,6 +15,9 @@
 
 {%- style -%}
   .section-{{ section.id }}-padding {
+    {%- if section.settings.section_bg != blank -%}
+      background: {{ section.settings.section_bg }};
+    {%- endif -%}
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
@@ -267,6 +270,13 @@
     {
       "type": "header",
       "content": "brandnooz Karten-Look"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Hintergrund des Produktrasters",
+      "info": "Fläche hinter den Karten.",
+      "default": "#f6f6ec"
     },
     {
       "type": "select",
