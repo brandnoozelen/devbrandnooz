@@ -119,20 +119,29 @@
             assign variant = forloop.index0 | modulo: 2
             if variant == 0
               assign v_bg = section.settings.card_a_bg
-              assign v_fg = section.settings.card_a_fg
+              assign v_title = section.settings.card_a_title
+              assign v_heart = section.settings.card_a_heart
               assign v_dome = section.settings.card_a_dome
+              assign v_button_bg = section.settings.card_a_button
+              assign v_button_fg = section.settings.card_a_button_icon
             else
               assign v_bg = section.settings.card_b_bg
-              assign v_fg = section.settings.card_b_fg
+              assign v_title = section.settings.card_b_title
+              assign v_heart = section.settings.card_b_heart
               assign v_dome = section.settings.card_b_dome
+              assign v_button_bg = section.settings.card_b_button
+              assign v_button_fg = section.settings.card_b_button_icon
             endif
           -%}
           <li class="brandnooz-box-showcase__item">
             {%- render 'brandnooz-box-card',
                 box: product,
                 card_bg: v_bg,
-                card_fg: v_fg,
+                card_title_color: v_title,
+                card_heart: v_heart,
                 card_dome: v_dome,
+                card_button_bg: v_button_bg,
+                card_button_fg: v_button_fg,
                 card_format: section.settings.card_format,
                 card_title_tag: section.settings.card_title_tag,
                 card_title_size: resolved_title_size,
@@ -312,8 +321,14 @@
     },
     {
       "type": "color",
-      "id": "card_a_fg",
-      "label": "Variante A — Text / Button",
+      "id": "card_a_title",
+      "label": "Variante A — Produktüberschrift",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_heart",
+      "label": "Variante A — Wunschlisten-Herz",
       "default": "#f6f6ec"
     },
     {
@@ -324,14 +339,32 @@
     },
     {
       "type": "color",
+      "id": "card_a_button",
+      "label": "Variante A — Warenkorb-Button",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_a_button_icon",
+      "label": "Variante A — Button-Icon",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
       "id": "card_b_bg",
       "label": "Variante B — Hintergrund",
       "default": "#25b590"
     },
     {
       "type": "color",
-      "id": "card_b_fg",
-      "label": "Variante B — Text / Button",
+      "id": "card_b_title",
+      "label": "Variante B — Produktüberschrift",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_heart",
+      "label": "Variante B — Wunschlisten-Herz",
       "default": "#01322c"
     },
     {
@@ -339,6 +372,18 @@
       "id": "card_b_dome",
       "label": "Variante B — Bogen",
       "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button",
+      "label": "Variante B — Warenkorb-Button",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button_icon",
+      "label": "Variante B — Button-Icon",
+      "default": "#f6f6ec"
     },
     {
       "type": "header",

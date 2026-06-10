@@ -47,6 +47,20 @@
   assign card_dome = card_dome | default: ''
 
   comment
+    Warenkorb-Button frei einfärbbar (Section A/B-Varianten). Ohne diese
+    Params fällt der Button auf card_fg/card_bg zurück (abwärtskompatibel).
+  endcomment
+  assign card_button_bg = card_button_bg | default: ''
+  assign card_button_fg = card_button_fg | default: ''
+
+  comment
+    Produktüberschrift + Wunschlisten-Herz separat einfärbbar. Ohne diese
+    Params fallen beide auf die allgemeine On-Card-Farbe card_fg zurück.
+  endcomment
+  assign card_title_color = card_title_color | default: ''
+  assign card_heart = card_heart | default: ''
+
+  comment
     Titel-Überschrift: Tag H1–H6 frei wählbar, 'none' = ausblenden.
     card_title_size (px) skaliert die Schrift.
   endcomment
@@ -62,6 +76,14 @@
   if card_title_tag == 'none'
     assign show_card_title = false
   endif
+
+  comment
+    Angebots-Headline an-/abschaltbar (Section-Setting). Default true, damit
+    Sections ohne diesen Param (Box-Showcase) unverändert weiter anzeigen.
+  endcomment
+  unless show_offer_headline == false
+    assign show_offer_headline = true
+  endunless
 
   comment
     Offer-Headline: Produkt-Metafeld savings_label hat Vorrang, sonst der
@@ -89,6 +111,18 @@
     endif
     if card_fg != blank
       echo '--card-fg:' | append: card_fg | append: ';--card-button-bg:' | append: card_fg | append: ';'
+    endif
+    if card_button_bg != blank
+      echo '--card-button-bg:' | append: card_button_bg | append: ';'
+    endif
+    if card_button_fg != blank
+      echo '--card-button-fg:' | append: card_button_fg | append: ';'
+    endif
+    if card_title_color != blank
+      echo '--card-title-color:' | append: card_title_color | append: ';'
+    endif
+    if card_heart != blank
+      echo '--card-heart:' | append: card_heart | append: ';'
     endif
     if card_dome != blank
       echo '--card-arch:' | append: card_dome | append: ';'
@@ -233,7 +267,7 @@
         ></div>
       {%- endif -%}
 
-      {%- if offer_headline != blank -%}
+      {%- if show_offer_headline and offer_headline != blank -%}
         <p class="brandnooz-product-card__offer-headline">{{ offer_headline | escape }}</p>
       {%- endif -%}
 
