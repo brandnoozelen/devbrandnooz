@@ -32,9 +32,16 @@
     {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
       <header class="brandnooz-box-showcase__header">
         {%- if section.settings.heading != blank -%}
-          <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
-            {{ section.settings.heading | escape }}
-          </h2>
+          <div class="brandnooz-box-showcase__header-top">
+            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
+              {{ section.settings.heading | escape }}
+            </h2>
+            {%- if section.settings.header_badge_text != blank -%}
+              <span class="brandnooz-box-showcase__badge" aria-hidden="true">
+                {{- section.settings.header_badge_text | escape -}}
+              </span>
+            {%- endif -%}
+          </div>
         {%- else -%}
           <h2 id="{{ heading_id }}" class="visually-hidden">
             {%- if collection.title != blank -%}
@@ -63,10 +70,15 @@
       if section.settings.card_title_size > 0
         assign resolved_title_size = section.settings.card_title_size
       endif
+
+      assign grid_class = 'brandnooz-box-showcase__grid'
+      if section.settings.layout == 'slider'
+        assign grid_class = grid_class | append: ' brandnooz-box-showcase__grid--slider'
+      endif
     -%}
 
     {%- if section.blocks.size > 0 -%}
-      <ul class="brandnooz-box-showcase__grid" role="list">
+      <ul class="{{ grid_class }}" role="list">
         {%- for block in section.blocks -%}
           {%- if block.type == 'card' and block.settings.product != blank -%}
             {%- liquid
@@ -113,7 +125,7 @@
         </div>
       {%- endif -%}
     {%- elsif collection != blank and collection.products_count > 0 -%}
-      <ul class="brandnooz-box-showcase__grid" role="list">
+      <ul class="{{ grid_class }}" role="list">
         {%- for product in collection.products limit: limit -%}
           {%- liquid
             assign variant = forloop.index0 | modulo: 2
@@ -200,6 +212,13 @@
       "label": "Unterzeile"
     },
     {
+      "type": "text",
+      "id": "header_badge_text",
+      "label": "Badge neben der Überschrift",
+      "info": "Lila „new\"-Sprechblase. Leer = aus.",
+      "default": "new"
+    },
+    {
       "type": "collection",
       "id": "collection",
       "label": "Boxen-Collection (Fallback)",
@@ -219,9 +238,19 @@
       "content": "Layout"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Darstellung",
+      "options": [
+        { "value": "slider", "label": "Horizontaler Slider (Figma)" },
+        { "value": "grid", "label": "Raster" }
+      ],
+      "default": "slider"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
-      "label": "Spalten Desktop",
+      "label": "Spalten Desktop (nur Raster)",
       "min": 2,
       "max": 6,
       "step": 1,

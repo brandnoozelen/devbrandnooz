@@ -282,38 +282,38 @@
                 {%- if block.settings.instagram_url != blank -%}
                   <li><a
                     href="{{ block.settings.instagram_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Instagram' }}"
                     rel="noopener"
                     target="_blank"
-                  >Instagram</a></li>
-                {%- endif -%}
-                {%- if block.settings.facebook_url != blank -%}
-                  <li><a
-                    href="{{ block.settings.facebook_url }}"
-                    class="brandnooz-footer__social-link"
-                    aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Facebook' }}"
-                    rel="noopener"
-                    target="_blank"
-                  >Facebook</a></li>
+                  >{%- render 'icon-instagram' -%}</a></li>
                 {%- endif -%}
                 {%- if block.settings.youtube_url != blank -%}
                   <li><a
                     href="{{ block.settings.youtube_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'YouTube' }}"
                     rel="noopener"
                     target="_blank"
-                  >YouTube</a></li>
+                  >{%- render 'icon-youtube' -%}</a></li>
+                {%- endif -%}
+                {%- if block.settings.facebook_url != blank -%}
+                  <li><a
+                    href="{{ block.settings.facebook_url }}"
+                    class="brandnooz-footer__social-icon"
+                    aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Facebook' }}"
+                    rel="noopener"
+                    target="_blank"
+                  >{%- render 'icon-facebook' -%}</a></li>
                 {%- endif -%}
                 {%- if block.settings.tiktok_url != blank -%}
                   <li><a
                     href="{{ block.settings.tiktok_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'TikTok' }}"
                     rel="noopener"
                     target="_blank"
-                  >TikTok</a></li>
+                  >{%- render 'icon-tiktok' -%}</a></li>
                 {%- endif -%}
               </ul>
           {%- endcase -%}
@@ -323,14 +323,12 @@
 
     <div class="brandnooz-footer__legal">
       <p class="brandnooz-footer__copyright">
-        {{- 'brandnooz.footer.copyright_year' | t: year: 'now' | date: '%Y' -}}
+        {%- if section.settings.copyright_text != blank -%}
+          {{- section.settings.copyright_text | escape -}}
+        {%- else -%}
+          {{- 'brandnooz.footer.copyright_year' | t: year: 'now' | date: '%Y' -}}
+        {%- endif -%}
       </p>
-      <ul class="brandnooz-footer__legal-list" role="list">
-        <li><a href="{{ shop.url }}/policies/legal-notice" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_imprint' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/privacy-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_privacy' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/terms-of-service" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_terms' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/refund-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_revocation' | t }}</a></li>
-      </ul>
     </div>
   </div>
 </footer>
@@ -373,6 +371,17 @@
       "label": "t:sections.brandnooz-footer.settings.show_masthead_pills.label",
       "info": "t:sections.brandnooz-footer.settings.show_masthead_pills.info",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Fußzeile (Copyright)"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright-/Impressum-Zeile",
+      "info": "Leer = automatische Kurzzeile mit Jahr.",
+      "default": "© brandnooz Media GmbH, Holstentwiete 15, D-22763 Hamburg, info@brandnooz.de, Sitz in Hamburg – Amtsgericht Hamburg, HRB 109289, vertreten durch Daniele Fontaniello"
     },
     {
       "type": "header",

@@ -34,8 +34,6 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgba(1, 50, 44, 0.18);
 }
 
 .brandnooz-footer__brand {
@@ -326,22 +324,44 @@
   width: auto;
 }
 
-/* Social-List (im Grid-Block) */
+/* Social-Icons (im Grid-Block) — Icon-Reihe „Jetzt weitersagen!" */
 
 .brandnooz-footer__social-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.brandnooz-footer__social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brandnooz-color-ink);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.brandnooz-footer__social-icon .icon {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.brandnooz-footer__social-icon:hover,
+.brandnooz-footer__social-icon:focus-visible {
+  color: var(--bn-off-white);
+  transform: translateY(-1px);
 }
 
 /* Legal-Bottom-Bar */
 
 .brandnooz-footer__legal {
-  padding-top: 24px;
-  border-top: 1px solid rgba(1, 50, 44, 0.18);
+  padding-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -379,33 +399,31 @@
 
 @media (min-width: 750px) {
   .brandnooz-footer {
-    padding: 96px 40px 40px;
+    padding: 80px 40px 40px;
   }
 
+  /* Figma-Layout: Logo links, Link-/Social-Spalten rechts daneben,
+   * Copyright volle Breite darunter. */
   .brandnooz-footer__inner {
-    gap: 56px;
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 2fr;
+    column-gap: 48px;
+    row-gap: 48px;
+    align-items: start;
   }
 
   .brandnooz-footer__masthead {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px;
-    padding-bottom: 44px;
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  .brandnooz-footer__pills {
-    justify-content: flex-end;
+  .brandnooz-footer__grid {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .brandnooz-footer__legal {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .brandnooz-footer__legal-list {
-    justify-content: flex-end;
+    grid-column: 1 / -1;
   }
 }
 

@@ -22,6 +22,14 @@
   text-align: left;
 }
 
+/* Überschrift + „new"-Sprechblase nebeneinander */
+.brandnooz-box-showcase__header-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
 .brandnooz-box-showcase__heading {
   font-family: var(--brandnooz-font-display);
   font-weight: var(--brandnooz-font-display-weight);
@@ -31,6 +39,25 @@
   letter-spacing: -0.03em;
   margin: 10px 0 14px;
   color: var(--brandnooz-color-bg);
+}
+
+/* Lila „new"-Blob (wie Figma): organische Sprechblase, leicht gekippt */
+.brandnooz-box-showcase__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  background: var(--bn-color-purple);
+  color: var(--bn-green-500);
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-style: italic;
+  font-size: clamp(20px, 3.4vw, 32px);
+  line-height: 1;
+  padding: 14px 26px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform: rotate(-9deg);
+  white-space: nowrap;
 }
 
 .brandnooz-box-showcase__subheading {
@@ -82,10 +109,45 @@
   text-decoration: none;
 }
 
+/* --- Horizontaler Slider (Figma): Karten in einer Reihe, Scroll-Snap, Peek ---
+ * Doppelte Klasse → überschreibt die Grid-Regeln (auch in den Media-Queries). */
+.brandnooz-box-showcase__grid.brandnooz-box-showcase__grid--slider {
+  display: flex;
+  grid-template-columns: none;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.brandnooz-box-showcase__grid--slider::-webkit-scrollbar {
+  display: none;
+}
+
+.brandnooz-box-showcase__grid--slider > .brandnooz-box-showcase__item {
+  flex: 0 0 auto;
+  width: 80vw;
+  max-width: 340px;
+  scroll-snap-align: start;
+}
+
 @media (min-width: 600px) {
   .brandnooz-box-showcase__grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .brandnooz-box-showcase__grid.brandnooz-box-showcase__grid--slider {
+    gap: 24px;
+  }
+
+  .brandnooz-box-showcase__grid--slider > .brandnooz-box-showcase__item {
+    width: 300px;
+    max-width: none;
   }
 }
 

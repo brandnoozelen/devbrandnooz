@@ -105,8 +105,10 @@
     "brandnooz-box-showcase": {
       "type": "brandnooz-box-showcase",
       "settings": {
-        "heading": "Unsere Boxen",
-        "subheading": "Monatlich neu kuratiert — entdecke neue Marken in jeder Box.",
+        "heading": "Surprise Box Angebote",
+        "subheading": "",
+        "header_badge_text": "new",
+        "layout": "slider",
         "collection": "all",
         "products_to_show": 6,
         "columns_desktop": 4,
