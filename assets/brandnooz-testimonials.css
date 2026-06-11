@@ -289,6 +289,94 @@
   }
 }
 
+/* ===== Karten-Raster (Figma „Eure Meinungen"): Off-White-Karten auf Lila ===== */
+
+.brandnooz-testimonials--grid {
+  background: var(--section-bg, var(--bn-color-purple));
+  color: var(--bn-off-white);
+}
+
+.brandnooz-testimonials--grid .brandnooz-testimonials__heading {
+  color: var(--bn-purple-300);
+}
+
+.brandnooz-testimonials--grid .brandnooz-testimonials__eyebrow {
+  color: var(--bn-off-white);
+  opacity: 0.85;
+}
+
+.brandnooz-testimonials__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.brandnooz-testimonials__card {
+  list-style: none;
+  margin: 0;
+  background: var(--bn-off-white);
+  color: var(--bn-green-900);
+  border-radius: 18px;
+  padding: 26px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brandnooz-testimonials__card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brandnooz-testimonials__card-rating {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--bn-green-600);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.brandnooz-testimonials__card-star.is-empty {
+  opacity: 0.25;
+}
+
+.brandnooz-testimonials__card-date {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.brandnooz-testimonials__card-body {
+  margin: 0;
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-size: clamp(17px, 1rem + 0.4vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--bn-purple-400);
+}
+
+.brandnooz-testimonials__card-author {
+  margin-top: auto;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+@media (min-width: 750px) {
+  .brandnooz-testimonials__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brandnooz-testimonials__quote {
     transition: none;

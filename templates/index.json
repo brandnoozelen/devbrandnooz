@@ -176,8 +176,10 @@
       },
       "block_order": ["stat_1", "stat_2", "stat_3", "quote_1", "quote_2", "quote_3", "quote_4", "quote_5"],
       "settings": {
-        "eyebrow": "★ Was unsere Kund:innen sagen",
-        "heading": "Vertraut von über 280.000 Box-Fans",
+        "eyebrow": "",
+        "heading": "Eure Meinungen ist uns wichtig!",
+        "layout": "grid",
+        "section_bg": "#5d279e",
         "color_scheme": "background-1",
         "rotation_seconds": 6,
         "show_trustpilot": true,
