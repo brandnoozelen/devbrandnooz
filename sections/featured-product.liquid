@@ -337,17 +337,19 @@
                 {% render 'icon-with-text', block: block %}
             {%- endcase -%}
           {%- endfor -%}
-          <a
-            {% if product == blank %}
-              role="link" aria-disabled="true"
-            {% else %}
-              href="{{ product.url }}"
-            {% endif %}
-            class="link product__view-details animate-arrow"
-          >
-            {{ 'products.product.view_full_details' | t }}
-            {% render 'icon-arrow' %}
-          </a>
+          {%- if section.settings.show_view_full_details -%}
+            <a
+              {% if product == blank %}
+                role="link" aria-disabled="true"
+              {% else %}
+                href="{{ product.url }}"
+              {% endif %}
+              class="link product__view-details animate-arrow"
+            >
+              {{ 'products.product.view_full_details' | t }}
+              {% render 'icon-arrow' %}
+            </a>
+          {%- endif -%}
         </product-info>
       </div>
       {%- if section.settings.media_position == 'right' -%}
@@ -1324,6 +1326,13 @@
       "type": "product",
       "id": "product",
       "label": "t:sections.featured-product.settings.product.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_full_details",
+      "default": false,
+      "label": "Link „Vollständige Details anzeigen\" zeigen",
+      "info": "Blendet den Link unter den Kauf-Buttons ein/aus."
     },
     {
       "type": "select",
