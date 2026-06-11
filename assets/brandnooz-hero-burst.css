@@ -5,8 +5,32 @@
   padding: 32px 20px 56px;
   position: relative;
   overflow: hidden;
-  background: var(--brandnooz-color-bg);
+  background: var(--hero-bg, var(--brandnooz-color-bg));
   color: var(--brandnooz-color-ink);
+}
+
+/* Optionales Hintergrundbild — füllt die ganze Section hinter dem Inhalt. */
+.brandnooz-hero-burst__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.brandnooz-hero-burst__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Abdunklung über dem Hintergrundbild (Lesbarkeit). */
+.brandnooz-hero-burst__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--hero-overlay, 0));
+  pointer-events: none;
 }
 
 /* Figma-Dome: heller grüner Bogen steigt von unten auf (wie Karten/Hero-Vorlage). */
@@ -15,14 +39,19 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -45%;
+  bottom: calc(-45% + var(--hero-dome-offset-y, 0%));
   transform: translateX(-50%);
-  width: min(1000px, 92%);
+  width: calc(min(1000px, 92%) * var(--hero-dome-size, 1));
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: var(--bn-green-600);
+  background: var(--hero-dome, var(--bn-green-600));
   opacity: 0.4;
   pointer-events: none;
+}
+
+/* Bogen abschaltbar (Setting). */
+.brandnooz-hero-burst--no-dome::before {
+  display: none;
 }
 
 .brandnooz-hero-burst__grid {
@@ -49,16 +78,41 @@
 .brandnooz-hero-burst__heading {
   font-family: var(--brandnooz-font-display);
   font-weight: var(--brandnooz-font-display-weight);
-  font-size: clamp(48px, 11vw, 108px);
+  font-size: var(--hero-heading-size, clamp(48px, 11vw, 108px));
   line-height: 0.9;
   letter-spacing: -0.04em;
   margin: 14px 0 20px;
   text-wrap: balance;
+  color: var(--hero-heading, var(--brandnooz-color-ink));
+  transform: translate(var(--hero-heading-x, 0), var(--hero-heading-y, 0));
 }
 
 .brandnooz-hero-burst__heading-accent {
   font-style: italic;
-  color: var(--brandnooz-color-accent);
+  color: var(--hero-heading-accent, var(--brandnooz-color-accent));
+}
+
+/* Text-Ausrichtung (Setting links/mitte/rechts) */
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__text {
+  text-align: left;
+}
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__text {
+  text-align: center;
+}
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__text {
+  text-align: right;
+}
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__trust {
+  justify-content: flex-start;
+}
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__trust {
+  justify-content: center;
+}
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__trust {
+  justify-content: flex-end;
 }
 
 .brandnooz-hero-burst__subline {
@@ -153,18 +207,20 @@
   mask-position: center;
 }
 
-.brandnooz-hero-burst__portrait-img,
-.brandnooz-hero-burst__portrait-placeholder {
+/* Option „Ohne Maske": normales Bild mit abgerundeten Ecken statt Zackenstern. */
+.brandnooz-hero-burst__portrait--plain {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: transparent;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.brandnooz-hero-burst__portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-}
-
-.brandnooz-hero-burst__portrait-placeholder {
-  background:
-    radial-gradient(circle at 35% 35%, rgba(244, 247, 220, 0.4), transparent 60%),
-    var(--brandnooz-color-surface);
 }
 
 .brandnooz-hero-burst__bubble {
