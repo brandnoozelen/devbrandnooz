@@ -51,15 +51,35 @@
 
     <div class="brandnooz-header__actions">
       {%- if show_account -%}
+        {%- liquid
+          if customer
+            assign account_label = 'brandnooz.header.account_logged_in' | t: name: customer.first_name
+          else
+            assign account_label = 'brandnooz.header.account_login' | t
+          endif
+          assign account_label = account_label | strip
+        -%}
         <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          href="{{ routes.account_url }}"
           class="brandnooz-header__account-link"
+          aria-label="{{ account_label }}"
+          title="{{ account_label }}"
         >
-          {%- if customer -%}
-            {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
-          {%- else -%}
-            {{ 'brandnooz.header.account_login' | t }}
-          {%- endif -%}
+          <svg
+            class="brandnooz-header__account-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20.5a7 7 0 0 1 14 0" />
+          </svg>
+          <span class="visually-hidden">{{ account_label }}</span>
         </a>
       {%- endif -%}
 
@@ -124,7 +144,7 @@
             {%- endfor -%}
             {%- if show_account -%}
               <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                href="{{ routes.account_url }}"
                 class="brandnooz-header__mobile-link"
               >
                 {%- if customer -%}
