@@ -8,6 +8,7 @@
   {%- assign product_variant = product.selected_or_first_available_variant -%}
   {%- assign legend_id = 'selling-plans-legend-' | append: product.id -%}
   {%- assign max_savings_percent = 0 -%}
+  {%- assign recommended_group_id = '' -%}
   {%- for group in product.selling_plan_groups -%}
     {%- for selling_plan_allocation in product_variant.selling_plan_allocations -%}
       {%- if selling_plan_allocation.selling_plan_group_id == group.id -%}
@@ -15,6 +16,7 @@
           {%- assign current_percent = price_adjustment.value | plus: 0 -%}
           {%- if current_percent > max_savings_percent -%}
             {%- assign max_savings_percent = current_percent -%}
+            {%- assign recommended_group_id = group.id -%}
           {%- endif -%}
           {%- break -%}
         {%- endfor -%}
@@ -35,7 +37,11 @@
     </p>
 
     {%- assign onetime_id = 'selling-plans-' | append: product.id | append: '-onetime' -%}
-    <label for="{{ onetime_id }}" class="brandnooz-selling-plans__option">
+    <label
+      for="{{ onetime_id }}"
+      class="brandnooz-selling-plans__option"
+      data-summary-price="{{ product_variant.price | money | strip_html | escape }}"
+    >
       <input
         type="radio"
         name="purchase_option"
@@ -46,8 +52,10 @@
         checked
       >
       <span class="brandnooz-selling-plans__option-body">
-        <span class="brandnooz-selling-plans__option-title">
-          {{ 'products.product.selling_plans.one_time_purchase' | t }}
+        <span class="brandnooz-selling-plans__option-main">
+          <span class="brandnooz-selling-plans__option-title">
+            {{ 'products.product.selling_plans.one_time_purchase' | t }}
+          </span>
         </span>
         <span class="brandnooz-selling-plans__option-price">
           {{ product_variant.price | money }}
@@ -84,7 +92,11 @@
       -%}
 
       <div class="brandnooz-selling-plans__group">
-        <label for="{{ group_radio_id }}" class="brandnooz-selling-plans__option brandnooz-selling-plans__option--subscription">
+        <label
+          for="{{ group_radio_id }}"
+          class="brandnooz-selling-plans__option brandnooz-selling-plans__option--subscription{% if group.id == recommended_group_id %} brandnooz-selling-plans__option--recommended{% endif %}"
+          data-summary-price="{{ plan_allocation.price | money | strip_html | escape }}"
+        >
           <input
             type="radio"
             name="purchase_option"
@@ -96,7 +108,14 @@
             data-select-id="{{ group_select_id }}"
           >
           <span class="brandnooz-selling-plans__option-body">
-            <span class="brandnooz-selling-plans__option-title">{{ group_label | escape }}</span>
+            <span class="brandnooz-selling-plans__option-main">
+              <span class="brandnooz-selling-plans__option-title">{{ group_label | escape }}</span>
+              {%- if group.id == recommended_group_id -%}
+                <span class="brandnooz-selling-plans__option-flag">
+                  {{- 'brandnooz.subscription.recommended_label' | t -}}
+                </span>
+              {%- endif -%}
+            </span>
             <span class="brandnooz-selling-plans__option-price">
               {{ plan_allocation.price | money }}
               {%- if percentage_amount > 0 -%}
@@ -133,6 +152,27 @@
         {%- endif -%}
       </div>
     {%- endfor -%}
+
+    {%- assign box_value = product.metafields.brandnooz.target_value_of_goods -%}
+    {%- capture box_value_str -%}{{ box_value }}{%- endcapture -%}
+    <div class="brandnooz-selling-plans__summary">
+      {%- if box_value != blank -%}
+        <p class="brandnooz-selling-plans__summary-value">
+          {{- 'brandnooz.subscription.summary_value_html' | t: value: box_value_str -}}
+        </p>
+      {%- endif -%}
+      <p class="brandnooz-selling-plans__summary-price-line">
+        <span class="brandnooz-selling-plans__summary-prefix">
+          {{- 'brandnooz.subscription.summary_prefix' | t -}}
+        </span>
+        <span class="brandnooz-selling-plans__summary-price" data-bn-summary-price>
+          {{- product_variant.price | money -}}
+        </span>
+      </p>
+      <p class="brandnooz-selling-plans__summary-fineprint">
+        {{- 'brandnooz.subscription.summary_fineprint' | t -}}
+      </p>
+    </div>
 
     {%- render 'brandnooz-subscription-benefits', max_savings_percent: max_savings_percent -%}
   </product-subscriptions>

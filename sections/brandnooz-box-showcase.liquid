@@ -26,15 +26,22 @@
 <section
   class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
   aria-labelledby="{{ heading_id }}"
-  style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};"
+  style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};{% if section.settings.section_bg != blank %} --section-bg: {{ section.settings.section_bg }};{% endif %}"
 >
   <div class="page-width">
     {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
       <header class="brandnooz-box-showcase__header">
         {%- if section.settings.heading != blank -%}
-          <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
-            {{ section.settings.heading | escape }}
-          </h2>
+          <div class="brandnooz-box-showcase__header-top">
+            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
+              {{ section.settings.heading | escape }}
+            </h2>
+            {%- if section.settings.header_badge_text != blank -%}
+              <span class="brandnooz-box-showcase__badge" aria-hidden="true">
+                {{- section.settings.header_badge_text | escape -}}
+              </span>
+            {%- endif -%}
+          </div>
         {%- else -%}
           <h2 id="{{ heading_id }}" class="visually-hidden">
             {%- if collection.title != blank -%}
@@ -58,8 +65,20 @@
       </h2>
     {%- endif -%}
 
+    {%- liquid
+      assign resolved_title_size = ''
+      if section.settings.card_title_size > 0
+        assign resolved_title_size = section.settings.card_title_size
+      endif
+
+      assign grid_class = 'brandnooz-box-showcase__grid'
+      if section.settings.layout == 'slider'
+        assign grid_class = grid_class | append: ' brandnooz-box-showcase__grid--slider'
+      endif
+    -%}
+
     {%- if section.blocks.size > 0 -%}
-      <ul class="brandnooz-box-showcase__grid" role="list">
+      <ul class="{{ grid_class }}" role="list">
         {%- for block in section.blocks -%}
           {%- if block.type == 'card' and block.settings.product != blank -%}
             {%- liquid
@@ -73,9 +92,10 @@
                   box: block.settings.product,
                   card_scheme: block.settings.color_scheme,
                   card_format: block_format,
+                  card_title_tag: section.settings.card_title_tag,
+                  card_title_size: resolved_title_size,
                   block_badge_text: block.settings.badge_text,
                   block_badge_color: block.settings.badge_color,
-                  card_disclaimer: section.settings.card_disclaimer,
                   show_rating: section.settings.show_rating,
                   offer_headline: section.settings.offer_headline,
                   show_target_value: section.settings.show_target_value,
@@ -105,25 +125,38 @@
         </div>
       {%- endif -%}
     {%- elsif collection != blank and collection.products_count > 0 -%}
-      {%- liquid
-        comment
-          Collection-Modus: grünes Schema automatisch (Vorlagen-Look), Töne
-          alternieren für Rhythmus wie in der Vorlage.
-        endcomment
-        assign auto_schemes = section.settings.collection_scheme | default: 'gruen,gruen-alt' | split: ','
-      -%}
-      <ul class="brandnooz-box-showcase__grid" role="list">
+      <ul class="{{ grid_class }}" role="list">
         {%- for product in collection.products limit: limit -%}
           {%- liquid
-            assign scheme_index = forloop.index0 | modulo: auto_schemes.size
-            assign auto_scheme = auto_schemes[scheme_index] | strip
+            assign variant = forloop.index0 | modulo: 2
+            if variant == 0
+              assign v_bg = section.settings.card_a_bg
+              assign v_title = section.settings.card_a_title
+              assign v_heart = section.settings.card_a_heart
+              assign v_dome = section.settings.card_a_dome
+              assign v_button_bg = section.settings.card_a_button
+              assign v_button_fg = section.settings.card_a_button_icon
+            else
+              assign v_bg = section.settings.card_b_bg
+              assign v_title = section.settings.card_b_title
+              assign v_heart = section.settings.card_b_heart
+              assign v_dome = section.settings.card_b_dome
+              assign v_button_bg = section.settings.card_b_button
+              assign v_button_fg = section.settings.card_b_button_icon
+            endif
           -%}
           <li class="brandnooz-box-showcase__item">
             {%- render 'brandnooz-box-card',
                 box: product,
-                card_scheme: auto_scheme,
+                card_bg: v_bg,
+                card_title_color: v_title,
+                card_heart: v_heart,
+                card_dome: v_dome,
+                card_button_bg: v_button_bg,
+                card_button_fg: v_button_fg,
                 card_format: section.settings.card_format,
-                card_disclaimer: section.settings.card_disclaimer,
+                card_title_tag: section.settings.card_title_tag,
+                card_title_size: resolved_title_size,
                 show_rating: section.settings.show_rating,
                 offer_headline: section.settings.offer_headline,
                 show_target_value: section.settings.show_target_value,
@@ -179,6 +212,13 @@
       "label": "Unterzeile"
     },
     {
+      "type": "text",
+      "id": "header_badge_text",
+      "label": "Badge neben der Überschrift",
+      "info": "Lila „new\"-Sprechblase. Leer = aus.",
+      "default": "new"
+    },
+    {
       "type": "collection",
       "id": "collection",
       "label": "Boxen-Collection (Fallback)",
@@ -198,9 +238,19 @@
       "content": "Layout"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Darstellung",
+      "options": [
+        { "value": "slider", "label": "Horizontaler Slider (Figma)" },
+        { "value": "grid", "label": "Raster" }
+      ],
+      "default": "slider"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
-      "label": "Spalten Desktop",
+      "label": "Spalten Desktop (nur Raster)",
       "min": 2,
       "max": 6,
       "step": 1,
@@ -219,8 +269,15 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "Farbschema (Section-Hintergrund)",
+      "label": "Farbschema (Dawn-Standard)",
       "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Hintergrund der Section",
+      "info": "Fläche hinter den Karten.",
+      "default": "#f6f6ec"
     },
     {
       "type": "select",
@@ -235,29 +292,40 @@
     },
     {
       "type": "header",
-      "content": "Karte: Vorlagen-Layout"
-    },
-    {
-      "type": "paragraph",
-      "content": "Diese Texte gelten für alle Karten (Titel + Bild kommen pro Produkt). Pro Produkt kann das Metafeld brandnooz.savings_label die Angebots-Headline überschreiben."
+      "content": "Karte: Titel + Angebot"
     },
     {
       "type": "select",
-      "id": "collection_scheme",
-      "label": "Auto-Farbschema (Collection-Modus)",
-      "info": "Wird genutzt, wenn keine Karten-Blocks gesetzt sind.",
+      "id": "card_title_tag",
+      "label": "Produktname-Überschrift",
+      "info": "Tag/Größe der fetten Überschrift in der Karte. „Ausblenden\" entfernt sie ganz.",
       "options": [
-        { "value": "gruen,gruen-alt", "label": "Grün (Töne wechseln)" },
-        { "value": "gruen", "label": "Grün (dunkel)" },
-        { "value": "gruen-alt", "label": "Grün (mittel)" },
-        { "value": "gruen,blau,lila", "label": "Bunt (grün/blau/lila)" }
+        { "value": "none", "label": "Ausblenden" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
       ],
-      "default": "gruen,gruen-alt"
+      "default": "h3"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Titel-Größe",
+      "info": "0 = automatisch/responsiv.",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "text",
       "id": "offer_headline",
       "label": "Angebots-Headline",
+      "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar. Leer = aus.",
       "default": "Eine Box gratis!"
     },
     {
@@ -267,10 +335,84 @@
       "default": true
     },
     {
-      "type": "textarea",
-      "id": "card_disclaimer",
-      "label": "Disclaimer-Text (in der Karte)",
-      "default": "Nur gültig für Neu-Abonnenten. Mindestabnahme von 2 Boxen, danach monatlich kündbar."
+      "type": "header",
+      "content": "Karte: Hintergrund-Farbvarianten"
+    },
+    {
+      "type": "paragraph",
+      "content": "Karten wechseln automatisch zwischen Variante A und B. Frei wählbare Farben pro Variante."
+    },
+    {
+      "type": "color",
+      "id": "card_a_bg",
+      "label": "Variante A — Hintergrund",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_a_title",
+      "label": "Variante A — Produktüberschrift",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_heart",
+      "label": "Variante A — Wunschlisten-Herz",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_dome",
+      "label": "Variante A — Bogen",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_a_button",
+      "label": "Variante A — Warenkorb-Button",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_a_button_icon",
+      "label": "Variante A — Button-Icon",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_bg",
+      "label": "Variante B — Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_title",
+      "label": "Variante B — Produktüberschrift",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_heart",
+      "label": "Variante B — Wunschlisten-Herz",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_dome",
+      "label": "Variante B — Bogen",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button",
+      "label": "Variante B — Warenkorb-Button",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button_icon",
+      "label": "Variante B — Button-Icon",
+      "default": "#f6f6ec"
     },
     {
       "type": "header",

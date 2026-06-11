@@ -9,7 +9,25 @@
   color: var(--brandnooz-color-ink);
 }
 
+/* Figma-Dome: heller grüner Bogen steigt von unten auf (wie Karten/Hero-Vorlage). */
+.brandnooz-hero-burst::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -45%;
+  transform: translateX(-50%);
+  width: min(1000px, 92%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--bn-green-600);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .brandnooz-hero-burst__grid {
+  position: relative;
+  z-index: 1;
   max-width: 1440px;
   margin: 0 auto;
   display: flex;
@@ -158,8 +176,8 @@
   width: 90px;
   height: 90px;
   border-radius: 999px;
-  background: #0f1f1a;
-  color: var(--brandnooz-color-accent);
+  background: var(--bn-color-purple); /* Figma: lila Sprechblase #5d279e */
+  color: var(--bn-color-white);
   display: flex;
   align-items: center;
   justify-content: center;

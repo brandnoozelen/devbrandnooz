@@ -16,9 +16,10 @@
 {%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
 
 <section
-  class="brandnooz-testimonials color-{{ section.settings.color_scheme }}"
+  class="brandnooz-testimonials color-{{ section.settings.color_scheme }}{% if section.settings.layout == 'grid' %} brandnooz-testimonials--grid{% endif %}"
   aria-labelledby="{{ heading_id }}"
   data-rotate-interval="{{ section.settings.rotation_seconds | default: 6 | times: 1000 }}"
+  {% if section.settings.section_bg != blank %}style="--section-bg: {{ section.settings.section_bg }};"{% endif %}
 >
   <div class="brandnooz-testimonials__inner">
     <header class="brandnooz-testimonials__header">
@@ -36,6 +37,37 @@
       {%- endif -%}
     </header>
 
+    {%- if section.settings.layout == 'grid' -%}
+      <ul class="brandnooz-testimonials__grid" role="list">
+        {%- for block in quote_blocks -%}
+          <li class="brandnooz-testimonials__card" {{ block.shopify_attributes }}>
+            <div class="brandnooz-testimonials__card-head">
+              {%- if block.settings.rating > 0 -%}
+                {%- assign rating_int = block.settings.rating | round -%}
+                <span
+                  class="brandnooz-testimonials__card-rating"
+                  role="img"
+                  aria-label="{{ 'brandnooz.testimonials.rating_aria' | t: rating: rating_int }}"
+                >
+                  {%- for i in (1..5) -%}
+                    <span class="brandnooz-testimonials__card-star{% if i > rating_int %} is-empty{% endif %}" aria-hidden="true">★</span>
+                  {%- endfor -%}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.context != blank -%}
+                <span class="brandnooz-testimonials__card-date">{{ block.settings.context | escape }}</span>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.quote != blank -%}
+              <blockquote class="brandnooz-testimonials__card-body">{{ block.settings.quote | escape }}</blockquote>
+            {%- endif -%}
+            {%- if block.settings.author != blank -%}
+              <figcaption class="brandnooz-testimonials__card-author">{{ block.settings.author | escape }}</figcaption>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
     <div class="brandnooz-testimonials__layout">
       <aside class="brandnooz-testimonials__stats" aria-label="{{ 'brandnooz.testimonials.stats_aria' | t }}">
         {%- if section.settings.show_trustpilot -%}
@@ -132,6 +164,7 @@
         {%- endif -%}
       </div>
     </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -156,6 +189,23 @@
       "id": "heading",
       "label": "t:sections.brandnooz-testimonials.settings.heading.label",
       "default": "Vertraut von über 280.000 Box-Fans"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Darstellung",
+      "options": [
+        { "value": "grid", "label": "Karten-Raster (Figma)" },
+        { "value": "carousel", "label": "Carousel + Statistiken" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Hintergrund der Section",
+      "info": "Im Karten-Raster: Flächenfarbe hinter den Bewertungskarten.",
+      "default": "#5d279e"
     },
     {
       "type": "color_scheme",

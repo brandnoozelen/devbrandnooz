@@ -7,14 +7,11 @@
 {{ 'brandnooz-product-filter.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
 
-{%- if section.settings.enable_quick_add -%}
-  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
-
 {%- style -%}
   .section-{{ section.id }}-padding {
+    {%- if section.settings.section_bg != blank -%}
+      background: {{ section.settings.section_bg }};
+    {%- endif -%}
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
@@ -133,6 +130,16 @@
           <div class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}">
             <div class="loading-overlay gradient"></div>
 
+            {%- liquid
+              comment
+                Gleicher Vorlagen-Look wie der Box-Showcase: frei wählbare
+                Farbvarianten A/B (wechseln), Titel-Tag/Größe, kein Disclaimer.
+              endcomment
+              assign resolved_title_size = ''
+              if section.settings.card_title_size > 0
+                assign resolved_title_size = section.settings.card_title_size
+              endif
+            -%}
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
@@ -142,9 +149,39 @@
               "
             >
               {%- for product in collection.products -%}
+                {%- liquid
+                  assign variant = forloop.index0 | modulo: 2
+                  if variant == 0
+                    assign v_bg = section.settings.card_a_bg
+                    assign v_title = section.settings.card_a_title
+                    assign v_heart = section.settings.card_a_heart
+                    assign v_dome = section.settings.card_a_dome
+                    assign v_button_bg = section.settings.card_a_button
+                    assign v_button_fg = section.settings.card_a_button_icon
+                  else
+                    assign v_bg = section.settings.card_b_bg
+                    assign v_title = section.settings.card_b_title
+                    assign v_heart = section.settings.card_b_heart
+                    assign v_dome = section.settings.card_b_dome
+                    assign v_button_bg = section.settings.card_b_button
+                    assign v_button_fg = section.settings.card_b_button_icon
+                  endif
+                -%}
                 <li class="grid__item brandnooz-collection-grid__item">
                   {% render 'brandnooz-box-card',
                     box: product,
+                    card_bg: v_bg,
+                    card_title_color: v_title,
+                    card_heart: v_heart,
+                    card_dome: v_dome,
+                    card_button_bg: v_button_bg,
+                    card_button_fg: v_button_fg,
+                    card_format: section.settings.card_format,
+                    card_title_tag: section.settings.card_title_tag,
+                    card_title_size: resolved_title_size,
+                    show_rating: section.settings.show_rating,
+                    show_offer_headline: section.settings.show_offer_headline,
+                    offer_headline: section.settings.offer_headline,
                     section_id: section.id,
                     section: section
                   %}
@@ -187,52 +224,147 @@
     },
     {
       "type": "header",
-      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+      "content": "brandnooz Karten-Look"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Hintergrund des Produktrasters",
+      "info": "Fläche hinter den Karten.",
+      "default": "#f6f6ec"
     },
     {
       "type": "select",
-      "id": "image_ratio",
+      "id": "card_title_tag",
+      "label": "Produktname-Überschrift",
+      "info": "Tag/Größe der fetten Überschrift. „Ausblenden\" entfernt sie ganz.",
       "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
-        },
-        {
-          "value": "portrait",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
-        }
+        { "value": "none", "label": "Ausblenden" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
       ],
-      "default": "adapt",
-      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+      "default": "h3"
     },
     {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Titel-Größe",
+      "info": "0 = automatisch/responsiv.",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 0
     },
     {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+      "type": "select",
+      "id": "card_format",
+      "label": "Produktformat",
+      "options": [
+        { "value": "hoch", "label": "Hochformat (3:4)" },
+        { "value": "quadrat", "label": "Quadratisch (1:1)" }
+      ],
+      "default": "hoch"
     },
     {
       "type": "checkbox",
       "id": "show_rating",
-      "default": true,
-      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
-      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+      "label": "Produktbewertung anzeigen",
+      "info": "Sterne-Rating (Okendo) unter dem Bild. Setzt eine Bewertungs-App voraus.",
+      "default": true
     },
     {
       "type": "checkbox",
-      "id": "enable_quick_add",
-      "default": false,
-      "label": "t:sections.main-collection-product-grid.settings.enable_quick_buy.label"
+      "id": "show_offer_headline",
+      "label": "Angebots-Headline anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "offer_headline",
+      "label": "Angebots-Headline",
+      "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar. Leer = aus.",
+      "default": "Eine Box gratis!"
+    },
+    {
+      "type": "header",
+      "content": "Karten-Hintergrund (Farbvarianten A/B)"
+    },
+    {
+      "type": "color",
+      "id": "card_a_bg",
+      "label": "Variante A — Hintergrund",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_a_title",
+      "label": "Variante A — Produktüberschrift",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_heart",
+      "label": "Variante A — Wunschlisten-Herz",
+      "default": "#f6f6ec"
+    },
+    {
+      "type": "color",
+      "id": "card_a_dome",
+      "label": "Variante A — Bogen",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_a_button",
+      "label": "Variante A — Warenkorb-Button",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_a_button_icon",
+      "label": "Variante A — Button-Icon",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_bg",
+      "label": "Variante B — Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_b_title",
+      "label": "Variante B — Produktüberschrift",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_heart",
+      "label": "Variante B — Wunschlisten-Herz",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_dome",
+      "label": "Variante B — Bogen",
+      "default": "#004d43"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button",
+      "label": "Variante B — Warenkorb-Button",
+      "default": "#01322c"
+    },
+    {
+      "type": "color",
+      "id": "card_b_button_icon",
+      "label": "Variante B — Button-Icon",
+      "default": "#f6f6ec"
     },
     {
       "type": "header",

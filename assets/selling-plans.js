@@ -17,7 +17,18 @@
       this.input = this.querySelector('input[name="selling_plan"]');
       this.radios = Array.from(this.querySelectorAll('input[name="purchase_option"]'));
       this.selects = Array.from(this.querySelectorAll('select[data-group-id]'));
+      this.summaryPrice = this.querySelector('[data-bn-summary-price]');
       this.attachListeners();
+      this.updateSummary();
+    }
+
+    updateSummary() {
+      if (!this.summaryPrice) return;
+      const checked = this.radios.find((radio) => radio.checked);
+      if (!checked) return;
+      const label = checked.closest('label');
+      const price = label && label.getAttribute('data-summary-price');
+      if (price) this.summaryPrice.textContent = price;
     }
 
     attachListeners() {
@@ -37,10 +48,12 @@
         const linkedSelect = this.querySelector('#' + CSS.escape(selectId));
         if (linkedSelect && linkedSelect.value) {
           this.setSellingPlan(linkedSelect.value);
+          this.updateSummary();
           return;
         }
       }
       this.setSellingPlan(radio.value || '');
+      this.updateSummary();
     }
 
     onSelectChange(event) {
@@ -54,6 +67,7 @@
         linkedRadio.setAttribute('data-plan-id', select.value);
       }
       this.setSellingPlan(select.value);
+      this.updateSummary();
     }
 
     setSellingPlan(value) {

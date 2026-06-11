@@ -230,15 +230,10 @@
   box-shadow: 0 6px 18px rgba(30, 90, 77, 0.22);
   cursor: pointer;
   text-decoration: none;
-  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
 }
 
-.brandnooz-product-card__add-button:hover {
-  background: var(--brandnooz-color-bg);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(30, 90, 77, 0.32);
-}
-
+/* Kein Hover-Farbwechsel (Merchant-Wunsch): der Button behält seine
+ * eingestellte Farbe. Nur Fokus-Outline für Tastatur-Bedienung. */
 .brandnooz-product-card__add-button:focus-visible {
   outline: 2px solid var(--brandnooz-color-accent);
   outline-offset: 3px;
@@ -427,12 +422,9 @@
     --bn-button-size: 52px;
   }
   .brandnooz-product-card--scheme {
-    --bn-notch-size: 66px;
-    --bn-button-size: 42px;
-  }
-  .brandnooz-product-card--scheme .brandnooz-product-card__add-wrap {
-    bottom: 7px;
-    right: 7px;
+    --bn-notch-size: 45px;
+    --bn-button-size: 38px;
+    /* add-wrap-Offset erbt die calc-Formel von oben. */
   }
   .brandnooz-product-card__media {
     border-radius: 22px;
@@ -555,10 +547,11 @@
   margin: 0;
   font-family: var(--brandnooz-font-display);
   font-weight: var(--brandnooz-font-display-weight);
-  font-size: clamp(20px, 2vw, 27px); /* Figma 27px */
+  font-size: var(--card-title-size, clamp(20px, 2vw, 27px)); /* skalierbar via Setting, Figma-Default 27px */
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--card-fg, var(--bn-color-white));
+  /* Eigene Titelfarbe, Fallback auf allgemeine On-Card-Farbe. */
+  color: var(--card-title-color, var(--card-fg, var(--bn-color-white)));
 }
 
 .brandnooz-product-card__card-title-link {
@@ -567,40 +560,25 @@
 }
 
 .brandnooz-product-card__card-title-link:focus-visible {
-  outline: 2px solid var(--card-fg, var(--bn-color-white));
+  outline: 2px solid var(--card-title-color, var(--card-fg, var(--bn-color-white)));
   outline-offset: 3px;
 }
 
-/* Heart-Kontrast auf farbigem Grund. */
+/* Heart-Kontrast auf farbigem Grund — eigene Farbe, Fallback auf On-Card-Farbe. */
 .brandnooz-product-card--scheme .brandnooz-product-card__wishlist {
-  color: var(--card-fg, var(--brandnooz-color-bg));
+  color: var(--card-heart, var(--card-fg, var(--brandnooz-color-bg)));
 }
 
 .brandnooz-product-card--scheme .brandnooz-product-card__wishlist:focus-visible {
-  outline-color: var(--card-fg, var(--bn-color-white));
+  outline-color: var(--card-heart, var(--card-fg, var(--bn-color-white)));
 }
 
-/* Disclaimer unten links (lässt rechts Platz für die Button-Kerbe). */
-.brandnooz-product-card__disclaimer {
-  position: absolute;
-  left: 24px;
-  bottom: 14px;
-  right: 50%; /* Figma: nur linke Hälfte, hält Abstand zur Button-Kerbe */
-  z-index: 3;
-  margin: 0;
-  font-family: var(--font-body-family);
-  font-size: 10px;
-  line-height: 1.3;
-  letter-spacing: 0.18px;
-  color: var(--card-fg, var(--brandnooz-color-bg));
-  opacity: 0.92;
-}
-
-/* Button konzentrisch ins Notch-Loch zentrieren (Offset = 0.4242·Notch − Button/2).
- * Bei Notch 80 / Button 54: 0.4242·80 − 27 ≈ 7px → gleichmäßiger ~7px-Spalt (Figma). */
+/* Button konzentrisch ins Notch-Loch (Offset = 0.4242·Notch − Button/2).
+ * Bei bündigem Button knapp negativ → Button überlappt die Maskenkante minimal
+ * und deckt den hellen Saum ab. Mobile erbt die Formel automatisch. */
 .brandnooz-product-card--scheme .brandnooz-product-card__add-wrap {
-  bottom: 7px;
-  right: 7px;
+  bottom: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
+  right: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
 }
 
 /* Scheme-Button: helle Kerbe mit dunklem Icon (wie Vorlage), Icon 30px (Figma). */
@@ -608,10 +586,6 @@
   width: 30px;
   height: 30px;
   color: var(--card-button-fg, var(--bn-color-white));
-}
-
-.brandnooz-product-card--scheme .brandnooz-product-card__add-button:hover {
-  background: var(--card-accent, var(--brandnooz-color-bg));
 }
 
 /* Meta-Caption (unter der Karte): Rating, Angebot, Beschreibung, Preis/Warenwert. */
@@ -662,10 +636,11 @@
 /* --- Aufgabe 4: Produktformat (Default hoch 3:4, optional quadrat 1:1) --- */
 .brandnooz-product-card--scheme {
   --bn-card-ratio: 408 / 418; /* Figma-Tile 408×418 (≈ quadratisch) */
-  /* Figma: Button-Ø 53.62px, Notch so groß, dass ~7px Spalt entsteht.
-   * Button konzentrisch zum Notch-Loch (Mittelpunkt 0.4242·Notch ab Ecke). */
-  --bn-notch-size: 80px;
-  --bn-button-size: 54px;
+  /* Button füllt die Aussparung bündig aus (kein heller Spalt, kein Saum) und
+   * sitzt komplett sichtbar in der Ecke (kein Überstand). Notch = Button·1.18,
+   * Offset ≈ 0 → Button-Rand bleibt ~10px von der Karten-Ecke entfernt. */
+  --bn-notch-size: 59px;
+  --bn-button-size: 50px;
 }
 
 .brandnooz-product-card--quadrat {
