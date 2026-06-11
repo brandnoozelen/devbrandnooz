@@ -179,6 +179,8 @@
                     card_format: section.settings.card_format,
                     card_title_tag: section.settings.card_title_tag,
                     card_title_size: resolved_title_size,
+                    card_title_font: section.settings.card_title_font,
+                    card_title_bold: section.settings.card_title_bold,
                     show_rating: section.settings.show_rating,
                     show_offer_headline: section.settings.show_offer_headline,
                     offer_headline: section.settings.offer_headline,
@@ -259,6 +261,22 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "select",
+      "id": "card_title_font",
+      "label": "Titel-Schriftart",
+      "options": [
+        { "value": "display", "label": "Marken-Schrift (Display)" },
+        { "value": "body", "label": "Standard-Schrift (Body)" }
+      ],
+      "default": "display"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_title_bold",
+      "default": true,
+      "label": "Titel fett"
     },
     {
       "type": "select",

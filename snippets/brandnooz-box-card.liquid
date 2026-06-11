@@ -130,6 +130,12 @@
     if card_title_size != blank
       echo '--card-title-size:' | append: card_title_size | append: 'px;'
     endif
+    if card_title_font == 'body'
+      echo '--card-title-font:var(--font-body-family);'
+    endif
+    if card_title_bold == false
+      echo '--card-title-weight:400;'
+    endif
   endcapture
 
   assign target_value_metafield = card_product.metafields.brandnooz.target_value_of_goods
@@ -181,14 +187,6 @@
       Geschwister daneben, damit ihn die Maske NICHT mit ausstanzt.
     {%- endcomment -%}
     <div class="brandnooz-product-card__media">
-    {%- if is_scheme and show_card_title -%}
-      <{{ card_title_tag }} id="{{ card_title_id }}" class="brandnooz-product-card__card-title">
-        <a href="{{ card_product.url }}" class="brandnooz-product-card__card-title-link">
-          {{- card_product.title | escape -}}
-        </a>
-      </{{ card_title_tag }}>
-    {%- endif -%}
-
     {%- if block_badge_text != blank -%}
       <span class="brandnooz-product-card__block-badge brandnooz-product-card__block-badge--{{ block_badge_color }}">
         {{- block_badge_text | escape -}}
@@ -258,7 +256,15 @@
 
   <div class="brandnooz-product-card__meta">
     {%- if is_scheme -%}
-      {%- comment -%} Vorlagen-Layout: Rating, Angebots-Headline, Beschreibung, Preis + Warenwert. {%- endcomment -%}
+      {%- comment -%} Vorlagen-Layout: Titel, Rating, Angebots-Headline, Beschreibung, Preis + Warenwert. {%- endcomment -%}
+      {%- if show_card_title -%}
+        <{{ card_title_tag }} id="{{ card_title_id }}" class="brandnooz-product-card__title">
+          <a href="{{ card_product.url }}" class="brandnooz-product-card__title-link">
+            {{- card_product.title | escape -}}
+          </a>
+        </{{ card_title_tag }}>
+      {%- endif -%}
+
       {%- if show_rating -%}
         <div
           class="brandnooz-product-card__rating"

@@ -271,11 +271,11 @@
 
 .brandnooz-product-card__title {
   margin: 0;
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
-  font-size: 16px;
+  font-family: var(--card-title-font, var(--brandnooz-font-display));
+  font-weight: var(--card-title-weight, var(--brandnooz-font-display-weight));
+  font-size: var(--card-title-size, 16px); /* skalierbar via Section-Setting */
   line-height: 1.2;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-title-color, var(--brandnooz-color-bg));
 }
 
 .brandnooz-product-card__title-link {
@@ -535,33 +535,6 @@
 .brandnooz-product-card--scheme .brandnooz-product-card__wordmark,
 .brandnooz-product-card--scheme .brandnooz-product-card__wordmark-glyph {
   display: none;
-}
-
-/* Titel oben links in der Karte. */
-.brandnooz-product-card__card-title {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  right: 60px;
-  z-index: 3;
-  margin: 0;
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
-  font-size: var(--card-title-size, clamp(20px, 2vw, 27px)); /* skalierbar via Setting, Figma-Default 27px */
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  /* Eigene Titelfarbe, Fallback auf allgemeine On-Card-Farbe. */
-  color: var(--card-title-color, var(--card-fg, var(--bn-color-white)));
-}
-
-.brandnooz-product-card__card-title-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.brandnooz-product-card__card-title-link:focus-visible {
-  outline: 2px solid var(--card-title-color, var(--card-fg, var(--bn-color-white)));
-  outline-offset: 3px;
 }
 
 /* Heart-Kontrast auf farbigem Grund — eigene Farbe, Fallback auf On-Card-Farbe. */
