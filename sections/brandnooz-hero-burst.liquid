@@ -3,19 +3,49 @@
 {%- liquid
   assign portrait = section.settings.portrait
   assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
+  assign bg_image = section.settings.bg_image
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign heading_size = section.settings.heading_size | default: 0
+  assign overlay_opacity = section.settings.bg_overlay | default: 0 | divided_by: 100.0
 -%}
 
+{%- capture hero_style -%}
+  {%- if section.settings.bg_color != blank %}--hero-bg:{{ section.settings.bg_color }};{% endif -%}
+  {%- if section.settings.dome_color != blank %}--hero-dome:{{ section.settings.dome_color }};{% endif -%}
+  {%- if section.settings.heading_color != blank %}--hero-heading:{{ section.settings.heading_color }};{% endif -%}
+  {%- if section.settings.heading_accent_color != blank %}--hero-heading-accent:{{ section.settings.heading_accent_color }};{% endif -%}
+  {%- if heading_size > 0 %}--hero-heading-size:{{ heading_size }}px;{% endif -%}
+  {%- if overlay_opacity > 0 %}--hero-overlay:{{ overlay_opacity }};{% endif -%}
+{%- endcapture -%}
+{%- assign hero_style = hero_style | strip_newlines | strip -%}
+
 <section
-  class="brandnooz-hero-burst"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}"
+  {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
+  {%- if bg_image != blank -%}
+    <div class="brandnooz-hero-burst__bg" aria-hidden="true">
+      {{
+        bg_image
+        | image_url: width: 2400
+        | image_tag:
+            widths: '768, 1200, 1800, 2400',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: '',
+            class: 'brandnooz-hero-burst__bg-img'
+      }}
+    </div>
+  {%- endif -%}
   <div class="brandnooz-hero-burst__grid">
     <div class="brandnooz-hero-burst__text">
       {%- if section.settings.eyebrow != blank -%}
         <p class="brandnooz-hero-burst__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
 
-      <h1
+      <{{ heading_tag }}
         id="brandnooz-hero-burst-heading-{{ section.id }}"
         class="brandnooz-hero-burst__heading"
       >
@@ -30,7 +60,7 @@
             {{- section.settings.heading_accent | escape -}}
           </em>
         {%- endif -%}
-      </h1>
+      </{{ heading_tag }}>
 
       {%- if section.settings.subline != blank -%}
         <p class="brandnooz-hero-burst__subline">{{ section.settings.subline | escape }}</p>
@@ -126,6 +156,87 @@
   "class": "section-brandnooz-hero-burst",
   "tag": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Hintergrundbild (optional)",
+      "info": "Füllt die ganze Section und überlagert die Hintergrundfarbe."
+    },
+    {
+      "type": "range",
+      "id": "bg_overlay",
+      "label": "Bild-Abdunklung",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "Für bessere Lesbarkeit über Hintergrundbildern."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Hintergrundfarbe",
+      "info": "Leer = Theme-Standard."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dome",
+      "default": true,
+      "label": "Grünen Bogen anzeigen"
+    },
+    {
+      "type": "color",
+      "id": "dome_color",
+      "label": "Farbe des grünen Bogens",
+      "info": "Leer = Standard-Grün."
+    },
+    {
+      "type": "header",
+      "content": "Überschrift-Stil"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Überschrift-Tag (SEO)",
+      "info": "H1 ist die Hauptüberschrift der Seite. Nur ändern, wenn eine andere Section bereits die H1 stellt.",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Überschrift-Größe",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = automatisch (skaliert mit der Bildschirmbreite)."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Überschrift-Farbe",
+      "info": "Leer = Theme-Standard."
+    },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Akzent-Farbe (kursiver Teil)",
+      "info": "Leer = Theme-Standard."
+    },
     {
       "type": "header",
       "content": "t:sections.brandnooz-hero-burst.settings.header_text.content"
