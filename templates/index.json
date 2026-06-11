@@ -9,60 +9,143 @@
  */
 {
   "sections": {
-    "brandnooz-marquee": {
-      "type": "brandnooz-marquee",
-      "settings": {
-        "text_primary": "NOOZ",
-        "text_secondary": "Probier was neues",
-        "separator": "→",
-        "repeats": 8
-      }
-    },
-    "brandnooz-press-logos": {
-      "type": "brandnooz-press-logos",
-      "blocks": {
-        "logo_bild": { "type": "logo", "settings": { "fallback_text": "BILD.de" } },
-        "logo_brigitte": { "type": "logo", "settings": { "fallback_text": "Brigitte" } },
-        "logo_spiegel": { "type": "logo", "settings": { "fallback_text": "DER SPIEGEL" } },
-        "logo_eatsmarter": { "type": "logo", "settings": { "fallback_text": "EatSmarter!" } },
-        "logo_gala": { "type": "logo", "settings": { "fallback_text": "Gala" } },
-        "logo_glamour": { "type": "logo", "settings": { "fallback_text": "GLAMOUR" } },
-        "logo_jolie": { "type": "logo", "settings": { "fallback_text": "jolie" } },
-        "logo_rtl": { "type": "logo", "settings": { "fallback_text": "RTL" } }
-      },
-      "block_order": [
-        "logo_bild", "logo_brigitte", "logo_spiegel", "logo_eatsmarter",
-        "logo_gala", "logo_glamour", "logo_jolie", "logo_rtl"
-      ],
-      "settings": {
-        "heading": "Bekannt aus"
-      }
-    },
     "brandnooz-hero-burst": {
       "type": "brandnooz-hero-burst",
       "blocks": {
-        "trust_1": { "type": "trust_item", "settings": { "text": "4.8 ★★★★★ · 1.234 Bewertungen" } },
-        "trust_2": { "type": "trust_item", "settings": { "text": "Monatlich kündbar" } },
-        "trust_3": { "type": "trust_item", "settings": { "text": "Kostenloser Versand" } }
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "text": "4.8 ★★★★★ · 1.234 Bewertungen"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Monatlich kündbar"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Kostenloser Versand"
+          }
+        }
       },
-      "block_order": ["trust_1", "trust_2", "trust_3"],
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
       "settings": {
         "eyebrow": "→ Suprise Box",
         "heading_lead": "Achtung:",
         "heading_main": "Könnte dich",
         "heading_accent": "überraschen.",
         "subline": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.",
-        "cta_primary_label": "Classic Box wählen",
+        "cta_primary_label": "Classic Box",
         "cta_primary_link": "shopify://collections/all",
-        "cta_secondary_label": "So funktioniert's",
-        "cta_secondary_link": "",
-        "show_bubble": true,
+        "cta_secondary_label": "Produkttest",
+        "cta_secondary_link": "shopify://pages/produkttest",
+        "portrait_alt": "",
+        "show_bubble": false,
         "bubble_text": "Probier\nwas\nneues!",
-        "show_oval": true,
+        "show_oval": false,
         "oval_text": "Suprise Box",
-        "show_stack": true,
+        "show_stack": false,
         "stack_symbol": "?",
         "stack_caption": "8–12 Produkte\nim Wert von 25€+"
+      }
+    },
+    "brandnooz-marquee": {
+      "type": "brandnooz-marquee",
+      "settings": {
+        "text_primary": "NOOZ",
+        "text_secondary": "Probier was neues",
+        "separator": "→",
+        "repeats": 8,
+        "aria_label": ""
+      }
+    },
+    "brandnooz-press-logos": {
+      "type": "brandnooz-press-logos",
+      "blocks": {
+        "logo_bild": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "BILD.de",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_brigitte": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "Brigitte",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_spiegel": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "DER SPIEGEL",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_eatsmarter": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "EatSmarter!",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_gala": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "Gala",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_glamour": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "GLAMOUR",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_jolie": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "jolie",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_rtl": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "RTL",
+            "alt": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_bild",
+        "logo_brigitte",
+        "logo_spiegel",
+        "logo_eatsmarter",
+        "logo_gala",
+        "logo_glamour",
+        "logo_jolie",
+        "logo_rtl"
+      ],
+      "settings": {
+        "heading": "Bekannt aus"
       }
     },
     "brandnooz-how-it-works": {
@@ -71,6 +154,7 @@
         "step_1": {
           "type": "step",
           "settings": {
+            "number": "",
             "headline": "Abo starten",
             "description": "Wähle dein Lieblings-Abo und konfiguriere Liefertermin und Bezahlweise. Monatlich kündbar."
           }
@@ -78,6 +162,7 @@
         "step_2": {
           "type": "step",
           "settings": {
+            "number": "",
             "headline": "Box erhalten",
             "description": "Jeden Monat kommt eine neue Box voll handverlesener Produkte direkt zu dir nach Hause."
           }
@@ -85,12 +170,17 @@
         "step_3": {
           "type": "step",
           "settings": {
+            "number": "",
             "headline": "Marken entdecken",
             "description": "Lerne 8–12 neue Lieblinge aus über 500 Marken kennen — bewerten und im Shop nachkaufen."
           }
         }
       },
-      "block_order": ["step_1", "step_2", "step_3"],
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
       "settings": {
         "eyebrow": "→ So funktioniert's",
         "heading": "In drei Schritten zur Lieblings-Box",
@@ -108,12 +198,30 @@
         "heading": "Surprise Box Angebote",
         "subheading": "",
         "header_badge_text": "new",
-        "layout": "slider",
         "collection": "all",
-        "products_to_show": 6,
+        "products_to_show": 8,
+        "layout": "slider",
         "columns_desktop": 4,
         "columns_mobile": "1",
         "color_scheme": "background-1",
+        "section_bg": "#f6f6ec",
+        "card_format": "hoch",
+        "card_title_tag": "h3",
+        "card_title_size": 14,
+        "offer_headline": "Eine Box gratis!",
+        "show_rating": true,
+        "card_a_bg": "#004d43",
+        "card_a_title": "#f6f6ec",
+        "card_a_heart": "#f6f6ec",
+        "card_a_dome": "#25b590",
+        "card_a_button": "#25b590",
+        "card_a_button_icon": "#01322c",
+        "card_b_bg": "#25b590",
+        "card_b_title": "#01322c",
+        "card_b_heart": "#01322c",
+        "card_b_dome": "#004d43",
+        "card_b_button": "#01322c",
+        "card_b_button_icon": "#f6f6ec",
         "show_target_value": true,
         "show_contents_count": true,
         "show_vendor": false,
@@ -125,9 +233,27 @@
     "brandnooz-testimonials": {
       "type": "brandnooz-testimonials",
       "blocks": {
-        "stat_1": { "type": "stat", "settings": { "value": "500+", "label": "Marken" } },
-        "stat_2": { "type": "stat", "settings": { "value": "280k", "label": "Boxen verschickt" } },
-        "stat_3": { "type": "stat", "settings": { "value": "4.8 ★", "label": "Trustpilot-Rating" } },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "500+",
+            "label": "Marken"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "280k",
+            "label": "Boxen verschickt"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "4.8 ★",
+            "label": "Trustpilot-Rating"
+          }
+        },
         "quote_1": {
           "type": "quote",
           "settings": {
@@ -174,7 +300,16 @@
           }
         }
       },
-      "block_order": ["stat_1", "stat_2", "stat_3", "quote_1", "quote_2", "quote_3", "quote_4", "quote_5"],
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "quote_1",
+        "quote_2",
+        "quote_3",
+        "quote_4",
+        "quote_5"
+      ],
       "settings": {
         "eyebrow": "",
         "heading": "Eure Meinungen ist uns wichtig!",
