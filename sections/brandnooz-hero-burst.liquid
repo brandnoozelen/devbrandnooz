@@ -12,15 +12,19 @@
 {%- capture hero_style -%}
   {%- if section.settings.bg_color != blank %}--hero-bg:{{ section.settings.bg_color }};{% endif -%}
   {%- if section.settings.dome_color != blank %}--hero-dome:{{ section.settings.dome_color }};{% endif -%}
+  {%- if section.settings.dome_size != 100 %}--hero-dome-size:{{ section.settings.dome_size | divided_by: 100.0 }};{% endif -%}
+  {%- if section.settings.dome_offset_y != 0 %}--hero-dome-offset-y:{{ section.settings.dome_offset_y }}%;{% endif -%}
   {%- if section.settings.heading_color != blank %}--hero-heading:{{ section.settings.heading_color }};{% endif -%}
   {%- if section.settings.heading_accent_color != blank %}--hero-heading-accent:{{ section.settings.heading_accent_color }};{% endif -%}
   {%- if heading_size > 0 %}--hero-heading-size:{{ heading_size }}px;{% endif -%}
+  {%- if section.settings.heading_offset_x != 0 %}--hero-heading-x:{{ section.settings.heading_offset_x }}px;{% endif -%}
+  {%- if section.settings.heading_offset_y != 0 %}--hero-heading-y:{{ section.settings.heading_offset_y }}px;{% endif -%}
   {%- if overlay_opacity > 0 %}--hero-overlay:{{ overlay_opacity }};{% endif -%}
 {%- endcapture -%}
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -100,9 +104,10 @@
       {%- endif -%}
     </div>
 
+    {%- if section.settings.show_visual -%}
     <div class="brandnooz-hero-burst__visual">
-      <div class="brandnooz-hero-burst__portrait">
-        {%- if portrait != blank -%}
+      {%- if portrait != blank -%}
+        <div class="brandnooz-hero-burst__portrait{% if section.settings.portrait_shape == 'plain' %} brandnooz-hero-burst__portrait--plain{% endif %}">
           {{
             portrait
             | image_url: width: 800
@@ -114,11 +119,8 @@
                 alt: portrait_alt,
                 class: 'brandnooz-hero-burst__portrait-img'
           }}
-        {%- else -%}
-          <span class="visually-hidden">{{ 'brandnooz.hero_burst.portrait_alt' | t }}</span>
-          <div class="brandnooz-hero-burst__portrait-placeholder" aria-hidden="true"></div>
-        {%- endif -%}
-      </div>
+        </div>
+      {%- endif -%}
 
       {%- if section.settings.show_bubble and section.settings.bubble_text != blank -%}
         <span class="brandnooz-hero-burst__bubble" aria-hidden="true">
@@ -147,6 +149,7 @@
         </div>
       {%- endif -%}
     </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -196,6 +199,27 @@
       "info": "Leer = Standard-Grün."
     },
     {
+      "type": "range",
+      "id": "dome_size",
+      "label": "Größe des grünen Bogens",
+      "min": 40,
+      "max": 180,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "dome_offset_y",
+      "label": "Bogen vertikal verschieben",
+      "min": -60,
+      "max": 40,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "Negativ = nach oben, positiv = nach unten."
+    },
+    {
       "type": "header",
       "content": "Überschrift-Stil"
     },
@@ -236,6 +260,38 @@
       "id": "heading_accent_color",
       "label": "Akzent-Farbe (kursiver Teil)",
       "info": "Leer = Theme-Standard."
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text-Ausrichtung",
+      "options": [
+        { "value": "default", "label": "Standard (unverändert)" },
+        { "value": "left", "label": "Links" },
+        { "value": "center", "label": "Mitte" },
+        { "value": "right", "label": "Rechts" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_x",
+      "label": "Überschrift X-Verschiebung",
+      "min": -120,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_y",
+      "label": "Überschrift Y-Verschiebung",
+      "min": -120,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "header",
@@ -301,6 +357,23 @@
     {
       "type": "header",
       "content": "t:sections.brandnooz-hero-burst.settings.header_visual.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visual",
+      "default": true,
+      "label": "Visual-Bereich anzeigen",
+      "info": "Schaltet Bild + Sprechblase/Oval/Stapel rechts komplett ab."
+    },
+    {
+      "type": "select",
+      "id": "portrait_shape",
+      "label": "Form des Bildes",
+      "options": [
+        { "value": "star", "label": "Zackenstern (Burst)" },
+        { "value": "plain", "label": "Ohne Maske (Rechteck)" }
+      ],
+      "default": "star"
     },
     {
       "type": "image_picker",

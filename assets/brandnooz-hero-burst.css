@@ -39,9 +39,9 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -45%;
+  bottom: calc(-45% + var(--hero-dome-offset-y, 0%));
   transform: translateX(-50%);
-  width: min(1000px, 92%);
+  width: calc(min(1000px, 92%) * var(--hero-dome-size, 1));
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: var(--hero-dome, var(--bn-green-600));
@@ -84,11 +84,35 @@
   margin: 14px 0 20px;
   text-wrap: balance;
   color: var(--hero-heading, var(--brandnooz-color-ink));
+  transform: translate(var(--hero-heading-x, 0), var(--hero-heading-y, 0));
 }
 
 .brandnooz-hero-burst__heading-accent {
   font-style: italic;
   color: var(--hero-heading-accent, var(--brandnooz-color-accent));
+}
+
+/* Text-Ausrichtung (Setting links/mitte/rechts) */
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__text {
+  text-align: left;
+}
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__text {
+  text-align: center;
+}
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__text {
+  text-align: right;
+}
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-left .brandnooz-hero-burst__trust {
+  justify-content: flex-start;
+}
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__trust {
+  justify-content: center;
+}
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__ctas,
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__trust {
+  justify-content: flex-end;
 }
 
 .brandnooz-hero-burst__subline {
@@ -183,18 +207,20 @@
   mask-position: center;
 }
 
-.brandnooz-hero-burst__portrait-img,
-.brandnooz-hero-burst__portrait-placeholder {
+/* Option „Ohne Maske": normales Bild mit abgerundeten Ecken statt Zackenstern. */
+.brandnooz-hero-burst__portrait--plain {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: transparent;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.brandnooz-hero-burst__portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-}
-
-.brandnooz-hero-burst__portrait-placeholder {
-  background:
-    radial-gradient(circle at 35% 35%, rgba(244, 247, 220, 0.4), transparent 60%),
-    var(--brandnooz-color-surface);
 }
 
 .brandnooz-hero-burst__bubble {
