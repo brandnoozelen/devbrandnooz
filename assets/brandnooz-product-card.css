@@ -271,8 +271,8 @@
 
 .brandnooz-product-card__title {
   margin: 0;
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-family: var(--card-title-font, var(--brandnooz-font-display));
+  font-weight: var(--card-title-weight, var(--brandnooz-font-display-weight));
   font-size: var(--card-title-size, 16px); /* skalierbar via Section-Setting */
   line-height: 1.2;
   color: var(--card-title-color, var(--brandnooz-color-bg));

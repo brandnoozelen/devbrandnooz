@@ -78,6 +78,8 @@
               box: product,
               show_vendor: section.settings.show_vendor,
               card_title_size: resolved_title_size,
+              card_title_font: section.settings.card_title_font,
+              card_title_bold: section.settings.card_title_bold,
               section_id: section.id,
               section: section
             %}
@@ -304,6 +306,22 @@
       "unit": "px",
       "default": 0,
       "info": "0 = Standardgröße (16 px)."
+    },
+    {
+      "type": "select",
+      "id": "card_title_font",
+      "label": "Produkttitel-Schriftart",
+      "options": [
+        { "value": "display", "label": "Marken-Schrift (Display)" },
+        { "value": "body", "label": "Standard-Schrift (Body)" }
+      ],
+      "default": "display"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_title_bold",
+      "default": true,
+      "label": "Produkttitel fett"
     },
     {
       "type": "header",

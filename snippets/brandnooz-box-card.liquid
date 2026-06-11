@@ -130,6 +130,12 @@
     if card_title_size != blank
       echo '--card-title-size:' | append: card_title_size | append: 'px;'
     endif
+    if card_title_font == 'body'
+      echo '--card-title-font:var(--font-body-family);'
+    endif
+    if card_title_bold == false
+      echo '--card-title-weight:400;'
+    endif
   endcapture
 
   assign target_value_metafield = card_product.metafields.brandnooz.target_value_of_goods
