@@ -3676,7 +3676,31 @@
       }
     },
     "main-account": {
-      "name": "Konto"
+      "name": "Konto",
+      "settings": {
+        "hero_header": "Punkte-Hero",
+        "cta_text": {
+          "label": "CTA-Text",
+          "info": "Leer lassen für Standard „Punkte einlösen“."
+        },
+        "cta_link": {
+          "label": "CTA-Link"
+        },
+        "show_status_bar": {
+          "label": "Status-Punkte-Balken anzeigen"
+        },
+        "show_freebox_bar": {
+          "label": "Gratis-Box-Balken anzeigen"
+        },
+        "activity_header": "Aktivitäten",
+        "show_activity": {
+          "label": "Aktivitäts-Feed anzeigen"
+        },
+        "activity_heading": {
+          "label": "Überschrift Aktivitäten",
+          "info": "Leer lassen für Standard „Letzte Aktivitäten“."
+        }
+      }
     },
     "main-activate-account": {
       "name": "Kontoaktivierung"
