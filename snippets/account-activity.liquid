@@ -1,0 +1,88 @@
+{% comment %}
+  account-activity — "Letzte Aktivitaeten" mit Tabs (Default: Punkte).
+
+  Datenquelle (keine Hardcodes): Customer-Metafield
+  brandnooz.activity_feed (Typ JSON-Liste, TODO-Definition). Erwartetes
+  Item-Schema: { "date": "12.06.2026", "action": "Box bewertet", "points": 50 }.
+  Fehlt das Feld -> sauberer Leerzustand pro Tab.
+
+  Tabs "Kommentare"/"Medien" sind Stubs fuer Folge-Tickets (Reviews/UGC).
+  Tab-Wechsel via brandnooz-account-points.js (kein onclick, Regel 40;
+  Keyboard-Support Regel 38).
+
+  Parameter (optional): heading
+  Locale-Keys: brandnooz.account.activity_*
+{% endcomment %}
+
+{%- liquid
+  assign feed_mf = customer.metafields.brandnooz.activity_feed
+  assign entries = nil
+  if feed_mf
+    assign entries = feed_mf.value
+  endif
+  assign activity_heading = heading
+  if activity_heading == blank
+    assign activity_heading = 'brandnooz.account.activity_heading' | t
+  endif
+-%}
+
+<section class="bn-card bn-activity" aria-labelledby="bn-activity-heading" data-bn-activity>
+  <div class="bn-activity__head">
+    <h2 class="bn-activity__heading" id="bn-activity-heading">{{ activity_heading }}</h2>
+
+    <div class="bn-activity__tabs" role="tablist" aria-label="{{ activity_heading }}">
+      <button type="button" class="bn-activity__tab" role="tab" id="bn-tab-points" aria-controls="bn-panel-points" aria-selected="true" data-bn-tab="points">
+        {{ 'brandnooz.account.activity_tab_points' | t }}
+      </button>
+      <button type="button" class="bn-activity__tab" role="tab" id="bn-tab-comments" aria-controls="bn-panel-comments" aria-selected="false" tabindex="-1" data-bn-tab="comments">
+        {{ 'brandnooz.account.activity_tab_comments' | t }}
+      </button>
+      <button type="button" class="bn-activity__tab" role="tab" id="bn-tab-media" aria-controls="bn-panel-media" aria-selected="false" tabindex="-1" data-bn-tab="media">
+        {{ 'brandnooz.account.activity_tab_media' | t }}
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} Tab: Punkte (Default) {%- endcomment -%}
+  <div class="bn-activity__panel" role="tabpanel" id="bn-panel-points" aria-labelledby="bn-tab-points" tabindex="0">
+    {%- if entries and entries.size > 0 -%}
+      <ul class="bn-activity__list" role="list">
+        {%- for entry in entries -%}
+          {%- liquid
+            assign delta = entry.points | default: 0
+            assign delta_negative = false
+            if delta < 0
+              assign delta_negative = true
+            endif
+          -%}
+          <li class="bn-activity__item">
+            <span class="bn-activity__icon" aria-hidden="true">
+              {% render 'icon-account-nav', name: 'points' %}
+            </span>
+            <span class="bn-activity__body">
+              <span class="bn-activity__action">{{ entry.action | escape }}</span>
+              <span class="bn-activity__date">{{ entry.date | escape }}</span>
+            </span>
+            {%- if delta != 0 -%}
+              <span class="bn-activity__delta{% if delta_negative %} bn-activity__delta--negative{% endif %}">
+                {%- if delta_negative -%}{{ delta }}{%- else -%}+{{ delta }}{%- endif -%}
+              </span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="bn-activity__empty">{{ 'brandnooz.account.activity_empty_points' | t }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} Tab: Kommentare (Stub) {%- endcomment -%}
+  <div class="bn-activity__panel" role="tabpanel" id="bn-panel-comments" aria-labelledby="bn-tab-comments" tabindex="0" hidden>
+    <p class="bn-activity__empty">{{ 'brandnooz.account.activity_empty_comments' | t }}</p>
+  </div>
+
+  {%- comment -%} Tab: Medien (Stub) {%- endcomment -%}
+  <div class="bn-activity__panel" role="tabpanel" id="bn-panel-media" aria-labelledby="bn-tab-media" tabindex="0" hidden>
+    <p class="bn-activity__empty">{{ 'brandnooz.account.activity_empty_media' | t }}</p>
+  </div>
+</section>

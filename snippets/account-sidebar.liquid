@@ -1,0 +1,135 @@
+{% comment %}
+  Account-Sidebar — vertikale Konto-Navigation.
+
+  Wird von sections/main-account.liquid (und kuenftig weiteren Account-
+  Seiten) gerendert. Aktiver Zustand wird aus request.path abgeleitet.
+
+  Reihenfolge/Routen gemaess Navigations-Mapping (S-ACC-01).
+  Out-of-Scope-Ziele verlinken auf /pages/* und werden in Folge-Tickets
+  mit Inhalt gefuellt (LoyaltyLion/Okendo, Seal, Prime/Membership).
+
+  Mobil: zusammenklappbar via brandnooz-account-points.js
+  (Toggle ueber addEventListener, kein onclick — Regel 40).
+
+  Locale-Keys: brandnooz.account.nav_*, quick_link_logout
+{% endcomment %}
+
+{%- liquid
+  assign account_path = routes.account_url
+  assign current = request.path
+  # Locale-sichere Basis fuer /pages/*-Links: '/' -> '', '/fr' -> '/fr'
+  assign loc_root = routes.root_url
+  if loc_root == '/'
+    assign loc_root = ''
+  endif
+-%}
+
+<div class="bn-account__sidebar">
+  <button
+    type="button"
+    class="bn-sidebar__toggle"
+    data-bn-sidebar-toggle
+    aria-expanded="false"
+    aria-controls="bn-sidebar-nav"
+  >
+    <span>{{ 'brandnooz.account.nav_toggle' | t }}</span>
+    <svg class="bn-sidebar__toggle-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16">
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <nav id="bn-sidebar-nav" class="bn-sidebar__nav" aria-label="{{ 'brandnooz.account.nav_aria_label' | t }}">
+    <ul class="bn-sidebar__list" role="list">
+      {%- comment -%} Uebersicht (diese Seite) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ account_path }}"
+          class="bn-sidebar__link"
+          {% if current == account_path %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'overview' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_overview' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Meine Punkte — LoyaltyLion/Okendo (TODO Folge-Ticket) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ loc_root }}/pages/meine-punkte"
+          class="bn-sidebar__link"
+          {% if current contains '/pages/meine-punkte' %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'points' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_points' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Freunde werben — Referral (TODO Folge-Ticket) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ loc_root }}/pages/freunde-werben"
+          class="bn-sidebar__link"
+          {% if current contains '/pages/freunde-werben' %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'referral' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_referral' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Meine Bestellungen — nativ; Liste liegt auf /account (#bn-orders) {%- endcomment -%}
+      <li>
+        <a href="{{ account_path }}#bn-orders" class="bn-sidebar__link">
+          {% render 'icon-account-nav', name: 'orders' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_orders' | t }}</span>
+          {%- if customer.orders_count and customer.orders_count > 0 -%}
+            <span class="bn-sidebar__badge">{{ customer.orders_count }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+
+      {%- comment -%} Meine Produkttests — MGT/Custom (TODO Folge-Ticket) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ loc_root }}/pages/produkttests"
+          class="bn-sidebar__link"
+          {% if current contains '/pages/produkttests' %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'tests' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_tests' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Mein Prime — Membership (TODO Folge-Ticket) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ loc_root }}/pages/prime"
+          class="bn-sidebar__link"
+          {% if current contains '/pages/prime' %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'prime' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_prime' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Einstellungen — nativ (Adressen/Profil) {%- endcomment -%}
+      <li>
+        <a
+          href="{{ routes.account_addresses_url }}"
+          class="bn-sidebar__link"
+          {% if current contains '/account/addresses' %}aria-current="page"{% endif %}
+        >
+          {% render 'icon-account-nav', name: 'settings' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_settings' | t }}</span>
+        </a>
+      </li>
+
+      {%- comment -%} Abmelden — nativ {%- endcomment -%}
+      <li>
+        <a href="{{ routes.account_logout_url }}" class="bn-sidebar__link bn-sidebar__link--logout">
+          {% render 'icon-account-nav', name: 'logout' %}
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.quick_link_logout' | t }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

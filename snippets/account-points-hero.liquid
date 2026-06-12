@@ -1,0 +1,198 @@
+{% comment %}
+  account-points-hero — gamifizierter Punkte-Hero (adiClub-Intention).
+
+  Datenquellen (Customer-Metafields, Namespace brandnooz — keine Hardcodes):
+    - loyalty_balance_cache (Integer) -> Nooziepunkte-Balance   [existiert live]
+    - status_points         (Integer) -> Status-Punkte fuer Tier [TODO Def]
+    - tier                  (Text)    -> Tier-Schluessel          [TODO Def]
+    - reviews_count         (Integer) -> Anzahl Bewertungen       [TODO Def]
+  Fehlt ein Feld -> sauberer Fallback (kein NaN, keine 0-Kruecke).
+
+  Werte werden serverseitig gerendert UND als data-loyalty-target-Container
+  ausgezeichnet, damit ein spaeteres Loyalty-JS-SDK sie ueberschreiben kann.
+
+  Parameter (vom Aufrufer / Section-Settings):
+    cta_text, cta_link, show_status_bar, show_freebox_bar
+
+  Tier-Schwellen = benannte Konstanten (Regel 43), gespiegelt in
+  brandnooz-account-points.js. Aenderung dort + hier synchron halten.
+
+  Locale-Keys: brandnooz.account.*  (tier_*, status_bar_*, freebox_bar_*,
+  reviews_stat_label, noozie_unit, points_empty_lead, points_redeem_button)
+{% endcomment %}
+
+{%- liquid
+  # --- Benannte Konstanten (Tier-Schwellen, Status-Punkte) ---
+  assign bronze_threshold = 500
+  assign silber_threshold = 1500
+  assign gold_threshold = 3000
+  assign freebox_threshold = 1500
+
+  assign mf = customer.metafields.brandnooz
+  assign noozie_mf = mf.loyalty_balance_cache
+  assign status_mf = mf.status_points
+  assign tier_mf = mf.tier
+  assign reviews_mf = mf.reviews_count
+
+  assign noozie_points = 0
+  if noozie_mf
+    assign noozie_points = noozie_mf.value | default: 0
+  endif
+
+  assign status_points = 0
+  if status_mf
+    assign status_points = status_mf.value | default: 0
+  endif
+
+  # --- Tier ableiten: Metafeld bevorzugt, sonst aus Status-Punkten ---
+  assign tier_key = ''
+  if tier_mf and tier_mf.value != blank
+    assign tier_key = tier_mf.value | downcase | strip
+  elsif status_mf
+    if status_points >= gold_threshold
+      assign tier_key = 'gold'
+    elsif status_points >= silber_threshold
+      assign tier_key = 'silber'
+    elsif status_points >= bronze_threshold
+      assign tier_key = 'bronze'
+    else
+      assign tier_key = 'starter'
+    endif
+  endif
+
+  # --- Naechste Stufe + Restpunkte fuer Status-Balken ---
+  assign next_threshold = 0
+  assign next_tier_key = ''
+  if status_points < bronze_threshold
+    assign next_threshold = bronze_threshold
+    assign next_tier_key = 'bronze'
+  elsif status_points < silber_threshold
+    assign next_threshold = silber_threshold
+    assign next_tier_key = 'silber'
+  elsif status_points < gold_threshold
+    assign next_threshold = gold_threshold
+    assign next_tier_key = 'gold'
+  endif
+  assign status_remaining = next_threshold | minus: status_points | at_least: 0
+
+  # --- Ring-Fortschritt (Status -> naechste Stufe), 0..1 ---
+  assign ring_progress = 1
+  if next_threshold > 0
+    assign ring_progress = status_points | times: 1.0 | divided_by: next_threshold
+    if ring_progress > 1
+      assign ring_progress = 1
+    endif
+  endif
+
+  # --- Gratis-Box-Balken ---
+  assign freebox_remaining = freebox_threshold | minus: noozie_points | at_least: 0
+
+  # --- Hat der Kunde ueberhaupt Loyalty-Daten? ---
+  assign has_loyalty = false
+  if noozie_mf or status_mf or tier_mf or reviews_mf
+    assign has_loyalty = true
+  endif
+
+  assign first_initial = customer.first_name | default: customer.name | slice: 0 | upcase
+
+  assign cta_label = cta_text
+  if cta_label == blank
+    assign cta_label = 'brandnooz.account.points_redeem_button' | t
+  endif
+
+  assign redeem_href = cta_link
+  if redeem_href == blank
+    assign loc_root = routes.root_url
+    if loc_root == '/'
+      assign loc_root = ''
+    endif
+    assign redeem_href = loc_root | append: '/pages/meine-punkte'
+  endif
+-%}
+
+<section class="bn-points-hero" aria-labelledby="bn-points-hero-heading">
+  <div class="bn-points-hero__top">
+    <div class="bn-points-hero__ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100" data-bn-ring style="--bn-ring-progress: {{ ring_progress }};">
+        <circle class="bn-points-hero__ring-track" cx="50" cy="50" r="45"/>
+        <circle class="bn-points-hero__ring-fill" cx="50" cy="50" r="45"/>
+      </svg>
+      <span class="bn-points-hero__ring-initial">{{ first_initial }}</span>
+    </div>
+
+    <div class="bn-points-hero__intro">
+      <h1 class="bn-points-hero__greeting" id="bn-points-hero-heading">
+        {{ 'brandnooz.account.welcome_heading' | t: first_name: customer.first_name }}
+      </h1>
+      {%- if tier_key != blank -%}
+        <span
+          class="bn-tier-badge bn-tier-badge--{{ tier_key }}"
+          style="--bn-tier-color: var(--bn-tier-{{ tier_key }});"
+          data-loyalty-target="tier"
+        >
+          {{ 'brandnooz.account.tier_label' | t }}: {{ ('brandnooz.account.tier_' | append: tier_key) | t }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    {%- if noozie_mf -%}
+      <div class="bn-points-hero__balance">
+        <span class="bn-points-hero__balance-value" data-loyalty-target="noozie-points">{{ noozie_points }}</span>
+        <span class="bn-points-hero__balance-label">{{ 'brandnooz.account.noozie_unit' | t }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if has_loyalty -%}
+    <div class="bn-points-hero__bars">
+      {%- if show_status_bar and status_mf -%}
+        {%- liquid
+          assign status_label = 'brandnooz.account.status_bar_label' | t
+          assign status_caption = 'brandnooz.account.status_bar_caption_max' | t
+          if next_tier_key != blank
+            assign next_tier_name = ('brandnooz.account.tier_' | append: next_tier_key) | t
+            assign status_caption = 'brandnooz.account.status_bar_caption' | t: count: status_remaining, tier: next_tier_name
+          endif
+        -%}
+        {% render 'account-progress-bar', label: status_label, current: status_points, target: next_threshold, caption: status_caption, loyalty_target: 'status-points', bar_id: 'bn-status' %}
+      {%- endif -%}
+
+      {%- if show_freebox_bar and noozie_mf -%}
+        {%- liquid
+          assign freebox_label = 'brandnooz.account.freebox_bar_label' | t
+          assign freebox_caption = 'brandnooz.account.freebox_bar_caption_done' | t
+          if freebox_remaining > 0
+            assign freebox_caption = 'brandnooz.account.freebox_bar_caption' | t: count: freebox_remaining
+          endif
+        -%}
+        {% render 'account-progress-bar', label: freebox_label, current: noozie_points, target: freebox_threshold, caption: freebox_caption, variant: 'secondary', loyalty_target: 'noozie-points-bar', bar_id: 'bn-freebox' %}
+      {%- endif -%}
+    </div>
+
+    <div class="bn-points-hero__stats">
+      {%- if reviews_mf -%}
+        <div class="bn-points-hero__stat">
+          <span class="bn-points-hero__stat-value" data-loyalty-target="reviews-count">{{ reviews_mf.value | default: 0 }}</span>
+          <span class="bn-points-hero__stat-label">{{ 'brandnooz.account.reviews_stat_label' | t }}</span>
+        </div>
+      {%- endif -%}
+
+      <a
+        href="{{ redeem_href }}"
+        class="bn-points-hero__cta"
+        {% if noozie_points <= 0 %}aria-disabled="true"{% endif %}
+      >
+        {{ cta_label }}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  {%- else -%}
+    <p class="bn-points-hero__empty">{{ 'brandnooz.account.points_empty_lead' | t }}</p>
+    <div class="bn-points-hero__stats">
+      <a href="{{ routes.all_products_collection_url }}" class="bn-points-hero__cta">
+        {{ 'brandnooz.account.points_empty_cta' | t }}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  {%- endif -%}
+</section>
