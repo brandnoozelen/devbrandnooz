@@ -1,0 +1,571 @@
+/*
+ * Brandnooz Account-Dashboard
+ * ------------------------------------------------------------
+ * 2-Spalten-Account (Sidebar + Content), gamifizierter Punkte-Hero,
+ * Fortschrittsbalken und Aktivitaets-Feed.
+ *
+ * Markenfarben = Figma-Tokens (Quelle der Wahrheit, Regel 31).
+ * Figma-File rxNm3bpFWduVHsBjABGhUS, "Color system" (Node 1:3501).
+ * Keine Inline-Hex im Markup/JS — ausschliesslich diese CSS-Variablen.
+ *
+ * Begleitet von:
+ *   - snippets/account-sidebar.liquid
+ *   - snippets/account-points-hero.liquid
+ *   - snippets/account-progress-bar.liquid
+ *   - snippets/account-activity.liquid
+ *   - assets/brandnooz-account-points.js
+ */
+
+.bn-account {
+  /* --- Figma-Marken-Tokens (BZ Color system) --- */
+  --bn-green-dark: #004d43;
+  --bn-green-mint: #25b590;
+  --bn-off-white: #f6f6ec;
+  --bn-lilac-dark: #5d279e;
+  --bn-lilac-light: #de9bde;
+  --bn-blue: #2286e6;
+  --bn-blue-dark: #1a65ad;
+  --bn-blue-light: #9decfb;
+
+  /* --- Semantische Ableitungen --- */
+  --bn-ink: var(--bn-green-dark);
+  --bn-surface: var(--bn-off-white);
+  --bn-card-bg: #ffffff;
+  --bn-line: rgba(0, 77, 67, 0.12);
+  --bn-line-strong: rgba(0, 77, 67, 0.22);
+  --bn-muted: rgba(0, 77, 67, 0.62);
+  --bn-radius: 1.6rem;
+  --bn-radius-sm: 1rem;
+  --bn-gap: 2.4rem;
+
+  /* --- Tier-Akzente (auf Palette gemappt, siehe docs) --- */
+  --bn-tier-starter: var(--bn-green-mint);
+  --bn-tier-bronze: var(--bn-lilac-light);
+  --bn-tier-silber: var(--bn-blue-light);
+  --bn-tier-gold: var(--bn-lilac-dark);
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bn-gap);
+  color: var(--bn-ink);
+}
+
+@media screen and (min-width: 990px) {
+  .bn-account {
+    grid-template-columns: 27rem minmax(0, 1fr);
+    gap: 3.2rem;
+    align-items: start;
+  }
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.bn-account__sidebar {
+  position: relative;
+}
+
+@media screen and (min-width: 990px) {
+  .bn-account__sidebar {
+    position: sticky;
+    top: 2.4rem;
+  }
+}
+
+.bn-sidebar__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  background: var(--bn-card-bg);
+  border: 1px solid var(--bn-line);
+  border-radius: var(--bn-radius-sm);
+  color: var(--bn-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bn-sidebar__toggle-icon {
+  transition: transform 0.2s ease;
+}
+
+.bn-sidebar__toggle[aria-expanded='true'] .bn-sidebar__toggle-icon {
+  transform: rotate(180deg);
+}
+
+@media screen and (min-width: 990px) {
+  .bn-sidebar__toggle {
+    display: none;
+  }
+}
+
+.bn-sidebar__nav {
+  margin-top: 1.2rem;
+  background: var(--bn-card-bg);
+  border: 1px solid var(--bn-line);
+  border-radius: var(--bn-radius);
+  padding: 0.8rem;
+  overflow: hidden;
+}
+
+/* Mobil eingeklappt: per [hidden] gesteuert (JS). Desktop immer sichtbar. */
+@media screen and (max-width: 989px) {
+  .bn-sidebar__nav[hidden] {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .bn-sidebar__nav {
+    margin-top: 0;
+  }
+  .bn-sidebar__nav[hidden] {
+    display: block;
+  }
+}
+
+.bn-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bn-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--bn-radius-sm);
+  color: var(--bn-ink);
+  text-decoration: none;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bn-sidebar__link:hover,
+.bn-sidebar__link:focus-visible {
+  background: rgba(37, 181, 144, 0.14);
+}
+
+.bn-sidebar__link[aria-current='page'] {
+  background: var(--bn-green-dark);
+  color: var(--bn-off-white);
+  font-weight: 600;
+}
+
+.bn-sidebar__link--logout {
+  color: var(--bn-muted);
+}
+
+.bn-sidebar__icon {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+}
+
+.bn-sidebar__label {
+  flex: 1 1 auto;
+}
+
+.bn-sidebar__badge {
+  flex: 0 0 auto;
+  min-width: 2.2rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bn-green-mint);
+  color: var(--bn-green-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bn-sidebar__link[aria-current='page'] .bn-sidebar__badge {
+  background: var(--bn-green-mint);
+  color: var(--bn-green-dark);
+}
+
+/* ============================================================
+   Content-Spalte
+   ============================================================ */
+.bn-account__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bn-gap);
+  min-width: 0;
+}
+
+/* ============================================================
+   Punkte-Hero
+   ============================================================ */
+.bn-points-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bn-green-dark);
+  color: var(--bn-off-white);
+  border-radius: var(--bn-radius);
+  padding: 2.8rem;
+}
+
+.bn-points-hero__top {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.bn-points-hero__ring {
+  flex: 0 0 auto;
+  position: relative;
+  width: 9.6rem;
+  height: 9.6rem;
+}
+
+.bn-points-hero__ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.bn-points-hero__ring-track {
+  fill: none;
+  stroke: rgba(246, 246, 236, 0.18);
+  stroke-width: 7;
+}
+
+.bn-points-hero__ring-fill {
+  fill: none;
+  stroke: var(--bn-green-mint);
+  stroke-width: 7;
+  stroke-linecap: round;
+  /* JS setzt --bn-ring-progress (0..1) ueber stroke-dashoffset */
+  stroke-dasharray: var(--bn-ring-circumference, 283);
+  stroke-dashoffset: calc(
+    var(--bn-ring-circumference, 283) * (1 - var(--bn-ring-progress, 0))
+  );
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.bn-points-hero__ring-initial {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--bn-off-white);
+}
+
+.bn-points-hero__intro {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.bn-points-hero__greeting {
+  margin: 0 0 0.8rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--bn-off-white);
+}
+
+.bn-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  background: var(--bn-tier-color, var(--bn-green-mint));
+  color: var(--bn-green-dark);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.bn-tier-badge--gold {
+  color: var(--bn-off-white);
+}
+
+.bn-points-hero__balance {
+  margin-left: auto;
+  text-align: right;
+}
+
+.bn-points-hero__balance-value {
+  display: block;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bn-green-mint);
+}
+
+.bn-points-hero__balance-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  color: rgba(246, 246, 236, 0.78);
+}
+
+.bn-points-hero__bars {
+  margin-top: 2.4rem;
+  display: grid;
+  gap: 1.8rem;
+}
+
+.bn-points-hero__stats {
+  margin-top: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(246, 246, 236, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.bn-points-hero__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.bn-points-hero__stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--bn-off-white);
+}
+
+.bn-points-hero__stat-label {
+  font-size: 1.3rem;
+  color: rgba(246, 246, 236, 0.78);
+}
+
+.bn-points-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 2rem;
+  border-radius: 999px;
+  background: var(--bn-green-mint);
+  color: var(--bn-green-dark);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.bn-points-hero__cta:hover,
+.bn-points-hero__cta:focus-visible {
+  background: var(--bn-blue-light);
+  transform: translateY(-1px);
+}
+
+.bn-points-hero__cta[aria-disabled='true'] {
+  background: rgba(246, 246, 236, 0.24);
+  color: rgba(246, 246, 236, 0.7);
+  pointer-events: none;
+}
+
+/* Leerer/Fallback-Zustand bei fehlenden Metafeldern */
+.bn-points-hero__empty {
+  margin-top: 1.6rem;
+  font-size: 1.4rem;
+  color: rgba(246, 246, 236, 0.82);
+}
+
+/* ============================================================
+   Fortschrittsbalken (account-progress-bar.liquid)
+   ============================================================ */
+.bn-progress {
+  display: block;
+}
+
+.bn-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.bn-progress__label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--bn-off-white);
+}
+
+.bn-progress__value {
+  font-size: 1.3rem;
+  color: rgba(246, 246, 236, 0.78);
+  white-space: nowrap;
+}
+
+.bn-progress__track {
+  position: relative;
+  height: 1rem;
+  border-radius: 999px;
+  background: rgba(246, 246, 236, 0.18);
+  overflow: hidden;
+}
+
+.bn-progress__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--bn-progress, 0%);
+  border-radius: 999px;
+  background: var(--bn-green-mint);
+  transition: width 0.6s ease;
+}
+
+.bn-progress--secondary .bn-progress__fill {
+  background: var(--bn-lilac-light);
+}
+
+/* Auf hellem Karten-Hintergrund (ausserhalb des dunklen Hero) */
+.bn-card .bn-progress__label {
+  color: var(--bn-ink);
+}
+
+.bn-card .bn-progress__value {
+  color: var(--bn-muted);
+}
+
+.bn-card .bn-progress__track {
+  background: var(--bn-line);
+}
+
+/* ============================================================
+   Aktivitaets-Feed
+   ============================================================ */
+.bn-card {
+  background: var(--bn-card-bg);
+  border: 1px solid var(--bn-line);
+  border-radius: var(--bn-radius);
+  padding: 2.4rem;
+}
+
+.bn-activity__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.6rem;
+}
+
+.bn-activity__heading {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.bn-activity__tabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  background: var(--bn-surface);
+  border-radius: 999px;
+}
+
+.bn-activity__tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--bn-muted);
+  cursor: pointer;
+}
+
+.bn-activity__tab[aria-selected='true'] {
+  background: var(--bn-green-dark);
+  color: var(--bn-off-white);
+}
+
+.bn-activity__panel[hidden] {
+  display: none;
+}
+
+.bn-activity__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bn-activity__item {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--bn-line);
+}
+
+.bn-activity__item:last-child {
+  border-bottom: 0;
+}
+
+.bn-activity__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: rgba(37, 181, 144, 0.16);
+  color: var(--bn-green-dark);
+}
+
+.bn-activity__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bn-activity__action {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--bn-ink);
+}
+
+.bn-activity__date {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--bn-muted);
+}
+
+.bn-activity__delta {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bn-green-mint);
+}
+
+.bn-activity__delta--negative {
+  color: var(--bn-lilac-dark);
+}
+
+.bn-activity__empty {
+  padding: 2.4rem 0;
+  text-align: center;
+  color: var(--bn-muted);
+  font-size: 1.4rem;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .bn-points-hero__ring-fill,
+  .bn-progress__fill,
+  .bn-points-hero__cta,
+  .bn-sidebar__link {
+    transition: none;
+  }
+}
