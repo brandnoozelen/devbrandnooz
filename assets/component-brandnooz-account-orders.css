@@ -170,6 +170,10 @@
   color: rgba(30, 90, 77, 0.7);
 }
 
+.brandnooz-order-card__note {
+  flex-basis: 100%;
+}
+
 .brandnooz-order-card__total {
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;

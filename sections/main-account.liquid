@@ -1,7 +1,9 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
 {{ 'component-brandnooz-account-orders.css' | asset_url | stylesheet_tag }}
+{{ 'component-brandnooz-account-dashboard.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'brandnooz-reorder.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'brandnooz-account-points.js' | asset_url }}" type="module"></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -18,203 +20,218 @@
 {%- endstyle -%}
 
 <div class="customer account section-{{ section.id }}-padding">
-  {% render 'brandnooz-account-greeting' %}
+  <div class="bn-account">
+    {% render 'account-sidebar' %}
 
-  <div class="brandnooz-orders">
-    <div class="brandnooz-orders__inner">
-      <div class="brandnooz-orders__header">
-        <div>
-          <h1 class="brandnooz-orders__heading">{{ 'brandnooz.account.order_history_heading' | t }}</h1>
-          {%- if customer.orders.size > 0 -%}
-            <span class="brandnooz-orders__subhead">
-              {{ 'brandnooz.account.orders_count' | t: count: customer.orders_count }}
-            </span>
-          {%- endif -%}
-        </div>
-        <a href="{{ routes.account_addresses_url }}" class="brandnooz-orders__back">
-          {{ 'brandnooz.account.quick_link_addresses' | t }}
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
+    <div class="bn-account__content">
+      {% render 'account-points-hero',
+        cta_text: section.settings.cta_text,
+        cta_link: section.settings.cta_link,
+        show_status_bar: section.settings.show_status_bar,
+        show_freebox_bar: section.settings.show_freebox_bar
+      %}
 
-      {% paginate customer.orders by 12 %}
-        {%- if customer.orders.size > 0 -%}
-          <ul class="brandnooz-orders__list" role="list">
-            {%- for order in customer.orders -%}
-              {%- liquid
-                assign reorder_parts = ''
-                assign reorder_count = 0
-                assign skipped = 0
-                for li in order.line_items
-                  if li.variant_id and li.product.available
-                    if reorder_parts != ''
-                      assign reorder_parts = reorder_parts | append: ','
-                    endif
-                    assign reorder_parts = reorder_parts | append: '{"id":' | append: li.variant_id | append: ',"quantity":' | append: li.quantity | append: '}'
-                    assign reorder_count = reorder_count | plus: 1
-                  else
-                    assign skipped = skipped | plus: 1
-                  endif
-                endfor
-                assign reorder_json = '[' | append: reorder_parts | append: ']'
+      {%- if section.settings.show_activity -%}
+        {% render 'account-activity', heading: section.settings.activity_heading %}
+      {%- endif -%}
 
-                assign financial = order.financial_status | default: 'pending'
-                assign fulfillment = order.fulfillment_status | default: ''
-
-                assign preview_max = 4
-                assign preview_index = 0
-              -%}
-              <li class="brandnooz-order-card" id="OrderCard-{{ order.id }}">
-                <div class="brandnooz-order-card__header">
-                  <h2 class="brandnooz-order-card__number">{{ order.name }}</h2>
-                  <span class="brandnooz-order-card__date">{{ order.created_at | time_tag: format: 'date' }}</span>
-                </div>
-
-                <div class="brandnooz-order-card__badges">
-                  <span class="brandnooz-order-badge brandnooz-order-badge--{% if financial == 'paid' %}paid{% else %}pending{% endif %}">
-                    {{ order.financial_status_label }}
-                  </span>
-                  {%- if fulfillment != blank and fulfillment != 'unfulfilled' -%}
-                    <span class="brandnooz-order-badge brandnooz-order-badge--fulfilled">
-                      {{ order.fulfillment_status_label }}
-                    </span>
-                  {%- endif -%}
-                  {%- if order.cancelled -%}
-                    <span class="brandnooz-order-badge brandnooz-order-badge--cancelled">
-                      {{ 'customer.orders.fulfillment_status' | t }}: {{ order.cancel_reason_label }}
-                    </span>
-                  {%- endif -%}
-                </div>
-
-                {%- if order.line_items.size > 0 -%}
-                  <div class="brandnooz-order-card__items-preview" aria-hidden="true">
-                    {%- for li in order.line_items -%}
-                      {%- if preview_index >= preview_max -%}{% break %}{%- endif -%}
-                      <span class="brandnooz-order-card__thumb">
-                        {%- if li.image -%}
-                          <img src="{{ li.image | image_url: width: 120 }}" alt="" loading="lazy" width="48" height="48">
-                        {%- endif -%}
-                      </span>
-                      {%- assign preview_index = preview_index | plus: 1 -%}
-                    {%- endfor -%}
-                    {%- if order.line_items.size > preview_max -%}
-                      <span class="brandnooz-order-card__thumb brandnooz-order-card__thumb--more">
-                        +{{ order.line_items.size | minus: preview_max }}
-                      </span>
-                    {%- endif -%}
-                  </div>
-                {%- endif -%}
-
-                <div class="brandnooz-order-card__meta">
-                  <span class="brandnooz-order-card__meta-label">
-                    {{ 'brandnooz.account.order_card_item_count' | t: count: order.item_count }}
-                  </span>
-                  <span class="brandnooz-order-card__total">
-                    {{ order.total_net_amount | money }}
-                  </span>
-                </div>
-
-                <div class="brandnooz-order-card__actions">
-                  <a
-                    href="{{ order.customer_url }}"
-                    class="brandnooz-order-card__view"
-                    aria-label="{{ 'brandnooz.account.order_card_view_details_aria' | t: number: order.name }}"
-                  >
-                    {{ 'brandnooz.account.order_card_view_details' | t }}
-                    <span aria-hidden="true">&rarr;</span>
-                  </a>
-
-                  {%- if reorder_count > 0 -%}
-                    <script type="application/json" data-brandnooz-reorder-data="{{ order.id }}">
-                      {{- reorder_json -}}
-                    </script>
-                    <button
-                      type="button"
-                      class="brandnooz-reorder"
-                      data-brandnooz-reorder="{{ order.id }}"
-                      data-brandnooz-loading-label="{{ 'brandnooz.account.order_reorder_loading' | t }}"
-                      data-brandnooz-reorder-error="ReorderError-{{ order.id }}"
-                      aria-label="{{ 'brandnooz.account.order_reorder_button_aria' | t: number: order.name }}"
-                    >
-                      {{ 'brandnooz.account.order_reorder_button' | t }}
-                    </button>
-                    {%- if skipped > 0 -%}
-                      <small class="brandnooz-order-card__meta-label" style="flex-basis:100%;">
-                        {{ 'brandnooz.account.order_reorder_unavailable_note' | t }}
-                      </small>
-                    {%- endif -%}
-                  {%- else -%}
-                    <small class="brandnooz-order-card__meta-label" style="flex-basis:100%;">
-                      {{ 'brandnooz.account.order_reorder_none_available' | t }}
-                    </small>
-                  {%- endif -%}
-
-                  <p
-                    class="brandnooz-reorder__error"
-                    id="ReorderError-{{ order.id }}"
-                    role="alert"
-                    aria-live="polite"
-                  >
-                    {{ 'brandnooz.account.order_reorder_error' | t }}
-                  </p>
-                </div>
-              </li>
-            {%- endfor -%}
-          </ul>
-
-          {%- if paginate.pages > 1 -%}
-            <nav class="brandnooz-orders__pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
-              <ul role="list">
-                {%- if paginate.previous -%}
-                  <li>
-                    <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
-                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="14" height="9">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354 5.354a.5.5 0 0 0 0-.708L5.707 1 9.354.354a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708 0z" fill="currentColor" transform="rotate(180 5 3)"/>
-                      </svg>
-                    </a>
-                  </li>
-                {%- endif -%}
-                {%- for part in paginate.parts -%}
-                  <li>
-                    {%- if part.is_link -%}
-                      <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
-                    {%- else -%}
-                      {%- if part.title == paginate.current_page -%}
-                        <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
-                          {{- part.title -}}
-                        </span>
-                      {%- else -%}
-                        <span>{{ part.title }}</span>
-                      {%- endif -%}
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-                {%- if paginate.next -%}
-                  <li>
-                    <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
-                      <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="14" height="9">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 0 0-.708 0L5 4.293 1.354.646a.5.5 0 0 0-.708.708l4 4a.5.5 0 0 0 .708 0l4-4a.5.5 0 0 0 0-.708z" fill="currentColor"/>
-                      </svg>
-                    </a>
-                  </li>
-                {%- endif -%}
-              </ul>
-            </nav>
-          {%- endif -%}
-        {%- else -%}
-          <div class="brandnooz-orders__empty">
-            <span class="brandnooz-orders__empty-icon" aria-hidden="true">
-              {% render 'icon-cart-empty' %}
-            </span>
-            <h2 class="brandnooz-orders__empty-heading">{{ 'brandnooz.account.order_empty_heading' | t }}</h2>
-            <p class="brandnooz-orders__empty-lead">{{ 'brandnooz.account.order_empty_lead' | t }}</p>
-            <a href="{{ routes.all_products_collection_url }}" class="brandnooz-orders__empty-cta">
-              {{ 'brandnooz.account.order_empty_cta' | t }}
+      <div id="bn-orders" class="brandnooz-orders">
+        <div class="brandnooz-orders__inner">
+          <div class="brandnooz-orders__header">
+            <div>
+              <h2 class="brandnooz-orders__heading">{{ 'brandnooz.account.order_history_heading' | t }}</h2>
+              {%- if customer.orders.size > 0 -%}
+                <span class="brandnooz-orders__subhead">
+                  {{ 'brandnooz.account.orders_count' | t: count: customer.orders_count }}
+                </span>
+              {%- endif -%}
+            </div>
+            <a href="{{ routes.account_addresses_url }}" class="brandnooz-orders__back">
+              {{ 'brandnooz.account.quick_link_addresses' | t }}
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
-        {%- endif -%}
-      {% endpaginate %}
+
+          {% paginate customer.orders by 12 %}
+            {%- if customer.orders.size > 0 -%}
+              <ul class="brandnooz-orders__list" role="list">
+                {%- for order in customer.orders -%}
+                  {%- liquid
+                    assign reorder_parts = ''
+                    assign reorder_count = 0
+                    assign skipped = 0
+                    for li in order.line_items
+                      if li.variant_id and li.product.available
+                        if reorder_parts != ''
+                          assign reorder_parts = reorder_parts | append: ','
+                        endif
+                        assign reorder_parts = reorder_parts | append: '{"id":' | append: li.variant_id | append: ',"quantity":' | append: li.quantity | append: '}'
+                        assign reorder_count = reorder_count | plus: 1
+                      else
+                        assign skipped = skipped | plus: 1
+                      endif
+                    endfor
+                    assign reorder_json = '[' | append: reorder_parts | append: ']'
+
+                    assign financial = order.financial_status | default: 'pending'
+                    assign fulfillment = order.fulfillment_status | default: ''
+
+                    assign preview_max = 4
+                    assign preview_index = 0
+                  -%}
+                  <li class="brandnooz-order-card" id="OrderCard-{{ order.id }}">
+                    <div class="brandnooz-order-card__header">
+                      <h3 class="brandnooz-order-card__number">{{ order.name }}</h3>
+                      <span class="brandnooz-order-card__date">{{ order.created_at | time_tag: format: 'date' }}</span>
+                    </div>
+
+                    <div class="brandnooz-order-card__badges">
+                      <span class="brandnooz-order-badge brandnooz-order-badge--{% if financial == 'paid' %}paid{% else %}pending{% endif %}">
+                        {{ order.financial_status_label }}
+                      </span>
+                      {%- if fulfillment != blank and fulfillment != 'unfulfilled' -%}
+                        <span class="brandnooz-order-badge brandnooz-order-badge--fulfilled">
+                          {{ order.fulfillment_status_label }}
+                        </span>
+                      {%- endif -%}
+                      {%- if order.cancelled -%}
+                        <span class="brandnooz-order-badge brandnooz-order-badge--cancelled">
+                          {{ 'customer.orders.fulfillment_status' | t }}: {{ order.cancel_reason_label }}
+                        </span>
+                      {%- endif -%}
+                    </div>
+
+                    {%- if order.line_items.size > 0 -%}
+                      <div class="brandnooz-order-card__items-preview" aria-hidden="true">
+                        {%- for li in order.line_items -%}
+                          {%- if preview_index >= preview_max -%}{% break %}{%- endif -%}
+                          <span class="brandnooz-order-card__thumb">
+                            {%- if li.image -%}
+                              <img src="{{ li.image | image_url: width: 120 }}" alt="" loading="lazy" width="48" height="48">
+                            {%- endif -%}
+                          </span>
+                          {%- assign preview_index = preview_index | plus: 1 -%}
+                        {%- endfor -%}
+                        {%- if order.line_items.size > preview_max -%}
+                          <span class="brandnooz-order-card__thumb brandnooz-order-card__thumb--more">
+                            +{{ order.line_items.size | minus: preview_max }}
+                          </span>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+
+                    <div class="brandnooz-order-card__meta">
+                      <span class="brandnooz-order-card__meta-label">
+                        {{ 'brandnooz.account.order_card_item_count' | t: count: order.item_count }}
+                      </span>
+                      <span class="brandnooz-order-card__total">
+                        {{ order.total_net_amount | money }}
+                      </span>
+                    </div>
+
+                    <div class="brandnooz-order-card__actions">
+                      <a
+                        href="{{ order.customer_url }}"
+                        class="brandnooz-order-card__view"
+                        aria-label="{{ 'brandnooz.account.order_card_view_details_aria' | t: number: order.name }}"
+                      >
+                        {{ 'brandnooz.account.order_card_view_details' | t }}
+                        <span aria-hidden="true">&rarr;</span>
+                      </a>
+
+                      {%- if reorder_count > 0 -%}
+                        <script type="application/json" data-brandnooz-reorder-data="{{ order.id }}">
+                          {{- reorder_json -}}
+                        </script>
+                        <button
+                          type="button"
+                          class="brandnooz-reorder"
+                          data-brandnooz-reorder="{{ order.id }}"
+                          data-brandnooz-loading-label="{{ 'brandnooz.account.order_reorder_loading' | t }}"
+                          data-brandnooz-reorder-error="ReorderError-{{ order.id }}"
+                          aria-label="{{ 'brandnooz.account.order_reorder_button_aria' | t: number: order.name }}"
+                        >
+                          {{ 'brandnooz.account.order_reorder_button' | t }}
+                        </button>
+                        {%- if skipped > 0 -%}
+                          <small class="brandnooz-order-card__meta-label brandnooz-order-card__note">
+                            {{ 'brandnooz.account.order_reorder_unavailable_note' | t }}
+                          </small>
+                        {%- endif -%}
+                      {%- else -%}
+                        <small class="brandnooz-order-card__meta-label brandnooz-order-card__note">
+                          {{ 'brandnooz.account.order_reorder_none_available' | t }}
+                        </small>
+                      {%- endif -%}
+
+                      <p
+                        class="brandnooz-reorder__error"
+                        id="ReorderError-{{ order.id }}"
+                        role="alert"
+                        aria-live="polite"
+                      >
+                        {{ 'brandnooz.account.order_reorder_error' | t }}
+                      </p>
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+              {%- if paginate.pages > 1 -%}
+                <nav class="brandnooz-orders__pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                  <ul role="list">
+                    {%- if paginate.previous -%}
+                      <li>
+                        <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                          <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="14" height="9">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354 5.354a.5.5 0 0 0 0-.708L5.707 1 9.354.354a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708 0z" fill="currentColor" transform="rotate(180 5 3)"/>
+                          </svg>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- for part in paginate.parts -%}
+                      <li>
+                        {%- if part.is_link -%}
+                          <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+                        {%- else -%}
+                          {%- if part.title == paginate.current_page -%}
+                            <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                              {{- part.title -}}
+                            </span>
+                          {%- else -%}
+                            <span>{{ part.title }}</span>
+                          {%- endif -%}
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                    {%- if paginate.next -%}
+                      <li>
+                        <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                          <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6" width="14" height="9">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 0 0-.708 0L5 4.293 1.354.646a.5.5 0 0 0-.708.708l4 4a.5.5 0 0 0 .708 0l4-4a.5.5 0 0 0 0-.708z" fill="currentColor"/>
+                          </svg>
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  </ul>
+                </nav>
+              {%- endif -%}
+            {%- else -%}
+              <div class="brandnooz-orders__empty">
+                <span class="brandnooz-orders__empty-icon" aria-hidden="true">
+                  {% render 'icon-cart-empty' %}
+                </span>
+                <h3 class="brandnooz-orders__empty-heading">{{ 'brandnooz.account.order_empty_heading' | t }}</h3>
+                <p class="brandnooz-orders__empty-lead">{{ 'brandnooz.account.order_empty_lead' | t }}</p>
+                <a href="{{ routes.all_products_collection_url }}" class="brandnooz-orders__empty-cta">
+                  {{ 'brandnooz.account.order_empty_cta' | t }}
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            {%- endif -%}
+          {% endpaginate %}
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -223,6 +240,49 @@
 {
   "name": "t:sections.main-account.name",
   "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.main-account.settings.hero_header"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.main-account.settings.cta_text.label",
+      "info": "t:sections.main-account.settings.cta_text.info"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.main-account.settings.cta_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status_bar",
+      "label": "t:sections.main-account.settings.show_status_bar.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_freebox_bar",
+      "label": "t:sections.main-account.settings.show_freebox_bar.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-account.settings.activity_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_activity",
+      "label": "t:sections.main-account.settings.show_activity.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "activity_heading",
+      "label": "t:sections.main-account.settings.activity_heading.label",
+      "info": "t:sections.main-account.settings.activity_heading.info"
+    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
