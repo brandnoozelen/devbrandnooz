@@ -44,87 +44,31 @@
   --bn-tier-silber: var(--bn-blue-light);
   --bn-tier-gold: var(--bn-lilac-dark);
 
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: var(--bn-gap);
   color: var(--bn-ink);
 }
 
-@media screen and (min-width: 990px) {
-  .bn-account {
-    grid-template-columns: 27rem minmax(0, 1fr);
-    gap: 3.2rem;
-    align-items: start;
-  }
-}
-
 /* ============================================================
-   Sidebar
+   Top-Navigation (horizontale Leiste, wie MGT-Original)
+   Klassennamen bleiben bn-sidebar__* (Snippet/JS unveraendert).
    ============================================================ */
 .bn-account__sidebar {
   position: relative;
 }
 
-@media screen and (min-width: 990px) {
-  .bn-account__sidebar {
-    position: sticky;
-    top: 2.4rem;
-  }
-}
-
-.bn-sidebar__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  width: 100%;
-  padding: 1.4rem 1.6rem;
-  background: var(--bn-card-bg);
-  border: 1px solid var(--bn-line);
-  border-radius: var(--bn-radius-sm);
-  color: var(--bn-ink);
-  font-size: 1.5rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.bn-sidebar__toggle-icon {
-  transition: transform 0.2s ease;
-}
-
-.bn-sidebar__toggle[aria-expanded='true'] .bn-sidebar__toggle-icon {
-  transform: rotate(180deg);
-}
-
-@media screen and (min-width: 990px) {
-  .bn-sidebar__toggle {
-    display: none;
-  }
+/* Toggle wird im Top-Nav nicht genutzt */
+.bn-sidebar__toggle,
+.bn-sidebar__icon {
+  display: none;
 }
 
 .bn-sidebar__nav {
-  margin-top: 1.2rem;
-  background: var(--bn-card-bg);
-  border: 1px solid var(--bn-line);
-  border-radius: var(--bn-radius);
-  padding: 0.8rem;
-  overflow: hidden;
-}
-
-/* Mobil eingeklappt: per [hidden] gesteuert (JS). Desktop immer sichtbar. */
-@media screen and (max-width: 989px) {
-  .bn-sidebar__nav[hidden] {
-    display: none;
-  }
-}
-
-@media screen and (min-width: 990px) {
-  .bn-sidebar__nav {
-    margin-top: 0;
-  }
-  .bn-sidebar__nav[hidden] {
-    display: block;
-  }
+  background: rgba(0, 77, 67, 0.06);
+  border-radius: var(--bn-radius-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .bn-sidebar__list {
@@ -132,72 +76,75 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  min-width: max-content;
 }
 
 .bn-sidebar__link {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  padding: 1.2rem 1.4rem;
-  border-radius: var(--bn-radius-sm);
-  color: var(--bn-ink);
+  gap: 0.5rem;
+  padding: 1.4rem 1.8rem;
+  color: var(--bn-muted);
   text-decoration: none;
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .bn-sidebar__link:hover,
 .bn-sidebar__link:focus-visible {
-  background: rgba(37, 181, 144, 0.14);
+  background: rgba(37, 181, 144, 0.16);
+  color: var(--bn-ink);
 }
 
 .bn-sidebar__link[aria-current='page'] {
-  background: var(--bn-green-dark);
-  color: var(--bn-off-white);
-  font-weight: 600;
+  background: rgba(37, 181, 144, 0.28);
+  color: var(--bn-green-dark);
 }
 
 .bn-sidebar__link--logout {
   color: var(--bn-muted);
 }
 
-.bn-sidebar__icon {
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-}
-
 .bn-sidebar__label {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
 }
 
 .bn-sidebar__badge {
   flex: 0 0 auto;
-  min-width: 2.2rem;
-  padding: 0.1rem 0.7rem;
+  min-width: 2rem;
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.6rem;
   border-radius: 999px;
   background: var(--bn-green-mint);
   color: var(--bn-green-dark);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   text-align: center;
 }
 
-.bn-sidebar__link[aria-current='page'] .bn-sidebar__badge {
-  background: var(--bn-green-mint);
-  color: var(--bn-green-dark);
+/* ============================================================
+   Body-Grid: Hero (links) + Aktivitaet (rechts)
+   ============================================================ */
+.bn-account__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bn-gap);
+  align-items: start;
 }
 
-/* ============================================================
-   Content-Spalte
-   ============================================================ */
-.bn-account__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bn-gap);
+@media screen and (min-width: 990px) {
+  .bn-account__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.bn-account__col {
   min-width: 0;
 }
 

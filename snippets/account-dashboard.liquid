@@ -21,20 +21,25 @@
 <div class="bn-account">
   {% render 'account-sidebar' %}
 
-  <div class="bn-account__content">
-    {% render 'account-points-hero',
-      cta_text: cta_text,
-      cta_link: cta_link,
-      show_status_bar: show_status_bar,
-      show_freebox_bar: show_freebox_bar,
-      preview: preview
-    %}
+  <div class="bn-account__grid">
+    <div class="bn-account__col">
+      {% render 'account-points-hero',
+        cta_text: cta_text,
+        cta_link: cta_link,
+        show_status_bar: show_status_bar,
+        show_freebox_bar: show_freebox_bar,
+        preview: preview
+      %}
+    </div>
 
     {%- if show_activity -%}
-      {% render 'account-activity', heading: activity_heading, preview: preview %}
+      <div class="bn-account__col">
+        {% render 'account-activity', heading: activity_heading, preview: preview %}
+      </div>
     {%- endif -%}
+  </div>
 
-    {%- if customer -%}
+  {%- if customer -%}
     <div id="bn-orders" class="brandnooz-orders">
       <div class="brandnooz-orders__inner">
         <div class="brandnooz-orders__header">
@@ -233,5 +238,4 @@
       </div>
     </div>
     {%- endif -%}
-  </div>
 </div>

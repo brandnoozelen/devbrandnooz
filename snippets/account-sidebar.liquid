@@ -1,15 +1,15 @@
 {% comment %}
-  Account-Sidebar — vertikale Konto-Navigation.
+  Account-Navigation — horizontale Top-Nav (MGT-Original-Optik).
 
-  Wird von sections/main-account.liquid (und kuenftig weiteren Account-
-  Seiten) gerendert. Aktiver Zustand wird aus request.path abgeleitet.
+  Wird von snippet 'account-dashboard' gerendert. Aktiver Zustand wird aus
+  request.path abgeleitet. CSS-Klassen bleiben bn-sidebar__* (siehe
+  component-brandnooz-account-dashboard.css, dort als Top-Nav gestylt).
 
   Reihenfolge/Routen gemaess Navigations-Mapping (S-ACC-01).
   Out-of-Scope-Ziele verlinken auf /pages/* und werden in Folge-Tickets
   mit Inhalt gefuellt (LoyaltyLion/Okendo, Seal, Prime/Membership).
 
-  Mobil: zusammenklappbar via brandnooz-account-points.js
-  (Toggle ueber addEventListener, kein onclick — Regel 40).
+  Mobil: horizontal scrollbar (kein Toggle noetig).
 
   Locale-Keys: brandnooz.account.nav_*, quick_link_logout
 {% endcomment %}
@@ -25,19 +25,6 @@
 -%}
 
 <div class="bn-account__sidebar">
-  <button
-    type="button"
-    class="bn-sidebar__toggle"
-    data-bn-sidebar-toggle
-    aria-expanded="false"
-    aria-controls="bn-sidebar-nav"
-  >
-    <span>{{ 'brandnooz.account.nav_toggle' | t }}</span>
-    <svg class="bn-sidebar__toggle-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16">
-      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </button>
-
   <nav id="bn-sidebar-nav" class="bn-sidebar__nav" aria-label="{{ 'brandnooz.account.nav_aria_label' | t }}">
     <ul class="bn-sidebar__list" role="list">
       {%- comment -%} Uebersicht (diese Seite) {%- endcomment -%}
