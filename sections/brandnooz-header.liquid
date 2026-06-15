@@ -52,15 +52,23 @@
     <div class="brandnooz-header__actions">
       {%- if show_account -%}
         {%- liquid
+          # Eingeloggt -> neues Dashboard (/pages/mein-konto), sonst Login (Portal).
+          # Hintergrund: New Customer Accounts rendert /account nicht im Theme.
+          assign loc_root = routes.root_url
+          if loc_root == '/'
+            assign loc_root = ''
+          endif
           if customer
             assign account_label = 'brandnooz.header.account_logged_in' | t: name: customer.first_name
+            assign account_href = loc_root | append: '/pages/mein-konto'
           else
             assign account_label = 'brandnooz.header.account_login' | t
+            assign account_href = routes.account_url
           endif
           assign account_label = account_label | strip
         -%}
         <a
-          href="{{ routes.account_url }}"
+          href="{{ account_href }}"
           class="brandnooz-header__account-link"
           aria-label="{{ account_label }}"
           title="{{ account_label }}"
@@ -144,7 +152,7 @@
             {%- endfor -%}
             {%- if show_account -%}
               <a
-                href="{{ routes.account_url }}"
+                href="{{ account_href | default: routes.account_url }}"
                 class="brandnooz-header__mobile-link"
               >
                 {%- if customer -%}
