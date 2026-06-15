@@ -89,6 +89,13 @@
     endif
   endif
 
+  # --- Tier-Anzeigename (Key getrennt aufbauen; kein geklammerter Filter) ---
+  assign tier_name = ''
+  if tier_key != blank
+    assign tier_name_key = 'brandnooz.account.tier_' | append: tier_key
+    assign tier_name = tier_name_key | t
+  endif
+
   # --- Naechste Stufe + Restpunkte fuer Status-Balken ---
   assign next_threshold = 0
   assign next_tier_key = ''
@@ -159,7 +166,7 @@
           style="--bn-tier-color: var(--bn-tier-{{ tier_key }});"
           data-loyalty-target="tier"
         >
-          {{ 'brandnooz.account.tier_label' | t }}: {{ ('brandnooz.account.tier_' | append: tier_key) | t }}
+          {{ 'brandnooz.account.tier_label' | t }}: {{ tier_name }}
         </span>
       {%- endif -%}
     </div>
@@ -179,7 +186,8 @@
           assign status_label = 'brandnooz.account.status_bar_label' | t
           assign status_caption = 'brandnooz.account.status_bar_caption_max' | t
           if next_tier_key != blank
-            assign next_tier_name = ('brandnooz.account.tier_' | append: next_tier_key) | t
+            assign next_tier_name_key = 'brandnooz.account.tier_' | append: next_tier_key
+            assign next_tier_name = next_tier_name_key | t
             assign status_caption = 'brandnooz.account.status_bar_caption' | t: count: status_remaining, tier: next_tier_name
           endif
         -%}
