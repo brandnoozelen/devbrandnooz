@@ -105,6 +105,25 @@ starter→mint, bronze→hell-lilla, silber→hell-blau, gold→dunkel-lilla.
 5. **Branch-Basis**: aktueller HEAD (enthält Header-Account-Icon + #80–#87),
    nicht das veraltete `client/brandnooz`.
 
+## New Customer Accounts — Standalone-Page (2026-06-15)
+
+brandnooz-de läuft auf **New Customer Accounts**: `/account` macht **302 → gehostetes
+Shopify-Portal** (`shopify.com/<id>/account`), das Liquid-Template
+`templates/customers/account` wird **nicht** ausgespielt. Damit das Dashboard sichtbar ist:
+
+- Shell als Snippet `account-dashboard.liquid` extrahiert (DRY).
+- `sections/main-page-account.liquid` + `templates/page.konto.json` → Dashboard als
+  normale Seite. `customer` ist unter New Accounts in Liquid verfügbar (Header nutzt das
+  bereits), Metafelder via `storefront: PUBLIC_READ` lesbar.
+- Shopify-Page **„Mein Konto"** (handle `mein-konto`, template `konto`) angelegt
+  → erreichbar unter **`/pages/mein-konto`**.
+- `main-account.liquid` rendert dieselbe Shell (greift nur, falls Store je auf Classic
+  umstellt).
+
+**Offen:** Header-Account-Icon zeigt weiter auf `routes.account_url` (Portal). Für
+Discovery ggf. auf `/pages/mein-konto` umbiegen. Strategisch sauber wäre langfristig eine
+**Customer Account UI Extension** (nativ für New Accounts) statt der Standalone-Page.
+
 ## Offene TODOs (Folge-Tickets)
 
 - Metafeld-Definitionen `brandnooz.status_points`, `brandnooz.tier`,
