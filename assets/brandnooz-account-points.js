@@ -203,6 +203,40 @@ function applyLoyaltyData(data) {
 }
 
 /* ---------------------------------------------------------------
+   Referral-Link kopieren (Inline-Feedback, kein Cross-Asset-Import)
+   --------------------------------------------------------------- */
+function flashLabel(button, message) {
+  const label = button.querySelector('[data-bn-copy-label]');
+  if (!label) return;
+  const previous = label.textContent;
+  label.textContent = message;
+  setTimeout(() => {
+    label.textContent = previous;
+  }, 2000);
+}
+
+function initCopy(root) {
+  root.querySelectorAll('[data-bn-copy]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const text = button.getAttribute('data-bn-copy-target') || '';
+      const successMsg = button.getAttribute('data-bn-copy-success') || '';
+      const errorMsg = button.getAttribute('data-bn-copy-error') || '';
+      if (!navigator.clipboard) {
+        flashLabel(button, errorMsg);
+        return;
+      }
+      navigator.clipboard.writeText(text).then(
+        () => flashLabel(button, successMsg),
+        (error) => {
+          console.error('brandnoozAccount: copy failed', error);
+          flashLabel(button, errorMsg);
+        },
+      );
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
    Init
    --------------------------------------------------------------- */
 function init() {
@@ -212,6 +246,7 @@ function init() {
   initBars(root);
   initRing(root);
   initTabs(root);
+  initCopy(root);
 }
 
 if (document.readyState === 'loading') {

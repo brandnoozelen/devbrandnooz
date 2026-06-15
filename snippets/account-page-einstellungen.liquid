@@ -1,0 +1,45 @@
+{% comment %}
+  account-page-einstellungen — "Einstellungen": Hero + Aufklapp-Bereiche.
+  Profil-/Adressverwaltung liegt unter New Customer Accounts im gehosteten Portal
+  -> Verlinkung dorthin. details/summary (kein JS noetig).
+  Parameter: preview
+{% endcomment %}
+
+<div class="bn-settings">
+  {% render 'account-points-hero',
+    show_status_bar: true,
+    show_freebox_bar: true,
+    preview: preview
+  %}
+
+  <div class="bn-settings__panels">
+    <details class="bn-settings__panel">
+      <summary class="bn-settings__summary">{{ 'brandnooz.account.settings_display' | t }}</summary>
+      <div class="bn-settings__body">
+        <p>{{ 'brandnooz.account.settings_display_text' | t }}</p>
+      </div>
+    </details>
+
+    <details class="bn-settings__panel">
+      <summary class="bn-settings__summary">{{ 'brandnooz.account.settings_infos' | t }}</summary>
+      <div class="bn-settings__body">
+        <p>{{ 'brandnooz.account.settings_infos_text' | t }}</p>
+        <p><strong>{{ customer.name | default: '' }}</strong><br>{{ customer.email }}</p>
+      </div>
+    </details>
+
+    <details class="bn-settings__panel">
+      <summary class="bn-settings__summary">{{ 'brandnooz.account.settings_profile' | t }}</summary>
+      <div class="bn-settings__body">
+        <p>{{ 'brandnooz.account.settings_profile_text' | t }}</p>
+        <a href="{{ routes.account_url }}" class="bn-page__cta">
+          {{ 'brandnooz.account.settings_profile_cta' | t }}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="{{ routes.account_addresses_url }}" class="bn-settings__link">
+          {{ 'brandnooz.account.nav_settings' | t }} · {{ 'brandnooz.account.quick_link_addresses' | t }}
+        </a>
+      </div>
+    </details>
+  </div>
+</div>

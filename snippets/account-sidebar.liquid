@@ -1,119 +1,78 @@
 {% comment %}
   Account-Navigation — horizontale Top-Nav (MGT-Original-Optik).
 
-  Wird von snippet 'account-dashboard' gerendert. Aktiver Zustand wird aus
-  request.path abgeleitet. CSS-Klassen bleiben bn-sidebar__* (siehe
-  component-brandnooz-account-dashboard.css, dort als Top-Nav gestylt).
+  Gerendert von sections/main-page-account.liquid + snippet account-dashboard.
+  Aktiver Zustand aus request.path. Alle Ziele sind /pages/*-Seiten
+  (New Customer Accounts: Theme-Account-Template wird nicht ausgespielt).
+  CSS-Klassen bleiben bn-sidebar__* (in der CSS als Top-Nav gestylt).
 
-  Reihenfolge/Routen gemaess Navigations-Mapping (S-ACC-01).
-  Out-of-Scope-Ziele verlinken auf /pages/* und werden in Folge-Tickets
-  mit Inhalt gefuellt (LoyaltyLion/Okendo, Seal, Prime/Membership).
-
-  Mobil: horizontal scrollbar (kein Toggle noetig).
-
-  Locale-Keys: brandnooz.account.nav_*, quick_link_logout
+  Mobil: horizontal scrollbar. Labels via | t.
 {% endcomment %}
 
 {%- liquid
-  assign account_path = routes.account_url
   assign current = request.path
-  # Locale-sichere Basis fuer /pages/*-Links: '/' -> '', '/fr' -> '/fr'
   assign loc_root = routes.root_url
   if loc_root == '/'
     assign loc_root = ''
   endif
+  assign base = loc_root | append: '/pages/'
 -%}
 
 <div class="bn-account__sidebar">
   <nav id="bn-sidebar-nav" class="bn-sidebar__nav" aria-label="{{ 'brandnooz.account.nav_aria_label' | t }}">
     <ul class="bn-sidebar__list" role="list">
-      {%- comment -%} Uebersicht (diese Seite) {%- endcomment -%}
       <li>
-        <a
-          href="{{ account_path }}"
-          class="bn-sidebar__link"
-          {% if current == account_path %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'overview' %}
+        <a href="{{ base }}mein-konto" class="bn-sidebar__link"
+          {% if current contains '/mein-konto' or current contains '/konto-demo' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_overview' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Meine Punkte — LoyaltyLion/Okendo (TODO Folge-Ticket) {%- endcomment -%}
       <li>
-        <a
-          href="{{ loc_root }}/pages/meine-punkte"
-          class="bn-sidebar__link"
-          {% if current contains '/pages/meine-punkte' %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'points' %}
+        <a href="{{ base }}meine-punkte" class="bn-sidebar__link"
+          {% if current contains '/meine-punkte' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_points' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Freunde werben — Referral (TODO Folge-Ticket) {%- endcomment -%}
       <li>
-        <a
-          href="{{ loc_root }}/pages/freunde-werben"
-          class="bn-sidebar__link"
-          {% if current contains '/pages/freunde-werben' %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'referral' %}
+        <a href="{{ base }}freunde-werben" class="bn-sidebar__link"
+          {% if current contains '/freunde-werben' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_referral' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Meine Bestellungen — nativ; Liste liegt auf /account (#bn-orders) {%- endcomment -%}
       <li>
-        <a href="{{ account_path }}#bn-orders" class="bn-sidebar__link">
-          {% render 'icon-account-nav', name: 'orders' %}
+        <a href="{{ base }}mein-konto#bn-orders" class="bn-sidebar__link">
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_orders' | t }}</span>
           {%- if customer.orders_count and customer.orders_count > 0 -%}
             <span class="bn-sidebar__badge">{{ customer.orders_count }}</span>
           {%- endif -%}
         </a>
       </li>
-
-      {%- comment -%} Meine Produkttests — MGT/Custom (TODO Folge-Ticket) {%- endcomment -%}
       <li>
-        <a
-          href="{{ loc_root }}/pages/produkttests"
-          class="bn-sidebar__link"
-          {% if current contains '/pages/produkttests' %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'tests' %}
+        <a href="{{ base }}produkttests" class="bn-sidebar__link"
+          {% if current contains '/produkttests' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_tests' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Mein Prime — Membership (TODO Folge-Ticket) {%- endcomment -%}
       <li>
-        <a
-          href="{{ loc_root }}/pages/prime"
-          class="bn-sidebar__link"
-          {% if current contains '/pages/prime' %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'prime' %}
+        <a href="{{ base }}mein-prime" class="bn-sidebar__link"
+          {% if current contains '/mein-prime' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_prime' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Einstellungen — nativ (Adressen/Profil) {%- endcomment -%}
       <li>
-        <a
-          href="{{ routes.account_addresses_url }}"
-          class="bn-sidebar__link"
-          {% if current contains '/account/addresses' %}aria-current="page"{% endif %}
-        >
-          {% render 'icon-account-nav', name: 'settings' %}
+        <a href="{{ base }}einstellungen" class="bn-sidebar__link"
+          {% if current contains '/einstellungen' %}aria-current="page"{% endif %}>
           <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_settings' | t }}</span>
         </a>
       </li>
-
-      {%- comment -%} Abmelden — nativ {%- endcomment -%}
+      <li>
+        <a href="{{ base }}aktionen" class="bn-sidebar__link"
+          {% if current contains '/aktionen' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_aktionen' | t }}</span>
+        </a>
+      </li>
       <li>
         <a href="{{ routes.account_logout_url }}" class="bn-sidebar__link bn-sidebar__link--logout">
-          {% render 'icon-account-nav', name: 'logout' %}
           <span class="bn-sidebar__label">{{ 'brandnooz.account.quick_link_logout' | t }}</span>
         </a>
       </li>

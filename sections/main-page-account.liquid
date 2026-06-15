@@ -1,13 +1,14 @@
 {%- comment -%}
-  main-page-account — Account-Dashboard als Standalone-Page.
+  main-page-account — Account-Bereich als Standalone-Pages (New Customer Accounts).
 
-  Workaround fuer New Customer Accounts: dort wird templates/customers/account
-  nicht ausgespielt (Redirect auf gehostetes Portal). Diese Section laeuft auf
-  einer normalen Page (Template page.konto) und rendert dieselbe Shell via
-  snippet 'account-dashboard'. `customer` ist bei eingeloggter Storefront-Session
-  auch unter New Customer Accounts in Liquid verfuegbar.
+  Eine Section + ein Template (page.konto) fuer ALLE Account-Seiten. Der Inhalt
+  wird per page.handle gewaehlt; die Top-Nav (account-sidebar) ist ueberall gleich.
 
-  Schema-Keys werden von sections.main-account.* wiederverwendet (kein Fanout).
+  Seiten/Handles: mein-konto (Uebersicht), meine-punkte, freunde-werben, prime,
+  produkttests, aktionen, einstellungen, konto-demo (Demo-Vorschau).
+
+  preview = true bei Handle 'konto-demo' ODER im Theme-Editor (request.design_mode),
+  damit Inhalte auch ohne eingeloggten Kunden sichtbar sind (Abnahme/Review).
 {%- endcomment -%}
 
 {%- style -%}
@@ -15,7 +16,6 @@
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -25,25 +25,54 @@
 {%- endstyle -%}
 
 {%- liquid
-  # Demo-Vorschau: Seite mit Handle 'konto-demo' zeigt das Dashboard mit
-  # Beispieldaten auch ohne Login (fuer Abnahme/Stakeholder-Review).
   assign preview = false
-  if request.path contains 'konto-demo'
+  if request.design_mode or page.handle == 'konto-demo'
     assign preview = true
   endif
 -%}
 
 <div class="customer account section-{{ section.id }}-padding">
   {%- if customer or preview -%}
-    {% render 'account-dashboard',
-      cta_text: section.settings.cta_text,
-      cta_link: section.settings.cta_link,
-      show_status_bar: section.settings.show_status_bar,
-      show_freebox_bar: section.settings.show_freebox_bar,
-      show_activity: section.settings.show_activity,
-      activity_heading: section.settings.activity_heading,
-      preview: preview
-    %}
+    {{ 'customer.css' | asset_url | stylesheet_tag }}
+    {{ 'component-brandnooz-account-orders.css' | asset_url | stylesheet_tag }}
+    {{ 'component-brandnooz-account-dashboard.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'brandnooz-reorder.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'brandnooz-account-points.js' | asset_url }}" type="module"></script>
+
+    <div class="bn-account">
+      {% render 'account-sidebar' %}
+
+      {%- case page.handle -%}
+        {%- when 'meine-punkte' -%}
+          {% render 'account-page-points',
+            show_status_bar: section.settings.show_status_bar,
+            show_freebox_bar: section.settings.show_freebox_bar,
+            cta_text: section.settings.cta_text,
+            cta_link: section.settings.cta_link,
+            preview: preview
+          %}
+        {%- when 'freunde-werben' -%}
+          {% render 'account-page-referral', preview: preview %}
+        {%- when 'mein-prime' -%}
+          {% render 'account-page-prime', preview: preview %}
+        {%- when 'produkttests' -%}
+          {% render 'account-page-tests', preview: preview %}
+        {%- when 'aktionen' -%}
+          {% render 'account-page-aktionen', preview: preview %}
+        {%- when 'einstellungen' -%}
+          {% render 'account-page-einstellungen', preview: preview %}
+        {%- else -%}
+          {% render 'account-overview',
+            cta_text: section.settings.cta_text,
+            cta_link: section.settings.cta_link,
+            show_status_bar: section.settings.show_status_bar,
+            show_freebox_bar: section.settings.show_freebox_bar,
+            show_activity: section.settings.show_activity,
+            activity_heading: section.settings.activity_heading,
+            preview: preview
+          %}
+      {%- endcase -%}
+    </div>
   {%- else -%}
     {{ 'component-brandnooz-account-dashboard.css' | asset_url | stylesheet_tag }}
     <div class="bn-account-guest">
@@ -61,78 +90,18 @@
 {
   "name": "t:sections.main-account.name",
   "settings": [
-    {
-      "type": "header",
-      "content": "t:sections.main-account.settings.hero_header"
-    },
-    {
-      "type": "text",
-      "id": "cta_text",
-      "label": "t:sections.main-account.settings.cta_text.label",
-      "info": "t:sections.main-account.settings.cta_text.info"
-    },
-    {
-      "type": "url",
-      "id": "cta_link",
-      "label": "t:sections.main-account.settings.cta_link.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_status_bar",
-      "label": "t:sections.main-account.settings.show_status_bar.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_freebox_bar",
-      "label": "t:sections.main-account.settings.show_freebox_bar.label",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:sections.main-account.settings.activity_header"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_activity",
-      "label": "t:sections.main-account.settings.show_activity.label",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "activity_heading",
-      "label": "t:sections.main-account.settings.activity_heading.label",
-      "info": "t:sections.main-account.settings.activity_heading.info"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
-    }
+    { "type": "header", "content": "t:sections.main-account.settings.hero_header" },
+    { "type": "text", "id": "cta_text", "label": "t:sections.main-account.settings.cta_text.label", "info": "t:sections.main-account.settings.cta_text.info" },
+    { "type": "url", "id": "cta_link", "label": "t:sections.main-account.settings.cta_link.label" },
+    { "type": "checkbox", "id": "show_status_bar", "label": "t:sections.main-account.settings.show_status_bar.label", "default": true },
+    { "type": "checkbox", "id": "show_freebox_bar", "label": "t:sections.main-account.settings.show_freebox_bar.label", "default": true },
+    { "type": "header", "content": "t:sections.main-account.settings.activity_header" },
+    { "type": "checkbox", "id": "show_activity", "label": "t:sections.main-account.settings.show_activity.label", "default": true },
+    { "type": "text", "id": "activity_heading", "label": "t:sections.main-account.settings.activity_heading.label", "info": "t:sections.main-account.settings.activity_heading.info" },
+    { "type": "header", "content": "t:sections.all.padding.section_padding_heading" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 36 }
   ],
-  "presets": [
-    {
-      "name": "t:sections.main-account.name"
-    }
-  ]
+  "presets": [{ "name": "t:sections.main-account.name" }]
 }
 {% endschema %}

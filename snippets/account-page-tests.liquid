@@ -1,0 +1,33 @@
+{% comment %}
+  account-page-tests — "Meine Produkttests". Produkttest-Daten liegen in MGT
+  (noch nicht in Shopify) -> Erklaerung + Leerzustand + Weitersagen-Banner.
+  Parameter: preview
+{% endcomment %}
+
+<section class="bn-page bn-tests" aria-labelledby="bn-tests-heading">
+  <h1 class="bn-page__heading" id="bn-tests-heading">{{ 'brandnooz.account.tests_heading' | t }}</h1>
+  <p class="bn-page__lead">{{ 'brandnooz.account.tests_lead' | t }}</p>
+
+  <div class="bn-page__empty-card">
+    <p>{{ 'brandnooz.account.tests_empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="bn-page__cta">
+      {{ 'brandnooz.account.tests_cta' | t }}
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <div class="bn-share">
+    <h2 class="bn-share__heading">{{ 'brandnooz.account.share_heading' | t }}</h2>
+    <div class="bn-share__icons" aria-label="{{ 'brandnooz.account.share_heading' | t }}">
+      <a class="bn-share__icon" href="https://www.facebook.com/brandnooz" aria-label="Facebook" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9z"/></svg>
+      </a>
+      <a class="bn-share__icon" href="https://www.instagram.com/brandnooz" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a class="bn-share__icon" href="https://www.youtube.com/brandnooz" aria-label="YouTube" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5 3z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
