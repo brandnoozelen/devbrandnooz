@@ -26,13 +26,15 @@
       cta_text: cta_text,
       cta_link: cta_link,
       show_status_bar: show_status_bar,
-      show_freebox_bar: show_freebox_bar
+      show_freebox_bar: show_freebox_bar,
+      preview: preview
     %}
 
     {%- if show_activity -%}
-      {% render 'account-activity', heading: activity_heading %}
+      {% render 'account-activity', heading: activity_heading, preview: preview %}
     {%- endif -%}
 
+    {%- if customer -%}
     <div id="bn-orders" class="brandnooz-orders">
       <div class="brandnooz-orders__inner">
         <div class="brandnooz-orders__header">
@@ -230,5 +232,6 @@
         {% endpaginate %}
       </div>
     </div>
+    {%- endif -%}
   </div>
 </div>

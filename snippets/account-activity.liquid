@@ -45,7 +45,24 @@
 
   {%- comment -%} Tab: Punkte (Default) {%- endcomment -%}
   <div class="bn-activity__panel" role="tabpanel" id="bn-panel-points" aria-labelledby="bn-tab-points" tabindex="0">
-    {%- if entries and entries.size > 0 -%}
+    {%- if preview and entries == nil -%}
+      {%- comment -%} Demo-Vorschau (?view=demo) — Beispieldaten, nur fuer die Ansicht {%- endcomment -%}
+      <ul class="bn-activity__list" role="list">
+        {%- assign demo_actions = 'Box bewertet|Freund geworben|Registrierung als Noozie' | split: '|' -%}
+        {%- assign demo_dates = '10.06.2026|03.06.2026|22.05.2026' | split: '|' -%}
+        {%- assign demo_points = '50|200|50' | split: '|' -%}
+        {%- for action in demo_actions -%}
+          <li class="bn-activity__item">
+            <span class="bn-activity__icon" aria-hidden="true">{% render 'icon-account-nav', name: 'points' %}</span>
+            <span class="bn-activity__body">
+              <span class="bn-activity__action">{{ action }}</span>
+              <span class="bn-activity__date">{{ demo_dates[forloop.index0] }}</span>
+            </span>
+            <span class="bn-activity__delta">+{{ demo_points[forloop.index0] }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif entries and entries.size > 0 -%}
       <ul class="bn-activity__list" role="list">
         {%- for entry in entries -%}
           {%- liquid

@@ -13,12 +13,10 @@
 
   Parameter (vom Aufrufer / Section-Settings):
     cta_text, cta_link, show_status_bar, show_freebox_bar
+    preview (bool) -> Demo-Daten anzeigen, auch ohne eingeloggten Kunden
 
   Tier-Schwellen = benannte Konstanten (Regel 43), gespiegelt in
   brandnooz-account-points.js. Aenderung dort + hier synchron halten.
-
-  Locale-Keys: brandnooz.account.*  (tier_*, status_bar_*, freebox_bar_*,
-  reviews_stat_label, noozie_unit, points_empty_lead, points_redeem_button)
 {% endcomment %}
 
 {%- liquid
@@ -34,21 +32,52 @@
   assign tier_mf = mf.tier
   assign reviews_mf = mf.reviews_count
 
+  # --- Praesenz-Flags + Werte (Demo-Vorschau ueberschreibt) ---
+  assign has_noozie = false
   assign noozie_points = 0
   if noozie_mf
+    assign has_noozie = true
     assign noozie_points = noozie_mf.value | default: 0
   endif
 
+  assign has_status = false
   assign status_points = 0
   if status_mf
+    assign has_status = true
     assign status_points = status_mf.value | default: 0
+  endif
+
+  assign has_reviews = false
+  assign reviews_count = 0
+  if reviews_mf
+    assign has_reviews = true
+    assign reviews_count = reviews_mf.value | default: 0
+  endif
+
+  assign tier_value = ''
+  if tier_mf and tier_mf.value != blank
+    assign tier_value = tier_mf.value
+  endif
+
+  assign greeting_name = customer.first_name
+
+  if preview
+    assign has_noozie = true
+    assign noozie_points = 1100
+    assign has_status = true
+    assign status_points = 800
+    assign has_reviews = true
+    assign reviews_count = 12
+    if greeting_name == blank
+      assign greeting_name = 'Demo'
+    endif
   endif
 
   # --- Tier ableiten: Metafeld bevorzugt, sonst aus Status-Punkten ---
   assign tier_key = ''
-  if tier_mf and tier_mf.value != blank
-    assign tier_key = tier_mf.value | downcase | strip
-  elsif status_mf
+  if tier_value != blank
+    assign tier_key = tier_value | downcase | strip
+  elsif has_status
     if status_points >= gold_threshold
       assign tier_key = 'gold'
     elsif status_points >= silber_threshold
@@ -89,11 +118,11 @@
 
   # --- Hat der Kunde ueberhaupt Loyalty-Daten? ---
   assign has_loyalty = false
-  if noozie_mf or status_mf or tier_mf or reviews_mf
+  if has_noozie or has_status or has_reviews or tier_key != blank
     assign has_loyalty = true
   endif
 
-  assign first_initial = customer.first_name | default: customer.name | slice: 0 | upcase
+  assign first_initial = greeting_name | default: 'N' | slice: 0 | upcase
 
   assign cta_label = cta_text
   if cta_label == blank
@@ -122,7 +151,7 @@
 
     <div class="bn-points-hero__intro">
       <h1 class="bn-points-hero__greeting" id="bn-points-hero-heading">
-        {{ 'brandnooz.account.welcome_heading' | t: first_name: customer.first_name }}
+        {{ 'brandnooz.account.welcome_heading' | t: first_name: greeting_name }}
       </h1>
       {%- if tier_key != blank -%}
         <span
@@ -135,7 +164,7 @@
       {%- endif -%}
     </div>
 
-    {%- if noozie_mf -%}
+    {%- if has_noozie -%}
       <div class="bn-points-hero__balance">
         <span class="bn-points-hero__balance-value" data-loyalty-target="noozie-points">{{ noozie_points }}</span>
         <span class="bn-points-hero__balance-label">{{ 'brandnooz.account.noozie_unit' | t }}</span>
@@ -145,7 +174,7 @@
 
   {%- if has_loyalty -%}
     <div class="bn-points-hero__bars">
-      {%- if show_status_bar and status_mf -%}
+      {%- if show_status_bar and has_status -%}
         {%- liquid
           assign status_label = 'brandnooz.account.status_bar_label' | t
           assign status_caption = 'brandnooz.account.status_bar_caption_max' | t
@@ -157,7 +186,7 @@
         {% render 'account-progress-bar', label: status_label, current: status_points, target: next_threshold, caption: status_caption, loyalty_target: 'status-points', bar_id: 'bn-status' %}
       {%- endif -%}
 
-      {%- if show_freebox_bar and noozie_mf -%}
+      {%- if show_freebox_bar and has_noozie -%}
         {%- liquid
           assign freebox_label = 'brandnooz.account.freebox_bar_label' | t
           assign freebox_caption = 'brandnooz.account.freebox_bar_caption_done' | t
@@ -170,9 +199,9 @@
     </div>
 
     <div class="bn-points-hero__stats">
-      {%- if reviews_mf -%}
+      {%- if has_reviews -%}
         <div class="bn-points-hero__stat">
-          <span class="bn-points-hero__stat-value" data-loyalty-target="reviews-count">{{ reviews_mf.value | default: 0 }}</span>
+          <span class="bn-points-hero__stat-value" data-loyalty-target="reviews-count">{{ reviews_count }}</span>
           <span class="bn-points-hero__stat-label">{{ 'brandnooz.account.reviews_stat_label' | t }}</span>
         </div>
       {%- endif -%}

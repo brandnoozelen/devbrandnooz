@@ -24,15 +24,25 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  # Demo-Vorschau: Seite mit Handle 'konto-demo' zeigt das Dashboard mit
+  # Beispieldaten auch ohne Login (fuer Abnahme/Stakeholder-Review).
+  assign preview = false
+  if request.path contains 'konto-demo'
+    assign preview = true
+  endif
+-%}
+
 <div class="customer account section-{{ section.id }}-padding">
-  {%- if customer -%}
+  {%- if customer or preview -%}
     {% render 'account-dashboard',
       cta_text: section.settings.cta_text,
       cta_link: section.settings.cta_link,
       show_status_bar: section.settings.show_status_bar,
       show_freebox_bar: section.settings.show_freebox_bar,
       show_activity: section.settings.show_activity,
-      activity_heading: section.settings.activity_heading
+      activity_heading: section.settings.activity_heading,
+      preview: preview
     %}
   {%- else -%}
     {{ 'component-brandnooz-account-dashboard.css' | asset_url | stylesheet_tag }}
