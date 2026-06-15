@@ -569,6 +569,8 @@
     },
     "account": {
       "welcome_heading": "Welcome, {{ first_name }}",
+      "page_login_heading": "Your brandnooz account",
+      "page_login_lead": "Sign in to see your points, product tests and orders.",
       "nav_aria_label": "Account navigation",
       "nav_toggle": "Account menu",
       "nav_overview": "Overview",

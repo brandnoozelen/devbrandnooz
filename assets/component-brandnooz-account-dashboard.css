@@ -559,6 +559,49 @@
 }
 
 /* ============================================================
+   Gast-Zustand (Standalone-Page, nicht eingeloggt)
+   ============================================================ */
+.bn-account-guest {
+  --bn-green-dark: #004d43;
+  --bn-green-mint: #25b590;
+  --bn-off-white: #f6f6ec;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--bn-green-dark);
+}
+
+.bn-account-guest__heading {
+  margin: 0 0 1.2rem;
+}
+
+.bn-account-guest__lead {
+  margin: 0 0 2.4rem;
+  font-size: 1.5rem;
+  color: rgba(0, 77, 67, 0.7);
+}
+
+.bn-account-guest__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 2.4rem;
+  border-radius: 999px;
+  background: var(--bn-green-dark);
+  color: var(--bn-off-white);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.bn-account-guest__cta:hover,
+.bn-account-guest__cta:focus-visible {
+  background: var(--bn-green-mint);
+  color: var(--bn-green-dark);
+}
+
+/* ============================================================
    Reduced motion
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {

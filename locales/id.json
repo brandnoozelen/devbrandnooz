@@ -569,6 +569,8 @@
     },
     "account": {
       "welcome_heading": "",
+      "page_login_heading": "",
+      "page_login_lead": "",
       "nav_aria_label": "",
       "nav_toggle": "",
       "nav_overview": "",
