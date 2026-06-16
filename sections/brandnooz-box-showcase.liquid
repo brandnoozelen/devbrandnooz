@@ -23,6 +23,11 @@
 {%- assign limit = section.settings.products_to_show -%}
 {%- assign heading_id = 'brandnooz-box-showcase-heading-' | append: section.id -%}
 
+{%- capture showcase_heading_style -%}
+  {%- if section.settings.heading_color != blank -%}--box-showcase-heading-color:{{ section.settings.heading_color }};{%- endif -%}
+  {%- if section.settings.heading_size > 0 -%}--box-showcase-heading-size:{{ section.settings.heading_size }}px;{%- endif -%}
+{%- endcapture -%}
+
 <section
   class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
   aria-labelledby="{{ heading_id }}"
@@ -33,7 +38,7 @@
       <header class="brandnooz-box-showcase__header">
         {%- if section.settings.heading != blank -%}
           <div class="brandnooz-box-showcase__header-top">
-            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
+            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading"{% if showcase_heading_style != blank %} style="{{ showcase_heading_style | strip }}"{% endif %}>
               {{ section.settings.heading | escape }}
             </h2>
             {%- if section.settings.header_badge_text != blank -%}
@@ -93,6 +98,8 @@
                   card_scheme: block.settings.color_scheme,
                   card_button_bg: section.settings.card_button,
                   card_button_fg: section.settings.card_button_icon,
+                  card_text_color: section.settings.card_text_color,
+                  card_offer_color: section.settings.card_offer_color,
                   card_format: block_format,
                   card_title_tag: section.settings.card_title_tag,
                   card_title_size: resolved_title_size,
@@ -154,6 +161,8 @@
                 card_dome: v_dome,
                 card_button_bg: section.settings.card_button,
                 card_button_fg: section.settings.card_button_icon,
+                card_text_color: section.settings.card_text_color,
+                card_offer_color: section.settings.card_offer_color,
                 card_format: section.settings.card_format,
                 card_title_tag: section.settings.card_title_tag,
                 card_title_size: resolved_title_size,
@@ -207,6 +216,23 @@
       "id": "heading",
       "label": "Ueberschrift",
       "default": "Unsere Boxen"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Überschrift — Farbe",
+      "info": "Leer = Theme-Textfarbe."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Überschrift — Schriftgröße",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = automatisch (responsiv)."
     },
     {
       "type": "text",
@@ -427,6 +453,24 @@
       "id": "card_button_icon",
       "label": "Button-Icon",
       "default": "#01322c"
+    },
+    {
+      "type": "header",
+      "content": "Karten-Text (unter der Karte)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Farben für Titel-Begleittext, Preis, Beschreibung und Angebots-Headline. Leer = Theme-Textfarbe (lesbar auf hellem Hintergrund)."
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Text/Preis-Farbe"
+    },
+    {
+      "type": "color",
+      "id": "card_offer_color",
+      "label": "Angebots-Headline-Farbe"
     },
     {
       "type": "header",

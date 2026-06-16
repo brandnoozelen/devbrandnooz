@@ -172,6 +172,8 @@
                     card_dome: v_dome,
                     card_button_bg: section.settings.card_button,
                     card_button_fg: section.settings.card_button_icon,
+                    card_text_color: section.settings.card_text_color,
+                    card_offer_color: section.settings.card_offer_color,
                     card_format: section.settings.card_format,
                     card_title_tag: section.settings.card_title_tag,
                     card_title_size: resolved_title_size,
@@ -375,6 +377,24 @@
       "id": "card_button_icon",
       "label": "Button-Icon",
       "default": "#01322c"
+    },
+    {
+      "type": "header",
+      "content": "Karten-Text (unter der Karte)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Farben für Preis, Beschreibung und Angebots-Headline. Leer = Theme-Textfarbe (lesbar auf hellem Hintergrund)."
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Text/Preis-Farbe"
+    },
+    {
+      "type": "color",
+      "id": "card_offer_color",
+      "label": "Angebots-Headline-Farbe"
     },
     {
       "type": "header",

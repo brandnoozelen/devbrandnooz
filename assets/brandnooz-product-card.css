@@ -12,11 +12,15 @@
 
 .brandnooz-product-card {
   --bn-button-size: 60px; /* Cart-Button-Durchmesser */
+  /* Lesbare On-Section-Textfarbe für die Meta (Titel/Preis/Offer/Warenwert).
+   * Default = Theme-Textfarbe (dunkel, lesbar auf hellem Section-BG).
+   * Überschreibbar je Section via Setting -> --card-text (box-card inline). */
+  --card-text: var(--brandnooz-color-ink);
   display: flex;
   flex-direction: column;
   gap: 0;
   background: transparent;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   font-family: var(--brandnooz-font-mono);
   font-weight: var(--brandnooz-font-mono-weight);
 }
@@ -264,7 +268,7 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.7;
 }
 
@@ -274,7 +278,7 @@
   font-weight: var(--card-title-weight, var(--brandnooz-font-display-weight));
   font-size: var(--card-title-size, 16px); /* skalierbar via Section-Setting */
   line-height: 1.2;
-  color: var(--card-title-color, var(--brandnooz-color-bg));
+  color: var(--card-title-color, var(--card-text));
 }
 
 .brandnooz-product-card__title-link {
@@ -292,7 +296,7 @@
 .brandnooz-product-card__price {
   margin: 4px 0 0;
   font-size: 15px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -404,7 +408,7 @@
   font-size: 12px;
   line-height: 1.4;
   opacity: 0.75;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
 }
 
 .brandnooz-product-card__price-suffix {
@@ -564,14 +568,14 @@
   font-family: var(--brandnooz-font-mono);
   font-weight: 700;
   font-size: 15px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-offer-color, var(--card-text));
 }
 
 .brandnooz-product-card__offer-text {
   margin: 0 0 10px;
   font-size: 13px;
   line-height: 1.4;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.9;
 }
 
@@ -593,7 +597,7 @@
 
 .brandnooz-product-card__warenwert {
   font-size: 13px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.8;
   white-space: nowrap;
 }
