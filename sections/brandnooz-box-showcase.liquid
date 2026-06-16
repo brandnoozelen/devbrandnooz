@@ -91,6 +91,8 @@
               {%- render 'brandnooz-box-card',
                   box: block.settings.product,
                   card_scheme: block.settings.color_scheme,
+                  card_button_bg: section.settings.card_button,
+                  card_button_fg: section.settings.card_button_icon,
                   card_format: block_format,
                   card_title_tag: section.settings.card_title_tag,
                   card_title_size: resolved_title_size,
@@ -136,15 +138,11 @@
               assign v_title = section.settings.card_a_title
               assign v_heart = section.settings.card_a_heart
               assign v_dome = section.settings.card_a_dome
-              assign v_button_bg = section.settings.card_a_button
-              assign v_button_fg = section.settings.card_a_button_icon
             else
               assign v_bg = section.settings.card_b_bg
               assign v_title = section.settings.card_b_title
               assign v_heart = section.settings.card_b_heart
               assign v_dome = section.settings.card_b_dome
-              assign v_button_bg = section.settings.card_b_button
-              assign v_button_fg = section.settings.card_b_button_icon
             endif
           -%}
           <li class="brandnooz-box-showcase__item">
@@ -154,8 +152,8 @@
                 card_title_color: v_title,
                 card_heart: v_heart,
                 card_dome: v_dome,
-                card_button_bg: v_button_bg,
-                card_button_fg: v_button_fg,
+                card_button_bg: section.settings.card_button,
+                card_button_fg: section.settings.card_button_icon,
                 card_format: section.settings.card_format,
                 card_title_tag: section.settings.card_title_tag,
                 card_title_size: resolved_title_size,
@@ -388,18 +386,6 @@
     },
     {
       "type": "color",
-      "id": "card_a_button",
-      "label": "Variante A — Warenkorb-Button",
-      "default": "#25b590"
-    },
-    {
-      "type": "color",
-      "id": "card_a_button_icon",
-      "label": "Variante A — Button-Icon",
-      "default": "#01322c"
-    },
-    {
-      "type": "color",
       "id": "card_b_bg",
       "label": "Variante B — Hintergrund",
       "default": "#25b590"
@@ -423,16 +409,24 @@
       "default": "#004d43"
     },
     {
-      "type": "color",
-      "id": "card_b_button",
-      "label": "Variante B — Warenkorb-Button",
-      "default": "#01322c"
+      "type": "header",
+      "content": "Warenkorb-Button (alle Karten)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Gilt einheitlich für alle Karten in dieser Section — unabhängig von Variante A/B."
     },
     {
       "type": "color",
-      "id": "card_b_button_icon",
-      "label": "Variante B — Button-Icon",
-      "default": "#f6f6ec"
+      "id": "card_button",
+      "label": "Button-Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon",
+      "label": "Button-Icon",
+      "default": "#01322c"
     },
     {
       "type": "header",

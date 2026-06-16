@@ -231,6 +231,8 @@
                         {% render 'brandnooz-box-card',
                           box: item,
                           card_scheme: search_scheme,
+                          card_button_bg: section.settings.card_button,
+                          card_button_fg: section.settings.card_button_icon,
                           card_format: 'hoch',
                           show_rating: true,
                           section_id: section.id,
@@ -335,6 +337,26 @@
       "default": true,
       "label": "t:sections.main-search.settings.show_rating.label",
       "info": "t:sections.main-search.settings.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "Warenkorb-Button (alle Karten)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Gilt einheitlich für alle Produkt-Karten in den Suchergebnissen."
+    },
+    {
+      "type": "color",
+      "id": "card_button",
+      "label": "Button-Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon",
+      "label": "Button-Icon",
+      "default": "#01322c"
     },
     {
       "type": "header",

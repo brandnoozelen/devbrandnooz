@@ -11,8 +11,7 @@
 /* --- Container --- */
 
 .brandnooz-product-card {
-  --bn-notch-size: 60px; /* Größe des Masken-Ausschnitts (Notch) */
-  --bn-button-size: 60px; /* Cart-Button-Durchmesser (im Scheme kleiner als Notch → Spalt-Ring) */
+  --bn-button-size: 60px; /* Cart-Button-Durchmesser */
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -28,8 +27,8 @@
   aspect-ratio: 4 / 5;
 }
 
-/* Visueller Karten-Körper (Hintergrund, Rundung, Maske). Liegt unter dem
- * Cart-Button, damit die Notch-Maske den Button nicht mit ausstanzt. */
+/* Visueller Karten-Körper (Hintergrund, Rundung). Liegt unter dem
+ * Cart-Button, der flach in der unteren rechten Ecke auf dem Bild sitzt. */
 .brandnooz-product-card__media {
   position: absolute;
   inset: 0;
@@ -422,9 +421,7 @@
     --bn-button-size: 52px;
   }
   .brandnooz-product-card--scheme {
-    --bn-notch-size: 45px;
     --bn-button-size: 38px;
-    /* add-wrap-Offset erbt die calc-Formel von oben. */
   }
   .brandnooz-product-card__media {
     border-radius: 22px;
@@ -546,15 +543,10 @@
   outline-color: var(--card-heart, var(--card-fg, var(--bn-color-white)));
 }
 
-/* Button konzentrisch ins Notch-Loch (Offset = 0.4242·Notch − Button/2).
- * Bei bündigem Button knapp negativ → Button überlappt die Maskenkante minimal
- * und deckt den hellen Saum ab. Mobile erbt die Formel automatisch. */
-.brandnooz-product-card--scheme .brandnooz-product-card__add-wrap {
-  bottom: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
-  right: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
-}
+/* Scheme-Button liegt flach in der unteren rechten Bild-Ecke (kein Notch mehr).
+ * Position erbt den Basis-Inset (.brandnooz-product-card__add-wrap: 16px / mobil 12px). */
 
-/* Scheme-Button: helle Kerbe mit dunklem Icon (wie Vorlage), Icon 30px (Figma). */
+/* Scheme-Button: Icon 30px (Figma). Farbe via --card-button-fg (Section-Setting). */
 .brandnooz-product-card--scheme .brandnooz-product-card__add-button .icon-cart {
   width: 30px;
   height: 30px;
@@ -609,10 +601,6 @@
 /* --- Aufgabe 4: Produktformat (Default hoch 3:4, optional quadrat 1:1) --- */
 .brandnooz-product-card--scheme {
   --bn-card-ratio: 408 / 418; /* Figma-Tile 408×418 (≈ quadratisch) */
-  /* Button füllt die Aussparung bündig aus (kein heller Spalt, kein Saum) und
-   * sitzt komplett sichtbar in der Ecke (kein Überstand). Notch = Button·1.18,
-   * Offset ≈ 0 → Button-Rand bleibt ~10px von der Karten-Ecke entfernt. */
-  --bn-notch-size: 59px;
   --bn-button-size: 50px;
 }
 
@@ -628,25 +616,8 @@
   aspect-ratio: var(--bn-card-ratio);
 }
 
-/* --- Aufgabe 3: Card-Ausschnitt (Notch) hinter dem Warenkorb-Button ---
- * Zwei Masken-Ebenen + mask-composite: exclude. Die Maske liegt auf __media,
- * NICHT auf dem Button (der ist ein Geschwister-Element). */
-.brandnooz-product-card--scheme .brandnooz-product-card__media {
-  -webkit-mask-image:
-    url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjYgNjYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBkPSJNIDY2IDAgTCA2NiA2NiBMIDAgNjYgQyA1LjUyMyA2NiAxMCA2MS41MjMgMTAgNTYgTCAxMCAzOCBDIDEwIDIyLjUzNiAyMi41MzYgMTAgMzggMTAgTCA1NiAxMCBDIDYxLjUyMyAxMCA2NiA1LjUyMyA2NiAwIFoiIGZpbGw9IiMwMDAiPjwvcGF0aD4KPC9zdmc+Cg=="),
-    linear-gradient(#000, #000);
-          mask-image:
-    url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjYgNjYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBkPSJNIDY2IDAgTCA2NiA2NiBMIDAgNjYgQyA1LjUyMyA2NiAxMCA2MS41MjMgMTAgNTYgTCAxMCAzOCBDIDEwIDIyLjUzNiAyMi41MzYgMTAgMzggMTAgTCA1NiAxMCBDIDYxLjUyMyAxMCA2NiA1LjUyMyA2NiAwIFoiIGZpbGw9IiMwMDAiPjwvcGF0aD4KPC9zdmc+Cg=="),
-    linear-gradient(#000, #000);
-  -webkit-mask-position: bottom right, top left;
-          mask-position: bottom right, top left;
-  -webkit-mask-size: var(--bn-notch-size) var(--bn-notch-size), cover;
-          mask-size: var(--bn-notch-size) var(--bn-notch-size), cover;
-  -webkit-mask-repeat: no-repeat, no-repeat;
-          mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-composite: source-out; /* Safari/WebKit */
-          mask-composite: exclude;    /* Standard */
-}
+/* Hinweis: Die frühere Notch-Maske (Card-Ausschnitt hinter dem Warenkorb-Button)
+ * wurde entfernt — der Button liegt jetzt flach auf dem Bild. */
 
 /* --- Aufgabe 2: Block-Badge (übersetzbarer Merchant-Text, Farbe je Schema) --- */
 .brandnooz-product-card__block-badge {
