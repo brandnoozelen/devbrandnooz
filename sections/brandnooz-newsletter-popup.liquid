@@ -67,13 +67,45 @@
         data-popup-close
       >&times;</button>
 
-      <h2 id="brandnooz-newsletter-popup-heading-{{ section.id }}" class="brandnooz-newsletter-popup__heading">
-        {{ section.settings.heading | default: 'brandnooz.newsletter_popup.heading' | t | escape }}
-      </h2>
+      {%- liquid
+        assign np_heading = section.settings.heading
+        if np_heading == blank
+          assign np_heading = 'brandnooz.newsletter_popup.heading' | t
+        endif
+        assign np_body = section.settings.body_text
+        if np_body == blank
+          assign np_body = 'brandnooz.newsletter_popup.body' | t
+        endif
+        assign np_heading_id = 'brandnooz-newsletter-popup-heading-' | append: section.id
+        assign np_body_id = 'brandnooz-newsletter-popup-body-' | append: section.id
+      -%}
+      {% render 'brandnooz-text',
+          role: 'heading',
+          text: np_heading,
+          tag: section.settings.heading_tag,
+          default_tag: 'h2',
+          class: 'brandnooz-newsletter-popup__heading',
+          id: np_heading_id,
+          color: section.settings.heading_color,
+          size: section.settings.heading_size,
+          weight: section.settings.heading_weight,
+          underline: section.settings.heading_underline,
+          italic: section.settings.heading_italic
+      %}
 
-      <p id="brandnooz-newsletter-popup-body-{{ section.id }}" class="brandnooz-newsletter-popup__body">
-        {{ section.settings.body_text | default: 'brandnooz.newsletter_popup.body' | t }}
-      </p>
+      {% render 'brandnooz-text',
+          role: 'body',
+          text: np_body,
+          tag: 'p',
+          allow_html: true,
+          class: 'brandnooz-newsletter-popup__body',
+          id: np_body_id,
+          color: section.settings.body_color,
+          size: section.settings.body_size,
+          weight: section.settings.body_weight,
+          underline: section.settings.body_underline,
+          italic: section.settings.body_italic
+      %}
 
       {%- assign form_action = section.settings.klaviyo_form_action -%}
       {%- assign list_id = section.settings.klaviyo_list_id -%}
@@ -203,6 +235,20 @@
       "id": "body_text",
       "label": "Body-Text (optional, sonst aus Locale)"
     },
+    { "type": "header", "content": "Überschrift — Typografie" },
+    { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (h2)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 80, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false },
+    { "type": "header", "content": "Body-Text — Typografie" },
+    { "type": "color", "id": "body_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "body_size", "label": "Schriftgröße", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "body_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "body_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "body_italic", "label": "Kursiv", "default": false },
     {
       "type": "text",
       "id": "klaviyo_form_action",

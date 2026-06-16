@@ -2,13 +2,21 @@
 
 <section class="brandnooz-press-logos" aria-labelledby="brandnooz-press-logos-heading-{{ section.id }}">
   <div class="brandnooz-press-logos__inner">
+    {%- assign press_heading_id = 'brandnooz-press-logos-heading-' | append: section.id -%}
     {%- if section.settings.heading != blank -%}
-      <p
-        id="brandnooz-press-logos-heading-{{ section.id }}"
-        class="brandnooz-press-logos__heading"
-      >
-        {{- section.settings.heading | escape -}}
-      </p>
+      {% render 'brandnooz-text',
+          role: 'heading',
+          text: section.settings.heading,
+          tag: section.settings.heading_tag,
+          default_tag: 'p',
+          class: 'brandnooz-press-logos__heading',
+          id: press_heading_id,
+          color: section.settings.heading_color,
+          size: section.settings.heading_size,
+          weight: section.settings.heading_weight,
+          underline: section.settings.heading_underline,
+          italic: section.settings.heading_italic
+      %}
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
@@ -66,7 +74,15 @@
       "id": "heading",
       "label": "t:sections.brandnooz-press-logos.settings.heading.label",
       "default": "Bekannt aus"
-    }
+    },
+    { "type": "header", "content": "Überschrift — Typografie" },
+    { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (p)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false }
   ],
   "blocks": [
     {

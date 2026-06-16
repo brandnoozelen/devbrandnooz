@@ -68,19 +68,19 @@
   margin: 0 0 1rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-style: var(--brandnooz-font-display-style, normal);
-  font-weight: var(--brandnooz-font-display-weight, 700);
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight, 700));
+  font-size: var(--bn-text-size, clamp(2rem, 3.4vw, 2.8rem));
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--brandnooz-color-bg, #1e5a4d);
+  color: var(--bn-text-color, var(--brandnooz-color-ink, #1e5a4d));
 }
 
 .brandnooz-newsletter-popup__body {
   margin: 0 auto 2rem;
   max-width: 36rem;
-  font-size: 1.5rem;
+  font-size: var(--bn-text-size, 1.5rem);
   line-height: 1.5;
-  color: rgba(30, 90, 77, 0.85);
+  color: var(--bn-text-color, rgba(30, 90, 77, 0.85));
 }
 
 .brandnooz-newsletter-popup__form {

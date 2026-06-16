@@ -27,9 +27,19 @@
         <p class="brandnooz-testimonials__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
       {%- if section.settings.heading != blank -%}
-        <h2 id="{{ heading_id }}" class="brandnooz-testimonials__heading">
-          {{ section.settings.heading | escape }}
-        </h2>
+        {% render 'brandnooz-text',
+            role: 'heading',
+            text: section.settings.heading,
+            tag: section.settings.heading_tag,
+            default_tag: 'h2',
+            class: 'brandnooz-testimonials__heading',
+            id: heading_id,
+            color: section.settings.heading_color,
+            size: section.settings.heading_size,
+            weight: section.settings.heading_weight,
+            underline: section.settings.heading_underline,
+            italic: section.settings.heading_italic
+        %}
       {%- else -%}
         <h2 id="{{ heading_id }}" class="visually-hidden">
           {{ 'brandnooz.testimonials.heading_fallback' | t }}
@@ -190,6 +200,14 @@
       "label": "t:sections.brandnooz-testimonials.settings.heading.label",
       "default": "Vertraut von über 280.000 Box-Fans"
     },
+    { "type": "header", "content": "Überschrift — Typografie" },
+    { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (h2)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 96, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false },
     {
       "type": "select",
       "id": "layout",
