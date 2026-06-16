@@ -12,8 +12,9 @@
     "theme:dev": "shopify theme dev",
     "theme:push": "shopify theme push --development",
     "theme:check": "shopify theme check",
-    "lint": "eslint \"assets/**/*.js\"",
-    "lint:fix": "eslint \"assets/**/*.js\" --fix",
+    "lint": "eslint \"assets/brandnooz-*.js\" --max-warnings 9",
+    "lint:fix": "eslint \"assets/brandnooz-*.js\" --fix",
+    "lint:all": "eslint \"assets/**/*.js\"",
     "test": "node --test --test-reporter=spec tests/*.test.mjs",
     "prepare": "lefthook install"
   },
