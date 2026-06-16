@@ -1,0 +1,28 @@
+{%- comment -%}
+  brandnooz-scheme-class — gibt die Schema-Klassen für einen Section-/Komponenten-Root
+  aus, mit global->lokal-Auflösung. Aufruf in einem capture:
+
+    {%- capture bn_scheme_class -%}
+      {% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme %}
+    {%- endcapture -%}
+    <section class="meine-section {{ bn_scheme_class | strip }}">
+
+  Parameter:
+    scheme    ('inherit'|'mint'|'dunkelgruen'|'flieder'|'violett'|'weiss'|'schwarz')
+    bordered  (Bool) — true fügt bn-scheme--bordered hinzu (Rahmen)
+
+  'inherit'/leer -> globales Default `settings.bn_default_scheme`; ist auch das
+  'inherit', wird nichts ausgegeben (Section behält ihr eigenes Aussehen).
+{%- endcomment -%}
+{%- liquid
+  assign sc = scheme | default: 'inherit'
+  if sc == 'inherit' or sc == blank
+    assign sc = settings.bn_default_scheme | default: 'inherit'
+  endif
+  if sc != 'inherit' and sc != blank
+    echo 'bn-scheme bn-scheme--' | append: sc
+    if bordered
+      echo ' bn-scheme--bordered'
+    endif
+  endif
+-%}

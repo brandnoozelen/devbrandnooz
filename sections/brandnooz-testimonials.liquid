@@ -14,9 +14,10 @@
 {%- assign heading_id = 'brandnooz-testimonials-heading-' | append: section.id -%}
 {%- assign quote_blocks = section.blocks | where: 'type', 'quote' -%}
 {%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-testimonials color-{{ section.settings.color_scheme }}{% if section.settings.layout == 'grid' %} brandnooz-testimonials--grid{% endif %}"
+  class="brandnooz-testimonials color-{{ section.settings.color_scheme }}{% if section.settings.layout == 'grid' %} brandnooz-testimonials--grid{% endif %} {{ bn_scheme_class | strip }}"
   aria-labelledby="{{ heading_id }}"
   data-rotate-interval="{{ section.settings.rotation_seconds | default: 6 | times: 1000 }}"
   {% if section.settings.section_bg != blank %}style="--section-bg: {{ section.settings.section_bg }};"{% endif %}
@@ -225,6 +226,10 @@
       "info": "Im Karten-Raster: Flächenfarbe hinter den Bewertungskarten.",
       "default": "#5d279e"
     },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "color_scheme",
       "id": "color_scheme",

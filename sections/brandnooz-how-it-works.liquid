@@ -11,9 +11,10 @@
 {{ 'brandnooz-how-it-works.css' | asset_url | stylesheet_tag }}
 
 {%- assign heading_id = 'brandnooz-how-it-works-heading-' | append: section.id -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-how-it-works color-{{ section.settings.color_scheme }}"
+  class="brandnooz-how-it-works color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   aria-labelledby="{{ heading_id }}"
 >
   <div class="brandnooz-how-it-works__inner">
@@ -168,6 +169,10 @@
     { "type": "select", "id": "body_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
     { "type": "checkbox", "id": "body_underline", "label": "Unterstrichen", "default": false },
     { "type": "checkbox", "id": "body_italic", "label": "Kursiv", "default": false },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "color_scheme",
       "id": "color_scheme",

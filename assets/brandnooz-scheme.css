@@ -1,0 +1,93 @@
+/* brandnooz-scheme — section-/komponenten-weite Marken-Farbschemas.
+ *
+ * 6 Schemas (inkl. Schwarz) mit sechs Rollen je Schema:
+ *   --bn-scheme-bg        Hintergrund
+ *   --bn-scheme-headline  Überschrift
+ *   --bn-scheme-text      Fließtext
+ *   --bn-scheme-button-bg / --bn-scheme-button-fg  Button (Fläche + Schrift/Icon)
+ *   --bn-scheme-border    Rahmen
+ *
+ * Anwenden: Klasse `bn-scheme bn-scheme--<name>` auf den Section-/Komponenten-Root.
+ * Die Section bleibt ohne Klasse unverändert (Opt-in pro Section via Setting).
+ */
+
+.bn-scheme--mint {
+  --bn-scheme-bg: var(--bn-green-500);
+  --bn-scheme-headline: var(--bn-green-900);
+  --bn-scheme-text: var(--bn-green-900);
+  --bn-scheme-button-bg: var(--bn-green-900);
+  --bn-scheme-button-fg: var(--bn-color-white);
+  --bn-scheme-border: var(--bn-green-900);
+}
+
+.bn-scheme--dunkelgruen {
+  --bn-scheme-bg: var(--bn-green-900);
+  --bn-scheme-headline: var(--bn-off-white);
+  --bn-scheme-text: var(--bn-off-white);
+  --bn-scheme-button-bg: var(--bn-green-500);
+  --bn-scheme-button-fg: var(--bn-green-900);
+  --bn-scheme-border: var(--bn-green-500);
+}
+
+.bn-scheme--flieder {
+  --bn-scheme-bg: var(--bn-purple-300);
+  --bn-scheme-headline: var(--bn-purple-400);
+  --bn-scheme-text: var(--bn-green-900);
+  --bn-scheme-button-bg: var(--bn-purple-400);
+  --bn-scheme-button-fg: var(--bn-color-white);
+  --bn-scheme-border: var(--bn-purple-400);
+}
+
+.bn-scheme--violett {
+  --bn-scheme-bg: var(--bn-purple-400);
+  --bn-scheme-headline: var(--bn-color-white);
+  --bn-scheme-text: var(--bn-off-white);
+  --bn-scheme-button-bg: var(--bn-color-white);
+  --bn-scheme-button-fg: var(--bn-purple-400);
+  --bn-scheme-border: var(--bn-purple-300);
+}
+
+.bn-scheme--weiss {
+  --bn-scheme-bg: var(--bn-off-white);
+  --bn-scheme-headline: var(--bn-green-900);
+  --bn-scheme-text: var(--bn-green-900);
+  --bn-scheme-button-bg: var(--bn-green-900);
+  --bn-scheme-button-fg: var(--bn-color-white);
+  --bn-scheme-border: var(--bn-green-900);
+}
+
+.bn-scheme--schwarz {
+  --bn-scheme-bg: #000000;
+  --bn-scheme-headline: var(--bn-off-white);
+  --bn-scheme-text: var(--bn-off-white);
+  --bn-scheme-button-bg: var(--bn-color-white);
+  --bn-scheme-button-fg: #000000;
+  --bn-scheme-border: #333333;
+}
+
+/* Basis: Schema malt Hintergrund + Standard-Textfarbe. Border opt-in via Modifier. */
+.bn-scheme {
+  background-color: var(--bn-scheme-bg);
+  color: var(--bn-scheme-text);
+}
+
+.bn-scheme--bordered {
+  border: 1.5px solid var(--bn-scheme-border);
+}
+
+/* Headline vs. Fließtext erben die jeweilige Schema-Rolle — explizite
+ * Section-Farbe (--bn-text-color) gewinnt weiterhin. */
+.bn-scheme .bn-text--heading {
+  color: var(--bn-text-color, var(--bn-scheme-headline));
+}
+
+.bn-scheme .bn-text--body {
+  color: var(--bn-text-color, var(--bn-scheme-text));
+}
+
+/* Buttons/CTAs innerhalb eines Schemas folgen den Button-Rollen. */
+.bn-scheme .bn-scheme-button {
+  background-color: var(--bn-scheme-button-bg);
+  color: var(--bn-scheme-button-fg);
+  border-color: var(--bn-scheme-button-bg);
+}

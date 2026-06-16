@@ -2,8 +2,8 @@
 
 .brandnooz-testimonials {
   padding: 64px 20px;
-  background: var(--brandnooz-color-bg);
-  color: var(--brandnooz-color-ink);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-bg));
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
 
 .brandnooz-testimonials__inner {

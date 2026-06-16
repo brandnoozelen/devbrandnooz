@@ -64,8 +64,13 @@
 
   assign t_text = text | default: ''
 
-  # --- Klassen (underline/italic als Utility) ---
+  # --- Klassen (Rolle für Schema-Vererbung + underline/italic als Utility) ---
   assign t_classes = 'bn-text'
+  if role == 'heading'
+    assign t_classes = t_classes | append: ' bn-text--heading'
+  else
+    assign t_classes = t_classes | append: ' bn-text--body'
+  endif
   if class != blank
     assign t_classes = t_classes | append: ' ' | append: class
   endif

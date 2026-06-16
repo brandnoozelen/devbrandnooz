@@ -322,6 +322,30 @@
     ]
   },
   {
+    "name": "Marken-Farbschema (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globales Standard-Farbschema für Sections, die auf „Standard (global)\" stehen. Jede Section kann ein eigenes Schema wählen oder „Aus\"."
+      },
+      {
+        "type": "select",
+        "id": "bn_default_scheme",
+        "label": "Standard-Schema",
+        "options": [
+          { "value": "inherit", "label": "Aus (Section behält eigenes Aussehen)" },
+          { "value": "mint", "label": "Mint" },
+          { "value": "dunkelgruen", "label": "Dunkelgrün" },
+          { "value": "flieder", "label": "Flieder" },
+          { "value": "violett", "label": "Violett" },
+          { "value": "weiss", "label": "Weiß" },
+          { "value": "schwarz", "label": "Schwarz" }
+        ],
+        "default": "inherit"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.layout.name",
     "settings": [
       {
