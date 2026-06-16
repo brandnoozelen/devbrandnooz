@@ -22,9 +22,10 @@
 {%- assign collection = collections[section.settings.collection] -%}
 {%- assign limit = section.settings.products_to_show -%}
 {%- assign heading_id = 'brandnooz-box-showcase-heading-' | append: section.id -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
+  class="brandnooz-box-showcase color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   aria-labelledby="{{ heading_id }}"
   style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};{% if section.settings.section_bg != blank %} --section-bg: {{ section.settings.section_bg }};{% endif %}"
 >
@@ -348,9 +349,12 @@
       "type": "color",
       "id": "section_bg",
       "label": "Hintergrund der Section",
-      "info": "Fläche hinter den Karten.",
+      "info": "Fläche hinter den Karten. Wird vom Marken-Farbschema überschrieben, falls gewählt.",
       "default": "#f6f6ec"
     },
+    { "type": "select", "id": "bn_scheme", "label": "Marken-Farbschema (Section)", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "select",
       "id": "card_format",

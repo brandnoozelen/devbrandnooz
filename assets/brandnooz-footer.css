@@ -16,8 +16,8 @@
   --brandnooz-color-bg: var(--bn-off-white);
   --brandnooz-color-cream: var(--bn-green-700);
   padding: 64px 20px 32px;
-  background: var(--bn-green-500);
-  color: var(--bn-green-900);
+  background: var(--bn-scheme-bg, var(--bn-green-500));
+  color: var(--bn-scheme-text, var(--bn-green-900));
 }
 
 .brandnooz-footer__inner {

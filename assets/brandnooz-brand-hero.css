@@ -8,8 +8,8 @@
 
 .brandnooz-brand-hero {
   padding: 56px 0 36px;
-  background: var(--brandnooz-color-cream);
-  color: var(--brandnooz-color-bg);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-cream));
+  color: var(--bn-scheme-text, var(--brandnooz-color-bg));
 }
 
 .brandnooz-brand-hero__inner {

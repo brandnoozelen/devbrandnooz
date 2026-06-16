@@ -52,8 +52,9 @@
       aria-hidden="true"
     ></div>
 
+    {%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
     <div
-      class="brandnooz-newsletter-popup__dialog"
+      class="brandnooz-newsletter-popup__dialog {{ bn_scheme_class | strip }}"
       role="dialog"
       aria-modal="true"
       aria-labelledby="brandnooz-newsletter-popup-heading-{{ section.id }}"
@@ -249,6 +250,10 @@
     { "type": "select", "id": "body_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
     { "type": "checkbox", "id": "body_underline", "label": "Unterstrichen", "default": false },
     { "type": "checkbox", "id": "body_italic", "label": "Kursiv", "default": false },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema des Popups", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "text",
       "id": "klaviyo_form_action",

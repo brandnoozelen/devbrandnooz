@@ -1,6 +1,7 @@
 {{ 'brandnooz-press-logos.css' | asset_url | stylesheet_tag }}
 
-<section class="brandnooz-press-logos" aria-labelledby="brandnooz-press-logos-heading-{{ section.id }}">
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
+<section class="brandnooz-press-logos {{ bn_scheme_class | strip }}" aria-labelledby="brandnooz-press-logos-heading-{{ section.id }}">
   <div class="brandnooz-press-logos__inner">
     {%- assign press_heading_id = 'brandnooz-press-logos-heading-' | append: section.id -%}
     {%- if section.settings.heading != blank -%}
@@ -82,7 +83,11 @@
     { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
     { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
     { "type": "checkbox", "id": "heading_underline", "label": "Unterstrichen", "default": false },
-    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false }
+    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false }
   ],
   "blocks": [
     {

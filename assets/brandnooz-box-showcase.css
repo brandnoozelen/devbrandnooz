@@ -8,8 +8,8 @@
   --box-showcase-columns-desktop: 4;
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
-  background: var(--section-bg, var(--bn-off-white)); /* Setting; Default Figma Off-White #f6f6ec */
-  color: var(--brandnooz-color-ink); /* lesbare Textfarbe auf hellem Section-BG */
+  background: var(--bn-scheme-bg, var(--section-bg, var(--bn-off-white))); /* Schema > Setting > Default */
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink)); /* lesbare Textfarbe */
 }
 
 .brandnooz-box-showcase .page-width {

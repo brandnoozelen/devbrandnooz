@@ -31,8 +31,9 @@
   {%- assign has_description = true -%}
 {%- endif -%}
 
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 <section
-  class="brandnooz-brand-hero color-{{ section.settings.color_scheme }}"
+  class="brandnooz-brand-hero color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   aria-labelledby="{{ heading_id }}"
   data-logo-position="{{ section.settings.logo_position }}"
 >
@@ -209,6 +210,9 @@
       "type": "header",
       "content": "t:sections.brandnooz-brand-hero.settings.header_style.content"
     },
+    { "type": "select", "id": "bn_scheme", "label": "Marken-Farbschema", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "color_scheme",
       "id": "color_scheme",

@@ -3,8 +3,8 @@
 .brandnooz-marquee {
   overflow: hidden;
   padding: 12px 0;
-  background: var(--brandnooz-color-accent);
-  color: var(--marquee-text-color, var(--brandnooz-color-bg));
+  background: var(--bn-scheme-bg, var(--brandnooz-color-accent));
+  color: var(--marquee-text-color, var(--bn-scheme-text, var(--brandnooz-color-bg)));
   border-top: 1.5px solid var(--brandnooz-color-bg);
   border-bottom: 1.5px solid var(--brandnooz-color-bg);
 }

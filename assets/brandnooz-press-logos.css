@@ -2,8 +2,8 @@
 
 .brandnooz-press-logos {
   padding: 28px 20px;
-  background: var(--brandnooz-color-cream);
-  color: var(--brandnooz-color-bg);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-cream));
+  color: var(--bn-scheme-text, var(--brandnooz-color-bg));
 }
 
 .brandnooz-press-logos__inner {

@@ -57,8 +57,9 @@
   {%- if section.settings.tagline_color != blank %}--footer-tagline-color:{{ section.settings.tagline_color }};{% endif -%}
   {%- if section.settings.tagline_size > 0 %}--footer-tagline-size:{{ section.settings.tagline_size }}px;{% endif -%}
 {%- endcapture -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 <footer
-  class="brandnooz-footer color-{{ section.settings.color_scheme }}"
+  class="brandnooz-footer color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   role="contentinfo"
   aria-labelledby="brandnooz-footer-heading-{{ section.id }}"
   {% if footer_type_style != blank %}style="{{ footer_type_style | strip }}"{% endif %}
@@ -402,6 +403,9 @@
       "type": "header",
       "content": "t:sections.brandnooz-footer.settings.header_style.content"
     },
+    { "type": "select", "id": "bn_scheme", "label": "Marken-Farbschema", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "color_scheme",
       "id": "color_scheme",
