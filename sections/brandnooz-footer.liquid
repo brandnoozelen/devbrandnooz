@@ -50,10 +50,18 @@
   {%- assign has_masthead = true -%}
 {%- endif -%}
 
+{%- capture footer_type_style -%}
+  {%- if section.settings.heading_color != blank %}--footer-heading-color:{{ section.settings.heading_color }};{% endif -%}
+  {%- if section.settings.heading_size > 0 %}--footer-heading-size:{{ section.settings.heading_size }}px;{% endif -%}
+  {%- if section.settings.heading_weight == 'bold' %}--footer-heading-weight:700;{% elsif section.settings.heading_weight == 'normal' %}--footer-heading-weight:400;{% endif -%}
+  {%- if section.settings.tagline_color != blank %}--footer-tagline-color:{{ section.settings.tagline_color }};{% endif -%}
+  {%- if section.settings.tagline_size > 0 %}--footer-tagline-size:{{ section.settings.tagline_size }}px;{% endif -%}
+{%- endcapture -%}
 <footer
   class="brandnooz-footer color-{{ section.settings.color_scheme }}"
   role="contentinfo"
   aria-labelledby="brandnooz-footer-heading-{{ section.id }}"
+  {% if footer_type_style != blank %}style="{{ footer_type_style | strip }}"{% endif %}
 >
   <h2 id="brandnooz-footer-heading-{{ section.id }}" class="visually-hidden">
     {{ 'brandnooz.footer.heading_visually_hidden' | t }}
@@ -365,6 +373,13 @@
       "label": "t:sections.brandnooz-footer.settings.tagline.label",
       "default": "Probier was Neues. Jeden Monat."
     },
+    { "type": "header", "content": "Tagline — Typografie" },
+    { "type": "color", "id": "tagline_color", "label": "Farbe", "info": "Leer = Theme-Akzent." },
+    { "type": "range", "id": "tagline_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "header", "content": "Spalten-Überschriften — Typografie" },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = Theme-Akzent." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
     {
       "type": "checkbox",
       "id": "show_masthead_pills",

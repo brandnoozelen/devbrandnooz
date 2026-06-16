@@ -4,7 +4,7 @@
   overflow: hidden;
   padding: 12px 0;
   background: var(--brandnooz-color-accent);
-  color: var(--brandnooz-color-bg);
+  color: var(--marquee-text-color, var(--brandnooz-color-bg));
   border-top: 1.5px solid var(--brandnooz-color-bg);
   border-bottom: 1.5px solid var(--brandnooz-color-bg);
 }
@@ -17,7 +17,7 @@
   font-family: var(--brandnooz-font-display);
   font-weight: var(--brandnooz-font-display-weight);
   font-style: italic;
-  font-size: 22px;
+  font-size: var(--marquee-text-size, 22px);
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0;
@@ -57,7 +57,7 @@
   }
 
   .brandnooz-marquee__track {
-    font-size: 32px;
+    font-size: var(--marquee-text-size, 32px);
     gap: 32px;
   }
 

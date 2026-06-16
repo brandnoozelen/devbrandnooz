@@ -7,9 +7,14 @@
   assign repeats = section.settings.repeats | default: 8
 -%}
 
+{%- capture marquee_style -%}
+  {%- if section.settings.text_color != blank %}--marquee-text-color:{{ section.settings.text_color }};{% endif -%}
+  {%- if section.settings.text_size > 0 %}--marquee-text-size:{{ section.settings.text_size }}px;{% endif -%}
+{%- endcapture -%}
 <section
   class="brandnooz-marquee"
   aria-label="{{ section.settings.aria_label | default: 'brandnooz.marquee.aria_label' | t }}"
+  {% if marquee_style != blank %}style="{{ marquee_style | strip }}"{% endif %}
 >
   <ul class="brandnooz-marquee__track" role="list" aria-hidden="true">
     {%- for i in (1..repeats) -%}
@@ -29,6 +34,9 @@
   "class": "section-brandnooz-marquee",
   "tag": "section",
   "settings": [
+    { "type": "header", "content": "Lauftext — Typografie" },
+    { "type": "color", "id": "text_color", "label": "Textfarbe", "info": "Leer = Theme-Standard (auf Akzent-Hintergrund)." },
+    { "type": "range", "id": "text_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
     {
       "type": "text",
       "id": "text_primary",

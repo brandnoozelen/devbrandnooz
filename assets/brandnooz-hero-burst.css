@@ -77,7 +77,7 @@
 
 .brandnooz-hero-burst__heading {
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--hero-heading-weight, var(--brandnooz-font-display-weight));
   font-size: var(--hero-heading-size, clamp(48px, 11vw, 108px));
   line-height: 0.9;
   letter-spacing: -0.04em;
@@ -85,6 +85,14 @@
   text-wrap: balance;
   color: var(--hero-heading, var(--brandnooz-color-ink));
   transform: translate(var(--hero-heading-x, 0), var(--hero-heading-y, 0));
+}
+
+.brandnooz-hero-burst__heading--underline {
+  text-decoration: underline;
+}
+
+.brandnooz-hero-burst__heading--italic {
+  font-style: italic;
 }
 
 .brandnooz-hero-burst__heading-accent {
