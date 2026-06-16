@@ -23,11 +23,6 @@
 {%- assign limit = section.settings.products_to_show -%}
 {%- assign heading_id = 'brandnooz-box-showcase-heading-' | append: section.id -%}
 
-{%- capture showcase_heading_style -%}
-  {%- if section.settings.heading_color != blank -%}--box-showcase-heading-color:{{ section.settings.heading_color }};{%- endif -%}
-  {%- if section.settings.heading_size > 0 -%}--box-showcase-heading-size:{{ section.settings.heading_size }}px;{%- endif -%}
-{%- endcapture -%}
-
 <section
   class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
   aria-labelledby="{{ heading_id }}"
@@ -38,9 +33,19 @@
       <header class="brandnooz-box-showcase__header">
         {%- if section.settings.heading != blank -%}
           <div class="brandnooz-box-showcase__header-top">
-            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading"{% if showcase_heading_style != blank %} style="{{ showcase_heading_style | strip }}"{% endif %}>
-              {{ section.settings.heading | escape }}
-            </h2>
+            {% render 'brandnooz-text',
+                role: 'heading',
+                text: section.settings.heading,
+                tag: section.settings.heading_tag,
+                default_tag: 'h2',
+                class: 'brandnooz-box-showcase__heading',
+                id: heading_id,
+                color: section.settings.heading_color,
+                size: section.settings.heading_size,
+                weight: section.settings.heading_weight,
+                underline: section.settings.heading_underline,
+                italic: section.settings.heading_italic
+            %}
             {%- if section.settings.header_badge_text != blank -%}
               <span class="brandnooz-box-showcase__badge" aria-hidden="true">
                 {{- section.settings.header_badge_text | escape -}}
@@ -218,10 +223,26 @@
       "default": "Unsere Boxen"
     },
     {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Überschrift — Element/Ebene",
+      "options": [
+        { "value": "inherit", "label": "Standard (h2)" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" },
+        { "value": "p", "label": "Fließtext (p)" }
+      ],
+      "default": "inherit"
+    },
+    {
       "type": "color",
       "id": "heading_color",
       "label": "Überschrift — Farbe",
-      "info": "Leer = Theme-Textfarbe."
+      "info": "Leer = globaler/Theme-Standard."
     },
     {
       "type": "range",
@@ -233,6 +254,29 @@
       "unit": "px",
       "default": 0,
       "info": "0 = automatisch (responsiv)."
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Überschrift — Schriftstärke",
+      "options": [
+        { "value": "inherit", "label": "Standard" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "bold", "label": "Fett" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_underline",
+      "label": "Überschrift — unterstrichen",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_italic",
+      "label": "Überschrift — kursiv",
+      "default": false
     },
     {
       "type": "text",

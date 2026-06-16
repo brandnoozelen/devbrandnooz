@@ -32,13 +32,13 @@
 
 .brandnooz-box-showcase__heading {
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight));
   font-style: italic;
-  font-size: var(--box-showcase-heading-size, clamp(34px, 8vw, 72px));
+  font-size: var(--bn-text-size, clamp(34px, 8vw, 72px));
   line-height: 0.95;
   letter-spacing: -0.03em;
   margin: 10px 0 14px;
-  color: var(--box-showcase-heading-color, var(--brandnooz-color-ink));
+  color: var(--bn-text-color, var(--brandnooz-color-ink));
 }
 
 /* Lila „new"-Blob (wie Figma): organische Sprechblase, leicht gekippt */
