@@ -1,0 +1,45 @@
+{%- comment -%}
+  Kuratierter Inline-SVG-Satz für Ankündigungsleisten-Blöcke.
+
+  Parameter:
+    icon   (String) — Schlüssel des Icons; 'none'/leer gibt nichts aus.
+
+  Alle Icons: viewBox 0 0 24 24, currentColor, dekorativ (aria-hidden).
+{%- endcomment -%}
+{%- liquid
+  assign bar_icon = icon | default: 'none'
+-%}
+{%- case bar_icon -%}
+  {%- when 'shipping' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M1 4h13v11H1z" /><path d="M14 8h4l3 3v4h-7z" /><circle cx="6" cy="18" r="1.6" /><circle cx="17.5" cy="18" r="1.6" />
+    </svg>
+  {%- when 'returns' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" />
+    </svg>
+  {%- when 'percent' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="19" y1="5" x2="5" y2="19" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" />
+    </svg>
+  {%- when 'gift' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <rect x="3" y="9" width="18" height="12" rx="1" /><path d="M3 13h18M12 9v12" /><path d="M12 9C9 9 7 4 12 4s3 5 0 5z" />
+    </svg>
+  {%- when 'secure' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+    </svg>
+  {%- when 'leaf' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 4C9 4 4 9 4 20c11 0 16-5 16-16z" /><path d="M4 20C8 14 13 10 18 8" />
+    </svg>
+  {%- when 'star' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 3l2.6 5.6L21 9.3l-4.5 4.3L17.6 21 12 17.8 6.4 21l1.1-7.4L3 9.3l6.4-.7z" />
+    </svg>
+  {%- when 'info' -%}
+    <svg class="brandnooz-bar__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" /><line x1="12" y1="11" x2="12" y2="16" /><line x1="12" y1="8" x2="12" y2="8" />
+    </svg>
+{%- endcase -%}

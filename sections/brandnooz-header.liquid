@@ -4,10 +4,26 @@
   assign menu = linklists[section.settings.menu]
   assign logo = section.settings.logo
   assign logo_width = section.settings.logo_width | default: 140
+  assign show_search = section.settings.show_search
   assign show_account = section.settings.show_account_link
+  assign show_wishlist = section.settings.show_wishlist
+  assign show_cart = section.settings.show_cart
   assign show_cart_count = section.settings.show_cart_count
   assign show_cart_total = section.settings.show_cart_total
 -%}
+
+{%- if show_search -%}
+  {{ 'component-search.css' | asset_url | stylesheet_tag }}
+  {%- if settings.predictive_search_enabled -%}
+    {{ 'component-predictive-search.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if show_wishlist -%}
+  <script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
+{%- endif -%}
 
 <header class="brandnooz-header" role="banner">
   <div class="brandnooz-header__inner">
@@ -50,6 +66,10 @@
     {%- endif -%}
 
     <div class="brandnooz-header__actions">
+      {%- if show_search -%}
+        {% render 'brandnooz-search-modal' %}
+      {%- endif -%}
+
       {%- if show_account -%}
         {%- liquid
           # Eingeloggt -> neues Dashboard (/pages/mein-konto), sonst Login (Portal).
@@ -69,7 +89,7 @@
         -%}
         <a
           href="{{ account_href }}"
-          class="brandnooz-header__account-link"
+          class="brandnooz-header__action brandnooz-header__account-link"
           aria-label="{{ account_label }}"
           title="{{ account_label }}"
         >
@@ -91,6 +111,11 @@
         </a>
       {%- endif -%}
 
+      {%- if show_wishlist -%}
+        {% render 'brandnooz-wishlist-drawer' %}
+      {%- endif -%}
+
+      {%- if show_cart -%}
       <a
         href="{{ routes.cart_url }}"
         class="brandnooz-header__cart"
@@ -126,6 +151,7 @@
           </span>
         {%- endif -%}
       </a>
+      {%- endif -%}
 
       {%- if menu != blank and menu.links.size > 0 -%}
         <details class="brandnooz-header__mobile">
@@ -173,7 +199,7 @@
 {
   "name": "t:sections.brandnooz-header.name",
   "tag": "section",
-  "class": "section-brandnooz-header",
+  "class": "section-brandnooz-header section-header",
   "settings": [
     {
       "type": "image_picker",
@@ -198,10 +224,34 @@
       "label": "t:sections.brandnooz-header.settings.menu.label"
     },
     {
+      "type": "header",
+      "content": "t:sections.brandnooz-header.settings.actions_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_search.label",
+      "info": "t:sections.brandnooz-header.settings.show_search.info"
+    },
+    {
       "type": "checkbox",
       "id": "show_account_link",
       "default": true,
       "label": "t:sections.brandnooz-header.settings.show_account_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_wishlist.label",
+      "info": "t:sections.brandnooz-header.settings.show_wishlist.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_cart.label"
     },
     {
       "type": "checkbox",

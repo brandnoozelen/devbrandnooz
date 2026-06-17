@@ -1,0 +1,78 @@
+/* Brandnooz Ankündigungsleiste — mehrere Blöcke nebeneinander */
+
+.brandnooz-bar {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Fallback-Farben, wenn kein Marken-Farbschema gewählt ist */
+.brandnooz-bar:not(.bn-scheme) {
+  background-color: var(--brandnooz-color-accent, #1f3d2b);
+  color: var(--brandnooz-color-bg, #ffffff);
+}
+
+.brandnooz-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brandnooz-bar--left .brandnooz-bar__inner {
+  justify-content: flex-start;
+}
+
+.brandnooz-bar--center .brandnooz-bar__inner {
+  justify-content: center;
+}
+
+.brandnooz-bar--right .brandnooz-bar__inner {
+  justify-content: flex-end;
+}
+
+.brandnooz-bar--space-between .brandnooz-bar__inner {
+  justify-content: space-between;
+}
+
+.brandnooz-bar__block {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandnooz-bar__content,
+.brandnooz-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandnooz-bar__link:hover,
+.brandnooz-bar__link:focus-visible {
+  opacity: 0.85;
+}
+
+.brandnooz-bar__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brandnooz-bar__icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brandnooz-bar__icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.brandnooz-bar__text > * {
+  margin: 0;
+  display: inline;
+}

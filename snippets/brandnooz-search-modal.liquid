@@ -1,0 +1,104 @@
+{%- comment -%}
+  Such-Overlay für den Brandnooz-Header.
+
+  Trigger ist die Lupe (summary). Öffnet ein modales Such-Panel mit Predictive
+  Search (sofern in den Theme-Einstellungen aktiviert). Focus-Trap, ESC-Schließen
+  und Overlay-Klick liefert die <details-modal>-Komponente (details-modal.js).
+
+  Benötigt: search-form.js + details-modal.js (vom Header geladen),
+  predictive-search.js (global via theme.liquid, wenn predictive_search_enabled).
+
+  Erwartet keine Parameter.
+{%- endcomment -%}
+
+{%- liquid
+  assign label_open = 'brandnooz.header.search_open_aria' | t
+  assign label_close = 'brandnooz.header.search_close_aria' | t
+  assign label_search = 'general.search.search' | t
+  assign label_reset = 'general.search.reset' | t
+  assign label_placeholder = 'brandnooz.header.search_placeholder' | t
+-%}
+
+<details-modal class="brandnooz-search-modal">
+  <details>
+    <summary
+      class="brandnooz-header__action brandnooz-search-modal__toggle"
+      aria-haspopup="dialog"
+      aria-label="{{ label_open }}"
+    >
+      {% render 'icon-search' %}
+      <span class="visually-hidden">{{ label_open }}</span>
+    </summary>
+
+    <div
+      class="brandnooz-search-modal__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ label_open }}"
+      tabindex="-1"
+    >
+      <div class="brandnooz-search-modal__inner page-width">
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- endif -%}
+        <main-search>
+          <form action="{{ routes.search_url }}" method="get" role="search" class="brandnooz-search-modal__form">
+            <input
+              class="brandnooz-search-modal__input"
+              id="Search-In-Header"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ label_placeholder }}"
+              {%- if settings.predictive_search_enabled %}
+                role="combobox"
+                aria-expanded="false"
+                aria-owns="predictive-search-results"
+                aria-controls="predictive-search-results"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              {%- endif %}
+            >
+            <label class="visually-hidden" for="Search-In-Header">{{ label_search }}</label>
+            <input type="hidden" name="options[prefix]" value="last">
+
+            {%- if settings.predictive_search_enabled -%}
+              <div class="predictive-search" tabindex="-1" data-predictive-search>
+                <div class="predictive-search__loading-state">
+                  <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                  </svg>
+                </div>
+              </div>
+              <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+            {%- endif -%}
+
+            <button
+              type="reset"
+              class="brandnooz-search-modal__reset reset__button{% if search.terms == blank %} hidden{% endif %}"
+              aria-label="{{ label_reset }}"
+            >
+              {% render 'icon-close-small' %}
+            </button>
+            <button type="submit" class="brandnooz-search-modal__submit" aria-label="{{ label_search }}">
+              {% render 'icon-search' %}
+            </button>
+          </form>
+        </main-search>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- endif -%}
+
+        <button type="button" class="brandnooz-search-modal__close" aria-label="{{ label_close }}">
+          {% render 'icon-close' %}
+        </button>
+      </div>
+    </div>
+
+    <div class="brandnooz-search-modal__overlay modal-overlay" aria-hidden="true"></div>
+  </details>
+</details-modal>

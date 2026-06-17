@@ -902,6 +902,20 @@
         "menu": {
           "label": "Hauptmenü"
         },
+        "actions_header": {
+          "content": "Aktionen (Suche · Konto · Wunschliste · Warenkorb)"
+        },
+        "show_search": {
+          "label": "Suche anzeigen",
+          "info": "Predictive Search nutzt die Theme-Sucheinstellung."
+        },
+        "show_wishlist": {
+          "label": "Wunschliste anzeigen",
+          "info": "Lokal pro Browser gespeichert (ohne Konto)."
+        },
+        "show_cart": {
+          "label": "Warenkorb anzeigen"
+        },
         "show_account_link": {
           "label": "Account-Link anzeigen"
         },

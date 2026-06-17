@@ -902,6 +902,20 @@
         "menu": {
           "label": "Main menu"
         },
+        "actions_header": {
+          "content": "Actions (Search · Account · Wishlist · Cart)"
+        },
+        "show_search": {
+          "label": "Show search",
+          "info": "Predictive search uses the theme's search setting."
+        },
+        "show_wishlist": {
+          "label": "Show wishlist",
+          "info": "Stored locally per browser (no account needed)."
+        },
+        "show_cart": {
+          "label": "Show cart"
+        },
         "show_account_link": {
           "label": "Show account link"
         },

@@ -902,6 +902,20 @@
         "menu": {
           "label": ""
         },
+        "actions_header": {
+          "content": "Acciones (Búsqueda · Cuenta · Deseos · Carrito)"
+        },
+        "show_search": {
+          "label": "Mostrar búsqueda",
+          "info": "La búsqueda predictiva usa el ajuste de búsqueda del tema."
+        },
+        "show_wishlist": {
+          "label": "Mostrar lista de deseos",
+          "info": "Guardado localmente por navegador (sin cuenta)."
+        },
+        "show_cart": {
+          "label": "Mostrar carrito"
+        },
         "show_account_link": {
           "label": ""
         },

@@ -902,6 +902,20 @@
         "menu": {
           "label": ""
         },
+        "actions_header": {
+          "content": ""
+        },
+        "show_search": {
+          "label": "",
+          "info": ""
+        },
+        "show_wishlist": {
+          "label": "",
+          "info": ""
+        },
+        "show_cart": {
+          "label": ""
+        },
         "show_account_link": {
           "label": ""
         },

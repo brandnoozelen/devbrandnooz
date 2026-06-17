@@ -902,6 +902,20 @@
         "menu": {
           "label": ""
         },
+        "actions_header": {
+          "content": "Azioni (Ricerca · Account · Desideri · Carrello)"
+        },
+        "show_search": {
+          "label": "Mostra ricerca",
+          "info": "La ricerca predittiva usa l'impostazione di ricerca del tema."
+        },
+        "show_wishlist": {
+          "label": "Mostra lista dei desideri",
+          "info": "Salvato localmente per browser (senza account)."
+        },
+        "show_cart": {
+          "label": "Mostra carrello"
+        },
         "show_account_link": {
           "label": ""
         },

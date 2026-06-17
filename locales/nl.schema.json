@@ -902,6 +902,20 @@
         "menu": {
           "label": ""
         },
+        "actions_header": {
+          "content": "Acties (Zoeken · Account · Verlanglijst · Winkelwagen)"
+        },
+        "show_search": {
+          "label": "Zoeken tonen",
+          "info": "Voorspellend zoeken gebruikt de zoekinstelling van het thema."
+        },
+        "show_wishlist": {
+          "label": "Verlanglijst tonen",
+          "info": "Lokaal per browser opgeslagen (geen account nodig)."
+        },
+        "show_cart": {
+          "label": "Winkelwagen tonen"
+        },
         "show_account_link": {
           "label": ""
         },

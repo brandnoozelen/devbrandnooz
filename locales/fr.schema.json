@@ -902,6 +902,20 @@
         "menu": {
           "label": ""
         },
+        "actions_header": {
+          "content": "Actions (Recherche · Compte · Souhaits · Panier)"
+        },
+        "show_search": {
+          "label": "Afficher la recherche",
+          "info": "La recherche prédictive utilise le réglage de recherche du thème."
+        },
+        "show_wishlist": {
+          "label": "Afficher la liste de souhaits",
+          "info": "Enregistré localement par navigateur (sans compte)."
+        },
+        "show_cart": {
+          "label": "Afficher le panier"
+        },
         "show_account_link": {
           "label": ""
         },
