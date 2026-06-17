@@ -118,16 +118,18 @@
       {%- if show_cart -%}
       <a
         href="{{ routes.cart_url }}"
-        class="brandnooz-header__cart"
+        class="brandnooz-header__action brandnooz-header__cart"
         id="cart-icon-bubble"
         aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
       >
         <svg
-          class="brandnooz-header__cart-icon"
+          class="brandnooz-header__action-icon brandnooz-header__cart-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
           focusable="false"
         >
