@@ -79,7 +79,7 @@
 
             <button
               type="reset"
-              class="brandnooz-search-modal__reset reset__button{% if search.terms == blank %} hidden{% endif %}"
+              class="brandnooz-search-modal__reset{% if search.terms == blank %} hidden{% endif %}"
               aria-label="{{ label_reset }}"
             >
               {% render 'icon-close-small' %}

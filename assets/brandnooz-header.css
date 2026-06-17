@@ -331,13 +331,12 @@
   font-size: 16px;
 }
 
-/* Ein einziger, klarer Fokus-Zustand statt Border + Browser-Outline
-   (verhindert den optischen Doppelrahmen um das Eingabefeld). */
+/* Ein einziger, dezenter Fokus-Ring statt Border-Farbwechsel + Browser-Outline
+   (verhindert den optischen Doppel-/Grünrahmen um das Eingabefeld). */
 .brandnooz-search-modal__input:focus,
 .brandnooz-search-modal__input:focus-visible {
   outline: none;
-  border-color: var(--brandnooz-color-accent, var(--brandnooz-color-ink));
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
 }
 
 .brandnooz-search-modal__submit,

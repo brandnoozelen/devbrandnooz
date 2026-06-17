@@ -29,8 +29,11 @@
             {%- endfor -%}
             {%- for collection in predictive_search.resources.collections -%}
               <li id="predictive-search-option-collection-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                <a href="{{ collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                  <div class="predictive-search__item-content predictive-search__item-content--centered">
+                <a href="{{ collection.url }}" class="predictive-search__item{% if collection.image != blank %} predictive-search__item--link-with-thumbnail{% endif %} link link--text" tabindex="-1">
+                  {%- if collection.image != blank -%}
+                    <img class="predictive-search__image" src="{{ collection.image | image_url: width: 150 }}" alt="{{ collection.image.alt }}" width="50" height="{{ 50 | divided_by: collection.image.aspect_ratio }}">
+                  {%- endif -%}
+                  <div class="predictive-search__item-content{% unless collection.image != blank %} predictive-search__item-content--centered{% endunless %}">
                     <p class="predictive-search__item-heading h5">{{ collection.title }}</p>
                   </div>
                 </a>
