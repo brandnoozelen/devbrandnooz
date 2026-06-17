@@ -368,6 +368,9 @@
   right: 46px;
 }
 
+/* Nur EIN Schließen-/Leeren-Symbol: das modale Schließen-X (__close) bleibt,
+   das zusätzliche Inline-Leeren-X wird entfernt (Doppel-X vermeiden). */
+.brandnooz-search-modal__reset,
 .brandnooz-search-modal__reset.hidden {
   display: none;
 }
