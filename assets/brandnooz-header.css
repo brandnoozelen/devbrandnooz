@@ -289,8 +289,8 @@
 }
 
 .brandnooz-search-modal__panel {
-  position: fixed;
-  top: 0;
+  position: absolute;
+  top: 100%;
   left: 0;
   right: 0;
   z-index: 60;
@@ -329,6 +329,15 @@
   background: transparent;
   color: inherit;
   font-size: 16px;
+}
+
+/* Ein einziger, klarer Fokus-Zustand statt Border + Browser-Outline
+   (verhindert den optischen Doppelrahmen um das Eingabefeld). */
+.brandnooz-search-modal__input:focus,
+.brandnooz-search-modal__input:focus-visible {
+  outline: none;
+  border-color: var(--brandnooz-color-accent, var(--brandnooz-color-ink));
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 .brandnooz-search-modal__submit,
@@ -385,10 +394,26 @@
   visibility: visible;
 }
 
+/* Ergebnis-Panel: eine zusammenhängende, schwebende Karte unter dem Eingabefeld
+   (kein zweiter Rahmen), volle Innenbreite für das 2-Spalten-Layout. */
 .brandnooz-search-modal .predictive-search {
-  top: 100%;
+  top: calc(100% + 10px);
   left: 0;
   right: 0;
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden auto;
+  max-height: min(70vh, 560px);
+}
+
+/* Auf schmalen Viewports stapeln die Gruppen — Produkte (mit Bildern) zuerst,
+   damit Thumbnails sofort sichtbar sind statt unter Vorschlägen/Seiten. */
+@media screen and (max-width: 749px) {
+  .brandnooz-search-modal .predictive-search__result-group:last-child {
+    order: -1;
+  }
 }
 
 /* ---------- Wunschlisten-Drawer ---------- */
