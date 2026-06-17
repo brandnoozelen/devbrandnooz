@@ -387,3 +387,13 @@
     transition: none;
   }
 }
+
+/* Okendo Live-Bewertungen: Container reicht die volle Innenbreite; das
+   Widget bringt sein eigenes Layout/Styling mit (Reviews -> On-Site Displays). */
+.brandnooz-testimonials__okendo-wrap {
+  margin-top: 32px;
+}
+
+.brandnooz-testimonials__okendo {
+  width: 100%;
+}

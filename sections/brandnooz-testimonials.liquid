@@ -48,7 +48,14 @@
       {%- endif -%}
     </header>
 
-    {%- if section.settings.layout == 'grid' -%}
+    {%- if section.settings.reviews_source == 'okendo' -%}
+      <div class="brandnooz-testimonials__okendo-wrap">
+        {%- render 'brandnooz-okendo-carousel',
+            group_id: section.settings.okendo_group_id,
+            badge_url: section.settings.okendo_badge_url
+        -%}
+      </div>
+    {%- elsif section.settings.layout == 'grid' -%}
       <ul class="brandnooz-testimonials__grid" role="list">
         {%- for block in quote_blocks -%}
           <li class="brandnooz-testimonials__card" {{ block.shopify_attributes }}>
@@ -245,6 +252,31 @@
       "max": 15,
       "step": 1,
       "default": 6
+    },
+    { "type": "header", "content": "Okendo Live-Bewertungen" },
+    { "type": "paragraph", "content": "Zieht echte Shop-Bewertungen aus Okendo: Sterne-Rating, Rezensionstext, Name + „Verifizierter Kauf“, Datum, bewertetes Produkt (Bild/Link) sowie Foto-/Video-Medien. Voraussetzung: Okendo-App installiert (Reviews → On-Site Displays). Layout & Aggregat-Badge steuert Okendo selbst." },
+    {
+      "type": "select",
+      "id": "reviews_source",
+      "label": "Quelle der Stimmen",
+      "default": "manuell",
+      "info": "„Okendo Live-Bewertungen“ ersetzt die manuellen Zitat-Blöcke durch das Okendo-Carousel.",
+      "options": [
+        { "value": "manuell", "label": "Manuelle Zitate (Blöcke unten)" },
+        { "value": "okendo", "label": "Okendo Live-Bewertungen" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "okendo_group_id",
+      "label": "Okendo Group-ID (optional)",
+      "info": "GUID aus Okendo → Reviews → Groups. Filtert auf eine Bewertungsgruppe. Leer = shopweite Reviews."
+    },
+    {
+      "type": "text",
+      "id": "okendo_badge_url",
+      "label": "Badge-Link über dem Carousel (optional)",
+      "info": "Relativer Link, mit dem Okendo das Bewertungs-Badge oberhalb des Carousels verknüpft (z. B. /pages/bewertungen)."
     },
     {
       "type": "header",

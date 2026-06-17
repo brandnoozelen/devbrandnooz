@@ -1,0 +1,33 @@
+{% comment %}
+  brandnooz-okendo-carousel — bindet das Okendo Reviews-Carousel-Widget ein.
+
+  Okendo zieht die Bewertungen LIVE aus dem Shop. Dargestellt werden je Review:
+    • Sterne-Rating (1–5)
+    • Rezensions-Titel + Fließtext
+    • Name des Verfassers + „Verifizierter Kauf“-Badge
+    • Datum der Bewertung
+    • bewertetes Produkt (Name, Bild, Link) — sofern produktbezogen
+    • Foto-/Video-Medien (UGC), falls vorhanden
+    • aggregiertes Badge (Ø-Rating + Anzahl) über dem Carousel
+  Die Inhalte/Layout liefert das global eingebundene Okendo-App-Script
+  (Reviews → On-Site Displays). Ohne aktive App bleibt der Container leer.
+
+  Parameter (alle optional):
+    group_id  — Okendo Group-ID (GUID). Filtert auf eine Bewertungsgruppe;
+                leer = shopweite Reviews.
+    badge_url — relativer Link für das Badge oberhalb des Carousels.
+
+  Regel 22/23: kein innerHTML, Attribute escaped. Regel 36: app-/script-driven.
+{% endcomment %}
+
+{%- liquid
+  assign oke_group = group_id | default: '' | strip
+  assign oke_badge = badge_url | default: '' | strip
+-%}
+
+<div
+  class="brandnooz-testimonials__okendo"
+  data-oke-carousel
+  {%- if oke_group != blank %} data-oke-reviews-group-id="{{ oke_group | escape }}"{% endif -%}
+  {%- if oke_badge != blank %} data-oke-header-badge-url="{{ oke_badge | escape }}"{% endif -%}
+></div>
