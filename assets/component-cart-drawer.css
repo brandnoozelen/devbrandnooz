@@ -222,7 +222,28 @@ cart-drawer-items {
 }
 
 .cart-drawer .cart-item__image {
-  max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1rem;
+  display: block;
+}
+
+/* Fehler-Icon (icon-error) im Drawer auf Icon-Groesse begrenzen: das SVG hat
+   keine width/height-Attribute und fuellt sonst die ganze Spalte (riesiges
+   rotes Ausrufezeichen). */
+.cart-drawer .cart-item__error {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cart-drawer .cart-item__error .icon-error,
+.cart-drawer svg.icon-error {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 auto;
 }
 
 .cart-drawer .cart-items thead {
@@ -330,6 +351,13 @@ cart-drawer-items {
 
 .cart-drawer .cart__checkout-button {
   max-width: none;
+  background: var(--brandnooz-color-accent, #d7f23b);
+  color: #000000;
+}
+
+.cart-drawer .cart__checkout-button:hover,
+.cart-drawer .cart__checkout-button:focus {
+  color: #000000;
 }
 
 .drawer__footer .cart__dynamic-checkout-buttons {
