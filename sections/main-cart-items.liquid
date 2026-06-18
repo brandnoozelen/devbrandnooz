@@ -20,6 +20,24 @@
   }
 {%- endstyle -%}
 
+{%- style -%}
+  {%- if section.settings.cart_override_fonts -%}
+    {{ section.settings.cart_heading_font | font_face: font_display: 'swap' }}
+    {{ section.settings.cart_body_font | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.cart_bg_color != blank %} --brandnooz-color-cream: {{ section.settings.cart_bg_color }};{% endif -%}
+    {%- if section.settings.cart_card_color != blank %} --bn-cart-card-bg: {{ section.settings.cart_card_color }};{% endif -%}
+    {%- if section.settings.cart_text_color != blank %} --brandnooz-color-bg: {{ section.settings.cart_text_color }};{% endif -%}
+    {%- if section.settings.cart_accent_color != blank %} --brandnooz-color-accent: {{ section.settings.cart_accent_color }};{% endif -%}
+    {%- if section.settings.cart_heading_size > 0 %} --bn-cart-heading-size: {{ section.settings.cart_heading_size }}px;{% endif -%}
+    {%- if section.settings.cart_override_fonts -%}
+      --brandnooz-font-display: {{ section.settings.cart_heading_font.family }}, {{ section.settings.cart_heading_font.fallback_families }};
+      --brandnooz-font-mono: {{ section.settings.cart_body_font.family }}, {{ section.settings.cart_body_font.fallback_families }};
+    {%- endif -%}
+  }
+{%- endstyle -%}
+
 {%- unless settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 {%- endunless -%}
@@ -328,6 +346,63 @@
       "label": "Schwelle fuer kostenlosen Versand (in Cent, 0 = aus)",
       "info": "Beispiel: 4900 entspricht 49,00 EUR. 0 deaktiviert die Versandfortschritts-Anzeige.",
       "default": 4900
+    },
+    {
+      "type": "header",
+      "content": "Farben & Schrift"
+    },
+    {
+      "type": "color",
+      "id": "cart_bg_color",
+      "label": "Seiten-Hintergrund",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "color",
+      "id": "cart_card_color",
+      "label": "Karten-Hintergrund (Artikel-Box)",
+      "info": "Leer = Weiß."
+    },
+    {
+      "type": "color",
+      "id": "cart_text_color",
+      "label": "Text- & Ueberschrift-Farbe",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "color",
+      "id": "cart_accent_color",
+      "label": "Akzentfarbe (Badges, Versandleiste, Buttons)",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "range",
+      "id": "cart_heading_size",
+      "min": 0,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Ueberschrift-Schriftgroesse",
+      "info": "0 = automatisch (responsiv).",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "cart_override_fonts",
+      "label": "Eigene Schriftarten verwenden",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "cart_heading_font",
+      "label": "Schriftart Ueberschriften",
+      "default": "archivo_n9"
+    },
+    {
+      "type": "font_picker",
+      "id": "cart_body_font",
+      "label": "Schriftart Fliesstext",
+      "default": "assistant_n4"
     },
     {
       "type": "header",

@@ -1,5 +1,20 @@
 {{ 'brandnooz-header.css' | asset_url | stylesheet_tag }}
 
+{%- comment -%}
+  Sticky muss auf dem Section-Wrapper liegen, nicht nur auf <header>: dessen
+  Container ist nur header-hoch, dadurch hat position:sticky am <header> keinen
+  Scroll-Spielraum und klebt nie. Per Toggle steuerbar.
+{%- endcomment -%}
+{%- if section.settings.enable_sticky -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign logo = section.settings.logo
@@ -218,6 +233,12 @@
       "unit": "px",
       "default": 140,
       "label": "t:sections.brandnooz-header.settings.logo_width.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Menueleiste beim Scrollen fixieren (sticky)",
+      "default": true
     },
     {
       "type": "link_list",

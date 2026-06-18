@@ -124,7 +124,7 @@
       <div class="product__info-wrapper grid__item">
         <product-info
           id="ProductInfo-{{ section.id }}"
-          class="product__info-container"
+          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
           data-section="{{ section.id }}"
           data-url="{{ product.url }}"
         >
@@ -1333,6 +1333,13 @@
       "default": false,
       "label": "Link „Vollständige Details anzeigen\" zeigen",
       "info": "Blendet den Link unter den Kauf-Buttons ein/aus."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Produktinfos beim Scrollen fixieren (sticky)",
+      "info": "Titel, Preis und Kauf-Buttons wandern beim Scrollen mit. Sichtbar, wenn die Bildspalte länger ist."
     },
     {
       "type": "select",
