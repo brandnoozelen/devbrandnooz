@@ -12,6 +12,7 @@
 
 .brandnooz-category-tiles__title {
   margin: 0;
+  color: var(--ct-title-color, inherit);
 }
 
 .brandnooz-category-tiles__nav {

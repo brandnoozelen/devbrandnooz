@@ -2,8 +2,8 @@
 
 .brandnooz-press-logos {
   padding: 28px 20px;
-  background: var(--brandnooz-color-cream);
-  color: var(--brandnooz-color-bg);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-cream));
+  color: var(--bn-scheme-text, var(--brandnooz-color-bg));
 }
 
 .brandnooz-press-logos__inner {
@@ -17,13 +17,14 @@
 
 .brandnooz-press-logos__heading {
   font-family: var(--brandnooz-font-mono);
-  font-weight: var(--brandnooz-font-mono-weight);
-  font-size: 11px;
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-mono-weight));
+  font-size: var(--bn-text-size, 11px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.6;
   margin: 0;
   text-align: center;
+  color: var(--bn-text-color, inherit);
 }
 
 .brandnooz-press-logos__list {

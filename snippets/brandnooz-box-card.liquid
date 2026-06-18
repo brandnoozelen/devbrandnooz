@@ -61,6 +61,14 @@
   assign card_heart = card_heart | default: ''
 
   comment
+    Meta-Text unter der Karte (Preis/Subline/Warenwert) + Angebots-Headline
+    separat einfärbbar. Ohne diese Params greift die lesbare Default-Textfarbe
+    (--card-text = Theme-Textfarbe) aus brandnooz-product-card.css.
+  endcomment
+  assign card_text_color = card_text_color | default: ''
+  assign card_offer_color = card_offer_color | default: ''
+
+  comment
     Titel-Überschrift: Tag H1–H6 frei wählbar, 'none' = ausblenden.
     card_title_size (px) skaliert die Schrift.
   endcomment
@@ -123,6 +131,12 @@
     endif
     if card_heart != blank
       echo '--card-heart:' | append: card_heart | append: ';'
+    endif
+    if card_text_color != blank
+      echo '--card-text:' | append: card_text_color | append: ';'
+    endif
+    if card_offer_color != blank
+      echo '--card-offer-color:' | append: card_offer_color | append: ';'
     endif
     if card_dome != blank
       echo '--card-arch:' | append: card_dome | append: ';'

@@ -16,15 +16,17 @@
   {%- if section.settings.dome_offset_y != 0 %}--hero-dome-offset-y:{{ section.settings.dome_offset_y }}%;{% endif -%}
   {%- if section.settings.heading_color != blank %}--hero-heading:{{ section.settings.heading_color }};{% endif -%}
   {%- if section.settings.heading_accent_color != blank %}--hero-heading-accent:{{ section.settings.heading_accent_color }};{% endif -%}
+  {%- if section.settings.heading_weight == 'bold' %}--hero-heading-weight:700;{% elsif section.settings.heading_weight == 'normal' %}--hero-heading-weight:400;{% endif -%}
   {%- if heading_size > 0 %}--hero-heading-size:{{ heading_size }}px;{% endif -%}
   {%- if section.settings.heading_offset_x != 0 %}--hero-heading-x:{{ section.settings.heading_offset_x }}px;{% endif -%}
   {%- if section.settings.heading_offset_y != 0 %}--hero-heading-y:{{ section.settings.heading_offset_y }}px;{% endif -%}
   {%- if overlay_opacity > 0 %}--hero-overlay:{{ overlay_opacity }};{% endif -%}
 {%- endcapture -%}
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %} {{ bn_scheme_class | strip }}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -51,7 +53,7 @@
 
       <{{ heading_tag }}
         id="brandnooz-hero-burst-heading-{{ section.id }}"
-        class="brandnooz-hero-burst__heading"
+        class="brandnooz-hero-burst__heading{% if section.settings.heading_underline %} brandnooz-hero-burst__heading--underline{% endif %}{% if section.settings.heading_italic %} brandnooz-hero-burst__heading--italic{% endif %}"
       >
         {%- if section.settings.heading_lead != blank -%}
           {{ section.settings.heading_lead | escape }}<br />
@@ -184,8 +186,12 @@
       "type": "color",
       "id": "bg_color",
       "label": "Hintergrundfarbe",
-      "info": "Leer = Theme-Standard."
+      "info": "Leer = Theme-Standard. Wird vom Marken-Farbschema überschrieben, falls gewählt."
     },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "checkbox",
       "id": "show_dome",
@@ -255,6 +261,9 @@
       "label": "Überschrift-Farbe",
       "info": "Leer = Theme-Standard."
     },
+    { "type": "select", "id": "heading_weight", "label": "Überschrift — Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Überschrift — unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Überschrift — kursiv", "default": false },
     {
       "type": "color",
       "id": "heading_accent_color",

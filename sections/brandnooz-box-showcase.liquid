@@ -22,9 +22,10 @@
 {%- assign collection = collections[section.settings.collection] -%}
 {%- assign limit = section.settings.products_to_show -%}
 {%- assign heading_id = 'brandnooz-box-showcase-heading-' | append: section.id -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-box-showcase color-{{ section.settings.color_scheme }}"
+  class="brandnooz-box-showcase color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   aria-labelledby="{{ heading_id }}"
   style="--box-showcase-columns-desktop: {{ section.settings.columns_desktop }}; --box-showcase-columns-mobile: {{ section.settings.columns_mobile }};{% if section.settings.section_bg != blank %} --section-bg: {{ section.settings.section_bg }};{% endif %}"
 >
@@ -33,9 +34,19 @@
       <header class="brandnooz-box-showcase__header">
         {%- if section.settings.heading != blank -%}
           <div class="brandnooz-box-showcase__header-top">
-            <h2 id="{{ heading_id }}" class="brandnooz-box-showcase__heading">
-              {{ section.settings.heading | escape }}
-            </h2>
+            {% render 'brandnooz-text',
+                role: 'heading',
+                text: section.settings.heading,
+                tag: section.settings.heading_tag,
+                default_tag: 'h2',
+                class: 'brandnooz-box-showcase__heading',
+                id: heading_id,
+                color: section.settings.heading_color,
+                size: section.settings.heading_size,
+                weight: section.settings.heading_weight,
+                underline: section.settings.heading_underline,
+                italic: section.settings.heading_italic
+            %}
             {%- if section.settings.header_badge_text != blank -%}
               <span class="brandnooz-box-showcase__badge" aria-hidden="true">
                 {{- section.settings.header_badge_text | escape -}}
@@ -91,6 +102,10 @@
               {%- render 'brandnooz-box-card',
                   box: block.settings.product,
                   card_scheme: block.settings.color_scheme,
+                  card_button_bg: section.settings.card_button,
+                  card_button_fg: section.settings.card_button_icon,
+                  card_text_color: section.settings.card_text_color,
+                  card_offer_color: section.settings.card_offer_color,
                   card_format: block_format,
                   card_title_tag: section.settings.card_title_tag,
                   card_title_size: resolved_title_size,
@@ -136,15 +151,11 @@
               assign v_title = section.settings.card_a_title
               assign v_heart = section.settings.card_a_heart
               assign v_dome = section.settings.card_a_dome
-              assign v_button_bg = section.settings.card_a_button
-              assign v_button_fg = section.settings.card_a_button_icon
             else
               assign v_bg = section.settings.card_b_bg
               assign v_title = section.settings.card_b_title
               assign v_heart = section.settings.card_b_heart
               assign v_dome = section.settings.card_b_dome
-              assign v_button_bg = section.settings.card_b_button
-              assign v_button_fg = section.settings.card_b_button_icon
             endif
           -%}
           <li class="brandnooz-box-showcase__item">
@@ -154,8 +165,10 @@
                 card_title_color: v_title,
                 card_heart: v_heart,
                 card_dome: v_dome,
-                card_button_bg: v_button_bg,
-                card_button_fg: v_button_fg,
+                card_button_bg: section.settings.card_button,
+                card_button_fg: section.settings.card_button_icon,
+                card_text_color: section.settings.card_text_color,
+                card_offer_color: section.settings.card_offer_color,
                 card_format: section.settings.card_format,
                 card_title_tag: section.settings.card_title_tag,
                 card_title_size: resolved_title_size,
@@ -209,6 +222,62 @@
       "id": "heading",
       "label": "Ueberschrift",
       "default": "Unsere Boxen"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Überschrift — Element/Ebene",
+      "options": [
+        { "value": "inherit", "label": "Standard (h2)" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" },
+        { "value": "p", "label": "Fließtext (p)" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Überschrift — Farbe",
+      "info": "Leer = globaler/Theme-Standard."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Überschrift — Schriftgröße",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = automatisch (responsiv)."
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Überschrift — Schriftstärke",
+      "options": [
+        { "value": "inherit", "label": "Standard" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "bold", "label": "Fett" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_underline",
+      "label": "Überschrift — unterstrichen",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_italic",
+      "label": "Überschrift — kursiv",
+      "default": false
     },
     {
       "type": "text",
@@ -280,9 +349,12 @@
       "type": "color",
       "id": "section_bg",
       "label": "Hintergrund der Section",
-      "info": "Fläche hinter den Karten.",
+      "info": "Fläche hinter den Karten. Wird vom Marken-Farbschema überschrieben, falls gewählt.",
       "default": "#f6f6ec"
     },
+    { "type": "select", "id": "bn_scheme", "label": "Marken-Farbschema (Section)", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "select",
       "id": "card_format",
@@ -388,18 +460,6 @@
     },
     {
       "type": "color",
-      "id": "card_a_button",
-      "label": "Variante A — Warenkorb-Button",
-      "default": "#25b590"
-    },
-    {
-      "type": "color",
-      "id": "card_a_button_icon",
-      "label": "Variante A — Button-Icon",
-      "default": "#01322c"
-    },
-    {
-      "type": "color",
       "id": "card_b_bg",
       "label": "Variante B — Hintergrund",
       "default": "#25b590"
@@ -423,16 +483,42 @@
       "default": "#004d43"
     },
     {
-      "type": "color",
-      "id": "card_b_button",
-      "label": "Variante B — Warenkorb-Button",
-      "default": "#01322c"
+      "type": "header",
+      "content": "Warenkorb-Button (alle Karten)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Gilt einheitlich für alle Karten in dieser Section — unabhängig von Variante A/B."
     },
     {
       "type": "color",
-      "id": "card_b_button_icon",
-      "label": "Variante B — Button-Icon",
-      "default": "#f6f6ec"
+      "id": "card_button",
+      "label": "Button-Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon",
+      "label": "Button-Icon",
+      "default": "#01322c"
+    },
+    {
+      "type": "header",
+      "content": "Karten-Text (unter der Karte)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Farben für Titel-Begleittext, Preis, Beschreibung und Angebots-Headline. Leer = Theme-Textfarbe (lesbar auf hellem Hintergrund)."
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Text/Preis-Farbe"
+    },
+    {
+      "type": "color",
+      "id": "card_offer_color",
+      "label": "Angebots-Headline-Farbe"
     },
     {
       "type": "header",
@@ -493,11 +579,14 @@
           "id": "color_scheme",
           "label": "Farbschema der Karte",
           "options": [
-            { "value": "gruen", "label": "Grün" },
-            { "value": "blau", "label": "Blau" },
-            { "value": "lila", "label": "Lila" }
+            { "value": "mint", "label": "Mint" },
+            { "value": "dunkelgruen", "label": "Dunkelgrün" },
+            { "value": "flieder", "label": "Flieder" },
+            { "value": "violett", "label": "Violett" },
+            { "value": "weiss", "label": "Weiß" },
+            { "value": "schwarz", "label": "Schwarz" }
           ],
-          "default": "gruen"
+          "default": "mint"
         },
         {
           "type": "select",

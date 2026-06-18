@@ -1,0 +1,20 @@
+/* brandnooz-text — Styles für das wiederverwendbare Typo-Snippet.
+ *
+ * Die Custom-Properties kommen per Inline-style aus snippets/brandnooz-text.liquid
+ * und werden NUR gesetzt, wenn der Merchant einen Wert wählt. Sonst greift via
+ * `inherit` der Section-/Theme-Default — Layout-Klassen der Section bleiben aktiv.
+ */
+.bn-text {
+  color: var(--bn-text-color, inherit);
+  font-size: var(--bn-text-size, inherit);
+  font-weight: var(--bn-text-weight, inherit);
+  font-family: var(--bn-text-font, inherit);
+}
+
+.bn-text--underline {
+  text-decoration: underline;
+}
+
+.bn-text--italic {
+  font-style: italic;
+}

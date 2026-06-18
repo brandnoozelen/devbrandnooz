@@ -14,9 +14,9 @@ Alle brandnooz-Metafields liegen im **Namespace `brandnooz`**, mit weiteren Sub-
 | --- | ---: | --- |
 | `PRODUCT` | 16 | Edition-Eigenschaften (Box-Inhalt, Donation, Versand, Alkohol-Substitution, SEO-Erweiterungen) |
 | `PRODUCT_VARIANT` | 7 | Offer-Eigenschaften pro Vermarktungsform (Noozie-Reward, Subscription-Details) |
-| `CUSTOMER` | 5 | Trust-Scores, Migration-Flag, Loyalty-Status-Cache |
+| `CUSTOMER` | 17 | Trust-Scores, Migration-Flag, Loyalty-Status-Cache, Account-Gamification (Tier/Status/Reviews/Activity), Prime-Mitgliedschaft, Produkttests, Abo-Status |
 | `ORDER` | 4 | Order-Quelle, UTM-Snapshot, Alkohol-Substitution-Wahl, Pin-Point-Date (Cool-Box) |
-| **Total** | **32** | |
+| **Total** | **44** | |
 
 ## 2. PRODUCT-Metafields
 
@@ -60,8 +60,22 @@ Jeder Variant entspricht einem `BoxOffer` oder `ProductOffer` aus dem Alt-System
 | `brandnooz.legacy_customer_id` | `number_integer` | ID im Alt-System (für Migrations-Trace + Support-Lookup) | leer |
 | `brandnooz.reliability_score` | `single_line_text_field` | A–F (Bewertungs-Glaubwürdigkeit aus Alt-System) | `A` |
 | `brandnooz.fraud_score` | `single_line_text_field` | A–F (Betrugs-Risiko-Klassifikation) | `A` |
-| `brandnooz.loyalty_balance_cache` | `number_integer` | Cache-Wert des Loyalty-Lion-Balance (für schnellen Theme-Render) | 0 |
+| `brandnooz.loyalty_balance_cache` | `number_integer` | Cache-Wert der Okendo-Loyalty-Balance (einlösbare Nooziepunkte, für schnellen Theme-Render) | 0 |
 | `brandnooz.referral_code` | `single_line_text_field` | Persönlicher Referral-Code für „Freunde werben" | leer |
+| `brandnooz.status_points` | `number_integer` | Status-Punkte für Tier-Berechnung (Schwellen Bronze 500 / Silber 1.500 / Gold 3.000) — gelesen von `account-points-hero.liquid` | 0 |
+| `brandnooz.tier` | `single_line_text_field` | Tier-Schlüssel: `starter` / `bronze` / `silber` / `gold` (überschreibt die aus Status-Punkten abgeleitete Stufe) | leer |
+| `brandnooz.reviews_count` | `number_integer` | Anzahl abgegebener Bewertungen (Account-Kachel) | 0 |
+| `brandnooz.activity_feed` | `json` | Aktivitäts-Feed, Item-Schema `{ "date": "DD.MM.YYYY", "action": "...", "points": N }` — gelesen von `account-activity.liquid` | `[]` |
+| `brandnooz.prime_member` | `boolean` | Aktive brandnooz-Prime-Mitgliedschaft (Prime-Seite Mitglied- vs. Angebots-Zustand) | false |
+| `brandnooz.prime_since` | `date` | Beginn der Prime-Mitgliedschaft | leer |
+| `brandnooz.prime_until` | `date` | Verlängerung/Ablauf der Prime-Mitgliedschaft | leer |
+| `brandnooz.active_product_tests` | `json` | Liste laufender Produkttests, Item-Schema `{ "product": "...", "status": "...", "deadline": "DD.MM.YYYY" }` | `[]` |
+| `brandnooz.product_tests_completed` | `number_integer` | Anzahl abgeschlossener Produkttests (Statistik) | 0 |
+| `brandnooz.subscription_status` | `single_line_text_field` | Status des Haupt-Abos: `active` / `paused` / `cancelled` | leer |
+| `brandnooz.subscription_provider` | `single_line_text_field` | Provider des Alt-Abos (Re-Auth-Kampagne): `adyen` / `gocardless` / `paypal` / `diapay` / `manual` | leer |
+| `brandnooz.subscription_legacy_id` | `number_integer` | MGT-`subscription_id` (Migrations-Trace) | leer |
+
+> ⚠️ **Abo-Felder (`subscription_*`):** Bewusst angelegt (Entscheidung 2026-06-16), überschneiden sich aber mit dem nativen Shopify-Subscription-Contract-Modell und dem S3-Subscription-Mapping. Quelle der Wahrheit für aktive Abos sind die Shopify Subscription Contracts; diese Felder sind Migrations-/Segmentierungs-Cache (v. a. `subscription_provider` für die Re-Auth-Kampagne der 6.189 Adyen/PayPal-Abonnenten). Vor Befüllung mit [`subscriptions.md`](../subscriptions.md) konsolidieren.
 
 ## 5. ORDER-Metafields
 
@@ -94,8 +108,8 @@ Shopify erlaubt pro Metafield-Definition optionale Validations. Empfohlene Werte
 
 Für jede Metafield-Definition gibt es ein Flag `storefront: true/false`. Brandnooz-Default:
 
-- ✅ **Sichtbar im Storefront/Theme** (kann via Liquid-Filter `{{ product.metafields.brandnooz.foo }}` gelesen werden): alle PRODUCT- und PRODUCT_VARIANT-Metafields, plus `brandnooz.loyalty_balance_cache` und `brandnooz.referral_code` auf CUSTOMER.
-- ❌ **Nur Admin/App** (Storefront-Theme darf nicht lesen): `brandnooz.reliability_score`, `brandnooz.fraud_score`, `brandnooz.legacy_customer_id`, alle ORDER-Metafields außer `brandnooz.shop_source`.
+- ✅ **Sichtbar im Storefront/Theme** (kann via Liquid-Filter `{{ product.metafields.brandnooz.foo }}` gelesen werden): alle PRODUCT- und PRODUCT_VARIANT-Metafields, plus auf CUSTOMER `brandnooz.loyalty_balance_cache`, `brandnooz.referral_code`, `brandnooz.status_points`, `brandnooz.tier`, `brandnooz.reviews_count`, `brandnooz.activity_feed`, `brandnooz.prime_member`, `brandnooz.prime_since`, `brandnooz.prime_until`, `brandnooz.active_product_tests`, `brandnooz.product_tests_completed`, `brandnooz.subscription_status` (alle vom Account-Theme gelesen bzw. dafür vorgesehen).
+- ❌ **Nur Admin/App** (Storefront-Theme darf nicht lesen): `brandnooz.reliability_score`, `brandnooz.fraud_score`, `brandnooz.legacy_customer_id`, `brandnooz.subscription_provider`, `brandnooz.subscription_legacy_id`, alle ORDER-Metafields außer `brandnooz.shop_source`.
 
 ## 7. Erstellung der Metafield-Definitionen
 

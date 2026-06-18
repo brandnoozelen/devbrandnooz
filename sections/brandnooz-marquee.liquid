@@ -7,9 +7,15 @@
   assign repeats = section.settings.repeats | default: 8
 -%}
 
+{%- capture marquee_style -%}
+  {%- if section.settings.text_color != blank %}--marquee-text-color:{{ section.settings.text_color }};{% endif -%}
+  {%- if section.settings.text_size > 0 %}--marquee-text-size:{{ section.settings.text_size }}px;{% endif -%}
+{%- endcapture -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 <section
-  class="brandnooz-marquee"
+  class="brandnooz-marquee {{ bn_scheme_class | strip }}"
   aria-label="{{ section.settings.aria_label | default: 'brandnooz.marquee.aria_label' | t }}"
+  {% if marquee_style != blank %}style="{{ marquee_style | strip }}"{% endif %}
 >
   <ul class="brandnooz-marquee__track" role="list" aria-hidden="true">
     {%- for i in (1..repeats) -%}
@@ -29,6 +35,13 @@
   "class": "section-brandnooz-marquee",
   "tag": "section",
   "settings": [
+    { "type": "header", "content": "Lauftext — Typografie" },
+    { "type": "color", "id": "text_color", "label": "Textfarbe", "info": "Leer = Theme-Standard (auf Akzent-Hintergrund)." },
+    { "type": "range", "id": "text_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "header", "content": "Marken-Farbschema" },
+    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "text",
       "id": "text_primary",

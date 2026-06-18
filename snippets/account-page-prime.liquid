@@ -1,0 +1,34 @@
+{% comment %}
+  account-page-prime — "Mein Prime": Angebots-Banner + Vorteile + CTA.
+  Statischer Marken-Inhalt; Mitgliedschafts-Status liegt in MGT (TODO Anbindung).
+  CTA-Ziel ist ein Platzhalter bis zur Prime-Produkt-/Checkout-Entscheidung.
+  Parameter: preview
+{% endcomment %}
+
+<section class="bn-page bn-prime" aria-labelledby="bn-prime-heading">
+  <div class="bn-prime__banner">
+    <div class="bn-prime__brand">
+      <span class="bn-prime__wordmark">brand<span>nooz</span></span>
+      <span class="bn-prime__plus">Prime</span>
+    </div>
+    <div class="bn-prime__price">
+      <span class="bn-prime__price-old">106,80&nbsp;€</span>
+      <span class="bn-prime__price-new">{{ 'brandnooz.account.prime_price' | t }}</span>
+    </div>
+  </div>
+
+  <h1 class="bn-page__heading" id="bn-prime-heading">{{ 'brandnooz.account.prime_heading' | t }}</h1>
+
+  <ul class="bn-prime__benefits" role="list">
+    <li>{{ 'brandnooz.account.prime_benefit_1' | t }}</li>
+    <li>{{ 'brandnooz.account.prime_benefit_2' | t }}</li>
+    <li>{{ 'brandnooz.account.prime_benefit_3' | t }}</li>
+    <li>{{ 'brandnooz.account.prime_benefit_4' | t }}</li>
+    <li>{{ 'brandnooz.account.prime_benefit_5' | t }}</li>
+  </ul>
+
+  <a href="{{ routes.all_products_collection_url }}" class="bn-page__cta">
+    {{ 'brandnooz.account.prime_cta' | t }}
+    <span aria-hidden="true">&rarr;</span>
+  </a>
+</section>

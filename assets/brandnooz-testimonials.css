@@ -2,8 +2,8 @@
 
 .brandnooz-testimonials {
   padding: 64px 20px;
-  background: var(--brandnooz-color-bg);
-  color: var(--brandnooz-color-ink);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-bg));
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
 
 .brandnooz-testimonials__inner {
@@ -34,11 +34,12 @@
 .brandnooz-testimonials__heading {
   margin: 0;
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight));
   font-style: italic;
-  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+  font-size: var(--bn-text-size, clamp(2rem, 1.4rem + 2.5vw, 3.25rem));
   letter-spacing: -0.02em;
   line-height: 1.04;
+  color: var(--bn-text-color, inherit);
 }
 
 .brandnooz-testimonials__layout {
@@ -297,7 +298,7 @@
 }
 
 .brandnooz-testimonials--grid .brandnooz-testimonials__heading {
-  color: var(--bn-purple-300);
+  color: var(--bn-text-color, var(--bn-purple-300));
 }
 
 .brandnooz-testimonials--grid .brandnooz-testimonials__eyebrow {
@@ -385,4 +386,14 @@
   .brandnooz-testimonials__dot {
     transition: none;
   }
+}
+
+/* Okendo Live-Bewertungen: Container reicht die volle Innenbreite; das
+   Widget bringt sein eigenes Layout/Styling mit (Reviews -> On-Site Displays). */
+.brandnooz-testimonials__okendo-wrap {
+  margin-top: 32px;
+}
+
+.brandnooz-testimonials__okendo {
+  width: 100%;
 }

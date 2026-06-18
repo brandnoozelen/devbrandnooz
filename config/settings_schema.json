@@ -251,6 +251,101 @@
     ]
   },
   {
+    "name": "Typografie — brandnooz (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globale Vorgaben für Überschriften und Fließtext in den brandnooz-Sections. Jede Section kann diese Werte einzeln überschreiben; leer = es greift dieser globale Wert (bzw. der Section-Standard, wenn auch hier leer)."
+      },
+      {
+        "type": "header",
+        "content": "Überschriften (global)"
+      },
+      {
+        "type": "color",
+        "id": "bn_heading_color",
+        "label": "Farbe"
+      },
+      {
+        "type": "range",
+        "id": "bn_heading_size",
+        "label": "Schriftgröße",
+        "min": 0,
+        "max": 96,
+        "step": 1,
+        "unit": "px",
+        "default": 0,
+        "info": "0 = Section-Standard."
+      },
+      {
+        "type": "select",
+        "id": "bn_heading_weight",
+        "label": "Schriftstärke",
+        "options": [
+          { "value": "inherit", "label": "Standard" },
+          { "value": "normal", "label": "Normal" },
+          { "value": "bold", "label": "Fett" }
+        ],
+        "default": "inherit"
+      },
+      {
+        "type": "header",
+        "content": "Fließtext (global)"
+      },
+      {
+        "type": "color",
+        "id": "bn_body_color",
+        "label": "Farbe"
+      },
+      {
+        "type": "range",
+        "id": "bn_body_size",
+        "label": "Schriftgröße",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 0,
+        "info": "0 = Section-Standard."
+      },
+      {
+        "type": "select",
+        "id": "bn_body_weight",
+        "label": "Schriftstärke",
+        "options": [
+          { "value": "inherit", "label": "Standard" },
+          { "value": "normal", "label": "Normal" },
+          { "value": "bold", "label": "Fett" }
+        ],
+        "default": "inherit"
+      }
+    ]
+  },
+  {
+    "name": "Marken-Farbschema (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globales Standard-Farbschema für Sections, die auf „Standard (global)\" stehen. Jede Section kann ein eigenes Schema wählen oder „Aus\"."
+      },
+      {
+        "type": "select",
+        "id": "bn_default_scheme",
+        "label": "Standard-Schema",
+        "options": [
+          { "value": "inherit", "label": "Aus (Section behält eigenes Aussehen)" },
+          { "value": "mint", "label": "Mint" },
+          { "value": "dunkelgruen", "label": "Dunkelgrün" },
+          { "value": "flieder", "label": "Flieder" },
+          { "value": "violett", "label": "Violett" },
+          { "value": "weiss", "label": "Weiß" },
+          { "value": "schwarz", "label": "Schwarz" }
+        ],
+        "default": "inherit"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.layout.name",
     "settings": [
       {

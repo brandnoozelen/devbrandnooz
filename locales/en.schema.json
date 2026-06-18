@@ -902,6 +902,20 @@
         "menu": {
           "label": "Main menu"
         },
+        "actions_header": {
+          "content": "Actions (Search · Account · Wishlist · Cart)"
+        },
+        "show_search": {
+          "label": "Show search",
+          "info": "Predictive search uses the theme's search setting."
+        },
+        "show_wishlist": {
+          "label": "Show wishlist",
+          "info": "Stored locally per browser (no account needed)."
+        },
+        "show_cart": {
+          "label": "Show cart"
+        },
         "show_account_link": {
           "label": "Show account link"
         },
@@ -2115,7 +2129,31 @@
       }
     },
     "main-account": {
-      "name": "Account"
+      "name": "Account",
+      "settings": {
+        "hero_header": "Points hero",
+        "cta_text": {
+          "label": "CTA text",
+          "info": "Leave empty for default “Redeem points”."
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "show_status_bar": {
+          "label": "Show status points bar"
+        },
+        "show_freebox_bar": {
+          "label": "Show free box bar"
+        },
+        "activity_header": "Activity",
+        "show_activity": {
+          "label": "Show activity feed"
+        },
+        "activity_heading": {
+          "label": "Activity heading",
+          "info": "Leave empty for default “Recent activity”."
+        }
+      }
     },
     "main-activate-account": {
       "name": "Account activation"

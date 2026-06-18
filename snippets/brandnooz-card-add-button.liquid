@@ -2,7 +2,8 @@
   Floating Add-to-Cart-Button unten rechts auf der Produkt-Karte (BR-08).
 
   Verhalten:
-    - Single-Variant + verfuegbar  → <form> mit direct POST /cart/add
+    - Single-Variant + verfuegbar  → <product-form> mit AJAX-Add (öffnet Cart-Drawer,
+                                       kein Seitenwechsel). Noscript-Fallback = nativer POST.
     - Multi-Variant ODER not avail → <a> zur PDP
     - Ausverkauft                  → disabled-Look + Link zur PDP
 
@@ -20,26 +21,42 @@
 -%}
 
 {%- if can_direct_add -%}
-  <form
-    method="post"
-    action="{{ routes.cart_add_url }}"
-    accept-charset="UTF-8"
-    enctype="multipart/form-data"
-    class="brandnooz-product-card__add-form"
-    novalidate
-  >
-    <input type="hidden" name="form_type" value="product">
-    <input type="hidden" name="utf8" value="✓">
-    <input type="hidden" name="id" value="{{ default_variant.id }}">
-    <input type="hidden" name="quantity" value="1">
-    <button
-      type="submit"
-      class="brandnooz-product-card__add-button"
-      aria-label="{{ 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title }}"
+  {%- comment -%} product-form.js übernimmt den Submit per AJAX und öffnet den Drawer.
+    Mehrfach-Einbindung ist unkritisch: Browser dedupliziert die URL, und product-form.js
+    re-definiert das Custom-Element dank customElements.get-Guard nicht. {%- endcomment -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <product-form class="brandnooz-product-card__add-form" data-hide-errors="true">
+    <form
+      method="post"
+      action="{{ routes.cart_add_url }}"
+      accept-charset="UTF-8"
+      enctype="multipart/form-data"
+      novalidate
     >
-      {%- render 'icon-cart' -%}
-    </button>
-  </form>
+      <input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="id" value="{{ default_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button
+        type="submit"
+        class="brandnooz-product-card__add-button"
+        aria-label="{{ 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title }}"
+      >
+        <span class="brandnooz-product-card__add-icon">{%- render 'icon-cart' -%}</span>
+        <span class="loading-overlay__spinner hidden">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            class="spinner"
+            viewBox="0 0 66 66"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+          </svg>
+        </span>
+      </button>
+    </form>
+  </product-form>
 {%- else -%}
   <a
     href="{{ product.url | default: '#' }}"

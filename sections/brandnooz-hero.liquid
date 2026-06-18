@@ -84,10 +84,31 @@
               <p class="brandnooz-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
             {%- endif -%}
             {%- if block.settings.heading != blank -%}
-              <h2 class="brandnooz-hero__heading">{{ block.settings.heading | escape }}</h2>
+              {% render 'brandnooz-text',
+                  role: 'heading',
+                  text: block.settings.heading,
+                  tag: section.settings.heading_tag,
+                  default_tag: 'h2',
+                  class: 'brandnooz-hero__heading',
+                  color: section.settings.heading_color,
+                  size: section.settings.heading_size,
+                  weight: section.settings.heading_weight,
+                  underline: section.settings.heading_underline,
+                  italic: section.settings.heading_italic
+              %}
             {%- endif -%}
             {%- if block.settings.subline != blank -%}
-              <p class="brandnooz-hero__subline">{{ block.settings.subline | escape }}</p>
+              {% render 'brandnooz-text',
+                  role: 'body',
+                  text: block.settings.subline,
+                  tag: 'p',
+                  class: 'brandnooz-hero__subline',
+                  color: section.settings.body_color,
+                  size: section.settings.body_size,
+                  weight: section.settings.body_weight,
+                  underline: section.settings.body_underline,
+                  italic: section.settings.body_italic
+              %}
             {%- endif -%}
             {%- if block.settings.countdown_to != blank -%}
               <div
@@ -183,6 +204,20 @@
       ],
       "default": "background-1"
     },
+    { "type": "header", "content": "Überschrift — Typografie (alle Slides)" },
+    { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (h2)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 80, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Kursiv", "default": false },
+    { "type": "header", "content": "Fließtext — Typografie (alle Slides)" },
+    { "type": "color", "id": "body_color", "label": "Farbe", "info": "Leer = globaler/Theme-Standard." },
+    { "type": "range", "id": "body_size", "label": "Schriftgröße", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "body_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "body_underline", "label": "Unterstrichen", "default": false },
+    { "type": "checkbox", "id": "body_italic", "label": "Kursiv", "default": false },
     {
       "type": "range",
       "id": "autorotate_seconds",

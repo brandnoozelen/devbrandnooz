@@ -38,7 +38,7 @@ Errors blockieren den Commit. Notfall-Bypass: `LEFTHOOK=0 git commit ...` — da
 
 ### 3.2 Pre-Push (Lefthook, parallel)
 - **`theme-check-full`** läuft einmal über das gesamte Theme — fängt Liquid/JSON-Findings vor dem Remote-Push ab.
-- **`eslint-full`** Vollscan über alle JS-Files — Backstop, falls Pre-Commit umgangen wurde.
+- **`eslint-full`** ruft `npm run lint` (Backstop, falls Pre-Commit umgangen wurde).
 
 ### 3.3 CI (GitHub Actions, drei parallele Jobs)
 - **`eslint`** — `npm ci && npm run lint`
@@ -57,7 +57,7 @@ Alle drei Jobs müssen grün sein. Sobald Branch-Protection für `main` aktivier
 | 31 | Keine hardcoded User-Facing-Strings | theme-check `TranslationKeyExists` (Liquid-Seite); Code-Review (JS-Seite) |
 | 32 | Locale-Files synchron | `locales-audit` (Pre-Commit + CI) + theme-check `MatchingTranslations` |
 | 34–36 | Error-Handling bei `fetch` / `JSON.parse` | ESLint `no-empty`; Code-Review |
-| 41 | ESLint 0 Errors / < 10 Warnings | CI-Job `eslint` |
+| 41 | ESLint 0 Errors / < 10 Warnings | CI-Job `eslint` → `npm run lint` (`assets/brandnooz-*.js --max-warnings 9`, erzwingt die Schwelle auf eigenem Code). Voller Dawn-inkl. Sweep: `npm run lint:all` (informativ; Dawn-innerHTML-Tech-Debt) |
 | 42 | theme-check 0 Errors | CI-Job `theme-check` |
 | 44 | `===` statt `==` | ESLint `eqeqeq` |
 | 45–47 | Branch-Workflow + Merge-Gates | Branch-Protection (siehe `docs/branch-protection.md`) |

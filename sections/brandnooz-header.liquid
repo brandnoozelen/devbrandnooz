@@ -1,13 +1,44 @@
 {{ 'brandnooz-header.css' | asset_url | stylesheet_tag }}
 
+{%- comment -%}
+  Sticky muss auf dem Section-Wrapper liegen, nicht nur auf <header>: dessen
+  Container ist nur header-hoch, dadurch hat position:sticky am <header> keinen
+  Scroll-Spielraum und klebt nie. Per Toggle steuerbar.
+{%- endcomment -%}
+{%- if section.settings.enable_sticky -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign logo = section.settings.logo
   assign logo_width = section.settings.logo_width | default: 140
+  assign show_search = section.settings.show_search
   assign show_account = section.settings.show_account_link
+  assign show_wishlist = section.settings.show_wishlist
+  assign show_cart = section.settings.show_cart
   assign show_cart_count = section.settings.show_cart_count
   assign show_cart_total = section.settings.show_cart_total
 -%}
+
+{%- if show_search -%}
+  {{ 'component-search.css' | asset_url | stylesheet_tag }}
+  {%- if settings.predictive_search_enabled -%}
+    {{ 'component-predictive-search.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if show_wishlist -%}
+  <script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
+{%- endif -%}
 
 <header class="brandnooz-header" role="banner">
   <div class="brandnooz-header__inner">
@@ -50,31 +81,70 @@
     {%- endif -%}
 
     <div class="brandnooz-header__actions">
+      {%- if show_search -%}
+        {% render 'brandnooz-search-modal' %}
+      {%- endif -%}
+
       {%- if show_account -%}
+        {%- liquid
+          # Eingeloggt -> neues Dashboard (/pages/mein-konto), sonst Login (Portal).
+          # Hintergrund: New Customer Accounts rendert /account nicht im Theme.
+          assign loc_root = routes.root_url
+          if loc_root == '/'
+            assign loc_root = ''
+          endif
+          if customer
+            assign account_label = 'brandnooz.header.account_logged_in' | t: name: customer.first_name
+            assign account_href = loc_root | append: '/pages/mein-konto'
+          else
+            assign account_label = 'brandnooz.header.account_login' | t
+            assign account_href = routes.account_url
+          endif
+          assign account_label = account_label | strip
+        -%}
         <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="brandnooz-header__account-link"
+          href="{{ account_href }}"
+          class="brandnooz-header__action brandnooz-header__account-link"
+          aria-label="{{ account_label }}"
+          title="{{ account_label }}"
         >
-          {%- if customer -%}
-            {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
-          {%- else -%}
-            {{ 'brandnooz.header.account_login' | t }}
-          {%- endif -%}
+          <svg
+            class="brandnooz-header__account-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20.5a7 7 0 0 1 14 0" />
+          </svg>
+          <span class="visually-hidden">{{ account_label }}</span>
         </a>
       {%- endif -%}
 
+      {%- if show_wishlist -%}
+        {% render 'brandnooz-wishlist-drawer' %}
+      {%- endif -%}
+
+      {%- if show_cart -%}
       <a
         href="{{ routes.cart_url }}"
-        class="brandnooz-header__cart"
+        class="brandnooz-header__action brandnooz-header__cart"
         id="cart-icon-bubble"
         aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
       >
         <svg
-          class="brandnooz-header__cart-icon"
+          class="brandnooz-header__action-icon brandnooz-header__cart-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
           focusable="false"
         >
@@ -98,6 +168,7 @@
           </span>
         {%- endif -%}
       </a>
+      {%- endif -%}
 
       {%- if menu != blank and menu.links.size > 0 -%}
         <details class="brandnooz-header__mobile">
@@ -124,7 +195,7 @@
             {%- endfor -%}
             {%- if show_account -%}
               <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                href="{{ account_href | default: routes.account_url }}"
                 class="brandnooz-header__mobile-link"
               >
                 {%- if customer -%}
@@ -145,7 +216,7 @@
 {
   "name": "t:sections.brandnooz-header.name",
   "tag": "section",
-  "class": "section-brandnooz-header",
+  "class": "section-brandnooz-header section-header",
   "settings": [
     {
       "type": "image_picker",
@@ -164,16 +235,46 @@
       "label": "t:sections.brandnooz-header.settings.logo_width.label"
     },
     {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Menueleiste beim Scrollen fixieren (sticky)",
+      "default": true
+    },
+    {
       "type": "link_list",
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.brandnooz-header.settings.menu.label"
     },
     {
+      "type": "header",
+      "content": "t:sections.brandnooz-header.settings.actions_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_search.label",
+      "info": "t:sections.brandnooz-header.settings.show_search.info"
+    },
+    {
       "type": "checkbox",
       "id": "show_account_link",
       "default": true,
       "label": "t:sections.brandnooz-header.settings.show_account_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_wishlist.label",
+      "info": "t:sections.brandnooz-header.settings.show_wishlist.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_cart.label"
     },
     {
       "type": "checkbox",

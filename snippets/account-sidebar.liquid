@@ -1,0 +1,81 @@
+{% comment %}
+  Account-Navigation — horizontale Top-Nav (MGT-Original-Optik).
+
+  Gerendert von sections/main-page-account.liquid + snippet account-dashboard.
+  Aktiver Zustand aus request.path. Alle Ziele sind /pages/*-Seiten
+  (New Customer Accounts: Theme-Account-Template wird nicht ausgespielt).
+  CSS-Klassen bleiben bn-sidebar__* (in der CSS als Top-Nav gestylt).
+
+  Mobil: horizontal scrollbar. Labels via | t.
+{% endcomment %}
+
+{%- liquid
+  assign current = request.path
+  assign loc_root = routes.root_url
+  if loc_root == '/'
+    assign loc_root = ''
+  endif
+  assign base = loc_root | append: '/pages/'
+-%}
+
+<div class="bn-account__sidebar">
+  <nav id="bn-sidebar-nav" class="bn-sidebar__nav" aria-label="{{ 'brandnooz.account.nav_aria_label' | t }}">
+    <ul class="bn-sidebar__list" role="list">
+      <li>
+        <a href="{{ base }}mein-konto" class="bn-sidebar__link"
+          {% if current contains '/mein-konto' or current contains '/konto-demo' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_overview' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}meine-punkte" class="bn-sidebar__link"
+          {% if current contains '/meine-punkte' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_points' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}freunde-werben" class="bn-sidebar__link"
+          {% if current contains '/freunde-werben' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_referral' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}mein-konto#bn-orders" class="bn-sidebar__link">
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_orders' | t }}</span>
+          {%- if customer.orders_count and customer.orders_count > 0 -%}
+            <span class="bn-sidebar__badge">{{ customer.orders_count }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}produkttests" class="bn-sidebar__link"
+          {% if current contains '/produkttests' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_tests' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}mein-prime" class="bn-sidebar__link"
+          {% if current contains '/mein-prime' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_prime' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}einstellungen" class="bn-sidebar__link"
+          {% if current contains '/einstellungen' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_settings' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ base }}aktionen" class="bn-sidebar__link"
+          {% if current contains '/aktionen' %}aria-current="page"{% endif %}>
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.nav_aktionen' | t }}</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ routes.account_logout_url }}" class="bn-sidebar__link bn-sidebar__link--logout">
+          <span class="bn-sidebar__label">{{ 'brandnooz.account.quick_link_logout' | t }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

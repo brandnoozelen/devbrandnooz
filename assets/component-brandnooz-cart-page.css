@@ -28,7 +28,7 @@
   font-family: var(--brandnooz-font-display, inherit);
   font-style: var(--brandnooz-font-display-style, normal);
   font-weight: var(--brandnooz-font-display-weight, 700);
-  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  font-size: var(--bn-cart-heading-size, clamp(2.8rem, 4vw, 4.4rem));
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--brandnooz-color-bg, #1e5a4d);
@@ -115,7 +115,7 @@
 .brandnooz-cart-page__main { margin: 0; }
 
 .brandnooz-cart-page__items {
-  background: #ffffff;
+  background: var(--bn-cart-card-bg, #ffffff);
   border-radius: 1.6rem;
   padding: 1.6rem;
   border: 1px solid rgba(30, 90, 77, 0.08);
@@ -293,7 +293,7 @@
 
 /* Empty state */
 .brandnooz-cart-page__empty {
-  background: #ffffff;
+  background: var(--bn-cart-card-bg, #ffffff);
   border-radius: 2rem;
   padding: 4.8rem 2.4rem;
   text-align: center;
@@ -396,7 +396,7 @@
   margin: 0 0 2rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
-  font-size: clamp(2rem, 2.6vw, 2.4rem);
+  font-size: var(--bn-cart-summary-heading-size, clamp(2rem, 2.6vw, 2.4rem));
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 

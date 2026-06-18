@@ -190,12 +190,19 @@ class PredictiveSearch extends SearchForm {
       return;
     }
 
-    fetch(
-      `${routes.predictive_search_url}?q=${encodeURIComponent(
-        searchTerm
-      )}&section_id=predictive-search`,
-      { signal: this.abortController.signal }
-    )
+    // Explizit alle Ressourcen-Typen anfragen — sonst liefert Shopify nur
+    // Such-Vorschläge (queries) und keine Produkte/Kollektionen mit Bildern.
+    const searchQueryString = [
+      `q=${encodeURIComponent(searchTerm)}`,
+      'resources[type]=product,collection,page,article,query',
+      'resources[limit]=6',
+      'resources[options][unavailable_products]=last',
+      'section_id=predictive-search',
+    ].join('&');
+
+    fetch(`${routes.predictive_search_url}?${searchQueryString}`, {
+      signal: this.abortController.signal,
+    })
       .then((response) => {
         if (!response.ok) {
           var error = new Error(response.status);

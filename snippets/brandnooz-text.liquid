@@ -1,0 +1,110 @@
+{%- comment -%}
+  brandnooz-text — wiederverwendbares Typo-Element mit Merchant-Kontrolle
+  (global + lokal). Rendert EIN Text-Element und löst die Typo-Werte zentral auf:
+  Section-Wert -> globaler Default (settings.bn_*) -> Section-/Theme-Default.
+
+  Styles werden als Inline-CSS-Custom-Properties ausgegeben, NUR bei gesetztem
+  Wert (Regel 28: kein Inline-<style>). Leere/„inherit"-Werte lassen den
+  Section-Default unangetastet (CSS-Fallback `inherit`).
+
+  Parameter:
+    role        ('heading'|'body', Default 'body') — wählt die globale Default-Gruppe
+    text        (String, Pflicht)   — Inhalt. Escaped, außer allow_html.
+    tag         (String)            — 'h1'..'h6'|'p'|'span'|'div'|'inherit'|'none'
+    default_tag (String, Default 'p') — Fallback-Tag bei 'inherit'/leer
+    class       (String)            — section-spezifische BEM-Klasse fürs Layout
+    id          (String)            — optional (z. B. aria-labelledby)
+    color       (Hex|'')            — Section-Wert; leer -> globaler Default -> erbt
+    size        (Integer px|0)      — Section-Wert; 0 -> global -> erbt
+    weight      ('inherit'|'normal'|'bold') — Section-Wert; inherit -> global -> erbt
+    underline   (true|false)
+    italic      (true|false)
+    font        ('display'|'heading'|'body'|'')
+    allow_html  (Bool, Default false) — true für richtext (kein escape)
+
+  Beispiel (eine Zeile pro Element, keine Auflösungs-Logik in der Section nötig):
+    {% render 'brandnooz-text', role: 'heading', text: section.settings.heading,
+        tag: section.settings.heading_tag, default_tag: 'h2',
+        class: 'meine-section__heading', id: heading_id,
+        color: section.settings.heading_color, size: section.settings.heading_size,
+        weight: section.settings.heading_weight,
+        underline: section.settings.heading_underline, italic: section.settings.heading_italic %}
+{%- endcomment -%}
+
+{%- liquid
+  # --- Globale Defaults je Rolle ---
+  if role == 'heading'
+    assign g_color = settings.bn_heading_color
+    assign g_size = settings.bn_heading_size
+    assign g_weight = settings.bn_heading_weight
+  else
+    assign g_color = settings.bn_body_color
+    assign g_size = settings.bn_body_size
+    assign g_weight = settings.bn_body_weight
+  endif
+
+  # --- Auflösung Section -> global ---
+  assign r_color = color | default: g_color
+
+  assign r_size = size
+  if r_size == 0 or r_size == blank
+    assign r_size = g_size
+  endif
+
+  assign r_weight = weight | default: 'inherit'
+  if r_weight == 'inherit'
+    assign r_weight = g_weight | default: 'inherit'
+  endif
+
+  # --- Tag ---
+  assign t_tag = tag | default: 'inherit'
+  if t_tag == 'inherit' or t_tag == blank
+    assign t_tag = default_tag | default: 'p'
+  endif
+
+  assign t_text = text | default: ''
+
+  # --- Klassen (Rolle für Schema-Vererbung + underline/italic als Utility) ---
+  assign t_classes = 'bn-text'
+  if role == 'heading'
+    assign t_classes = t_classes | append: ' bn-text--heading'
+  else
+    assign t_classes = t_classes | append: ' bn-text--body'
+  endif
+  if class != blank
+    assign t_classes = t_classes | append: ' ' | append: class
+  endif
+  if underline == true
+    assign t_classes = t_classes | append: ' bn-text--underline'
+  endif
+  if italic == true
+    assign t_classes = t_classes | append: ' bn-text--italic'
+  endif
+
+  capture t_style
+    if r_color != blank
+      echo '--bn-text-color:' | append: r_color | append: ';'
+    endif
+    if r_size != blank and r_size != 0
+      echo '--bn-text-size:' | append: r_size | append: 'px;'
+    endif
+    if r_weight == 'bold'
+      echo '--bn-text-weight:700;'
+    elsif r_weight == 'normal'
+      echo '--bn-text-weight:400;'
+    endif
+    case font
+      when 'body'
+        echo '--bn-text-font:var(--font-body-family);'
+      when 'heading'
+        echo '--bn-text-font:var(--font-heading-family);'
+      when 'display'
+        echo '--bn-text-font:var(--brandnooz-font-display);'
+    endcase
+  endcapture
+-%}
+{%- if t_text != blank and t_tag != 'none' -%}
+  <{{ t_tag }} class="{{ t_classes }}"{% if id != blank %} id="{{ id }}"{% endif %}{% if t_style != blank %} style="{{ t_style | strip }}"{% endif %}>
+    {%- if allow_html -%}{{ t_text }}{%- else -%}{{ t_text | escape }}{%- endif -%}
+  </{{ t_tag }}>
+{%- endif -%}

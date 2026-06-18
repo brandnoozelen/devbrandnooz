@@ -11,13 +11,16 @@
 /* --- Container --- */
 
 .brandnooz-product-card {
-  --bn-notch-size: 60px; /* Größe des Masken-Ausschnitts (Notch) */
-  --bn-button-size: 60px; /* Cart-Button-Durchmesser (im Scheme kleiner als Notch → Spalt-Ring) */
+  --bn-button-size: 60px; /* Cart-Button-Durchmesser */
+  /* Lesbare On-Section-Textfarbe für die Meta (Titel/Preis/Offer/Warenwert).
+   * Default = Theme-Textfarbe (dunkel, lesbar auf hellem Section-BG).
+   * Überschreibbar je Section via Setting -> --card-text (box-card inline). */
+  --card-text: var(--brandnooz-color-ink);
   display: flex;
   flex-direction: column;
   gap: 0;
   background: transparent;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   font-family: var(--brandnooz-font-mono);
   font-weight: var(--brandnooz-font-mono-weight);
 }
@@ -28,8 +31,8 @@
   aspect-ratio: 4 / 5;
 }
 
-/* Visueller Karten-Körper (Hintergrund, Rundung, Maske). Liegt unter dem
- * Cart-Button, damit die Notch-Maske den Button nicht mit ausstanzt. */
+/* Visueller Karten-Körper (Hintergrund, Rundung). Liegt unter dem
+ * Cart-Button, der flach in der unteren rechten Ecke auf dem Bild sitzt. */
 .brandnooz-product-card__media {
   position: absolute;
   inset: 0;
@@ -230,6 +233,7 @@
   box-shadow: 0 6px 18px rgba(30, 90, 77, 0.22);
   cursor: pointer;
   text-decoration: none;
+  position: relative;
 }
 
 /* Kein Hover-Farbwechsel (Merchant-Wunsch): der Button behält seine
@@ -251,6 +255,45 @@
   pointer-events: none;
 }
 
+/* Loading-Zustand des AJAX-Add-Buttons (product-form.js setzt .loading) */
+.brandnooz-product-card__add-button.loading {
+  pointer-events: none;
+}
+
+.brandnooz-product-card__add-button.loading .brandnooz-product-card__add-icon {
+  visibility: hidden;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner.hidden {
+  display: none;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .spinner {
+  width: 100%;
+  height: 100%;
+  animation: bn-card-spin 0.7s linear infinite;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+@keyframes bn-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* --- Meta (Card-Footer mit Title / Vendor / Price) --- */
 
 .brandnooz-product-card__meta {
@@ -265,7 +308,7 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.7;
 }
 
@@ -275,7 +318,7 @@
   font-weight: var(--card-title-weight, var(--brandnooz-font-display-weight));
   font-size: var(--card-title-size, 16px); /* skalierbar via Section-Setting */
   line-height: 1.2;
-  color: var(--card-title-color, var(--brandnooz-color-bg));
+  color: var(--card-title-color, var(--card-text));
 }
 
 .brandnooz-product-card__title-link {
@@ -293,7 +336,7 @@
 .brandnooz-product-card__price {
   margin: 4px 0 0;
   font-size: 15px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -405,7 +448,7 @@
   font-size: 12px;
   line-height: 1.4;
   opacity: 0.75;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
 }
 
 .brandnooz-product-card__price-suffix {
@@ -422,9 +465,7 @@
     --bn-button-size: 52px;
   }
   .brandnooz-product-card--scheme {
-    --bn-notch-size: 45px;
     --bn-button-size: 38px;
-    /* add-wrap-Offset erbt die calc-Formel von oben. */
   }
   .brandnooz-product-card__media {
     border-radius: 22px;
@@ -454,11 +495,72 @@
  * Aufgaben 2 (Farbschema), 3 (Notch), 4 (Format).
  * ======================================================================== */
 
-/* --- Aufgabe 2: Farbschema — lokale --card-* aus den globalen --bn-* Tokens ---
- * --card-bg/-bg-2  = Verlauf des Karten-Körpers
- * --card-arch      = Farbe der Bogen-/Dome-Form
- * --card-fg        = On-Card-Textfarbe (Titel, Disclaimer, Wordmark)
- * --card-button-bg / --card-button-fg = Kerb-Button (Kreis + Icon) */
+/* --- Marken-Farbschemas (6er-Palette inkl. Schwarz) ---
+ * Rollen je Schema: Hintergrund (--card-bg/-bg-2), Bogen (--card-arch),
+ * On-Card-Text (--card-fg), Button (--card-button-bg/-fg), Rahmen (--card-border).
+ * Karten ohne Schema bleiben die weiße Standard-Karte. */
+.brandnooz-product-card--mint {
+  --card-bg: var(--bn-green-500);
+  --card-bg-2: var(--bn-green-400);
+  --card-arch: var(--bn-green-700);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-green-900);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-green-900);
+}
+
+.brandnooz-product-card--dunkelgruen {
+  --card-bg: var(--bn-green-900);
+  --card-bg-2: var(--bn-green-700);
+  --card-arch: var(--bn-green-500);
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-green-500);
+  --card-button-fg: var(--bn-green-900);
+  --card-border: var(--bn-green-500);
+}
+
+.brandnooz-product-card--flieder {
+  --card-bg: var(--bn-purple-300);
+  --card-bg-2: var(--bn-purple-300);
+  --card-arch: var(--bn-purple-400);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-purple-400);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-purple-400);
+}
+
+.brandnooz-product-card--violett {
+  --card-bg: var(--bn-purple-400);
+  --card-bg-2: var(--bn-purple-400);
+  --card-arch: var(--bn-purple-300);
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: var(--bn-purple-400);
+  --card-border: var(--bn-purple-300);
+}
+
+.brandnooz-product-card--weiss {
+  --card-bg: var(--bn-off-white);
+  --card-bg-2: var(--bn-color-white);
+  --card-arch: var(--bn-green-100);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-green-900);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-green-900);
+}
+
+.brandnooz-product-card--schwarz {
+  --card-bg: #000000;
+  --card-bg-2: #1a1a1a;
+  --card-arch: #333333;
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: #000000;
+  --card-border: #333333;
+}
+
+/* --- Deprecated Alt-Schemas (Aliase) — halten gespeicherte settings_data am Leben,
+ * bis sie auf die neue Palette umgespeichert sind. Nicht mehr in den Selects. --- */
 .brandnooz-product-card--gruen {
   --card-bg: var(--bn-green-700);
   --card-bg-2: var(--bn-green-900);
@@ -546,15 +648,10 @@
   outline-color: var(--card-heart, var(--card-fg, var(--bn-color-white)));
 }
 
-/* Button konzentrisch ins Notch-Loch (Offset = 0.4242·Notch − Button/2).
- * Bei bündigem Button knapp negativ → Button überlappt die Maskenkante minimal
- * und deckt den hellen Saum ab. Mobile erbt die Formel automatisch. */
-.brandnooz-product-card--scheme .brandnooz-product-card__add-wrap {
-  bottom: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
-  right: calc(0.4242 * var(--bn-notch-size) - var(--bn-button-size) / 2);
-}
+/* Scheme-Button liegt flach in der unteren rechten Bild-Ecke (kein Notch mehr).
+ * Position erbt den Basis-Inset (.brandnooz-product-card__add-wrap: 16px / mobil 12px). */
 
-/* Scheme-Button: helle Kerbe mit dunklem Icon (wie Vorlage), Icon 30px (Figma). */
+/* Scheme-Button: Icon 30px (Figma). Farbe via --card-button-fg (Section-Setting). */
 .brandnooz-product-card--scheme .brandnooz-product-card__add-button .icon-cart {
   width: 30px;
   height: 30px;
@@ -572,14 +669,14 @@
   font-family: var(--brandnooz-font-mono);
   font-weight: 700;
   font-size: 15px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-offer-color, var(--card-text));
 }
 
 .brandnooz-product-card__offer-text {
   margin: 0 0 10px;
   font-size: 13px;
   line-height: 1.4;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.9;
 }
 
@@ -601,7 +698,7 @@
 
 .brandnooz-product-card__warenwert {
   font-size: 13px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.8;
   white-space: nowrap;
 }
@@ -609,10 +706,6 @@
 /* --- Aufgabe 4: Produktformat (Default hoch 3:4, optional quadrat 1:1) --- */
 .brandnooz-product-card--scheme {
   --bn-card-ratio: 408 / 418; /* Figma-Tile 408×418 (≈ quadratisch) */
-  /* Button füllt die Aussparung bündig aus (kein heller Spalt, kein Saum) und
-   * sitzt komplett sichtbar in der Ecke (kein Überstand). Notch = Button·1.18,
-   * Offset ≈ 0 → Button-Rand bleibt ~10px von der Karten-Ecke entfernt. */
-  --bn-notch-size: 59px;
   --bn-button-size: 50px;
 }
 
@@ -628,25 +721,8 @@
   aspect-ratio: var(--bn-card-ratio);
 }
 
-/* --- Aufgabe 3: Card-Ausschnitt (Notch) hinter dem Warenkorb-Button ---
- * Zwei Masken-Ebenen + mask-composite: exclude. Die Maske liegt auf __media,
- * NICHT auf dem Button (der ist ein Geschwister-Element). */
-.brandnooz-product-card--scheme .brandnooz-product-card__media {
-  -webkit-mask-image:
-    url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjYgNjYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBkPSJNIDY2IDAgTCA2NiA2NiBMIDAgNjYgQyA1LjUyMyA2NiAxMCA2MS41MjMgMTAgNTYgTCAxMCAzOCBDIDEwIDIyLjUzNiAyMi41MzYgMTAgMzggMTAgTCA1NiAxMCBDIDYxLjUyMyAxMCA2NiA1LjUyMyA2NiAwIFoiIGZpbGw9IiMwMDAiPjwvcGF0aD4KPC9zdmc+Cg=="),
-    linear-gradient(#000, #000);
-          mask-image:
-    url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjYgNjYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBkPSJNIDY2IDAgTCA2NiA2NiBMIDAgNjYgQyA1LjUyMyA2NiAxMCA2MS41MjMgMTAgNTYgTCAxMCAzOCBDIDEwIDIyLjUzNiAyMi41MzYgMTAgMzggMTAgTCA1NiAxMCBDIDYxLjUyMyAxMCA2NiA1LjUyMyA2NiAwIFoiIGZpbGw9IiMwMDAiPjwvcGF0aD4KPC9zdmc+Cg=="),
-    linear-gradient(#000, #000);
-  -webkit-mask-position: bottom right, top left;
-          mask-position: bottom right, top left;
-  -webkit-mask-size: var(--bn-notch-size) var(--bn-notch-size), cover;
-          mask-size: var(--bn-notch-size) var(--bn-notch-size), cover;
-  -webkit-mask-repeat: no-repeat, no-repeat;
-          mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-composite: source-out; /* Safari/WebKit */
-          mask-composite: exclude;    /* Standard */
-}
+/* Hinweis: Die frühere Notch-Maske (Card-Ausschnitt hinter dem Warenkorb-Button)
+ * wurde entfernt — der Button liegt jetzt flach auf dem Bild. */
 
 /* --- Aufgabe 2: Block-Badge (übersetzbarer Merchant-Text, Farbe je Schema) --- */
 .brandnooz-product-card__block-badge {

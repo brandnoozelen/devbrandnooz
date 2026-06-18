@@ -8,8 +8,8 @@
   --box-showcase-columns-desktop: 4;
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
-  background: var(--section-bg, var(--bn-off-white)); /* Setting; Default Figma Off-White #f6f6ec */
-  color: var(--brandnooz-color-bg);
+  background: var(--bn-scheme-bg, var(--section-bg, var(--bn-off-white))); /* Schema > Setting > Default */
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink)); /* lesbare Textfarbe */
 }
 
 .brandnooz-box-showcase .page-width {
@@ -32,13 +32,13 @@
 
 .brandnooz-box-showcase__heading {
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight));
   font-style: italic;
-  font-size: clamp(34px, 8vw, 72px);
+  font-size: var(--bn-text-size, clamp(34px, 8vw, 72px));
   line-height: 0.95;
   letter-spacing: -0.03em;
   margin: 10px 0 14px;
-  color: var(--brandnooz-color-bg);
+  color: var(--bn-text-color, var(--brandnooz-color-ink));
 }
 
 /* Lila „new"-Blob (wie Figma): organische Sprechblase, leicht gekippt */
@@ -99,8 +99,8 @@
   display: inline-block;
   background: transparent;
   border: 0;
-  border-bottom: 1.5px solid var(--brandnooz-color-bg);
-  color: var(--brandnooz-color-bg);
+  border-bottom: 1.5px solid var(--brandnooz-color-ink);
+  color: var(--brandnooz-color-ink);
   padding: 6px 0;
   font-family: var(--brandnooz-font-mono);
   font-weight: var(--brandnooz-font-mono-weight);

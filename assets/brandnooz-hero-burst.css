@@ -5,8 +5,8 @@
   padding: 32px 20px 56px;
   position: relative;
   overflow: hidden;
-  background: var(--hero-bg, var(--brandnooz-color-bg));
-  color: var(--brandnooz-color-ink);
+  background: var(--bn-scheme-bg, var(--hero-bg, var(--brandnooz-color-bg)));
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
 
 /* Optionales Hintergrundbild — füllt die ganze Section hinter dem Inhalt. */
@@ -77,14 +77,22 @@
 
 .brandnooz-hero-burst__heading {
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--hero-heading-weight, var(--brandnooz-font-display-weight));
   font-size: var(--hero-heading-size, clamp(48px, 11vw, 108px));
   line-height: 0.9;
   letter-spacing: -0.04em;
   margin: 14px 0 20px;
   text-wrap: balance;
-  color: var(--hero-heading, var(--brandnooz-color-ink));
+  color: var(--hero-heading, var(--bn-scheme-headline, var(--brandnooz-color-ink)));
   transform: translate(var(--hero-heading-x, 0), var(--hero-heading-y, 0));
+}
+
+.brandnooz-hero-burst__heading--underline {
+  text-decoration: underline;
+}
+
+.brandnooz-hero-burst__heading--italic {
+  font-style: italic;
 }
 
 .brandnooz-hero-burst__heading-accent {

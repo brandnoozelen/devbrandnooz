@@ -8,8 +8,8 @@
 
 .brandnooz-brand-hero {
   padding: 56px 0 36px;
-  background: var(--brandnooz-color-cream);
-  color: var(--brandnooz-color-bg);
+  background: var(--bn-scheme-bg, var(--brandnooz-color-cream));
+  color: var(--bn-scheme-text, var(--brandnooz-color-bg));
 }
 
 .brandnooz-brand-hero__inner {
@@ -66,12 +66,12 @@
 .brandnooz-brand-hero__title {
   margin: 0;
   font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+  font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight));
   font-style: italic;
-  font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+  font-size: var(--bn-text-size, clamp(2.25rem, 1.4rem + 3vw, 3.75rem));
   letter-spacing: -0.02em;
   line-height: 1.02;
-  color: var(--brandnooz-color-bg);
+  color: var(--bn-text-color, var(--brandnooz-color-bg));
 }
 
 .brandnooz-brand-hero__count {
@@ -87,9 +87,9 @@
 
 .brandnooz-brand-hero__story {
   margin: 0;
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  font-size: var(--bn-text-size, clamp(1rem, 0.95rem + 0.3vw, 1.125rem));
   line-height: 1.6;
-  color: var(--brandnooz-color-surface);
+  color: var(--bn-text-color, var(--brandnooz-color-surface));
 }
 
 .brandnooz-brand-hero__story :where(p) {
