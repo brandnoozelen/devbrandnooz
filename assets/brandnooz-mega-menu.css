@@ -1,9 +1,24 @@
-/* brandnooz-mega-menu — Styling fuer S4-T01.
- * Minimal-Stand. Wird in spaeteren Sprints (S4-T03 Hero, A11y-Sprint S11)
- * verfeinert mit Theme-Tokens (Brandnooz-Preset) und Animationen.
+/* brandnooz-mega-menu — Styling.
+ * Mehrspaltiges Mega-Menü (Desktop-Panels + Mobile-Drawer) inkl. Promo-Kacheln.
+ * Brand-Tokens + benannte Konstanten statt Magic Numbers (Regel 43).
  */
 
 .brandnooz-mega-menu {
+  /* Marken-Tokens (Figma, Regel 31) */
+  --bn-mega-green-1: #01322c;
+  --bn-mega-green-2: #1d886c;
+  --bn-mega-green-3: #27b491;
+  --bn-mega-blue-1: #1b65ac;
+  --bn-mega-blue-2: #84d2e6;
+  --bn-mega-lila: #dc9df6;
+  /* Layout-Konstanten */
+  --bn-mega-gap: 2rem;
+  --bn-mega-col-min: 12rem;
+  --bn-mega-panel-pad: 1.6rem;
+  --bn-mega-radius: 12px;
+  --bn-mega-promo-w: 15rem;
+  --bn-mega-shadow: 0 12px 32px rgba(1, 50, 44, 0.16);
+
   display: block;
   position: relative;
 }
@@ -198,5 +213,138 @@
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
+  }
+}
+
+/* ============================================================
+   Mehrspalten-Inhalt + Promo-Kacheln (mobile-first)
+   ============================================================ */
+.brandnooz-mega-menu__panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bn-mega-gap);
+}
+
+.brandnooz-mega-menu__columns {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brandnooz-mega-menu__column-heading {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  color: var(--bn-mega-green-1);
+  text-decoration: none;
+}
+
+a.brandnooz-mega-menu__column-heading--link:hover,
+a.brandnooz-mega-menu__column-heading--link:focus {
+  color: var(--bn-mega-green-3);
+  text-decoration: underline;
+}
+
+.brandnooz-mega-menu__sublink {
+  color: var(--bn-mega-green-1);
+}
+
+.brandnooz-mega-menu__sublink:hover,
+.brandnooz-mega-menu__sublink:focus {
+  color: var(--bn-mega-green-3);
+}
+
+/* Promo-Kacheln */
+.brandnooz-mega-menu__promos {
+  display: flex;
+  gap: 1rem;
+}
+
+.brandnooz-mega-menu__promo {
+  display: block;
+  flex: 1 1 0;
+  border-radius: var(--bn-mega-radius);
+  overflow: hidden;
+  background: var(--bn-mega-blue-2);
+  color: var(--bn-mega-green-1);
+  text-decoration: none;
+}
+
+.brandnooz-mega-menu__promo-media {
+  display: block;
+}
+
+.brandnooz-mega-menu__promo-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.brandnooz-mega-menu__promo-body {
+  display: block;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.brandnooz-mega-menu__promo-heading {
+  display: block;
+  font-weight: 700;
+}
+
+.brandnooz-mega-menu__promo-text {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.brandnooz-mega-menu__promo:hover,
+.brandnooz-mega-menu__promo:focus-visible {
+  outline: 2px solid var(--bn-mega-green-3);
+  outline-offset: 2px;
+}
+
+/* Mobile: Burger nach links, Promo-Kacheln im Drawer ausblenden */
+@media (max-width: 989px) {
+  .brandnooz-header__inner .brandnooz-mega-menu {
+    order: -1;
+  }
+
+  .brandnooz-mega-menu__promos {
+    display: none;
+  }
+}
+
+/* Desktop: Panel als breites Dropdown, Spalten + Promo nebeneinander */
+@media (min-width: 990px) {
+  .brandnooz-mega-menu__panel {
+    min-width: 32rem;
+    max-width: min(60rem, 90vw);
+    padding: var(--bn-mega-panel-pad);
+    border-radius: var(--bn-mega-radius);
+    box-shadow: var(--bn-mega-shadow);
+  }
+
+  .brandnooz-mega-menu__panel-inner {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .brandnooz-mega-menu__columns {
+    flex: 1 1 auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--bn-mega-gap);
+  }
+
+  .brandnooz-mega-menu__column {
+    min-width: var(--bn-mega-col-min);
+  }
+
+  .brandnooz-mega-menu__promos {
+    flex: 0 0 auto;
+    flex-direction: column;
+    width: var(--bn-mega-promo-w);
   }
 }

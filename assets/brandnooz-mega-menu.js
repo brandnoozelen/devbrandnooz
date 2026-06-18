@@ -22,6 +22,7 @@ class BrandnoozMegaMenu extends HTMLElement {
     this.openPanel = null;
     this.handleResize = this.handleResize.bind(this);
     this.handleDocumentClick = this.handleDocumentClick.bind(this);
+    this.handleKeydown = this.handleKeydown.bind(this);
   }
 
   connectedCallback() {
@@ -39,16 +40,55 @@ class BrandnoozMegaMenu extends HTMLElement {
 
     this.itemToggles.forEach((btn) => {
       btn.addEventListener('click', (event) => this.handleItemToggle(event, btn));
+
+      // Desktop: Hover und Tastatur-Fokus öffnen das Panel (aria-synchron).
+      const item = btn.closest('.brandnooz-mega-menu__item');
+      if (!item) return;
+      item.addEventListener('mouseenter', () => this.openOnHover(btn));
+      item.addEventListener('mouseleave', () => this.closeOnHover(btn));
+      item.addEventListener('focusin', () => this.openOnHover(btn));
+      item.addEventListener('focusout', (event) => {
+        if (this.isMobile() || item.contains(event.relatedTarget)) return;
+        this.closeOnHover(btn);
+      });
     });
 
     window.addEventListener('resize', this.handleResize);
     document.addEventListener('click', this.handleDocumentClick);
+    document.addEventListener('keydown', this.handleKeydown);
   }
 
   disconnectedCallback() {
     window.removeEventListener('resize', this.handleResize);
     document.removeEventListener('click', this.handleDocumentClick);
+    document.removeEventListener('keydown', this.handleKeydown);
     if (this.releaseFocus) this.releaseFocus();
+  }
+
+  panelFor(button) {
+    const panelId = button.getAttribute('aria-controls');
+    return panelId ? document.getElementById(panelId) : null;
+  }
+
+  openOnHover(button) {
+    if (this.isMobile()) return;
+    const panel = this.panelFor(button);
+    if (!panel) return;
+    this.closeAllPanels();
+    this.openPanelFor(button, panel);
+  }
+
+  closeOnHover(button) {
+    if (this.isMobile()) return;
+    const panel = this.panelFor(button);
+    if (panel) this.closePanel(button, panel);
+  }
+
+  handleKeydown(event) {
+    if (event.key !== 'Escape' || this.isMobile() || !this.openPanel) return;
+    const { button, panel } = this.openPanel;
+    this.closePanel(button, panel);
+    button.focus();
   }
 
   isMobile() {

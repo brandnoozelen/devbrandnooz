@@ -60,24 +60,12 @@
     </a>
 
     {%- if menu != blank and menu.links.size > 0 -%}
-      <nav
-        class="brandnooz-header__nav"
-        aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
-      >
-        <ul class="brandnooz-header__nav-list" role="list">
-          {%- for link in menu.links -%}
-            <li>
-              <a
-                href="{{ link.url }}"
-                class="brandnooz-header__nav-link"
-                {% if link.current %}aria-current="page"{% endif %}
-              >
-                {{- link.title | escape -}}
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </nav>
+      {%- render 'brandnooz-mega-nav',
+        menu: menu,
+        promo_blocks: section.blocks,
+        section_id: section.id,
+        breakpoint: 990
+      -%}
     {%- endif -%}
 
     <div class="brandnooz-header__actions">
@@ -170,44 +158,6 @@
       </a>
       {%- endif -%}
 
-      {%- if menu != blank and menu.links.size > 0 -%}
-        <details class="brandnooz-header__mobile">
-          <summary
-            class="brandnooz-header__burger"
-            aria-label="{{ 'brandnooz.header.menu_toggle_aria_label' | t }}"
-          >
-            <span class="brandnooz-header__burger-line"></span>
-            <span class="brandnooz-header__burger-line brandnooz-header__burger-line--short"></span>
-            <span class="brandnooz-header__burger-line"></span>
-          </summary>
-          <nav
-            class="brandnooz-header__mobile-drawer"
-            aria-label="{{ 'brandnooz.header.menu_list_aria_label' | t }}"
-          >
-            {%- for link in menu.links -%}
-              <a
-                href="{{ link.url }}"
-                class="brandnooz-header__mobile-link"
-                {% if link.current %}aria-current="page"{% endif %}
-              >
-                {{- link.title | escape -}}
-              </a>
-            {%- endfor -%}
-            {%- if show_account -%}
-              <a
-                href="{{ account_href | default: routes.account_url }}"
-                class="brandnooz-header__mobile-link"
-              >
-                {%- if customer -%}
-                  {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
-                {%- else -%}
-                  {{ 'brandnooz.header.account_login' | t }}
-                {%- endif -%}
-              </a>
-            {%- endif -%}
-          </nav>
-        </details>
-      {%- endif -%}
     </div>
   </div>
 </header>
@@ -287,6 +237,41 @@
       "id": "show_cart_count",
       "default": true,
       "label": "t:sections.brandnooz-header.settings.show_cart_count.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu_promo",
+      "name": "Mega-Menü Promo-Kachel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_menu_item",
+          "label": "Hauptnavigationspunkt (Titel)",
+          "info": "Exakter Titel des Ebene-1-Menüpunkts, unter dem die Kachel erscheint (z. B. Boxen). Max. 2 Kacheln je Punkt."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild",
+          "info": "Ohne Bild wird die Kachel übersprungen."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Überschrift"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
     }
   ]
 }

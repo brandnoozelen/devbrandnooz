@@ -1,0 +1,212 @@
+{%- comment -%}
+  brandnooz-mega-nav — responsives Mega-Menü (Desktop-Panels + Mobile-Drawer).
+
+  Rendert die Hauptnavigation aus EINER Shopify-Linklist (3 Ebenen):
+    - Ebene 1 = Hauptpunkt (Trigger)
+    - Ebene 2 = Spaltenüberschrift (zugleich „Alle …"-Link, wenn URL gesetzt);
+                Ebene-2-Punkte OHNE Kinder werden in einer reinen Link-Spalte gebündelt
+    - Ebene 3 = Links innerhalb der Spalte
+
+  Promo-Kacheln (rechte Spalte): aus den Section-Blocks vom Typ 'mega_menu_promo',
+  zugeordnet über block.settings.parent_menu_item == Ebene-1-Titel, max. 2 je Punkt.
+
+  Reuse: nutzt brandnooz-mega-menu.js (Custom-Element) + brandnooz-mega-menu.css
+  + brandnooz-focus-trap.js (Regel 26). Keine Logik-Duplikate.
+
+  Erwartete Parameter:
+    menu         — Linklist (linklists[...])
+    promo_blocks — section.blocks
+    section_id   — section.id (für eindeutige Panel-IDs / aria-controls)
+    breakpoint   — Mobile-Breakpoint in px
+{%- endcomment -%}
+
+{{ 'brandnooz-mega-menu.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-mega-menu.js' | asset_url }}" type="module" defer="defer"></script>
+
+<brandnooz-mega-menu
+  class="brandnooz-mega-menu"
+  data-breakpoint="{{ breakpoint | default: 990 }}"
+>
+  <button
+    type="button"
+    class="brandnooz-mega-menu__toggle"
+    aria-label="{{ 'brandnooz.header.menu_toggle_aria_label' | t }}"
+    aria-expanded="false"
+    aria-controls="brandnooz-mega-drawer-{{ section_id }}"
+    data-mega-toggle
+  >
+    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
+    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
+    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
+  </button>
+
+  <nav
+    id="brandnooz-mega-drawer-{{ section_id }}"
+    class="brandnooz-mega-menu__drawer"
+    aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
+    aria-hidden="true"
+    data-mega-drawer
+  >
+    <div class="brandnooz-mega-menu__drawer-header">
+      <button
+        type="button"
+        class="brandnooz-mega-menu__close"
+        aria-label="{{ 'brandnooz.header.menu_close_aria_label' | t }}"
+        data-mega-close
+      >
+        &times;
+      </button>
+    </div>
+
+    <ul class="brandnooz-mega-menu__list" role="menubar" aria-label="{{ 'brandnooz.header.menu_list_aria_label' | t }}">
+      {%- for link in menu.links -%}
+        {%- liquid
+          assign panel_id = 'brandnooz-mega-panel-' | append: section_id | append: '-' | append: forloop.index
+          assign parent_key = link.title | downcase | strip
+          # Hat dieser Hauptpunkt Unterpunkte?
+          assign has_children = false
+          if link.links != blank and link.links.size > 0
+            assign has_children = true
+          endif
+          # Promo-Blöcke für diesen Hauptpunkt vorzählen (für Layout-Entscheidung)
+          assign promo_total = 0
+          for block in promo_blocks
+            if block.type == 'mega_menu_promo' and block.settings.image != blank
+              assign bp = block.settings.parent_menu_item | downcase | strip
+              if bp == parent_key
+                assign promo_total = promo_total | plus: 1
+              endif
+            endif
+          endfor
+        -%}
+
+        <li class="brandnooz-mega-menu__item" role="none">
+          {%- if has_children -%}
+            <button
+              type="button"
+              class="brandnooz-mega-menu__item-button"
+              role="menuitem"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="{{ panel_id }}"
+              data-mega-item-toggle
+            >
+              {{- link.title | escape -}}
+              <span class="brandnooz-mega-menu__chevron" aria-hidden="true">&#x25BE;</span>
+            </button>
+
+            <div
+              id="{{ panel_id }}"
+              class="brandnooz-mega-menu__panel"
+              aria-hidden="true"
+              data-mega-panel
+            >
+              <div class="brandnooz-mega-menu__panel-inner">
+                <div class="brandnooz-mega-menu__columns">
+                  {%- assign has_flat = false -%}
+                  {%- comment -%} Spalten mit Unterpunkten (Ebene 2 mit Ebene-3-Kindern) {%- endcomment -%}
+                  {%- for child in link.links -%}
+                    {%- if child.links != blank and child.links.size > 0 -%}
+                      <div class="brandnooz-mega-menu__column">
+                        {%- if child.url != blank and child.url != '#' -%}
+                          <a href="{{ child.url }}" class="brandnooz-mega-menu__column-heading brandnooz-mega-menu__column-heading--link"{% if child.current %} aria-current="page"{% endif %}>
+                            {{- child.title | escape -}}
+                          </a>
+                        {%- else -%}
+                          <span class="brandnooz-mega-menu__column-heading">{{ child.title | escape }}</span>
+                        {%- endif -%}
+                        <ul class="brandnooz-mega-menu__sublist" role="menu" aria-label="{{ child.title | escape }}">
+                          {%- for sublink in child.links -%}
+                            <li class="brandnooz-mega-menu__subitem" role="none">
+                              <a href="{{ sublink.url }}" class="brandnooz-mega-menu__sublink" role="menuitem"{% if sublink.current %} aria-current="page"{% endif %}>
+                                {{- sublink.title | escape -}}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- else -%}
+                      {%- assign has_flat = true -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- comment -%} Reine Link-Spalte für flache Ebene-2-Punkte (ohne Kinder) {%- endcomment -%}
+                  {%- if has_flat -%}
+                    <div class="brandnooz-mega-menu__column brandnooz-mega-menu__column--flat">
+                      <ul class="brandnooz-mega-menu__sublist" role="menu" aria-label="{{ link.title | escape }}">
+                        {%- for child in link.links -%}
+                          {%- unless child.links != blank and child.links.size > 0 -%}
+                            <li class="brandnooz-mega-menu__subitem" role="none">
+                              <a href="{{ child.url }}" class="brandnooz-mega-menu__sublink" role="menuitem"{% if child.current %} aria-current="page"{% endif %}>
+                                {{- child.title | escape -}}
+                              </a>
+                            </li>
+                          {%- endunless -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- comment -%} Promo-Kacheln rechts (max. 2, nur mit Bild) {%- endcomment -%}
+                {%- if promo_total > 0 -%}
+                  <div class="brandnooz-mega-menu__promos">
+                    {%- assign promo_shown = 0 -%}
+                    {%- for block in promo_blocks -%}
+                      {%- if block.type == 'mega_menu_promo' and block.settings.image != blank and promo_shown < 2 -%}
+                        {%- assign bp = block.settings.parent_menu_item | downcase | strip -%}
+                        {%- if bp == parent_key -%}
+                          {%- liquid
+                            assign promo_shown = promo_shown | plus: 1
+                            assign promo_alt = block.settings.heading | default: link.title
+                            assign promo_href = block.settings.link | default: '#'
+                          -%}
+                          <a
+                            href="{{ promo_href | escape }}"
+                            class="brandnooz-mega-menu__promo"
+                            {{ block.shopify_attributes }}
+                          >
+                            <span class="brandnooz-mega-menu__promo-media">
+                              {{
+                                block.settings.image
+                                | image_url: width: 600
+                                | image_tag:
+                                    loading: 'lazy',
+                                    widths: '300, 600',
+                                    sizes: '(min-width: 990px) 300px, 80vw',
+                                    alt: promo_alt | escape
+                              }}
+                            </span>
+                            {%- if block.settings.heading != blank or block.settings.text != blank -%}
+                              <span class="brandnooz-mega-menu__promo-body">
+                                {%- if block.settings.heading != blank -%}
+                                  <span class="brandnooz-mega-menu__promo-heading">{{ block.settings.heading | escape }}</span>
+                                {%- endif -%}
+                                {%- if block.settings.text != blank -%}
+                                  <span class="brandnooz-mega-menu__promo-text">{{ block.settings.text | escape }}</span>
+                                {%- endif -%}
+                              </span>
+                            {%- endif -%}
+                          </a>
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- else -%}
+            <a
+              href="{{ link.url }}"
+              class="brandnooz-mega-menu__item-link"
+              role="menuitem"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              {{- link.title | escape -}}
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</brandnooz-mega-menu>
