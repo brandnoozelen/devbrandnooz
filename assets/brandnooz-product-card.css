@@ -233,6 +233,7 @@
   box-shadow: 0 6px 18px rgba(30, 90, 77, 0.22);
   cursor: pointer;
   text-decoration: none;
+  position: relative;
 }
 
 /* Kein Hover-Farbwechsel (Merchant-Wunsch): der Button behält seine
@@ -252,6 +253,45 @@
   background: rgba(30, 90, 77, 0.35);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* Loading-Zustand des AJAX-Add-Buttons (product-form.js setzt .loading) */
+.brandnooz-product-card__add-button.loading {
+  pointer-events: none;
+}
+
+.brandnooz-product-card__add-button.loading .brandnooz-product-card__add-icon {
+  visibility: hidden;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner.hidden {
+  display: none;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .spinner {
+  width: 100%;
+  height: 100%;
+  animation: bn-card-spin 0.7s linear infinite;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+@keyframes bn-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* --- Meta (Card-Footer mit Title / Vendor / Price) --- */
