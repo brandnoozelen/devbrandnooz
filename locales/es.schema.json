@@ -432,6 +432,91 @@
     }
   },
   "sections": {
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenido"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "heading_tag": {
+          "label": "Elemento del título"
+        },
+        "heading_size": {
+          "label": "Tamaño del título"
+        },
+        "background_color": {
+          "label": "Color de fondo",
+          "info": "Vacío = valor del tema/marca."
+        },
+        "header_layout": {
+          "content": "Diseño"
+        },
+        "image_ratio": {
+          "label": "Proporción de imagen",
+          "options__1": {
+            "label": "Vertical (3:4)"
+          },
+          "options__2": {
+            "label": "Cuadrada (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Tarjetas por fila (escritorio)"
+        },
+        "show_number": {
+          "label": "Numerar las tarjetas automáticamente"
+        },
+        "header_cta": {
+          "content": "Llamada a la acción"
+        },
+        "cta_show": {
+          "label": "Mostrar CTA"
+        },
+        "cta_text": {
+          "label": "Texto del CTA"
+        },
+        "cta_link": {
+          "label": "Enlace del CTA"
+        },
+        "cta_style": {
+          "label": "Estilo del CTA",
+          "options__1": {
+            "label": "Predeterminado (botón global)"
+          },
+          "options__2": {
+            "label": "Principal"
+          },
+          "options__3": {
+            "label": "Secundario"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Paso",
+          "settings": {
+            "image": {
+              "label": "Imagen"
+            },
+            "title": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto desplegable"
+            },
+            "open_by_default": {
+              "label": "Abierto por defecto"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

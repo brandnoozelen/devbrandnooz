@@ -432,6 +432,91 @@
     }
   },
   "sections": {
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenu"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "heading_tag": {
+          "label": "Élément de titre"
+        },
+        "heading_size": {
+          "label": "Taille du titre"
+        },
+        "background_color": {
+          "label": "Couleur de fond",
+          "info": "Vide = valeur du thème/de la marque."
+        },
+        "header_layout": {
+          "content": "Mise en page"
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__1": {
+            "label": "Portrait (3:4)"
+          },
+          "options__2": {
+            "label": "Carré (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Cartes par rangée (bureau)"
+        },
+        "show_number": {
+          "label": "Numéroter les cartes automatiquement"
+        },
+        "header_cta": {
+          "content": "Appel à l'action"
+        },
+        "cta_show": {
+          "label": "Afficher le CTA"
+        },
+        "cta_text": {
+          "label": "Libellé du CTA"
+        },
+        "cta_link": {
+          "label": "Lien du CTA"
+        },
+        "cta_style": {
+          "label": "Style du CTA",
+          "options__1": {
+            "label": "Par défaut (bouton global)"
+          },
+          "options__2": {
+            "label": "Principal"
+          },
+          "options__3": {
+            "label": "Secondaire"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Étape",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "title": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte dépliable"
+            },
+            "open_by_default": {
+              "label": "Ouvert par défaut"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

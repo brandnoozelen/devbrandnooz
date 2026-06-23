@@ -432,6 +432,91 @@
     }
   },
   "sections": {
+    "bn-how-it-works": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "image_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "columns_desktop": {
+          "label": ""
+        },
+        "show_number": {
+          "label": ""
+        },
+        "header_cta": {
+          "content": ""
+        },
+        "cta_show": {
+          "label": ""
+        },
+        "cta_text": {
+          "label": ""
+        },
+        "cta_link": {
+          "label": ""
+        },
+        "cta_style": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "",
+          "settings": {
+            "image": {
+              "label": ""
+            },
+            "title": {
+              "label": ""
+            },
+            "text": {
+              "label": ""
+            },
+            "open_by_default": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

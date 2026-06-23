@@ -432,6 +432,91 @@
     }
   },
   "sections": {
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = thema-/merkstandaard."
+        },
+        "header_layout": {
+          "content": "Lay-out"
+        },
+        "image_ratio": {
+          "label": "Beeldverhouding",
+          "options__1": {
+            "label": "Staand (3:4)"
+          },
+          "options__2": {
+            "label": "Vierkant (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Kaarten per rij (desktop)"
+        },
+        "show_number": {
+          "label": "Kaarten automatisch nummeren"
+        },
+        "header_cta": {
+          "content": "Call-to-action"
+        },
+        "cta_show": {
+          "label": "CTA tonen"
+        },
+        "cta_text": {
+          "label": "CTA-tekst"
+        },
+        "cta_link": {
+          "label": "CTA-link"
+        },
+        "cta_style": {
+          "label": "CTA-stijl",
+          "options__1": {
+            "label": "Standaard (globale knop)"
+          },
+          "options__2": {
+            "label": "Primair"
+          },
+          "options__3": {
+            "label": "Secundair"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Stap",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Uitklapbare tekst"
+            },
+            "open_by_default": {
+              "label": "Standaard geopend"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {
