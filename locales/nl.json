@@ -486,13 +486,9 @@
     }
   },
   "brandnooz": {
-      "boxen": {
-        "heading_fallback": "Onze boxen",
-        "dots_aria": "Box-selectie",
-        "dot_aria": "Ga naar box {{ number }}",
-        "cart_aria": "{{ title }} in winkelwagen",
-        "view_aria": "{{ title }} bekijken"
-      },
+    "akkordeon": {
+      "heading_fallback": "Accordeon"
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
@@ -795,6 +791,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "Animatie pauzeren",
+      "play": "Animatie afspelen",
       "aria_label": ""
     },
     "press_logos": {
@@ -839,7 +837,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": "Bekijk klantbeoordelingen"
     },
     "newsletter_popup": {
       "heading": "",
@@ -896,6 +895,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "Onze boxen",
+      "dots_aria": "Box-selectie",
+      "dot_aria": "Ga naar box {{ number }}",
+      "cart_aria": "{{ title }} in winkelwagen",
+      "view_aria": "{{ title }} bekijken"
+    },
+    "box_slider": {
+      "heading_fallback": "Meer boxen",
+      "carousel_aria": "Box-carrousel",
+      "prev_aria": "Vorige boxen",
+      "next_aria": "Meer boxen",
+      "dots_aria": "Slider-paginering",
+      "dot_aria": "Pagina {{ number }}"
     }
   }
 }

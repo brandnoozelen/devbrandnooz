@@ -1,0 +1,55 @@
+{%- comment -%}
+  brandnooz-hero-burst-visual — dekorativer Visual-Bereich des Hero (Burst-/
+  Plain-Portrait + Sprechblase + Oval + Stapel). Ausgelagert als Partial, damit
+  die Section unter der 500-Zeilen-Grenze bleibt (Regel 27).
+
+  Parameter: section (das Hero-Section-Objekt).
+{%- endcomment -%}
+{%- liquid
+  assign portrait = section.settings.portrait
+  assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
+-%}
+<div class="brandnooz-hero-burst__visual">
+  {%- if portrait != blank -%}
+    <div class="brandnooz-hero-burst__portrait{% if section.settings.portrait_shape == 'plain' %} brandnooz-hero-burst__portrait--plain{% endif %}">
+      {{
+        portrait
+        | image_url: width: 800
+        | image_tag:
+            widths: '280, 380, 560, 760',
+            sizes: '(min-width: 900px) 380px, 280px',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: portrait_alt,
+            class: 'brandnooz-hero-burst__portrait-img'
+      }}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_bubble and section.settings.bubble_text != blank -%}
+    <span class="brandnooz-hero-burst__bubble" aria-hidden="true">
+      {{- section.settings.bubble_text | escape | newline_to_br -}}
+    </span>
+  {%- endif -%}
+
+  {%- if section.settings.show_oval and section.settings.oval_text != blank -%}
+    <span class="brandnooz-hero-burst__oval" aria-hidden="true">
+      {{- section.settings.oval_text | escape -}}
+    </span>
+  {%- endif -%}
+
+  {%- if section.settings.show_stack -%}
+    <div class="brandnooz-hero-burst__stack" aria-hidden="true">
+      {%- if section.settings.stack_symbol != blank -%}
+        <span class="brandnooz-hero-burst__stack-symbol">
+          {{- section.settings.stack_symbol | escape -}}
+        </span>
+      {%- endif -%}
+      {%- if section.settings.stack_caption != blank -%}
+        <span class="brandnooz-hero-burst__stack-caption">
+          {{- section.settings.stack_caption | escape | newline_to_br -}}
+        </span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

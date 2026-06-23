@@ -1,0 +1,76 @@
+{%- comment -%}
+  brandnooz-marquee-sequence — EINE Sequenz des Marquee-Inhaltsstroms.
+
+  Reihenfolge: primary · Trenner · secondary · Trenner · (message-Blocks:
+  Icon + Text · Trenner …). Wird von `brandnooz-marquee` mehrfach gerendert;
+  nur die erste Instanz ist `interactive` (echte Links, fokussierbar) — alle
+  weiteren Kopien werden vom Aufrufer `aria-hidden` gesetzt und rendern Links
+  als `<span>` (kein doppelter Tab-Stopp, SR liest den Text nur einmal).
+
+  Parameter:
+    primary        (String)
+    secondary      (String)
+    separator_type ('text'|'icon')
+    separator_text (String)
+    separator_icon (String — Icon-Key)
+    bar_link       (URL|blank) — optionaler Link um den Marken-Text
+    blocks         (section.blocks)
+    interactive    (Bool) — true → Links als <a>, sonst <span>
+
+  Regel 22 (kein innerHTML), 26 (geteiltes Icon-Set), 31 (Escaping).
+{%- endcomment -%}
+{%- liquid
+  capture sep_html
+    echo '<span class="bn-marquee__sep" aria-hidden="true">'
+    if separator_type == 'icon'
+      assign sep_key = separator_icon | default: 'arrow-right'
+      render 'bn-akkordeon-icon', icon: sep_key, class: 'bn-marquee__icon-svg'
+    else
+      assign sep_char = separator_text | default: '→'
+      echo sep_char | escape
+    endif
+    echo '</span>'
+  endcapture
+
+  capture brand_html
+    echo '<span class="bn-marquee__token bn-marquee__token--primary">'
+    echo primary | escape
+    echo '</span>'
+    echo sep_html
+    if secondary != blank
+      echo '<span class="bn-marquee__token bn-marquee__token--secondary">'
+      echo secondary | escape
+      echo '</span>'
+      echo sep_html
+    endif
+  endcapture
+-%}
+{%- if interactive and bar_link != blank -%}
+  <a class="bn-marquee__barlink" href="{{ bar_link }}">{{ brand_html }}</a>
+{%- else -%}
+  {{ brand_html }}
+{%- endif -%}
+{%- for block in blocks -%}
+  {%- if block.type == 'message' and block.settings.text != blank -%}
+    {%- liquid
+      assign msg_icon = block.settings.icon | default: 'none'
+      assign msg_link = block.settings.link
+      capture msg_inner
+        if msg_icon != blank and msg_icon != 'none'
+          echo '<span class="bn-marquee__icon">'
+          render 'bn-akkordeon-icon', icon: msg_icon, class: 'bn-marquee__icon-svg'
+          echo '</span>'
+        endif
+        echo '<span class="bn-marquee__msg-text">'
+        echo block.settings.text | escape
+        echo '</span>'
+      endcapture
+    -%}
+    {%- if interactive and msg_link != blank -%}
+      <a class="bn-marquee__msg bn-marquee__msg--link" href="{{ msg_link }}">{{ msg_inner }}</a>
+    {%- else -%}
+      <span class="bn-marquee__msg">{{ msg_inner }}</span>
+    {%- endif -%}
+    {{ sep_html }}
+  {%- endif -%}
+{%- endfor -%}
