@@ -1,14 +1,18 @@
 {%- comment -%}
-  bn-akkordeon-icon — Icon-Renderer für die Section `bn-akkordeon`.
+  bn-akkordeon-icon — geteiltes Icon-Set (Regel 26 — DRY).
 
   Gibt das passende stroke-basierte Inline-SVG für einen Icon-Key aus
-  (`case`/`when`). Die SVGs sind rein dekorativ (die Bedeutung trägt die
-  Item-Headline) → `aria-hidden="true"` + `focusable="false"`. Farbe/Größe
-  kommen via `currentColor` und CSS (`.bn-akkordeon__icon`).
+  (`case`/`when`). Die SVGs sind rein dekorativ → `aria-hidden="true"` +
+  `focusable="false"`. Farbe/Größe kommen via `currentColor` und CSS.
+
+  Genutzt von `bn-akkordeon` und `brandnooz-marquee`. Die CSS-Klasse ist per
+  `class`-Parameter überschreibbar, damit jede Komponente Größe/Farbe selbst
+  steuert.
 
   Parameter:
     icon  (String) — einer der kuratierten Keys, siehe `case` unten. `none`
                      oder unbekannt → gibt nichts aus.
+    class (String) — CSS-Klasse des `<svg>`. Default `bn-akkordeon__icon-svg`.
 
   Regel 22 (kein innerHTML), Regel 37-40 (A11y), Regel 31 (kein User-Text).
 {%- endcomment -%}
@@ -17,9 +21,10 @@
   if akk_icon == 'none' or akk_icon == blank
     break
   endif
+  assign svg_class = class | default: 'bn-akkordeon__icon-svg'
 -%}
 <svg
-  class="bn-akkordeon__icon-svg"
+  class="{{ svg_class }}"
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -82,5 +87,8 @@
       <path d="m8.5 15.5 7-7"/>
       <circle cx="9.2" cy="9.2" r="1"/>
       <circle cx="14.8" cy="14.8" r="1"/>
+    {%- when 'arrow-right' -%}
+      <path d="M4 12h16"/>
+      <path d="m14 6 6 6-6 6"/>
   {%- endcase -%}
 </svg>

@@ -823,6 +823,8 @@
       "portrait_alt": "Brandnooz Surprise-Box-Portrait"
     },
     "marquee": {
+      "pause": "Animation pausieren",
+      "play": "Animation starten",
       "aria_label": "Brandnooz Marken-Marquee"
     },
     "press_logos": {

@@ -642,27 +642,145 @@
       }
     },
     "brandnooz-marquee": {
-      "name": "",
+      "name": "Brandnooz Marquee",
       "presets": {
-        "name": ""
+        "name": "Brandnooz Marquee"
       },
       "settings": {
-        "text_primary": {
-          "label": ""
+        "header_appearance": {
+          "content": "Aspetto"
         },
-        "text_secondary": {
-          "label": ""
+        "bg_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = accento del brand."
         },
-        "separator": {
-          "label": ""
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore del brand."
         },
-        "repeats": {
-          "label": "",
-          "info": ""
+        "font_size": {
+          "label": "Dimensione del testo"
         },
-        "aria_label": {
-          "label": "",
-          "info": ""
+        "bar_height": {
+          "label": "Altezza della barra"
+        },
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "primary_text": {
+          "label": "Testo principale"
+        },
+        "secondary_text": {
+          "label": "Testo secondario"
+        },
+        "link": {
+          "label": "Link (intera barra)",
+          "info": "Facoltativo. Avvolge il testo del brand."
+        },
+        "header_separator": {
+          "content": "Separatore"
+        },
+        "separator_type": {
+          "label": "Tipo di separatore",
+          "options__1": {
+            "label": "Testo"
+          },
+          "options__2": {
+            "label": "Icona"
+          }
+        },
+        "separator_text": {
+          "label": "Testo del separatore"
+        },
+        "separator_icon": {
+          "label": "Icona del separatore",
+          "options__arrow": {
+            "label": "Freccia"
+          },
+          "options__star": {
+            "label": "Stella"
+          },
+          "options__leaf": {
+            "label": "Foglia"
+          },
+          "options__heart": {
+            "label": "Cuore"
+          },
+          "options__gift": {
+            "label": "Regalo"
+          },
+          "options__percent": {
+            "label": "Percentuale"
+          }
+        },
+        "header_motion": {
+          "content": "Movimento"
+        },
+        "repetitions": {
+          "label": "Ripetizioni",
+          "info": "Quante volte la sequenza si ripete — di più = nessuno spazio visibile."
+        },
+        "scroll_speed": {
+          "label": "Velocità di scorrimento",
+          "info": "Secondi per ciclo. Più alto = più lento."
+        },
+        "direction": {
+          "label": "Direzione",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Metti in pausa al passaggio del mouse"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Messaggio",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__none": {
+                "label": "Nessuna icona"
+              },
+              "options__truck": {
+                "label": "Spedizione"
+              },
+              "options__gift": {
+                "label": "Regalo"
+              },
+              "options__percent": {
+                "label": "Sconto"
+              },
+              "options__star": {
+                "label": "Stella"
+              },
+              "options__leaf": {
+                "label": "Foglia"
+              },
+              "options__heart": {
+                "label": "Cuore"
+              },
+              "options__check": {
+                "label": "Segno di spunta"
+              },
+              "options__shield": {
+                "label": "Scudo"
+              },
+              "options__clock": {
+                "label": "Orologio"
+              }
+            },
+            "text": {
+              "label": "Testo"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },

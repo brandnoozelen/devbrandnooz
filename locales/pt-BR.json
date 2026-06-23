@@ -801,6 +801,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "",
+      "play": "",
       "aria_label": ""
     },
     "press_logos": {
