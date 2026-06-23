@@ -838,7 +838,6 @@
       "widget_fallback_link": ""
     },
     "hero": {
-      "trust_default_alt": "",
       "role_description": "",
       "slide_role": "",
       "slide_label": "",
@@ -848,7 +847,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": ""
     },
     "newsletter_popup": {
       "heading": "",
@@ -905,6 +905,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "",
+      "dots_aria": "",
+      "dot_aria": "",
+      "cart_aria": "",
+      "view_aria": ""
+    },
+    "box_slider": {
+      "heading_fallback": "",
+      "carousel_aria": "",
+      "prev_aria": "",
+      "next_aria": "",
+      "dots_aria": "",
+      "dot_aria": ""
     }
   }
 }

@@ -838,7 +838,6 @@
       "widget_fallback_link": ""
     },
     "hero": {
-      "trust_default_alt": "Voir les avis de nos clients",
       "role_description": "",
       "slide_role": "",
       "slide_label": "",
@@ -848,7 +847,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": "Voir les avis de nos clients"
     },
     "newsletter_popup": {
       "heading": "",
@@ -905,6 +905,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "Nos box",
+      "dots_aria": "Sélection de box",
+      "dot_aria": "Aller à la box {{ number }}",
+      "cart_aria": "Ajouter {{ title }} au panier",
+      "view_aria": "Voir {{ title }}"
+    },
+    "box_slider": {
+      "heading_fallback": "Autres box",
+      "carousel_aria": "Carrousel de box",
+      "prev_aria": "Box précédentes",
+      "next_aria": "Box suivantes",
+      "dots_aria": "Pagination du carrousel",
+      "dot_aria": "Page {{ number }}"
     }
   }
 }

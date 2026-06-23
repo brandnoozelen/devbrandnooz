@@ -838,7 +838,6 @@
       "widget_fallback_link": ""
     },
     "hero": {
-      "trust_default_alt": "Ver las opiniones de clientes",
       "role_description": "",
       "slide_role": "",
       "slide_label": "",
@@ -848,7 +847,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": "Ver las opiniones de clientes"
     },
     "newsletter_popup": {
       "heading": "",
@@ -905,6 +905,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "Nuestras cajas",
+      "dots_aria": "Selección de cajas",
+      "dot_aria": "Ir a la caja {{ number }}",
+      "cart_aria": "Añadir {{ title }} al carrito",
+      "view_aria": "Ver {{ title }}"
+    },
+    "box_slider": {
+      "heading_fallback": "Más cajas",
+      "carousel_aria": "Carrusel de cajas",
+      "prev_aria": "Cajas anteriores",
+      "next_aria": "Más cajas",
+      "dots_aria": "Paginación del carrusel",
+      "dot_aria": "Página {{ number }}"
     }
   }
 }

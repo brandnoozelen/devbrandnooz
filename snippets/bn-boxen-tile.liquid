@@ -1,0 +1,117 @@
+{%- comment -%}
+  bn-boxen-tile — eine Box-Kachel der Section `bn-boxen`. Als Partial ausgelagert
+  (Regel 27) damit die Section < 500 Zeilen bleibt.
+
+  Parameter:
+    block   (Block vom Typ `box`)
+    index   (forloop.index — für den Slider/Dots)
+
+  Add-to-Cart nutzt das Theme-Pattern <product-form> + product-form.js
+  (AJAX-Add → Cart-Drawer + Fehlerbehandlung, Regel 26/34). Default-Aktion = Link.
+{%- endcomment -%}
+{%- liquid
+  assign box_product = block.settings.product
+  assign box_url = block.settings.button_link
+  if box_url == blank and box_product != blank
+    assign box_url = box_product.url
+  endif
+  assign img_alt = block.settings.image.alt | default: block.settings.tile_heading
+
+  assign variant = null
+  if box_product != blank
+    assign variant = box_product.selected_or_first_available_variant
+  endif
+
+  assign do_add = false
+  if block.settings.button_action == 'add_to_cart' and variant != blank and box_product.available
+    assign do_add = true
+  endif
+
+  capture tile_style
+    if block.settings.background_color != blank
+      echo '--bn-box-bg:' | append: block.settings.background_color | append: ';'
+    endif
+    if block.settings.text_color != blank
+      echo '--bn-box-text:' | append: block.settings.text_color | append: ';'
+    endif
+    if block.settings.badge_color != blank
+      echo '--bn-badge-bg:' | append: block.settings.badge_color | append: ';'
+    endif
+    if block.settings.badge_text_color != blank
+      echo '--bn-badge-text:' | append: block.settings.badge_text_color | append: ';'
+    endif
+  endcapture
+
+  assign cart_aria = 'brandnooz.boxen.cart_aria' | t: title: block.settings.tile_heading
+  assign view_aria = 'brandnooz.boxen.view_aria' | t: title: block.settings.tile_heading
+-%}
+<li class="bn-boxen__tile" role="listitem" style="{{ tile_style | strip }}" {{ block.shopify_attributes }}>
+  <div class="bn-boxen__tile-head">
+    {%- if block.settings.label_show and block.settings.label_text != blank -%}
+      <span class="bn-boxen__label">{{ block.settings.label_text | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.tile_heading != blank -%}
+      <h3 class="bn-boxen__tile-heading">{{ block.settings.tile_heading | escape }}</h3>
+    {%- endif -%}
+    {%- if block.settings.tile_subheading != blank -%}
+      <p class="bn-boxen__tile-sub">{{ block.settings.tile_subheading | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.badge_show -%}
+    <div class="bn-boxen__badge">
+      {%- if block.settings.badge_label != blank -%}
+        <span class="bn-boxen__badge-label">{{ block.settings.badge_label | escape }}</span>
+      {%- endif -%}
+      {%- if block.settings.badge_price != blank -%}
+        <span class="bn-boxen__badge-price">{{ block.settings.badge_price | escape }}</span>
+      {%- endif -%}
+      {%- if block.settings.badge_compare != blank -%}
+        <s class="bn-boxen__badge-compare">{{ block.settings.badge_compare | escape }}</s>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="bn-boxen__media">
+    {%- if block.settings.image != blank -%}
+      {{
+        block.settings.image
+        | image_url: width: 900
+        | image_tag:
+          loading: 'lazy',
+          widths: '300, 450, 600, 900',
+          sizes: '(min-width: 750px) 33vw, 86vw',
+          alt: img_alt,
+          class: 'bn-boxen__image'
+      }}
+    {%- endif -%}
+  </div>
+
+  <div class="bn-boxen__cart">
+    {%- if do_add -%}
+      <product-form class="bn-boxen__add-form" data-hide-errors="false">
+        <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="form_type" value="product">
+          <input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          {%- if block.settings.selling_plan_id != blank -%}
+            <input type="hidden" name="selling_plan" value="{{ block.settings.selling_plan_id }}">
+          {%- endif -%}
+          <button type="submit" class="bn-boxen__cart-btn" aria-label="{{ cart_aria }}">
+            <span class="bn-boxen__cart-icon">{%- render 'icon-cart' -%}</span>
+            <span class="bn-boxen__spinner hidden" aria-hidden="true">
+              <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </product-form>
+    {%- else -%}
+      <a class="bn-boxen__cart-btn" href="{{ box_url | default: '#' }}" aria-label="{{ view_aria }}">
+        <span class="bn-boxen__cart-icon">{%- render 'icon-cart' -%}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</li>

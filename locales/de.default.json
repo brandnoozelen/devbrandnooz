@@ -860,7 +860,6 @@
       "widget_fallback_link": "Bewertungen auf Trustpilot lesen"
     },
     "hero": {
-      "trust_default_alt": "Kundenbewertungen ansehen",
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",
       "slide_label": "Slide {{ index }} von {{ total }}",
@@ -870,7 +869,8 @@
       "dot_aria_label": "Zu Slide {{ index }} wechseln",
       "pause_aria_label": "Auto-Rotation pausieren",
       "play_aria_label": "Auto-Rotation fortsetzen",
-      "countdown_prefix": "Noch"
+      "countdown_prefix": "Noch",
+      "trust_default_alt": "Kundenbewertungen ansehen"
     },
     "newsletter_popup": {
       "heading": "Verpasse keine neue Box",
@@ -895,6 +895,21 @@
       "button_save_selection": "Auswahl speichern",
       "reopen_label": "Datenschutz-Einstellungen",
       "reopen_aria_label": "Datenschutz-Einstellungen erneut öffnen"
+    },
+    "boxen": {
+      "heading_fallback": "Unsere Boxen",
+      "dots_aria": "Box-Auswahl",
+      "dot_aria": "Zu Box {{ number }} springen",
+      "cart_aria": "{{ title }} in den Warenkorb",
+      "view_aria": "{{ title }} ansehen"
+    },
+    "box_slider": {
+      "heading_fallback": "Weitere Boxen",
+      "carousel_aria": "Boxen-Karussell",
+      "prev_aria": "Vorherige Boxen",
+      "next_aria": "Weitere Boxen",
+      "dots_aria": "Slider-Seitenwahl",
+      "dot_aria": "Seite {{ number }}"
     }
   }
 }

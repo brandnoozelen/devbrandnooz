@@ -1104,52 +1104,6 @@
         "name": ""
       },
       "settings": {
-        "text_color": {
-          "label": "Couleur du texte",
-          "info": "Vide = valeur du thème."
-        },
-        "header_layout": {
-          "content": "Mise en page (bureau)"
-        },
-        "desktop_layout": {
-          "label": "Disposition (bureau)",
-          "options__1": {
-            "label": "Texte à gauche / image à droite"
-          },
-          "options__2": {
-            "label": "Texte à droite / image à gauche"
-          }
-        },
-        "header_trust": {
-          "content": "Badge de confiance (avis)"
-        },
-        "trust_show": {
-          "label": "Afficher le badge"
-        },
-        "trust_image": {
-          "label": "Image du badge"
-        },
-        "trust_link": {
-          "label": "Lien vers les avis"
-        },
-        "trust_alt": {
-          "label": "Texte alternatif / du lien",
-          "info": "Vide = traduction par défaut."
-        },
-        "trust_position_desktop": {
-          "label": "Position (bureau)"
-        },
-        "trust_position_mobile": {
-          "label": "Position (mobile)"
-        },
-        "trust_pos_options": {
-          "top_left": "En haut à gauche",
-          "top_center": "En haut au centre",
-          "top_right": "En haut à droite",
-          "bottom_left": "En bas à gauche",
-          "bottom_right": "En bas à droite",
-          "hidden": "Masqué"
-        },
         "header_text": {
           "content": ""
         },
