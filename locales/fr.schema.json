@@ -1168,6 +1168,52 @@
         },
         "stack_caption": {
           "label": ""
+        },
+        "text_color": {
+          "label": "Couleur du texte",
+          "info": "Vide = valeur du thème."
+        },
+        "header_layout": {
+          "content": "Mise en page (bureau)"
+        },
+        "desktop_layout": {
+          "label": "Disposition (bureau)",
+          "options__1": {
+            "label": "Texte à gauche / image à droite"
+          },
+          "options__2": {
+            "label": "Texte à droite / image à gauche"
+          }
+        },
+        "header_trust": {
+          "content": "Badge de confiance (avis)"
+        },
+        "trust_show": {
+          "label": "Afficher le badge"
+        },
+        "trust_image": {
+          "label": "Image du badge"
+        },
+        "trust_link": {
+          "label": "Lien vers les avis"
+        },
+        "trust_alt": {
+          "label": "Texte alternatif / du lien",
+          "info": "Vide = traduction par défaut."
+        },
+        "trust_position_desktop": {
+          "label": "Position (bureau)"
+        },
+        "trust_position_mobile": {
+          "label": "Position (mobile)"
+        },
+        "trust_pos_options": {
+          "top_left": "En haut à gauche",
+          "top_center": "En haut au centre",
+          "top_right": "En haut à droite",
+          "bottom_left": "En bas à gauche",
+          "bottom_right": "En bas à droite",
+          "hidden": "Masqué"
         }
       },
       "blocks": {
@@ -4231,6 +4277,327 @@
       },
       "presets": {
         "name": "Multiligne"
+      }
+    },
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenu"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "heading_tag": {
+          "label": "Élément de titre"
+        },
+        "heading_size": {
+          "label": "Taille du titre"
+        },
+        "background_color": {
+          "label": "Couleur de fond",
+          "info": "Vide = valeur du thème/de la marque."
+        },
+        "header_layout": {
+          "content": "Mise en page"
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__1": {
+            "label": "Portrait (3:4)"
+          },
+          "options__2": {
+            "label": "Carré (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Cartes par rangée (bureau)"
+        },
+        "show_number": {
+          "label": "Numéroter les cartes automatiquement"
+        },
+        "header_cta": {
+          "content": "Appel à l'action"
+        },
+        "cta_show": {
+          "label": "Afficher le CTA"
+        },
+        "cta_text": {
+          "label": "Libellé du CTA"
+        },
+        "cta_link": {
+          "label": "Lien du CTA"
+        },
+        "cta_style": {
+          "label": "Style du CTA",
+          "options__1": {
+            "label": "Par défaut (bouton global)"
+          },
+          "options__2": {
+            "label": "Principal"
+          },
+          "options__3": {
+            "label": "Secondaire"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Étape",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "title": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte dépliable"
+            },
+            "open_by_default": {
+              "label": "Ouvert par défaut"
+            }
+          }
+        }
+      }
+    },
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "En-tête"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "heading_tag": {
+          "label": "Élément de titre"
+        },
+        "heading_size": {
+          "label": "Taille du titre"
+        },
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "subheading_size": {
+          "label": "Taille du sous-titre"
+        },
+        "header_link": {
+          "content": "Lien « Tout voir »"
+        },
+        "link_show": {
+          "label": "Afficher le lien"
+        },
+        "link_text": {
+          "label": "Texte du lien"
+        },
+        "link_url": {
+          "label": "URL du lien"
+        },
+        "header_layout": {
+          "content": "Mise en page"
+        },
+        "columns_desktop": {
+          "label": "Colonnes (bureau)"
+        },
+        "tile_heading_size": {
+          "label": "Taille du titre de tuile"
+        },
+        "tile_subheading_size": {
+          "label": "Taille du sous-titre de tuile"
+        },
+        "badge_size": {
+          "label": "Taille du texte du badge"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Couleur de fond"
+            },
+            "text_color": {
+              "label": "Couleur du texte"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "tile_heading": {
+              "label": "Titre de la tuile"
+            },
+            "tile_subheading": {
+              "label": "Sous-titre de la tuile"
+            },
+            "header_badge": {
+              "content": "Badge (prix)"
+            },
+            "badge_show": {
+              "label": "Afficher le badge"
+            },
+            "badge_label": {
+              "label": "Badge ligne 1"
+            },
+            "badge_price": {
+              "label": "Prix"
+            },
+            "badge_compare": {
+              "label": "Ligne de comparaison"
+            },
+            "badge_color": {
+              "label": "Couleur du badge"
+            },
+            "badge_text_color": {
+              "label": "Couleur du texte du badge"
+            },
+            "header_label": {
+              "content": "Étiquette de coin"
+            },
+            "label_show": {
+              "label": "Afficher l'étiquette"
+            },
+            "label_text": {
+              "label": "Texte de l'étiquette"
+            },
+            "header_button": {
+              "content": "Bouton"
+            },
+            "product": {
+              "label": "Box liée (produit)"
+            },
+            "button_action": {
+              "label": "Action du bouton",
+              "info": "Par défaut = lien (sûr pour les box par abonnement).",
+              "options__1": {
+                "label": "Lien vers la box"
+              },
+              "options__2": {
+                "label": "Ajouter au panier"
+              }
+            },
+            "button_link": {
+              "label": "Lien (si action = lien)"
+            },
+            "selling_plan_id": {
+              "label": "ID du plan de vente (abonnement)",
+              "info": "Facultatif. Requis pour les box par abonnement avec ajout au panier."
+            }
+          }
+        }
+      }
+    },
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "En-tête"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "heading_tag": {
+          "label": "Élément de titre"
+        },
+        "heading_size": {
+          "label": "Taille du titre"
+        },
+        "heading_alignment": {
+          "label": "Alignement du titre",
+          "options__1": {
+            "label": "Gauche"
+          },
+          "options__2": {
+            "label": "Centre"
+          },
+          "options__3": {
+            "label": "Droite"
+          }
+        },
+        "header_source": {
+          "content": "Source"
+        },
+        "source": {
+          "label": "Source des cartes",
+          "options__1": {
+            "label": "Blocs manuels"
+          },
+          "options__2": {
+            "label": "Collection"
+          }
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Utilisée lorsque la source = collection."
+        },
+        "products_limit": {
+          "label": "Nombre de cartes"
+        },
+        "header_cards": {
+          "content": "Cartes"
+        },
+        "card_media_bg": {
+          "label": "Couleur média par défaut"
+        },
+        "card_heading_size": {
+          "label": "Taille du titre de carte"
+        },
+        "card_text_size": {
+          "label": "Taille du sous-titre/lien"
+        },
+        "link_text_default": {
+          "label": "Texte de lien par défaut"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Carte produit",
+          "settings": {
+            "product": {
+              "label": "Produit / box"
+            },
+            "title_override": {
+              "label": "Remplacement du titre"
+            },
+            "subtitle": {
+              "label": "Sous-titre"
+            },
+            "media_bg": {
+              "label": "Couleur média"
+            }
+          }
+        },
+        "custom": {
+          "name": "Carte libre",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "media_bg": {
+              "label": "Couleur média"
+            },
+            "title": {
+              "label": "Titre"
+            },
+            "subtitle": {
+              "label": "Sous-titre"
+            },
+            "link_text": {
+              "label": "Texte du lien"
+            },
+            "link_url": {
+              "label": "URL du lien"
+            }
+          }
+        }
       }
     }
   }

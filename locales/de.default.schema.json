@@ -1168,6 +1168,52 @@
         },
         "stack_caption": {
           "label": "Stack-Caption (Zeilenumbruch erlaubt)"
+        },
+        "text_color": {
+          "label": "Schriftfarbe",
+          "info": "Leer = Theme-Standard."
+        },
+        "header_layout": {
+          "content": "Layout (Desktop)"
+        },
+        "desktop_layout": {
+          "label": "Anordnung (Desktop)",
+          "options__1": {
+            "label": "Text links / Bild rechts"
+          },
+          "options__2": {
+            "label": "Text rechts / Bild links"
+          }
+        },
+        "header_trust": {
+          "content": "Trust-Badge (Bewertung)"
+        },
+        "trust_show": {
+          "label": "Trust-Badge anzeigen"
+        },
+        "trust_image": {
+          "label": "Badge-Grafik"
+        },
+        "trust_link": {
+          "label": "Link zu den Bewertungen"
+        },
+        "trust_alt": {
+          "label": "Alt-/Linktext",
+          "info": "Leer = Standard-Übersetzung."
+        },
+        "trust_position_desktop": {
+          "label": "Position (Desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Position (Mobil)"
+        },
+        "trust_pos_options": {
+          "top_left": "Oben links",
+          "top_center": "Oben mittig",
+          "top_right": "Oben rechts",
+          "bottom_left": "Unten links",
+          "bottom_right": "Unten rechts",
+          "hidden": "Ausblenden"
         }
       },
       "blocks": {
@@ -4231,6 +4277,327 @@
       },
       "presets": {
         "name": "Mehrreihig"
+      }
+    },
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "background_color": {
+          "label": "Hintergrundfarbe",
+          "info": "Leer = Theme-/Marken-Standard."
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "image_ratio": {
+          "label": "Bildformat",
+          "options__1": {
+            "label": "Hochformat (3:4)"
+          },
+          "options__2": {
+            "label": "Quadratisch (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Karten pro Reihe (Desktop)"
+        },
+        "show_number": {
+          "label": "Karten automatisch nummerieren"
+        },
+        "header_cta": {
+          "content": "Call-to-Action"
+        },
+        "cta_show": {
+          "label": "CTA anzeigen"
+        },
+        "cta_text": {
+          "label": "CTA-Text"
+        },
+        "cta_link": {
+          "label": "CTA-Link"
+        },
+        "cta_style": {
+          "label": "CTA-Stil",
+          "options__1": {
+            "label": "Standard (globaler Button)"
+          },
+          "options__2": {
+            "label": "Primär"
+          },
+          "options__3": {
+            "label": "Sekundär"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Schritt",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Aufklappbarer Text"
+            },
+            "open_by_default": {
+              "label": "Standardmäßig geöffnet"
+            }
+          }
+        }
+      }
+    },
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Kopfbereich"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "subheading": {
+          "label": "Unterzeile"
+        },
+        "subheading_size": {
+          "label": "Schriftgröße Unterzeile"
+        },
+        "header_link": {
+          "content": "„Alle ansehen“-Link"
+        },
+        "link_show": {
+          "label": "Link anzeigen"
+        },
+        "link_text": {
+          "label": "Linktext"
+        },
+        "link_url": {
+          "label": "Link-Ziel"
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "columns_desktop": {
+          "label": "Spalten (Desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Schriftgröße Kachel-Headline"
+        },
+        "tile_subheading_size": {
+          "label": "Schriftgröße Kachel-Unterzeile"
+        },
+        "badge_size": {
+          "label": "Schriftgröße Störer"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Hintergrundfarbe"
+            },
+            "text_color": {
+              "label": "Schriftfarbe"
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "tile_heading": {
+              "label": "Kachel-Headline"
+            },
+            "tile_subheading": {
+              "label": "Kachel-Unterzeile"
+            },
+            "header_badge": {
+              "content": "Störer (Preis)"
+            },
+            "badge_show": {
+              "label": "Störer anzeigen"
+            },
+            "badge_label": {
+              "label": "Störer-Zeile 1"
+            },
+            "badge_price": {
+              "label": "Preis"
+            },
+            "badge_compare": {
+              "label": "Vergleichszeile"
+            },
+            "badge_color": {
+              "label": "Störer-Farbe"
+            },
+            "badge_text_color": {
+              "label": "Störer-Textfarbe"
+            },
+            "header_label": {
+              "content": "Eck-Tag"
+            },
+            "label_show": {
+              "label": "Eck-Tag anzeigen"
+            },
+            "label_text": {
+              "label": "Tag-Text"
+            },
+            "header_button": {
+              "content": "Button"
+            },
+            "product": {
+              "label": "Verknüpfte Box (Produkt)"
+            },
+            "button_action": {
+              "label": "Button-Aktion",
+              "info": "Standard = Link (sicher für Abo-Boxen).",
+              "options__1": {
+                "label": "Link zur Box"
+              },
+              "options__2": {
+                "label": "In den Warenkorb"
+              }
+            },
+            "button_link": {
+              "label": "Link (bei Aktion = Link)"
+            },
+            "selling_plan_id": {
+              "label": "Selling-Plan-ID (Abo)",
+              "info": "Optional. Bei Abo-Boxen mit „In den Warenkorb“ nötig."
+            }
+          }
+        }
+      }
+    },
+    "bn-box-slider": {
+      "name": "Brandnooz Box-Slider",
+      "presets": {
+        "name": "Brandnooz Box-Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Kopfbereich"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "heading_alignment": {
+          "label": "Ausrichtung Überschrift",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Mitte"
+          },
+          "options__3": {
+            "label": "Rechts"
+          }
+        },
+        "header_source": {
+          "content": "Quelle"
+        },
+        "source": {
+          "label": "Karten-Quelle",
+          "options__1": {
+            "label": "Manuelle Blöcke"
+          },
+          "options__2": {
+            "label": "Collection"
+          }
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Wird bei Quelle = Collection genutzt."
+        },
+        "products_limit": {
+          "label": "Anzahl Karten"
+        },
+        "header_cards": {
+          "content": "Karten"
+        },
+        "card_media_bg": {
+          "label": "Default-Medienfarbe"
+        },
+        "card_heading_size": {
+          "label": "Schriftgröße Karten-Titel"
+        },
+        "card_text_size": {
+          "label": "Schriftgröße Subtitle/Link"
+        },
+        "link_text_default": {
+          "label": "Default-Linktext"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Produkt-Karte",
+          "settings": {
+            "product": {
+              "label": "Produkt / Box"
+            },
+            "title_override": {
+              "label": "Titel-Override"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "media_bg": {
+              "label": "Medienfarbe"
+            }
+          }
+        },
+        "custom": {
+          "name": "Freie Karte",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "media_bg": {
+              "label": "Medienfarbe"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "link_text": {
+              "label": "Linktext"
+            },
+            "link_url": {
+              "label": "Link-Ziel"
+            }
+          }
+        }
       }
     }
   }
