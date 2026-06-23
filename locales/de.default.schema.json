@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "Brandnooz Akkordeon",
+      "presets": {
+        "name": "Brandnooz Akkordeon"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "heading_color": {
+          "label": "Farbe der Überschrift",
+          "info": "Leer = globaler/Theme-Standard."
+        },
+        "text_color": {
+          "label": "Textfarbe",
+          "info": "Leer = globaler/Theme-Standard."
+        },
+        "background_color": {
+          "label": "Hintergrundfarbe",
+          "info": "Leer = globaler/Theme-Standard."
+        },
+        "header_layout": {
+          "content": "Layout & Medien"
+        },
+        "layout": {
+          "label": "Anordnung",
+          "options__1": {
+            "label": "Bild links"
+          },
+          "options__2": {
+            "label": "Bild rechts"
+          }
+        },
+        "media_type": {
+          "label": "Bildquelle",
+          "options__1": {
+            "label": "Bild"
+          },
+          "options__2": {
+            "label": "Produkt"
+          }
+        },
+        "image": {
+          "label": "Bild",
+          "info": "Wird bei Bildquelle = Bild verwendet."
+        },
+        "product": {
+          "label": "Produkt",
+          "info": "Bei Bildquelle = Produkt wird das Featured-Image genutzt."
+        },
+        "header_typography": {
+          "content": "Typografie"
+        },
+        "item_heading_size": {
+          "label": "Schriftgröße Eintrags-Überschrift"
+        },
+        "body_size": {
+          "label": "Schriftgröße Fließtext"
+        },
+        "header_behavior": {
+          "content": "Verhalten"
+        },
+        "single_open": {
+          "label": "Immer nur einen Eintrag offen halten",
+          "info": "Beim Öffnen werden andere Einträge geschlossen."
+        },
+        "header_cta": {
+          "content": "Call-to-Action"
+        },
+        "cta_show": {
+          "label": "CTA anzeigen"
+        },
+        "cta_text": {
+          "label": "CTA-Text"
+        },
+        "cta_link": {
+          "label": "CTA-Link"
+        },
+        "cta_style": {
+          "label": "CTA-Stil",
+          "options__1": {
+            "label": "Standard (globaler Button)"
+          },
+          "options__2": {
+            "label": "Primär"
+          },
+          "options__3": {
+            "label": "Sekundär"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Akkordeon-Eintrag",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__none": {
+                "label": "Kein Icon"
+              },
+              "options__chef": {
+                "label": "Kochmütze"
+              },
+              "options__plate": {
+                "label": "Teller"
+              },
+              "options__leaf": {
+                "label": "Blatt"
+              },
+              "options__apple": {
+                "label": "Apfel"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__check": {
+                "label": "Häkchen"
+              },
+              "options__heart": {
+                "label": "Herz"
+              },
+              "options__star": {
+                "label": "Stern"
+              },
+              "options__truck": {
+                "label": "Lieferwagen"
+              },
+              "options__box": {
+                "label": "Box"
+              },
+              "options__clock": {
+                "label": "Uhr"
+              },
+              "options__gift": {
+                "label": "Geschenk"
+              },
+              "options__recycle": {
+                "label": "Recycling"
+              },
+              "options__lock": {
+                "label": "Schloss"
+              },
+              "options__support": {
+                "label": "Support"
+              },
+              "options__percent": {
+                "label": "Rabatt"
+              }
+            },
+            "item_heading": {
+              "label": "Eintrags-Überschrift"
+            },
+            "item_heading_bold": {
+              "label": "Überschrift fett"
+            },
+            "item_text": {
+              "label": "Text"
+            },
+            "open_by_default": {
+              "label": "Standardmäßig geöffnet"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Kategorien",
       "settings": {

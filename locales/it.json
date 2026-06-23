@@ -496,6 +496,9 @@
     }
   },
   "brandnooz": {
+    "akkordeon": {
+      "heading_fallback": "Fisarmonica"
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
