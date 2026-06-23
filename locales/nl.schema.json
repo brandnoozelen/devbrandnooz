@@ -468,27 +468,145 @@
       }
     },
     "brandnooz-marquee": {
-      "name": "",
+      "name": "Brandnooz Marquee",
       "presets": {
-        "name": ""
+        "name": "Brandnooz Marquee"
       },
       "settings": {
-        "text_primary": {
-          "label": ""
+        "header_appearance": {
+          "content": "Weergave"
         },
-        "text_secondary": {
-          "label": ""
+        "bg_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = merkaccent."
         },
-        "separator": {
-          "label": ""
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = merkstandaard."
         },
-        "repeats": {
-          "label": "",
-          "info": ""
+        "font_size": {
+          "label": "Tekengrootte"
         },
-        "aria_label": {
-          "label": "",
-          "info": ""
+        "bar_height": {
+          "label": "Hoogte van de balk"
+        },
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "primary_text": {
+          "label": "Primaire tekst"
+        },
+        "secondary_text": {
+          "label": "Secundaire tekst"
+        },
+        "link": {
+          "label": "Link (hele balk)",
+          "info": "Optioneel. Omsluit de merktekst."
+        },
+        "header_separator": {
+          "content": "Scheidingsteken"
+        },
+        "separator_type": {
+          "label": "Type scheidingsteken",
+          "options__1": {
+            "label": "Tekst"
+          },
+          "options__2": {
+            "label": "Icoon"
+          }
+        },
+        "separator_text": {
+          "label": "Tekst scheidingsteken"
+        },
+        "separator_icon": {
+          "label": "Icoon scheidingsteken",
+          "options__arrow": {
+            "label": "Pijl"
+          },
+          "options__star": {
+            "label": "Ster"
+          },
+          "options__leaf": {
+            "label": "Blad"
+          },
+          "options__heart": {
+            "label": "Hart"
+          },
+          "options__gift": {
+            "label": "Cadeau"
+          },
+          "options__percent": {
+            "label": "Procent"
+          }
+        },
+        "header_motion": {
+          "content": "Beweging"
+        },
+        "repetitions": {
+          "label": "Herhalingen",
+          "info": "Hoe vaak de reeks herhaalt — meer = geen zichtbare ruimte."
+        },
+        "scroll_speed": {
+          "label": "Scrollsnelheid",
+          "info": "Seconden per cyclus. Hoger = langzamer."
+        },
+        "direction": {
+          "label": "Richting",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Pauzeren bij hover"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Bericht",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__none": {
+                "label": "Geen icoon"
+              },
+              "options__truck": {
+                "label": "Verzending"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__percent": {
+                "label": "Korting"
+              },
+              "options__star": {
+                "label": "Ster"
+              },
+              "options__leaf": {
+                "label": "Blad"
+              },
+              "options__heart": {
+                "label": "Hart"
+              },
+              "options__check": {
+                "label": "Vinkje"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__clock": {
+                "label": "Klok"
+              }
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },

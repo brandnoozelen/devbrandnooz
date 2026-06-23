@@ -473,22 +473,140 @@
         "name": "Brandnooz Marquee"
       },
       "settings": {
-        "text_primary": {
+        "header_appearance": {
+          "content": "Erscheinungsbild"
+        },
+        "bg_color": {
+          "label": "Hintergrundfarbe",
+          "info": "Leer = Marken-Akzent."
+        },
+        "text_color": {
+          "label": "Textfarbe",
+          "info": "Leer = Marken-Standard."
+        },
+        "font_size": {
+          "label": "Schriftgröße"
+        },
+        "bar_height": {
+          "label": "Höhe der Leiste"
+        },
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "primary_text": {
           "label": "Primärer Text"
         },
-        "text_secondary": {
+        "secondary_text": {
           "label": "Sekundärer Text"
         },
-        "separator": {
-          "label": "Trenner (z. B. →)"
+        "link": {
+          "label": "Link (ganze Leiste)",
+          "info": "Optional. Umschließt den Marken-Text."
         },
-        "repeats": {
+        "header_separator": {
+          "content": "Trenner"
+        },
+        "separator_type": {
+          "label": "Trenner-Typ",
+          "options__1": {
+            "label": "Text"
+          },
+          "options__2": {
+            "label": "Icon"
+          }
+        },
+        "separator_text": {
+          "label": "Trenner-Text"
+        },
+        "separator_icon": {
+          "label": "Trenner-Icon",
+          "options__arrow": {
+            "label": "Pfeil"
+          },
+          "options__star": {
+            "label": "Stern"
+          },
+          "options__leaf": {
+            "label": "Blatt"
+          },
+          "options__heart": {
+            "label": "Herz"
+          },
+          "options__gift": {
+            "label": "Geschenk"
+          },
+          "options__percent": {
+            "label": "Prozent"
+          }
+        },
+        "header_motion": {
+          "content": "Bewegung"
+        },
+        "repetitions": {
           "label": "Wiederholungen",
-          "info": "Wie oft der Text-Block in der Marquee wiederholt wird. Mehr = weniger sichtbare Lücke beim Loop."
+          "info": "Wie oft die Sequenz wiederholt wird — mehr = keine sichtbare Lücke."
         },
-        "aria_label": {
-          "label": "Aria-Label (optional)",
-          "info": "Leer lassen für Default-Übersetzung."
+        "scroll_speed": {
+          "label": "Geschwindigkeit",
+          "info": "Sekunden pro Durchlauf. Höher = langsamer."
+        },
+        "direction": {
+          "label": "Richtung",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Bei Hover pausieren"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Nachricht",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__none": {
+                "label": "Kein Icon"
+              },
+              "options__truck": {
+                "label": "Versand"
+              },
+              "options__gift": {
+                "label": "Geschenk"
+              },
+              "options__percent": {
+                "label": "Rabatt"
+              },
+              "options__star": {
+                "label": "Stern"
+              },
+              "options__leaf": {
+                "label": "Blatt"
+              },
+              "options__heart": {
+                "label": "Herz"
+              },
+              "options__check": {
+                "label": "Häkchen"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__clock": {
+                "label": "Uhr"
+              }
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },

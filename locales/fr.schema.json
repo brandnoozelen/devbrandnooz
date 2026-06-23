@@ -468,27 +468,145 @@
       }
     },
     "brandnooz-marquee": {
-      "name": "",
+      "name": "Brandnooz Marquee",
       "presets": {
-        "name": ""
+        "name": "Brandnooz Marquee"
       },
       "settings": {
-        "text_primary": {
-          "label": ""
+        "header_appearance": {
+          "content": "Apparence"
         },
-        "text_secondary": {
-          "label": ""
+        "bg_color": {
+          "label": "Couleur de fond",
+          "info": "Vide = accent de la marque."
         },
-        "separator": {
-          "label": ""
+        "text_color": {
+          "label": "Couleur du texte",
+          "info": "Vide = valeur de la marque."
         },
-        "repeats": {
-          "label": "",
-          "info": ""
+        "font_size": {
+          "label": "Taille de police"
         },
-        "aria_label": {
-          "label": "",
-          "info": ""
+        "bar_height": {
+          "label": "Hauteur de la barre"
+        },
+        "header_content": {
+          "content": "Contenu"
+        },
+        "primary_text": {
+          "label": "Texte principal"
+        },
+        "secondary_text": {
+          "label": "Texte secondaire"
+        },
+        "link": {
+          "label": "Lien (toute la barre)",
+          "info": "Facultatif. Entoure le texte de marque."
+        },
+        "header_separator": {
+          "content": "Séparateur"
+        },
+        "separator_type": {
+          "label": "Type de séparateur",
+          "options__1": {
+            "label": "Texte"
+          },
+          "options__2": {
+            "label": "Icône"
+          }
+        },
+        "separator_text": {
+          "label": "Texte du séparateur"
+        },
+        "separator_icon": {
+          "label": "Icône du séparateur",
+          "options__arrow": {
+            "label": "Flèche"
+          },
+          "options__star": {
+            "label": "Étoile"
+          },
+          "options__leaf": {
+            "label": "Feuille"
+          },
+          "options__heart": {
+            "label": "Cœur"
+          },
+          "options__gift": {
+            "label": "Cadeau"
+          },
+          "options__percent": {
+            "label": "Pourcentage"
+          }
+        },
+        "header_motion": {
+          "content": "Mouvement"
+        },
+        "repetitions": {
+          "label": "Répétitions",
+          "info": "Fréquence de répétition de la séquence — plus = aucun espace visible."
+        },
+        "scroll_speed": {
+          "label": "Vitesse de défilement",
+          "info": "Secondes par boucle. Plus élevé = plus lent."
+        },
+        "direction": {
+          "label": "Direction",
+          "options__1": {
+            "label": "Gauche"
+          },
+          "options__2": {
+            "label": "Droite"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Mettre en pause au survol"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "icon": {
+              "label": "Icône",
+              "options__none": {
+                "label": "Aucune icône"
+              },
+              "options__truck": {
+                "label": "Livraison"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__percent": {
+                "label": "Remise"
+              },
+              "options__star": {
+                "label": "Étoile"
+              },
+              "options__leaf": {
+                "label": "Feuille"
+              },
+              "options__heart": {
+                "label": "Cœur"
+              },
+              "options__check": {
+                "label": "Coche"
+              },
+              "options__shield": {
+                "label": "Bouclier"
+              },
+              "options__clock": {
+                "label": "Horloge"
+              }
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
         }
       }
     },

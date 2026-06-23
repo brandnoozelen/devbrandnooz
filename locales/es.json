@@ -798,6 +798,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "Pausar animación",
+      "play": "Reproducir animación",
       "aria_label": ""
     },
     "press_logos": {

@@ -473,22 +473,140 @@
         "name": "Brandnooz Marquee"
       },
       "settings": {
-        "text_primary": {
+        "header_appearance": {
+          "content": "Appearance"
+        },
+        "bg_color": {
+          "label": "Background colour",
+          "info": "Empty = brand accent."
+        },
+        "text_color": {
+          "label": "Text colour",
+          "info": "Empty = brand default."
+        },
+        "font_size": {
+          "label": "Font size"
+        },
+        "bar_height": {
+          "label": "Bar height"
+        },
+        "header_content": {
+          "content": "Content"
+        },
+        "primary_text": {
           "label": "Primary text"
         },
-        "text_secondary": {
+        "secondary_text": {
           "label": "Secondary text"
         },
-        "separator": {
-          "label": "Separator (e.g. →)"
+        "link": {
+          "label": "Link (whole bar)",
+          "info": "Optional. Wraps the brand text."
         },
-        "repeats": {
-          "label": "Repeats",
-          "info": "How often the text block is repeated in the marquee. More = less visible seam on loop."
+        "header_separator": {
+          "content": "Separator"
         },
-        "aria_label": {
-          "label": "Aria-label (optional)",
-          "info": "Leave empty to use default translation."
+        "separator_type": {
+          "label": "Separator type",
+          "options__1": {
+            "label": "Text"
+          },
+          "options__2": {
+            "label": "Icon"
+          }
+        },
+        "separator_text": {
+          "label": "Separator text"
+        },
+        "separator_icon": {
+          "label": "Separator icon",
+          "options__arrow": {
+            "label": "Arrow"
+          },
+          "options__star": {
+            "label": "Star"
+          },
+          "options__leaf": {
+            "label": "Leaf"
+          },
+          "options__heart": {
+            "label": "Heart"
+          },
+          "options__gift": {
+            "label": "Gift"
+          },
+          "options__percent": {
+            "label": "Percent"
+          }
+        },
+        "header_motion": {
+          "content": "Motion"
+        },
+        "repetitions": {
+          "label": "Repetitions",
+          "info": "How often the sequence repeats — more = no visible gap."
+        },
+        "scroll_speed": {
+          "label": "Scroll speed",
+          "info": "Seconds per loop. Higher = slower."
+        },
+        "direction": {
+          "label": "Direction",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Pause on hover"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__none": {
+                "label": "No icon"
+              },
+              "options__truck": {
+                "label": "Delivery"
+              },
+              "options__gift": {
+                "label": "Gift"
+              },
+              "options__percent": {
+                "label": "Discount"
+              },
+              "options__star": {
+                "label": "Star"
+              },
+              "options__leaf": {
+                "label": "Leaf"
+              },
+              "options__heart": {
+                "label": "Heart"
+              },
+              "options__check": {
+                "label": "Check mark"
+              },
+              "options__shield": {
+                "label": "Shield"
+              },
+              "options__clock": {
+                "label": "Clock"
+              }
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },

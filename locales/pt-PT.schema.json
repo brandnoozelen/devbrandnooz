@@ -473,22 +473,140 @@
         "name": ""
       },
       "settings": {
-        "text_primary": {
-          "label": ""
+        "header_appearance": {
+          "content": ""
         },
-        "text_secondary": {
-          "label": ""
-        },
-        "separator": {
-          "label": ""
-        },
-        "repeats": {
+        "bg_color": {
           "label": "",
           "info": ""
         },
-        "aria_label": {
+        "text_color": {
           "label": "",
           "info": ""
+        },
+        "font_size": {
+          "label": ""
+        },
+        "bar_height": {
+          "label": ""
+        },
+        "header_content": {
+          "content": ""
+        },
+        "primary_text": {
+          "label": ""
+        },
+        "secondary_text": {
+          "label": ""
+        },
+        "link": {
+          "label": "",
+          "info": ""
+        },
+        "header_separator": {
+          "content": ""
+        },
+        "separator_type": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "separator_text": {
+          "label": ""
+        },
+        "separator_icon": {
+          "label": "",
+          "options__arrow": {
+            "label": ""
+          },
+          "options__star": {
+            "label": ""
+          },
+          "options__leaf": {
+            "label": ""
+          },
+          "options__heart": {
+            "label": ""
+          },
+          "options__gift": {
+            "label": ""
+          },
+          "options__percent": {
+            "label": ""
+          }
+        },
+        "header_motion": {
+          "content": ""
+        },
+        "repetitions": {
+          "label": "",
+          "info": ""
+        },
+        "scroll_speed": {
+          "label": "",
+          "info": ""
+        },
+        "direction": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "pause_on_hover": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__none": {
+                "label": ""
+              },
+              "options__truck": {
+                "label": ""
+              },
+              "options__gift": {
+                "label": ""
+              },
+              "options__percent": {
+                "label": ""
+              },
+              "options__star": {
+                "label": ""
+              },
+              "options__leaf": {
+                "label": ""
+              },
+              "options__heart": {
+                "label": ""
+              },
+              "options__check": {
+                "label": ""
+              },
+              "options__shield": {
+                "label": ""
+              },
+              "options__clock": {
+                "label": ""
+              }
+            },
+            "text": {
+              "label": ""
+            },
+            "link": {
+              "label": ""
+            }
+          }
         }
       }
     },

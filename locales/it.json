@@ -798,6 +798,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "Metti in pausa l'animazione",
+      "play": "Avvia l'animazione",
       "aria_label": ""
     },
     "press_logos": {
