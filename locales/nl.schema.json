@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "Brandnooz Accordeon",
+      "presets": {
+        "name": "Brandnooz Accordeon"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "heading_color": {
+          "label": "Kleur van de kop",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "header_layout": {
+          "content": "Lay-out & media"
+        },
+        "layout": {
+          "label": "Indeling",
+          "options__1": {
+            "label": "Afbeelding links"
+          },
+          "options__2": {
+            "label": "Afbeelding rechts"
+          }
+        },
+        "media_type": {
+          "label": "Afbeeldingsbron",
+          "options__1": {
+            "label": "Afbeelding"
+          },
+          "options__2": {
+            "label": "Product"
+          }
+        },
+        "image": {
+          "label": "Afbeelding",
+          "info": "Gebruikt wanneer bron = afbeelding."
+        },
+        "product": {
+          "label": "Product",
+          "info": "De uitgelichte afbeelding van het product wordt gebruikt wanneer bron = product."
+        },
+        "header_typography": {
+          "content": "Typografie"
+        },
+        "item_heading_size": {
+          "label": "Tekengrootte item-kop"
+        },
+        "body_size": {
+          "label": "Tekengrootte bodytekst"
+        },
+        "header_behavior": {
+          "content": "Gedrag"
+        },
+        "single_open": {
+          "label": "Houd slechts één item open",
+          "info": "Bij het openen van een item worden de andere gesloten."
+        },
+        "header_cta": {
+          "content": "Call-to-action"
+        },
+        "cta_show": {
+          "label": "CTA tonen"
+        },
+        "cta_text": {
+          "label": "CTA-tekst"
+        },
+        "cta_link": {
+          "label": "CTA-link"
+        },
+        "cta_style": {
+          "label": "CTA-stijl",
+          "options__1": {
+            "label": "Standaard (globale knop)"
+          },
+          "options__2": {
+            "label": "Primair"
+          },
+          "options__3": {
+            "label": "Secundair"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Accordeon-item",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__none": {
+                "label": "Geen icoon"
+              },
+              "options__chef": {
+                "label": "Koksmuts"
+              },
+              "options__plate": {
+                "label": "Bord"
+              },
+              "options__leaf": {
+                "label": "Blad"
+              },
+              "options__apple": {
+                "label": "Appel"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__check": {
+                "label": "Vinkje"
+              },
+              "options__heart": {
+                "label": "Hart"
+              },
+              "options__star": {
+                "label": "Ster"
+              },
+              "options__truck": {
+                "label": "Bezorgwagen"
+              },
+              "options__box": {
+                "label": "Doos"
+              },
+              "options__clock": {
+                "label": "Klok"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__recycle": {
+                "label": "Recycling"
+              },
+              "options__lock": {
+                "label": "Slot"
+              },
+              "options__support": {
+                "label": "Support"
+              },
+              "options__percent": {
+                "label": "Korting"
+              }
+            },
+            "item_heading": {
+              "label": "Item-kop"
+            },
+            "item_heading_bold": {
+              "label": "Kop vet"
+            },
+            "item_text": {
+              "label": "Tekst"
+            },
+            "open_by_default": {
+              "label": "Standaard geopend"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

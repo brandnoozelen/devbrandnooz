@@ -506,6 +506,9 @@
     }
   },
   "brandnooz": {
+    "akkordeon": {
+      "heading_fallback": ""
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
