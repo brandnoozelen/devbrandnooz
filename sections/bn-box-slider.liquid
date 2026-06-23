@@ -1,0 +1,215 @@
+{%- comment -%}
+  bn-box-slider — „Entdecke unsere weiteren Boxen": kleinere Box-Karten im Slider
+  (Medienfläche + Titel + Subtitle + „Mehr erfahren"-Link). Quelle: manuelle
+  Blocks (product/custom) ODER eine Collection. Navigation: Pfeile + Dots.
+
+  Reuse (Regel 26): icon-caret (Pfeile/Link-Chevron, rotiert via CSS), Card-Partial.
+  Regel 22/28/29-33/37-40. Metafeld-Lesen mit Existenzprüfung + Fallback (Regel 18).
+
+  TODO Metafeld-Keys bestätigen: custom.box_subtitle / custom.box_color
+  (Fallback: product.type bzw. card_media_bg — bei fehlendem Key unkritisch).
+{%- endcomment -%}
+
+{{ 'bn-box-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bn-box-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign heading_id = 'bn-box-slider-heading-' | append: section.id
+  assign link_default = section.settings.link_text_default | default: 'Mehr erfahren'
+  assign align = section.settings.heading_alignment | default: 'left'
+
+  capture root_style
+    echo '--bn-bs-heading-size:' | append: section.settings.heading_size | append: 'px;'
+    echo '--bn-bs-card-heading-size:' | append: section.settings.card_heading_size | append: 'px;'
+    echo '--bn-bs-card-text-size:' | append: section.settings.card_text_size | append: 'px;'
+    if section.settings.card_media_bg != blank
+      echo '--bn-bs-media-bg-default:' | append: section.settings.card_media_bg | append: ';'
+    endif
+  endcapture
+-%}
+
+<section
+  class="bn-box-slider bn-box-slider--align-{{ align }}"
+  style="{{ root_style | strip }}"
+  aria-labelledby="{{ heading_id }}"
+>
+  <div class="bn-box-slider__inner">
+    <div class="bn-box-slider__header">
+      {%- if section.settings.heading != blank -%}
+        {% render 'brandnooz-text',
+          role: 'heading',
+          text: section.settings.heading,
+          tag: section.settings.heading_tag,
+          default_tag: 'h2',
+          class: 'bn-box-slider__heading',
+          id: heading_id,
+          size: section.settings.heading_size
+        %}
+      {%- else -%}
+        <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_slider.heading_fallback' | t }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="bn-box-slider__viewport">
+      <button
+        type="button"
+        class="bn-box-slider__nav bn-box-slider__nav--prev"
+        data-bn-bs-prev
+        aria-label="{{ 'brandnooz.box_slider.prev_aria' | t }}"
+        disabled
+      >
+        {%- render 'icon-caret' -%}
+      </button>
+
+      <ul
+        class="bn-box-slider__track"
+        role="list"
+        data-bn-bs-track
+        aria-label="{{ 'brandnooz.box_slider.carousel_aria' | t }}"
+        aria-roledescription="carousel"
+      >
+        {%- if section.settings.source == 'collection' and section.settings.collection != blank -%}
+          {%- assign limit = section.settings.products_limit | default: 6 -%}
+          {%- for product in section.settings.collection.products limit: limit -%}
+            {%- liquid
+              assign sub = product.metafields.custom.box_subtitle.value | default: product.type
+              assign mbg = product.metafields.custom.box_color.value | default: section.settings.card_media_bg
+              render 'bn-box-slider-card', image: product.featured_image, media_bg: mbg, title: product.title, subtitle: sub, url: product.url, link_text: link_default
+            -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'product' -%}
+                {%- liquid
+                  assign p = block.settings.product
+                  assign p_title = block.settings.title_override | default: p.title
+                  assign p_mbg = block.settings.media_bg | default: section.settings.card_media_bg
+                  assign p_img = p.featured_image
+                  render 'bn-box-slider-card', image: p_img, media_bg: p_mbg, title: p_title, subtitle: block.settings.subtitle, url: p.url, link_text: link_default, shopify_attributes: block.shopify_attributes
+                -%}
+              {%- when 'custom' -%}
+                {%- liquid
+                  assign c_mbg = block.settings.media_bg | default: section.settings.card_media_bg
+                  assign c_link = block.settings.link_text | default: link_default
+                  render 'bn-box-slider-card', image: block.settings.image, media_bg: c_mbg, title: block.settings.title, subtitle: block.settings.subtitle, url: block.settings.link_url, link_text: c_link, shopify_attributes: block.shopify_attributes
+                -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+
+      <button
+        type="button"
+        class="bn-box-slider__nav bn-box-slider__nav--next"
+        data-bn-bs-next
+        aria-label="{{ 'brandnooz.box_slider.next_aria' | t }}"
+      >
+        {%- render 'icon-caret' -%}
+      </button>
+    </div>
+
+    <div
+      class="bn-box-slider__dots"
+      role="tablist"
+      aria-label="{{ 'brandnooz.box_slider.dots_aria' | t }}"
+      data-bn-bs-dots
+      data-dot-label="{{ 'brandnooz.box_slider.dot_aria' | t: number: '__N__' }}"
+    ></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bn-box-slider.name",
+  "tag": "section",
+  "class": "section-bn-box-slider",
+  "settings": [
+    { "type": "header", "content": "t:sections.bn-box-slider.settings.header_content.content" },
+    { "type": "text", "id": "heading", "label": "t:sections.bn-box-slider.settings.heading.label", "default": "Entdecke unsere weiteren Boxen" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:sections.bn-box-slider.settings.heading_tag.label",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    { "type": "range", "id": "heading_size", "label": "t:sections.bn-box-slider.settings.heading_size.label", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 32 },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "t:sections.bn-box-slider.settings.heading_alignment.label",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "t:sections.bn-box-slider.settings.heading_alignment.options__1.label" },
+        { "value": "center", "label": "t:sections.bn-box-slider.settings.heading_alignment.options__2.label" },
+        { "value": "right", "label": "t:sections.bn-box-slider.settings.heading_alignment.options__3.label" }
+      ]
+    },
+    { "type": "header", "content": "t:sections.bn-box-slider.settings.header_source.content" },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:sections.bn-box-slider.settings.source.label",
+      "default": "blocks",
+      "options": [
+        { "value": "blocks", "label": "t:sections.bn-box-slider.settings.source.options__1.label" },
+        { "value": "collection", "label": "t:sections.bn-box-slider.settings.source.options__2.label" }
+      ]
+    },
+    { "type": "collection", "id": "collection", "label": "t:sections.bn-box-slider.settings.collection.label", "info": "t:sections.bn-box-slider.settings.collection.info" },
+    { "type": "range", "id": "products_limit", "label": "t:sections.bn-box-slider.settings.products_limit.label", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "header", "content": "t:sections.bn-box-slider.settings.header_cards.content" },
+    { "type": "color", "id": "card_media_bg", "label": "t:sections.bn-box-slider.settings.card_media_bg.label", "default": "#eef3ec" },
+    { "type": "range", "id": "card_heading_size", "label": "t:sections.bn-box-slider.settings.card_heading_size.label", "min": 14, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "card_text_size", "label": "t:sections.bn-box-slider.settings.card_text_size.label", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "text", "id": "link_text_default", "label": "t:sections.bn-box-slider.settings.link_text_default.label", "default": "Mehr erfahren" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "t:sections.bn-box-slider.blocks.product.name",
+      "settings": [
+        { "type": "product", "id": "product", "label": "t:sections.bn-box-slider.blocks.product.settings.product.label" },
+        { "type": "text", "id": "title_override", "label": "t:sections.bn-box-slider.blocks.product.settings.title_override.label" },
+        { "type": "text", "id": "subtitle", "label": "t:sections.bn-box-slider.blocks.product.settings.subtitle.label" },
+        { "type": "color", "id": "media_bg", "label": "t:sections.bn-box-slider.blocks.product.settings.media_bg.label" }
+      ]
+    },
+    {
+      "type": "custom",
+      "name": "t:sections.bn-box-slider.blocks.custom.name",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:sections.bn-box-slider.blocks.custom.settings.image.label" },
+        { "type": "color", "id": "media_bg", "label": "t:sections.bn-box-slider.blocks.custom.settings.media_bg.label" },
+        { "type": "text", "id": "title", "label": "t:sections.bn-box-slider.blocks.custom.settings.title.label", "default": "Box-Titel" },
+        { "type": "text", "id": "subtitle", "label": "t:sections.bn-box-slider.blocks.custom.settings.subtitle.label" },
+        { "type": "text", "id": "link_text", "label": "t:sections.bn-box-slider.blocks.custom.settings.link_text.label" },
+        { "type": "url", "id": "link_url", "label": "t:sections.bn-box-slider.blocks.custom.settings.link_url.label" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.bn-box-slider.presets.name",
+      "blocks": [
+        { "type": "custom", "settings": { "media_bg": "#5e7d52", "title": "Die klassische Box", "subtitle": "Für alle, die Vielfalt lieben." } },
+        { "type": "custom", "settings": { "media_bg": "#6fb3b8", "title": "cool box", "subtitle": "Trendige Produkte & Lifestyle" } },
+        { "type": "custom", "settings": { "media_bg": "#6f9fc4", "title": "Fitness Box", "subtitle": "Für einen aktiven Lifestyle" } },
+        { "type": "custom", "settings": { "media_bg": "#e0a73a", "title": "WM Box", "subtitle": "Für echte Fußballfans" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}
