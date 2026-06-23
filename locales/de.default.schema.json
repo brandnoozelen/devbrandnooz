@@ -432,6 +432,134 @@
     }
   },
   "sections": {
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Kopfbereich"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "subheading": {
+          "label": "Unterzeile"
+        },
+        "subheading_size": {
+          "label": "Schriftgröße Unterzeile"
+        },
+        "header_link": {
+          "content": "„Alle ansehen“-Link"
+        },
+        "link_show": {
+          "label": "Link anzeigen"
+        },
+        "link_text": {
+          "label": "Linktext"
+        },
+        "link_url": {
+          "label": "Link-Ziel"
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "columns_desktop": {
+          "label": "Spalten (Desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Schriftgröße Kachel-Headline"
+        },
+        "tile_subheading_size": {
+          "label": "Schriftgröße Kachel-Unterzeile"
+        },
+        "badge_size": {
+          "label": "Schriftgröße Störer"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Hintergrundfarbe"
+            },
+            "text_color": {
+              "label": "Schriftfarbe"
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "tile_heading": {
+              "label": "Kachel-Headline"
+            },
+            "tile_subheading": {
+              "label": "Kachel-Unterzeile"
+            },
+            "header_badge": {
+              "content": "Störer (Preis)"
+            },
+            "badge_show": {
+              "label": "Störer anzeigen"
+            },
+            "badge_label": {
+              "label": "Störer-Zeile 1"
+            },
+            "badge_price": {
+              "label": "Preis"
+            },
+            "badge_compare": {
+              "label": "Vergleichszeile"
+            },
+            "badge_color": {
+              "label": "Störer-Farbe"
+            },
+            "badge_text_color": {
+              "label": "Störer-Textfarbe"
+            },
+            "header_label": {
+              "content": "Eck-Tag"
+            },
+            "label_show": {
+              "label": "Eck-Tag anzeigen"
+            },
+            "label_text": {
+              "label": "Tag-Text"
+            },
+            "header_button": {
+              "content": "Button"
+            },
+            "product": {
+              "label": "Verknüpfte Box (Produkt)"
+            },
+            "button_action": {
+              "label": "Button-Aktion",
+              "info": "Standard = Link (sicher für Abo-Boxen).",
+              "options__1": {
+                "label": "Link zur Box"
+              },
+              "options__2": {
+                "label": "In den Warenkorb"
+              }
+            },
+            "button_link": {
+              "label": "Link (bei Aktion = Link)"
+            },
+            "selling_plan_id": {
+              "label": "Selling-Plan-ID (Abo)",
+              "info": "Optional. Bei Abo-Boxen mit „In den Warenkorb“ nötig."
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Kategorien",
       "settings": {

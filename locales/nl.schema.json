@@ -432,6 +432,134 @@
     }
   },
   "sections": {
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Koptekst"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "subheading": {
+          "label": "Subkop"
+        },
+        "subheading_size": {
+          "label": "Tekengrootte subkop"
+        },
+        "header_link": {
+          "content": "Link „Alles bekijken”"
+        },
+        "link_show": {
+          "label": "Link tonen"
+        },
+        "link_text": {
+          "label": "Linktekst"
+        },
+        "link_url": {
+          "label": "Link-URL"
+        },
+        "header_layout": {
+          "content": "Lay-out"
+        },
+        "columns_desktop": {
+          "label": "Kolommen (desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Tekengrootte tegelkop"
+        },
+        "tile_subheading_size": {
+          "label": "Tekengrootte tegelsubkop"
+        },
+        "badge_size": {
+          "label": "Tekengrootte badge"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Achtergrondkleur"
+            },
+            "text_color": {
+              "label": "Tekstkleur"
+            },
+            "image": {
+              "label": "Afbeelding"
+            },
+            "tile_heading": {
+              "label": "Tegelkop"
+            },
+            "tile_subheading": {
+              "label": "Tegelsubkop"
+            },
+            "header_badge": {
+              "content": "Badge (prijs)"
+            },
+            "badge_show": {
+              "label": "Badge tonen"
+            },
+            "badge_label": {
+              "label": "Badge regel 1"
+            },
+            "badge_price": {
+              "label": "Prijs"
+            },
+            "badge_compare": {
+              "label": "Vergelijkingsregel"
+            },
+            "badge_color": {
+              "label": "Badgekleur"
+            },
+            "badge_text_color": {
+              "label": "Badge-tekstkleur"
+            },
+            "header_label": {
+              "content": "Hoeklabel"
+            },
+            "label_show": {
+              "label": "Hoeklabel tonen"
+            },
+            "label_text": {
+              "label": "Labeltekst"
+            },
+            "header_button": {
+              "content": "Knop"
+            },
+            "product": {
+              "label": "Gekoppelde box (product)"
+            },
+            "button_action": {
+              "label": "Knopactie",
+              "info": "Standaard = link (veilig voor abonnementsboxen).",
+              "options__1": {
+                "label": "Link naar box"
+              },
+              "options__2": {
+                "label": "Toevoegen aan winkelwagen"
+              }
+            },
+            "button_link": {
+              "label": "Link (bij actie = link)"
+            },
+            "selling_plan_id": {
+              "label": "Verkoopplan-ID (abonnement)",
+              "info": "Optioneel. Nodig voor abonnementsboxen bij toevoegen aan winkelwagen."
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

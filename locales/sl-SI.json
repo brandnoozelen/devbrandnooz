@@ -506,6 +506,13 @@
     }
   },
   "brandnooz": {
+      "boxen": {
+        "heading_fallback": "",
+        "dots_aria": "",
+        "dot_aria": "",
+        "cart_aria": "",
+        "view_aria": ""
+      },
     "header": {
       "account_login": "",
       "account_logged_in": "",

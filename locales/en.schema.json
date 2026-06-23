@@ -432,6 +432,134 @@
     }
   },
   "sections": {
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Header"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_tag": {
+          "label": "Heading element"
+        },
+        "heading_size": {
+          "label": "Heading size"
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "subheading_size": {
+          "label": "Subheading size"
+        },
+        "header_link": {
+          "content": "„View all“ link"
+        },
+        "link_show": {
+          "label": "Show link"
+        },
+        "link_text": {
+          "label": "Link text"
+        },
+        "link_url": {
+          "label": "Link URL"
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "columns_desktop": {
+          "label": "Columns (desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Tile heading size"
+        },
+        "tile_subheading_size": {
+          "label": "Tile subheading size"
+        },
+        "badge_size": {
+          "label": "Badge text size"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Background colour"
+            },
+            "text_color": {
+              "label": "Text colour"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "tile_heading": {
+              "label": "Tile heading"
+            },
+            "tile_subheading": {
+              "label": "Tile subheading"
+            },
+            "header_badge": {
+              "content": "Badge (price)"
+            },
+            "badge_show": {
+              "label": "Show badge"
+            },
+            "badge_label": {
+              "label": "Badge line 1"
+            },
+            "badge_price": {
+              "label": "Price"
+            },
+            "badge_compare": {
+              "label": "Compare line"
+            },
+            "badge_color": {
+              "label": "Badge colour"
+            },
+            "badge_text_color": {
+              "label": "Badge text colour"
+            },
+            "header_label": {
+              "content": "Corner tag"
+            },
+            "label_show": {
+              "label": "Show corner tag"
+            },
+            "label_text": {
+              "label": "Tag text"
+            },
+            "header_button": {
+              "content": "Button"
+            },
+            "product": {
+              "label": "Linked box (product)"
+            },
+            "button_action": {
+              "label": "Button action",
+              "info": "Default = link (safe for subscription boxes).",
+              "options__1": {
+                "label": "Link to box"
+              },
+              "options__2": {
+                "label": "Add to cart"
+              }
+            },
+            "button_link": {
+              "label": "Link (if action = link)"
+            },
+            "selling_plan_id": {
+              "label": "Selling plan ID (subscription)",
+              "info": "Optional. Required for subscription boxes when using add to cart."
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

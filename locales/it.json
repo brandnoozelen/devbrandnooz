@@ -496,6 +496,13 @@
     }
   },
   "brandnooz": {
+      "boxen": {
+        "heading_fallback": "Le nostre box",
+        "dots_aria": "Selezione box",
+        "dot_aria": "Vai alla box {{ number }}",
+        "cart_aria": "Aggiungi {{ title }} al carrello",
+        "view_aria": "Vedi {{ title }}"
+      },
     "header": {
       "account_login": "",
       "account_logged_in": "",
