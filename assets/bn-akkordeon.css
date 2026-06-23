@@ -1,0 +1,191 @@
+/* ---------------------------------------------------------------------------
+ * bn-akkordeon.css — Section `bn-akkordeon` (Akkordeon + Bild/Produkt).
+ *
+ * BEM-Klassen mit Prefix `.bn-akkordeon`. Farben/Größen über CSS-Custom-
+ * Properties, gespeist aus den Section-Settings (Inline am Root). Fallback-
+ * Kette zeigt auf die Marken-Tokens (bn-tokens.css) → ohne Override gilt
+ * automatisch das globale Branding (AA-konform).
+ * ------------------------------------------------------------------------- */
+
+.bn-akkordeon {
+  /* Settings-Fallbacks → Marken-Tokens. */
+  --bn-akk-bg-resolved: var(--bn-akk-bg, var(--brandnooz-color-surface, var(--bn-green-100)));
+  --bn-akk-text-resolved: var(--bn-akk-text-color, var(--brandnooz-color-ink, var(--bn-green-900)));
+  --bn-akk-line: color-mix(in srgb, var(--bn-akk-text-resolved) 18%, transparent);
+  --bn-akk-icon-color: var(--brandnooz-color-accent, var(--bn-green-600));
+
+  /* Konstanten statt Magic Numbers (Regel 43). */
+  --bn-akk-gap: 40px;
+  --bn-akk-inner-max: 1280px;
+  --bn-akk-pad-block: 56px;
+  --bn-akk-pad-inline: 20px;
+  --bn-akk-item-pad: 18px;
+  --bn-akk-indicator-size: 18px;
+  --bn-akk-radius: 12px;
+
+  padding: var(--bn-akk-pad-block) var(--bn-akk-pad-inline);
+  color: var(--bn-akk-text-resolved);
+}
+
+.bn-akkordeon__inner {
+  max-width: var(--bn-akk-inner-max);
+  margin: 0 auto;
+}
+
+.bn-akkordeon__heading {
+  margin: 0 0 24px;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-size: var(--bn-text-size, 40px);
+  line-height: 1.1;
+  color: var(--bn-text-color, var(--bn-akk-text-resolved));
+}
+
+.bn-akkordeon__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bn-akk-gap);
+  align-items: start;
+  background: var(--bn-akk-bg-resolved);
+  border-radius: var(--bn-akk-radius);
+  padding: clamp(20px, 4vw, 40px);
+}
+
+/* Ab Tablet zweispaltig; Spaltenreihenfolge per Layout-Modifier (kein
+   doppeltes Markup). Content steht im Markup zuerst → bei image_left wird
+   die Media-Spalte per `order` nach vorne gezogen. */
+@media screen and (min-width: 750px) {
+  .bn-akkordeon__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bn-akkordeon--image-left .bn-akkordeon__col--media {
+    order: -1;
+  }
+}
+
+.bn-akkordeon__col--content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Akkordeon-Liste --- */
+.bn-akkordeon__list {
+  display: block;
+  border-top: 1px solid var(--bn-akk-line);
+}
+
+.bn-akkordeon__item {
+  border-bottom: 1px solid var(--bn-akk-line);
+}
+
+.bn-akkordeon__summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--bn-akk-item-pad) 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--bn-akk-item-heading-size, 18px);
+  line-height: 1.3;
+}
+
+/* Default-Disclosure-Marker entfernen (Cross-Browser). */
+.bn-akkordeon__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bn-akkordeon__summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.bn-akkordeon__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--bn-akk-icon-color);
+}
+
+.bn-akkordeon__icon-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bn-akkordeon__item-heading {
+  flex: 1 1 auto;
+}
+
+.bn-akkordeon__item-heading--bold {
+  font-weight: 700;
+}
+
+/* +/- Indikator rein per CSS über details[open] (kein Inline-JS). */
+.bn-akkordeon__indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--bn-akk-indicator-size);
+  height: var(--bn-akk-indicator-size);
+}
+
+.bn-akkordeon__indicator::before,
+.bn-akkordeon__indicator::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--bn-akk-indicator-size);
+  height: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Vertikaler Balken → ergibt das „+". Im offenen Zustand ausgeblendet → „−". */
+.bn-akkordeon__indicator::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.bn-akkordeon__item[open] .bn-akkordeon__indicator::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.bn-akkordeon__panel {
+  padding: 0 0 var(--bn-akk-item-pad);
+  font-size: var(--bn-akk-body-size, 16px);
+  line-height: 1.5;
+}
+
+.bn-akkordeon__panel > :first-child {
+  margin-top: 0;
+}
+
+.bn-akkordeon__panel > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-akkordeon__indicator::before,
+  .bn-akkordeon__indicator::after {
+    transition: none;
+  }
+}
+
+/* --- CTA --- */
+.bn-akkordeon__cta-wrap {
+  margin-top: 28px;
+}
+
+.bn-akkordeon__cta {
+  display: inline-flex;
+}
+
+/* --- Media --- */
+.bn-akkordeon__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: var(--bn-akk-radius);
+}

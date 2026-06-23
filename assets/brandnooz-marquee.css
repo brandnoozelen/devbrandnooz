@@ -1,67 +1,194 @@
-/* Brandnooz Marquee — V2 Lime Brand-Refresh (BR-04) */
+/* ---------------------------------------------------------------------------
+ * brandnooz-marquee.css — Laufschrift/Ticker (Header + Body).
+ *
+ * BEM-Prefix `.bn-marquee`. Farben/Größen/Höhe/Speed/Richtung kommen als
+ * CSS-Custom-Properties vom Section-Root (settings-gebunden). Magic Numbers
+ * als benannte Properties (Regel 43). Nahtloser Loop über zwei gleich breite
+ * Gruppen + translateX(-50%).
+ * ------------------------------------------------------------------------- */
 
-.brandnooz-marquee {
+.bn-marquee {
+  /* Settings-Fallbacks → Marken-Tokens. */
+  --bn-mq-bg-resolved: var(--bn-mq-bg, var(--brandnooz-color-accent, var(--bn-green-500)));
+  --bn-mq-text-resolved: var(--bn-mq-text, var(--brandnooz-color-bg, var(--bn-color-white)));
+
+  /* Konstanten. */
+  --bn-mq-gap: 1.5em;
+  --bn-mq-pad-inline: 16px;
+  --bn-mq-toggle-size: 32px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--bn-mq-height, 44px);
   overflow: hidden;
-  padding: 12px 0;
-  background: var(--bn-scheme-bg, var(--brandnooz-color-accent));
-  color: var(--marquee-text-color, var(--bn-scheme-text, var(--brandnooz-color-bg)));
-  border-top: 1.5px solid var(--brandnooz-color-bg);
-  border-bottom: 1.5px solid var(--brandnooz-color-bg);
+  background: var(--bn-mq-bg-resolved);
+  color: var(--bn-mq-text-resolved);
+  border-block: 1.5px solid var(--bn-mq-text-resolved);
 }
 
-.brandnooz-marquee__track {
+.bn-marquee__viewport {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.bn-marquee__track {
   display: flex;
-  gap: 24px;
+  width: max-content;
+  animation: bn-marquee-scroll var(--bn-mq-duration, 40s) linear infinite;
+  animation-direction: var(--bn-mq-direction, normal);
+  will-change: transform;
+}
+
+.bn-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.bn-marquee__seq {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bn-marquee__barlink,
+.bn-marquee__token,
+.bn-marquee__msg,
+.bn-marquee__sep {
+  display: inline-flex;
+  align-items: center;
   white-space: nowrap;
-  animation: brandnooz-marquee-scroll 40s linear infinite;
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
+}
+
+.bn-marquee__barlink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.bn-marquee__token,
+.bn-marquee__msg {
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-weight: var(--brandnooz-font-display-weight, 700);
   font-style: italic;
-  font-size: var(--marquee-text-size, 22px);
+  font-size: var(--bn-mq-size, 24px);
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-inline: var(--bn-mq-pad-inline);
 }
 
-.brandnooz-marquee__item {
+.bn-marquee__msg {
+  gap: 0.4em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bn-marquee__msg--link:hover .bn-marquee__msg-text,
+.bn-marquee__msg--link:focus-visible .bn-marquee__msg-text {
+  text-decoration: underline;
+}
+
+.bn-marquee__icon {
+  display: inline-flex;
+}
+
+.bn-marquee__icon-svg {
+  width: 1em;
+  height: 1em;
+}
+
+.bn-marquee__sep {
+  font-style: normal;
+  opacity: 0.55;
+  padding-inline: var(--bn-mq-pad-inline);
+}
+
+.bn-marquee__sep .bn-marquee__icon-svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+/* Sichtbarer Fokus-State für fokussierbare Links in der Leiste. */
+.bn-marquee__barlink:focus-visible,
+.bn-marquee__msg--link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes bn-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause bei Hover/Fokus innerhalb der Leiste. */
+.bn-marquee--hover-pause:hover .bn-marquee__track,
+.bn-marquee:focus-within .bn-marquee__track {
+  animation-play-state: paused;
+}
+
+/* Manuelle Pause über den Toggle-Button. */
+.bn-marquee.is-paused .bn-marquee__track {
+  animation-play-state: paused;
+}
+
+/* --- Pause/Play-Steuerung (WCAG 2.2.2) --- */
+.bn-marquee__toggle {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
+  width: var(--bn-mq-toggle-size);
+  height: var(--bn-mq-toggle-size);
+  margin-inline: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 50%;
 }
 
-.brandnooz-marquee__sep {
-  font-style: normal;
-  opacity: 0.5;
+.bn-marquee__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
-@keyframes brandnooz-marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.bn-marquee__toggle .icon {
+  width: 12px;
+  height: 12px;
 }
 
+/* Standard: Animation läuft → Pause-Icon sichtbar. */
+.bn-marquee__toggle .icon-play {
+  display: none;
+}
+
+.bn-marquee.is-paused .bn-marquee__toggle .icon-pause {
+  display: none;
+}
+
+.bn-marquee.is-paused .bn-marquee__toggle .icon-play {
+  display: inline;
+}
+
+/* Reduced Motion: keine Animation, statische, umbrechende Darstellung. */
 @media (prefers-reduced-motion: reduce) {
-  .brandnooz-marquee__track {
+  .bn-marquee__track {
     animation: none;
     flex-wrap: wrap;
-    white-space: normal;
+    width: 100%;
     justify-content: center;
   }
-}
 
-@media (min-width: 900px) {
-  .brandnooz-marquee {
-    padding: 14px 0;
+  .bn-marquee__group:nth-child(2) {
+    display: none;
   }
 
-  .brandnooz-marquee__track {
-    font-size: var(--marquee-text-size, 32px);
-    gap: 32px;
-  }
-
-  .brandnooz-marquee__item {
-    gap: 32px;
+  .bn-marquee__toggle {
+    display: none;
   }
 }

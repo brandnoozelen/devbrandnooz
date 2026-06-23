@@ -496,6 +496,9 @@
     }
   },
   "brandnooz": {
+    "akkordeon": {
+      "heading_fallback": ""
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
@@ -798,6 +801,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "",
+      "play": "",
       "aria_label": ""
     },
     "press_logos": {
