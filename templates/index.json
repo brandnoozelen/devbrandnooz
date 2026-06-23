@@ -192,6 +192,74 @@
         "cta_secondary_link": ""
       }
     },
+    "bn-akkordeon": {
+      "type": "bn-akkordeon",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "chef",
+            "item_heading": "Handverlesen von Expert:innen",
+            "item_heading_bold": true,
+            "item_text": "Unser Team probiert hunderte Produkte und packt nur die spannendsten Neuheiten in deine Box.",
+            "open_by_default": true
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "apple",
+            "item_heading": "Echte Lieblinge, nichts Langweiliges",
+            "item_heading_bold": true,
+            "item_text": "Von Snacks über Getränke bis Beauty — jeden Monat eine neue Auswahl zum Entdecken.",
+            "open_by_default": false
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "item_heading": "Marken mit Haltung",
+            "item_heading_bold": true,
+            "item_text": "Wir stellen junge und etablierte Marken vor, die wir selbst lieben.",
+            "open_by_default": false
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "item_heading": "Nachhaltig, wo immer möglich",
+            "item_heading_bold": true,
+            "item_text": "Achtsam ausgewählte Produkte und ressourcenschonende Verpackung.",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "heading": "Wir liefern Freude ins Haus!",
+        "heading_tag": "h2",
+        "heading_size": 40,
+        "heading_color": "",
+        "text_color": "",
+        "background_color": "",
+        "layout": "image_right",
+        "media_type": "image",
+        "item_heading_size": 18,
+        "body_size": 16,
+        "single_open": false,
+        "cta_show": true,
+        "cta_text": "Jetzt entdecken",
+        "cta_link": "shopify://collections/all",
+        "cta_style": "inherit"
+      }
+    },
     "brandnooz-box-showcase": {
       "type": "brandnooz-box-showcase",
       "settings": {
@@ -328,6 +396,7 @@
     "brandnooz-marquee",
     "brandnooz-press-logos",
     "brandnooz-how-it-works",
+    "bn-akkordeon",
     "brandnooz-box-showcase",
     "brandnooz-testimonials"
   ]

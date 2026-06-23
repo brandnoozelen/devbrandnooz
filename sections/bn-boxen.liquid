@@ -1,0 +1,186 @@
+{%- comment -%}
+  bn-boxen — „Brandnooz Boxen": farbige Box-Kacheln mit Bild, Headline/Subline,
+  Störer (Preis), optionalem Eck-Tag und Warenkorb-Button. Desktop: Grid (max. 6
+  Kacheln / 2 Reihen). Mobil: Scroll-Snap-Slider (1 + Peek) mit Dot-Indikator.
+
+  Reuse (Regel 26): brandnooz-text (Headline), icon-arrow (Link), icon-cart +
+  <product-form>/product-form.js (Add-to-Cart → Cart-Drawer), Tile-Partial.
+
+  Regel 22 (kein innerHTML) · 28 (externes CSS) · 29/30/40 (ES/IIFE, addEventListener) ·
+  31-33 (i18n) · 34 (Fehler-Feedback via product-form) · 37-40 (A11y).
+{%- endcomment -%}
+
+{{ 'bn-boxen.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bn-boxen.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign heading_id = 'bn-boxen-heading-' | append: section.id
+  assign columns = section.settings.columns_desktop | default: 3
+
+  assign has_add = false
+  for block in section.blocks
+    if block.settings.button_action == 'add_to_cart'
+      assign has_add = true
+      break
+    endif
+  endfor
+
+  capture root_style
+    echo '--bn-boxen-heading-size:' | append: section.settings.heading_size | append: 'px;'
+    echo '--bn-boxen-sub-size:' | append: section.settings.subheading_size | append: 'px;'
+    echo '--bn-boxen-cols:' | append: columns | append: ';'
+    echo '--bn-boxen-tile-heading-size:' | append: section.settings.tile_heading_size | append: 'px;'
+    echo '--bn-boxen-tile-sub-size:' | append: section.settings.tile_subheading_size | append: 'px;'
+    echo '--bn-boxen-badge-size:' | append: section.settings.badge_size | append: 'px;'
+  endcapture
+-%}
+
+{%- if has_add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section class="bn-boxen" style="{{ root_style | strip }}" aria-labelledby="{{ heading_id }}">
+  <div class="bn-boxen__inner">
+    <div class="bn-boxen__header">
+      <div class="bn-boxen__header-text">
+        {%- if section.settings.heading != blank -%}
+          {% render 'brandnooz-text',
+            role: 'heading',
+            text: section.settings.heading,
+            tag: section.settings.heading_tag,
+            default_tag: 'h2',
+            class: 'bn-boxen__heading',
+            id: heading_id,
+            size: section.settings.heading_size
+          %}
+        {%- else -%}
+          <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.boxen.heading_fallback' | t }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="bn-boxen__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_show and section.settings.link_text != blank and section.settings.link_url != blank -%}
+        <a class="bn-boxen__link" href="{{ section.settings.link_url }}">
+          <span class="bn-boxen__link-text">{{ section.settings.link_text | escape }}</span>
+          {%- render 'icon-arrow' -%}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="bn-boxen__grid" role="list" data-bn-boxen-grid>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'box' -%}
+            {%- render 'bn-boxen-tile', block: block, index: forloop.index -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.blocks.size > 1 -%}
+        <div class="bn-boxen__dots" role="tablist" aria-label="{{ 'brandnooz.boxen.dots_aria' | t }}" data-bn-boxen-dots>
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="bn-boxen__dot{% if forloop.first %} is-active{% endif %}"
+              data-bn-boxen-dot
+              data-index="{{ forloop.index0 }}"
+              aria-label="{{ 'brandnooz.boxen.dot_aria' | t: number: forloop.index }}"
+              {% if forloop.first %}aria-current="true"{% endif %}
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bn-boxen.name",
+  "tag": "section",
+  "class": "section-bn-boxen",
+  "settings": [
+    { "type": "header", "content": "t:sections.bn-boxen.settings.header_content.content" },
+    { "type": "text", "id": "heading", "label": "t:sections.bn-boxen.settings.heading.label", "default": "Entdecke unsere Boxen" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:sections.bn-boxen.settings.heading_tag.label",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    { "type": "range", "id": "heading_size", "label": "t:sections.bn-boxen.settings.heading_size.label", "min": 24, "max": 56, "step": 1, "unit": "px", "default": 32 },
+    { "type": "text", "id": "subheading", "label": "t:sections.bn-boxen.settings.subheading.label", "default": "Probier was Neues – jeden Monat!" },
+    { "type": "range", "id": "subheading_size", "label": "t:sections.bn-boxen.settings.subheading_size.label", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
+    { "type": "header", "content": "t:sections.bn-boxen.settings.header_link.content" },
+    { "type": "checkbox", "id": "link_show", "label": "t:sections.bn-boxen.settings.link_show.label", "default": true },
+    { "type": "text", "id": "link_text", "label": "t:sections.bn-boxen.settings.link_text.label", "default": "Alle Boxen ansehen" },
+    { "type": "url", "id": "link_url", "label": "t:sections.bn-boxen.settings.link_url.label" },
+    { "type": "header", "content": "t:sections.bn-boxen.settings.header_layout.content" },
+    { "type": "range", "id": "columns_desktop", "label": "t:sections.bn-boxen.settings.columns_desktop.label", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "tile_heading_size", "label": "t:sections.bn-boxen.settings.tile_heading_size.label", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "tile_subheading_size", "label": "t:sections.bn-boxen.settings.tile_subheading_size.label", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "badge_size", "label": "t:sections.bn-boxen.settings.badge_size.label", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 14 }
+  ],
+  "blocks": [
+    {
+      "type": "box",
+      "name": "t:sections.bn-boxen.blocks.box.name",
+      "limit": 6,
+      "settings": [
+        { "type": "color", "id": "background_color", "label": "t:sections.bn-boxen.blocks.box.settings.background_color.label", "default": "#e7f0e6" },
+        { "type": "color", "id": "text_color", "label": "t:sections.bn-boxen.blocks.box.settings.text_color.label", "default": "#01322c" },
+        { "type": "image_picker", "id": "image", "label": "t:sections.bn-boxen.blocks.box.settings.image.label" },
+        { "type": "text", "id": "tile_heading", "label": "t:sections.bn-boxen.blocks.box.settings.tile_heading.label", "default": "Classic Box" },
+        { "type": "text", "id": "tile_subheading", "label": "t:sections.bn-boxen.blocks.box.settings.tile_subheading.label", "default": "Unsere beliebteste Box" },
+        { "type": "header", "content": "t:sections.bn-boxen.blocks.box.settings.header_badge.content" },
+        { "type": "checkbox", "id": "badge_show", "label": "t:sections.bn-boxen.blocks.box.settings.badge_show.label", "default": true },
+        { "type": "text", "id": "badge_label", "label": "t:sections.bn-boxen.blocks.box.settings.badge_label.label", "default": "Nur" },
+        { "type": "text", "id": "badge_price", "label": "t:sections.bn-boxen.blocks.box.settings.badge_price.label", "default": "15,99 €" },
+        { "type": "text", "id": "badge_compare", "label": "t:sections.bn-boxen.blocks.box.settings.badge_compare.label", "default": "statt 18,99 €" },
+        { "type": "color", "id": "badge_color", "label": "t:sections.bn-boxen.blocks.box.settings.badge_color.label", "default": "#2f7b3f" },
+        { "type": "color", "id": "badge_text_color", "label": "t:sections.bn-boxen.blocks.box.settings.badge_text_color.label", "default": "#ffffff" },
+        { "type": "header", "content": "t:sections.bn-boxen.blocks.box.settings.header_label.content" },
+        { "type": "checkbox", "id": "label_show", "label": "t:sections.bn-boxen.blocks.box.settings.label_show.label", "default": false },
+        { "type": "text", "id": "label_text", "label": "t:sections.bn-boxen.blocks.box.settings.label_text.label", "default": "LIMITIERT" },
+        { "type": "header", "content": "t:sections.bn-boxen.blocks.box.settings.header_button.content" },
+        { "type": "product", "id": "product", "label": "t:sections.bn-boxen.blocks.box.settings.product.label" },
+        {
+          "type": "select",
+          "id": "button_action",
+          "label": "t:sections.bn-boxen.blocks.box.settings.button_action.label",
+          "info": "t:sections.bn-boxen.blocks.box.settings.button_action.info",
+          "default": "link",
+          "options": [
+            { "value": "link", "label": "t:sections.bn-boxen.blocks.box.settings.button_action.options__1.label" },
+            { "value": "add_to_cart", "label": "t:sections.bn-boxen.blocks.box.settings.button_action.options__2.label" }
+          ]
+        },
+        { "type": "url", "id": "button_link", "label": "t:sections.bn-boxen.blocks.box.settings.button_link.label" },
+        { "type": "text", "id": "selling_plan_id", "label": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.label", "info": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.info" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bn-boxen.presets.name",
+      "blocks": [
+        { "type": "box", "settings": { "background_color": "#e7f0e6", "text_color": "#01322c", "tile_heading": "Classic Box", "tile_subheading": "Unsere beliebteste Box", "badge_label": "Nur", "badge_price": "15,99 €", "badge_compare": "statt 18,99 €", "badge_color": "#2f7b3f" } },
+        { "type": "box", "settings": { "background_color": "#ece6f7", "text_color": "#01322c", "tile_heading": "Cool Box", "tile_subheading": "Für Trendsetter & Neugierige", "badge_label": "Nur", "badge_price": "17,99 €", "badge_compare": "statt 20,99 €", "badge_color": "#5d279e" } },
+        { "type": "box", "settings": { "background_color": "#dbeaf6", "text_color": "#01322c", "tile_heading": "Limited Box", "tile_subheading": "Limitierte Produkte entdecken", "label_show": true, "label_text": "LIMITIERT", "badge_label": "Nur", "badge_price": "19,99 €", "badge_compare": "statt 22,99 €", "badge_color": "#1b65ac" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

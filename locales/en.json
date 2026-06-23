@@ -486,14 +486,9 @@
     }
   },
   "brandnooz": {
-      "box_slider": {
-        "heading_fallback": "More boxes",
-        "carousel_aria": "Boxes carousel",
-        "prev_aria": "Previous boxes",
-        "next_aria": "More boxes",
-        "dots_aria": "Slider pagination",
-        "dot_aria": "Page {{ number }}"
-      },
+    "akkordeon": {
+      "heading_fallback": "Accordion"
+    },
     "header": {
       "account_login": "Sign in",
       "account_logged_in": "Hi, {{ name }}",
@@ -828,6 +823,8 @@
       "portrait_alt": "Brandnooz surprise box portrait"
     },
     "marquee": {
+      "pause": "Pause animation",
+      "play": "Play animation",
       "aria_label": "Brandnooz brand marquee"
     },
     "press_logos": {
@@ -872,7 +869,8 @@
       "dot_aria_label": "Go to slide {{ index }}",
       "pause_aria_label": "Pause auto-rotation",
       "play_aria_label": "Resume auto-rotation",
-      "countdown_prefix": "In"
+      "countdown_prefix": "In",
+      "trust_default_alt": "See our customer reviews"
     },
     "newsletter_popup": {
       "heading": "Don't miss a new box",
@@ -897,6 +895,21 @@
       "button_save_selection": "Save selection",
       "reopen_label": "Privacy settings",
       "reopen_aria_label": "Reopen privacy settings"
+    },
+    "boxen": {
+      "heading_fallback": "Our boxes",
+      "dots_aria": "Box selection",
+      "dot_aria": "Go to box {{ number }}",
+      "cart_aria": "Add {{ title }} to cart",
+      "view_aria": "View {{ title }}"
+    },
+    "box_slider": {
+      "heading_fallback": "More boxes",
+      "carousel_aria": "Boxes carousel",
+      "prev_aria": "Previous boxes",
+      "next_aria": "More boxes",
+      "dots_aria": "Slider pagination",
+      "dot_aria": "Page {{ number }}"
     }
   }
 }

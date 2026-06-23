@@ -11,23 +11,43 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
+    "brandnooz-marquee": {
+      "type": "brandnooz-marquee",
       "blocks": {
-        "announcement_EbyQV6": {
-          "type": "announcement",
+        "message_shipping": {
+          "type": "message",
           "settings": {
-            "text": "Welcome to our store",
-            "text_alignment": "center",
-            "color_scheme": "accent-1",
+            "icon": "truck",
+            "text": "Kostenloser Versand für Abonnenten",
+            "link": ""
+          }
+        },
+        "message_newsletter": {
+          "type": "message",
+          "settings": {
+            "icon": "gift",
+            "text": "20 % bei Newsletter-Anmeldung",
             "link": ""
           }
         }
       },
       "block_order": [
-        "announcement_EbyQV6"
+        "message_shipping",
+        "message_newsletter"
       ],
-      "settings": {}
+      "settings": {
+        "font_size": 24,
+        "bar_height": 44,
+        "primary_text": "NOOZ",
+        "secondary_text": "Probier was Neues",
+        "separator_type": "text",
+        "separator_text": "→",
+        "separator_icon": "arrow-right",
+        "repetitions": 6,
+        "scroll_speed": 40,
+        "direction": "left",
+        "pause_on_hover": true
+      }
     },
     "brandnooz-header": {
       "type": "brandnooz-header",
@@ -41,7 +61,7 @@
     }
   },
   "order": [
-    "announcement-bar",
+    "brandnooz-marquee",
     "brandnooz-header"
   ]
 }

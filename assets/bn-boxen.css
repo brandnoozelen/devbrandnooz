@@ -1,0 +1,322 @@
+/* ---------------------------------------------------------------------------
+ * bn-boxen.css — „Brandnooz Boxen" Kachel-Grid / Mobil-Slider.
+ *
+ * BEM-Prefix `.bn-boxen`. Farben/Größen pro Kachel + Section über CSS-Custom-
+ * Properties. Desktop: Grid (columns_desktop). Mobil: Scroll-Snap-Slider mit
+ * Peek der nächsten Kachel + Dots. Magic Numbers als benannte Properties.
+ * ------------------------------------------------------------------------- */
+
+.bn-boxen {
+  --bn-boxen-bp: 750px;
+  --bn-boxen-peek: 86%;
+  --bn-boxen-gap: 16px;
+  --bn-boxen-radius: 20px;
+  --bn-boxen-tile-pad: 24px;
+  --bn-boxen-badge: 92px;
+  --bn-boxen-cart: 56px;
+
+  padding: 48px 20px;
+  background: var(--brandnooz-color-bg, #fff);
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-boxen__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* --- Header --- */
+.bn-boxen__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.bn-boxen__heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-size: var(--bn-text-size, var(--bn-boxen-heading-size, 32px));
+  line-height: 1.1;
+}
+
+.bn-boxen__subheading {
+  margin: 6px 0 0;
+  font-size: var(--bn-boxen-sub-size, 16px);
+  opacity: 0.8;
+}
+
+.bn-boxen__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--brandnooz-color-accent, #1d886c);
+}
+
+.bn-boxen__link:hover .bn-boxen__link-text,
+.bn-boxen__link:focus-visible .bn-boxen__link-text {
+  text-decoration: underline;
+}
+
+.bn-boxen__link .icon-arrow {
+  width: 1.1em;
+  height: auto;
+}
+
+.bn-boxen__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- Kacheln: mobil Scroll-Snap-Slider (1 + Peek) --- */
+.bn-boxen__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--bn-boxen-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-padding: 20px;
+}
+
+.bn-boxen__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-boxen__tile {
+  position: relative;
+  flex: 0 0 var(--bn-boxen-peek);
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: var(--bn-boxen-tile-pad);
+  border-radius: var(--bn-boxen-radius);
+  background: var(--bn-box-bg, var(--brandnooz-color-surface, #eef3ec));
+  color: var(--bn-box-text, var(--brandnooz-color-ink, #01322c));
+  overflow: hidden;
+}
+
+.bn-boxen__tile-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Platz für den Störer oben rechts. */
+  padding-inline-end: calc(var(--bn-boxen-badge) - 8px);
+}
+
+.bn-boxen__label {
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brandnooz-color-ink, #01322c);
+  color: var(--brandnooz-color-bg, #fff);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bn-boxen__tile-heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-size: var(--bn-boxen-tile-heading-size, 28px);
+  line-height: 1.05;
+}
+
+.bn-boxen__tile-sub {
+  margin: 0;
+  font-size: var(--bn-boxen-tile-sub-size, 15px);
+  opacity: 0.85;
+}
+
+/* Störer (Preis) oben rechts — echter Text. */
+.bn-boxen__badge {
+  position: absolute;
+  top: var(--bn-boxen-tile-pad);
+  right: var(--bn-boxen-tile-pad);
+  z-index: 3;
+  width: var(--bn-boxen-badge);
+  height: var(--bn-boxen-badge);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1px;
+  padding: 6px;
+  background: var(--bn-badge-bg, var(--brandnooz-color-accent, #2f7b3f));
+  color: var(--bn-badge-text, #fff);
+  font-size: var(--bn-boxen-badge-size, 14px);
+  line-height: 1.05;
+}
+
+.bn-boxen__badge-label {
+  font-size: 0.72em;
+  opacity: 0.92;
+}
+
+.bn-boxen__badge-price {
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.bn-boxen__badge-compare {
+  font-size: 0.64em;
+  opacity: 0.85;
+}
+
+/* Bild füllt den unteren Bereich der Kachel. */
+.bn-boxen__media {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 160px;
+}
+
+.bn-boxen__image {
+  max-width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: contain;
+}
+
+/* Warenkorb-Button unten rechts. */
+.bn-boxen__cart {
+  position: absolute;
+  right: var(--bn-boxen-tile-pad);
+  bottom: var(--bn-boxen-tile-pad);
+  z-index: 4;
+}
+
+.bn-boxen__add-form {
+  margin: 0;
+}
+
+.bn-boxen__cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bn-boxen-cart);
+  height: var(--bn-boxen-cart);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brandnooz-color-bg, #fff);
+  color: var(--brandnooz-color-ink, #01322c);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.bn-boxen__cart-btn:hover,
+.bn-boxen__cart-btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.bn-boxen__cart-btn:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 2px;
+}
+
+.bn-boxen__cart-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bn-boxen__spinner .spinner {
+  width: 22px;
+  height: 22px;
+  animation: bn-boxen-rotate 0.7s linear infinite;
+}
+
+.bn-boxen__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes bn-boxen-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Dots (mobil) --- */
+.bn-boxen__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.bn-boxen__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.25;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.bn-boxen__dot.is-active {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.bn-boxen__dot:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-boxen__grid {
+    scroll-behavior: auto;
+  }
+  .bn-boxen__cart-btn,
+  .bn-boxen__dot {
+    transition: none;
+  }
+}
+
+/* --- Desktop: Grid statt Slider --- */
+@media screen and (min-width: 750px) {
+  .bn-boxen__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bn-boxen-cols, 3), 1fr);
+    overflow: visible;
+    gap: 24px;
+  }
+
+  .bn-boxen__tile {
+    flex: none;
+  }
+
+  .bn-boxen__dots {
+    display: none;
+  }
+}

@@ -1,0 +1,272 @@
+/* ---------------------------------------------------------------------------
+ * bn-how-it-works.css — „How it works" mit aufklappbaren Bild-Karten.
+ *
+ * BEM-Prefix `.bn-hiw`. Eine DOM-Struktur, per Grid-Areas umgeschichtet
+ * (CTA = ein Element). Mobil: Scroll-Snap-Slider (2 + Peek). Desktop: Grid
+ * (oder Slider, wenn mehr Karten als Spalten). Settings → CSS-Custom-Props.
+ * ------------------------------------------------------------------------- */
+
+.bn-hiw {
+  /* Konstanten (Regel 43). */
+  --bn-hiw-bp: 750px;
+  --bn-hiw-peek: 43%;
+  --bn-hiw-gap: 12px;
+  --bn-hiw-gap-desktop: 16px;
+  --bn-hiw-radius: 14px;
+  --bn-hiw-pad: 14px;
+  --bn-hiw-indicator: 18px;
+
+  padding: 48px 20px;
+  background: var(--bn-hiw-bg, var(--brandnooz-color-surface, var(--bn-green-100)));
+}
+
+.bn-hiw__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "heading"
+    "cards";
+}
+
+.bn-hiw__inner--has-cta {
+  grid-template-areas:
+    "heading"
+    "cards"
+    "cta";
+}
+
+.bn-hiw__heading {
+  grid-area: heading;
+  margin: 0;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-size: var(--bn-text-size, var(--bn-hiw-heading-size, 36px));
+  line-height: 1.1;
+}
+
+.bn-hiw__cards {
+  grid-area: cards;
+}
+
+.bn-hiw__cta {
+  grid-area: cta;
+  justify-self: stretch;
+  text-align: center;
+}
+
+.bn-hiw__cta-text {
+  margin-inline-end: 0.4em;
+}
+
+.bn-hiw__cta .icon-arrow {
+  width: 1.1em;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* --- Karten: mobil Scroll-Snap-Slider (2 sichtbar + Peek der 3.) --- */
+.bn-hiw__cards {
+  display: flex;
+  gap: var(--bn-hiw-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.bn-hiw__cards::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-hiw__card {
+  position: relative;
+  flex: 0 0 var(--bn-hiw-peek);
+  scroll-snap-align: start;
+  aspect-ratio: var(--bn-hiw-ratio, 3 / 4);
+  border-radius: var(--bn-hiw-radius);
+  overflow: hidden;
+  background: var(--bn-green-900, #01322c);
+}
+
+.bn-hiw__summary {
+  position: absolute;
+  inset: 0;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bn-hiw__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bn-hiw__summary:focus-visible {
+  outline: 3px solid var(--brandnooz-color-accent, #25b590);
+  outline-offset: -3px;
+}
+
+.bn-hiw__media {
+  position: absolute;
+  inset: 0;
+}
+
+.bn-hiw__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lesbarkeits-Scrim (dekorativ). Geschlossen: unten dunkel. */
+.bn-hiw__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 55%);
+  transition: background 0.2s ease;
+}
+
+.bn-hiw__card[open] .bn-hiw__scrim {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.25));
+}
+
+.bn-hiw__label {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: var(--bn-hiw-pad);
+  color: #fff;
+}
+
+/* Geöffnet: Label nach oben. */
+.bn-hiw__card[open] .bn-hiw__label {
+  inset-block-end: auto;
+  inset-block-start: 0;
+}
+
+.bn-hiw__label-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.bn-hiw__num::after {
+  content: ".";
+}
+
+/* +/− Indikator rein per CSS (dekorativ). */
+.bn-hiw__indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--bn-hiw-indicator);
+  height: var(--bn-hiw-indicator);
+}
+
+.bn-hiw__indicator::before,
+.bn-hiw__indicator::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: var(--bn-hiw-indicator);
+  height: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bn-hiw__indicator::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.bn-hiw__card[open] .bn-hiw__indicator::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Panel-Text als Overlay über dem Bild (Kartenhöhe bleibt konstant). */
+.bn-hiw__panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--bn-hiw-pad) + 2rem);
+  inset-block-end: 0;
+  overflow: auto;
+  padding: 0 var(--bn-hiw-pad) var(--bn-hiw-pad);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.bn-hiw__panel a {
+  pointer-events: auto;
+  color: inherit;
+}
+
+.bn-hiw__panel > :first-child {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-hiw__scrim,
+  .bn-hiw__indicator::before,
+  .bn-hiw__indicator::after {
+    transition: none;
+  }
+}
+
+/* --- Desktop --- */
+@media screen and (min-width: 750px) {
+  .bn-hiw__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "cards";
+    gap: 28px;
+  }
+
+  .bn-hiw__inner--has-cta {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "heading cta"
+      "cards   cards";
+    align-items: center;
+  }
+
+  .bn-hiw__cta {
+    justify-self: end;
+    align-self: center;
+  }
+
+  /* Standard: Grid mit columns_desktop Spalten, kein Scroll. */
+  .bn-hiw__cards {
+    display: grid;
+    grid-template-columns: repeat(var(--bn-hiw-cols, 4), 1fr);
+    gap: var(--bn-hiw-gap-desktop);
+    overflow: visible;
+  }
+
+  .bn-hiw__card {
+    flex: none;
+  }
+
+  /* Mehr Karten als Spalten → Slider auch auf Desktop. */
+  .bn-hiw__cards--slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .bn-hiw__cards--slider .bn-hiw__card {
+    flex: 0 0 calc((100% - (var(--bn-hiw-cols) - 1) * var(--bn-hiw-gap-desktop)) / var(--bn-hiw-cols));
+  }
+}
