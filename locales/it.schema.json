@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "Brandnooz Fisarmonica",
+      "presets": {
+        "name": "Brandnooz Fisarmonica"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "heading_color": {
+          "label": "Colore del titolo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "background_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "header_layout": {
+          "content": "Layout e media"
+        },
+        "layout": {
+          "label": "Disposizione",
+          "options__1": {
+            "label": "Immagine a sinistra"
+          },
+          "options__2": {
+            "label": "Immagine a destra"
+          }
+        },
+        "media_type": {
+          "label": "Sorgente immagine",
+          "options__1": {
+            "label": "Immagine"
+          },
+          "options__2": {
+            "label": "Prodotto"
+          }
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Usata quando la sorgente = immagine."
+        },
+        "product": {
+          "label": "Prodotto",
+          "info": "Quando la sorgente = prodotto viene usata l'immagine in evidenza del prodotto."
+        },
+        "header_typography": {
+          "content": "Tipografia"
+        },
+        "item_heading_size": {
+          "label": "Dimensione del titolo voce"
+        },
+        "body_size": {
+          "label": "Dimensione del testo"
+        },
+        "header_behavior": {
+          "content": "Comportamento"
+        },
+        "single_open": {
+          "label": "Mantieni aperta una sola voce",
+          "info": "Aprendo una voce le altre si chiudono."
+        },
+        "header_cta": {
+          "content": "Invito all'azione"
+        },
+        "cta_show": {
+          "label": "Mostra CTA"
+        },
+        "cta_text": {
+          "label": "Testo del CTA"
+        },
+        "cta_link": {
+          "label": "Link del CTA"
+        },
+        "cta_style": {
+          "label": "Stile del CTA",
+          "options__1": {
+            "label": "Predefinito (pulsante globale)"
+          },
+          "options__2": {
+            "label": "Primario"
+          },
+          "options__3": {
+            "label": "Secondario"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Voce della fisarmonica",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__none": {
+                "label": "Nessuna icona"
+              },
+              "options__chef": {
+                "label": "Cappello da chef"
+              },
+              "options__plate": {
+                "label": "Piatto"
+              },
+              "options__leaf": {
+                "label": "Foglia"
+              },
+              "options__apple": {
+                "label": "Mela"
+              },
+              "options__shield": {
+                "label": "Scudo"
+              },
+              "options__check": {
+                "label": "Segno di spunta"
+              },
+              "options__heart": {
+                "label": "Cuore"
+              },
+              "options__star": {
+                "label": "Stella"
+              },
+              "options__truck": {
+                "label": "Furgone delle consegne"
+              },
+              "options__box": {
+                "label": "Scatola"
+              },
+              "options__clock": {
+                "label": "Orologio"
+              },
+              "options__gift": {
+                "label": "Regalo"
+              },
+              "options__recycle": {
+                "label": "Riciclo"
+              },
+              "options__lock": {
+                "label": "Lucchetto"
+              },
+              "options__support": {
+                "label": "Assistenza"
+              },
+              "options__percent": {
+                "label": "Sconto"
+              }
+            },
+            "item_heading": {
+              "label": "Titolo della voce"
+            },
+            "item_heading_bold": {
+              "label": "Titolo in grassetto"
+            },
+            "item_text": {
+              "label": "Testo"
+            },
+            "open_by_default": {
+              "label": "Aperto per impostazione predefinita"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

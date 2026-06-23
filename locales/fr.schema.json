@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "Brandnooz Accordéon",
+      "presets": {
+        "name": "Brandnooz Accordéon"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenu"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "heading_tag": {
+          "label": "Élément de titre"
+        },
+        "heading_size": {
+          "label": "Taille du titre"
+        },
+        "heading_color": {
+          "label": "Couleur du titre",
+          "info": "Vide = valeur globale / du thème."
+        },
+        "text_color": {
+          "label": "Couleur du texte",
+          "info": "Vide = valeur globale / du thème."
+        },
+        "background_color": {
+          "label": "Couleur de fond",
+          "info": "Vide = valeur globale / du thème."
+        },
+        "header_layout": {
+          "content": "Mise en page et médias"
+        },
+        "layout": {
+          "label": "Disposition",
+          "options__1": {
+            "label": "Image à gauche"
+          },
+          "options__2": {
+            "label": "Image à droite"
+          }
+        },
+        "media_type": {
+          "label": "Source de l'image",
+          "options__1": {
+            "label": "Image"
+          },
+          "options__2": {
+            "label": "Produit"
+          }
+        },
+        "image": {
+          "label": "Image",
+          "info": "Utilisée lorsque la source = image."
+        },
+        "product": {
+          "label": "Produit",
+          "info": "L'image principale du produit est utilisée lorsque la source = produit."
+        },
+        "header_typography": {
+          "content": "Typographie"
+        },
+        "item_heading_size": {
+          "label": "Taille du titre d'entrée"
+        },
+        "body_size": {
+          "label": "Taille du texte courant"
+        },
+        "header_behavior": {
+          "content": "Comportement"
+        },
+        "single_open": {
+          "label": "N'ouvrir qu'une seule entrée à la fois",
+          "info": "L'ouverture d'une entrée ferme les autres."
+        },
+        "header_cta": {
+          "content": "Appel à l'action"
+        },
+        "cta_show": {
+          "label": "Afficher le CTA"
+        },
+        "cta_text": {
+          "label": "Libellé du CTA"
+        },
+        "cta_link": {
+          "label": "Lien du CTA"
+        },
+        "cta_style": {
+          "label": "Style du CTA",
+          "options__1": {
+            "label": "Par défaut (bouton global)"
+          },
+          "options__2": {
+            "label": "Principal"
+          },
+          "options__3": {
+            "label": "Secondaire"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Entrée d'accordéon",
+          "settings": {
+            "icon": {
+              "label": "Icône",
+              "options__none": {
+                "label": "Aucune icône"
+              },
+              "options__chef": {
+                "label": "Toque de chef"
+              },
+              "options__plate": {
+                "label": "Assiette"
+              },
+              "options__leaf": {
+                "label": "Feuille"
+              },
+              "options__apple": {
+                "label": "Pomme"
+              },
+              "options__shield": {
+                "label": "Bouclier"
+              },
+              "options__check": {
+                "label": "Coche"
+              },
+              "options__heart": {
+                "label": "Cœur"
+              },
+              "options__star": {
+                "label": "Étoile"
+              },
+              "options__truck": {
+                "label": "Camion de livraison"
+              },
+              "options__box": {
+                "label": "Boîte"
+              },
+              "options__clock": {
+                "label": "Horloge"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__recycle": {
+                "label": "Recyclage"
+              },
+              "options__lock": {
+                "label": "Cadenas"
+              },
+              "options__support": {
+                "label": "Assistance"
+              },
+              "options__percent": {
+                "label": "Remise"
+              }
+            },
+            "item_heading": {
+              "label": "Titre de l'entrée"
+            },
+            "item_heading_bold": {
+              "label": "Titre en gras"
+            },
+            "item_text": {
+              "label": "Texte"
+            },
+            "open_by_default": {
+              "label": "Ouvert par défaut"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "heading_color": {
+          "label": "",
+          "info": ""
+        },
+        "text_color": {
+          "label": "",
+          "info": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "layout": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "media_type": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "image": {
+          "label": "",
+          "info": ""
+        },
+        "product": {
+          "label": "",
+          "info": ""
+        },
+        "header_typography": {
+          "content": ""
+        },
+        "item_heading_size": {
+          "label": ""
+        },
+        "body_size": {
+          "label": ""
+        },
+        "header_behavior": {
+          "content": ""
+        },
+        "single_open": {
+          "label": "",
+          "info": ""
+        },
+        "header_cta": {
+          "content": ""
+        },
+        "cta_show": {
+          "label": ""
+        },
+        "cta_text": {
+          "label": ""
+        },
+        "cta_link": {
+          "label": ""
+        },
+        "cta_style": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__none": {
+                "label": ""
+              },
+              "options__chef": {
+                "label": ""
+              },
+              "options__plate": {
+                "label": ""
+              },
+              "options__leaf": {
+                "label": ""
+              },
+              "options__apple": {
+                "label": ""
+              },
+              "options__shield": {
+                "label": ""
+              },
+              "options__check": {
+                "label": ""
+              },
+              "options__heart": {
+                "label": ""
+              },
+              "options__star": {
+                "label": ""
+              },
+              "options__truck": {
+                "label": ""
+              },
+              "options__box": {
+                "label": ""
+              },
+              "options__clock": {
+                "label": ""
+              },
+              "options__gift": {
+                "label": ""
+              },
+              "options__recycle": {
+                "label": ""
+              },
+              "options__lock": {
+                "label": ""
+              },
+              "options__support": {
+                "label": ""
+              },
+              "options__percent": {
+                "label": ""
+              }
+            },
+            "item_heading": {
+              "label": ""
+            },
+            "item_heading_bold": {
+              "label": ""
+            },
+            "item_text": {
+              "label": ""
+            },
+            "open_by_default": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

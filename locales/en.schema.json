@@ -432,6 +432,180 @@
     }
   },
   "sections": {
+    "bn-akkordeon": {
+      "name": "Brandnooz Accordion",
+      "presets": {
+        "name": "Brandnooz Accordion"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Content"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_tag": {
+          "label": "Heading element"
+        },
+        "heading_size": {
+          "label": "Heading size"
+        },
+        "heading_color": {
+          "label": "Heading colour",
+          "info": "Empty = global / theme default."
+        },
+        "text_color": {
+          "label": "Text colour",
+          "info": "Empty = global / theme default."
+        },
+        "background_color": {
+          "label": "Background colour",
+          "info": "Empty = global / theme default."
+        },
+        "header_layout": {
+          "content": "Layout & media"
+        },
+        "layout": {
+          "label": "Arrangement",
+          "options__1": {
+            "label": "Image left"
+          },
+          "options__2": {
+            "label": "Image right"
+          }
+        },
+        "media_type": {
+          "label": "Image source",
+          "options__1": {
+            "label": "Image"
+          },
+          "options__2": {
+            "label": "Product"
+          }
+        },
+        "image": {
+          "label": "Image",
+          "info": "Used when image source = image."
+        },
+        "product": {
+          "label": "Product",
+          "info": "The product's featured image is used when image source = product."
+        },
+        "header_typography": {
+          "content": "Typography"
+        },
+        "item_heading_size": {
+          "label": "Entry heading size"
+        },
+        "body_size": {
+          "label": "Body text size"
+        },
+        "header_behavior": {
+          "content": "Behaviour"
+        },
+        "single_open": {
+          "label": "Keep only one entry open",
+          "info": "Opening an entry closes the others."
+        },
+        "header_cta": {
+          "content": "Call to action"
+        },
+        "cta_show": {
+          "label": "Show CTA"
+        },
+        "cta_text": {
+          "label": "CTA label"
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "cta_style": {
+          "label": "CTA style",
+          "options__1": {
+            "label": "Default (global button)"
+          },
+          "options__2": {
+            "label": "Primary"
+          },
+          "options__3": {
+            "label": "Secondary"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Accordion entry",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__none": {
+                "label": "No icon"
+              },
+              "options__chef": {
+                "label": "Chef's hat"
+              },
+              "options__plate": {
+                "label": "Plate"
+              },
+              "options__leaf": {
+                "label": "Leaf"
+              },
+              "options__apple": {
+                "label": "Apple"
+              },
+              "options__shield": {
+                "label": "Shield"
+              },
+              "options__check": {
+                "label": "Check mark"
+              },
+              "options__heart": {
+                "label": "Heart"
+              },
+              "options__star": {
+                "label": "Star"
+              },
+              "options__truck": {
+                "label": "Delivery truck"
+              },
+              "options__box": {
+                "label": "Box"
+              },
+              "options__clock": {
+                "label": "Clock"
+              },
+              "options__gift": {
+                "label": "Gift"
+              },
+              "options__recycle": {
+                "label": "Recycling"
+              },
+              "options__lock": {
+                "label": "Lock"
+              },
+              "options__support": {
+                "label": "Support"
+              },
+              "options__percent": {
+                "label": "Discount"
+              }
+            },
+            "item_heading": {
+              "label": "Entry heading"
+            },
+            "item_heading_bold": {
+              "label": "Bold heading"
+            },
+            "item_text": {
+              "label": "Text"
+            },
+            "open_by_default": {
+              "label": "Open by default"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {
