@@ -855,6 +855,7 @@
       "widget_fallback_link": "Read reviews on Trustpilot"
     },
     "hero": {
+      "trust_default_alt": "See our customer reviews",
       "role_description": "Hero slideshow",
       "slide_role": "Slide",
       "slide_label": "Slide {{ index }} of {{ total }}",

@@ -1,12 +1,11 @@
 {{ 'brandnooz-hero-burst.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign portrait = section.settings.portrait
-  assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
   assign bg_image = section.settings.bg_image
   assign heading_tag = section.settings.heading_tag | default: 'h1'
   assign heading_size = section.settings.heading_size | default: 0
   assign overlay_opacity = section.settings.bg_overlay | default: 0 | divided_by: 100.0
+  assign desktop_layout = section.settings.desktop_layout | default: 'text_left_image_right'
 -%}
 
 {%- capture hero_style -%}
@@ -21,12 +20,13 @@
   {%- if section.settings.heading_offset_x != 0 %}--hero-heading-x:{{ section.settings.heading_offset_x }}px;{% endif -%}
   {%- if section.settings.heading_offset_y != 0 %}--hero-heading-y:{{ section.settings.heading_offset_y }}px;{% endif -%}
   {%- if overlay_opacity > 0 %}--hero-overlay:{{ overlay_opacity }};{% endif -%}
+  {%- if section.settings.text_color != blank %}--hero-text-color:{{ section.settings.text_color }};{% endif -%}
 {%- endcapture -%}
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
 {%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %} {{ bn_scheme_class | strip }}"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %} {{ bn_scheme_class | strip }}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -45,6 +45,9 @@
       }}
     </div>
   {%- endif -%}
+
+  {%- render 'brandnooz-hero-burst-trust', section: section -%}
+
   <div class="brandnooz-hero-burst__grid">
     <div class="brandnooz-hero-burst__text">
       {%- if section.settings.eyebrow != blank -%}
@@ -107,50 +110,7 @@
     </div>
 
     {%- if section.settings.show_visual -%}
-    <div class="brandnooz-hero-burst__visual">
-      {%- if portrait != blank -%}
-        <div class="brandnooz-hero-burst__portrait{% if section.settings.portrait_shape == 'plain' %} brandnooz-hero-burst__portrait--plain{% endif %}">
-          {{
-            portrait
-            | image_url: width: 800
-            | image_tag:
-                widths: '280, 380, 560, 760',
-                sizes: '(min-width: 900px) 380px, 280px',
-                loading: 'eager',
-                fetchpriority: 'high',
-                alt: portrait_alt,
-                class: 'brandnooz-hero-burst__portrait-img'
-          }}
-        </div>
-      {%- endif -%}
-
-      {%- if section.settings.show_bubble and section.settings.bubble_text != blank -%}
-        <span class="brandnooz-hero-burst__bubble" aria-hidden="true">
-          {{- section.settings.bubble_text | escape | newline_to_br -}}
-        </span>
-      {%- endif -%}
-
-      {%- if section.settings.show_oval and section.settings.oval_text != blank -%}
-        <span class="brandnooz-hero-burst__oval" aria-hidden="true">
-          {{- section.settings.oval_text | escape -}}
-        </span>
-      {%- endif -%}
-
-      {%- if section.settings.show_stack -%}
-        <div class="brandnooz-hero-burst__stack" aria-hidden="true">
-          {%- if section.settings.stack_symbol != blank -%}
-            <span class="brandnooz-hero-burst__stack-symbol">
-              {{- section.settings.stack_symbol | escape -}}
-            </span>
-          {%- endif -%}
-          {%- if section.settings.stack_caption != blank -%}
-            <span class="brandnooz-hero-burst__stack-caption">
-              {{- section.settings.stack_caption | escape | newline_to_br -}}
-            </span>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    </div>
+      {%- render 'brandnooz-hero-burst-visual', section: section -%}
     {%- endif -%}
   </div>
 </section>
@@ -187,6 +147,18 @@
       "id": "bg_color",
       "label": "Hintergrundfarbe",
       "info": "Leer = Theme-Standard. Wird vom Marken-Farbschema überschrieben, falls gewählt."
+    },
+    { "type": "color", "id": "text_color", "label": "t:sections.brandnooz-hero-burst.settings.text_color.label", "info": "t:sections.brandnooz-hero-burst.settings.text_color.info" },
+    { "type": "header", "content": "t:sections.brandnooz-hero-burst.settings.header_layout.content" },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.label",
+      "default": "text_left_image_right",
+      "options": [
+        { "value": "text_left_image_right", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__1.label" },
+        { "value": "text_right_image_left", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__2.label" }
+      ]
     },
     { "type": "header", "content": "Marken-Farbschema" },
     { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
@@ -436,6 +408,52 @@
       "id": "stack_caption",
       "label": "t:sections.brandnooz-hero-burst.settings.stack_caption.label",
       "default": "8–12 Produkte\nim Wert von 25€+"
+    },
+    { "type": "header", "content": "t:sections.brandnooz-hero-burst.settings.header_trust.content" },
+    { "type": "checkbox", "id": "trust_show", "label": "t:sections.brandnooz-hero-burst.settings.trust_show.label", "default": false },
+    {
+      "type": "image_picker",
+      "id": "trust_image",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_image.label"
+    },
+    {
+      "type": "url",
+      "id": "trust_link",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_link.label"
+    },
+    {
+      "type": "text",
+      "id": "trust_alt",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_alt.label",
+      "info": "t:sections.brandnooz-hero-burst.settings.trust_alt.info"
+    },
+    {
+      "type": "select",
+      "id": "trust_position_desktop",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_position_desktop.label",
+      "default": "top_right",
+      "options": [
+        { "value": "top_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_left" },
+        { "value": "top_center", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_center" },
+        { "value": "top_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_right" },
+        { "value": "bottom_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_left" },
+        { "value": "bottom_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_right" },
+        { "value": "hidden", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.hidden" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "trust_position_mobile",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_position_mobile.label",
+      "default": "top_right",
+      "options": [
+        { "value": "top_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_left" },
+        { "value": "top_center", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_center" },
+        { "value": "top_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_right" },
+        { "value": "bottom_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_left" },
+        { "value": "bottom_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_right" },
+        { "value": "hidden", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.hidden" }
+      ]
     }
   ],
   "blocks": [

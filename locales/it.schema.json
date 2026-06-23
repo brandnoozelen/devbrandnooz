@@ -812,6 +812,52 @@
         "name": ""
       },
       "settings": {
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore del tema."
+        },
+        "header_layout": {
+          "content": "Layout (desktop)"
+        },
+        "desktop_layout": {
+          "label": "Disposizione (desktop)",
+          "options__1": {
+            "label": "Testo a sinistra / immagine a destra"
+          },
+          "options__2": {
+            "label": "Testo a destra / immagine a sinistra"
+          }
+        },
+        "header_trust": {
+          "content": "Badge di fiducia (valutazione)"
+        },
+        "trust_show": {
+          "label": "Mostra il badge"
+        },
+        "trust_image": {
+          "label": "Immagine del badge"
+        },
+        "trust_link": {
+          "label": "Link alle recensioni"
+        },
+        "trust_alt": {
+          "label": "Testo alternativo / del link",
+          "info": "Vuoto = traduzione predefinita."
+        },
+        "trust_position_desktop": {
+          "label": "Posizione (desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Posizione (mobile)"
+        },
+        "trust_pos_options": {
+          "top_left": "In alto a sinistra",
+          "top_center": "In alto al centro",
+          "top_right": "In alto a destra",
+          "bottom_left": "In basso a sinistra",
+          "bottom_right": "In basso a destra",
+          "hidden": "Nascosto"
+        },
         "header_text": {
           "content": ""
         },

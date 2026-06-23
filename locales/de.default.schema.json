@@ -812,6 +812,52 @@
         "name": "Brandnooz Hero (Burst)"
       },
       "settings": {
+        "text_color": {
+          "label": "Schriftfarbe",
+          "info": "Leer = Theme-Standard."
+        },
+        "header_layout": {
+          "content": "Layout (Desktop)"
+        },
+        "desktop_layout": {
+          "label": "Anordnung (Desktop)",
+          "options__1": {
+            "label": "Text links / Bild rechts"
+          },
+          "options__2": {
+            "label": "Text rechts / Bild links"
+          }
+        },
+        "header_trust": {
+          "content": "Trust-Badge (Bewertung)"
+        },
+        "trust_show": {
+          "label": "Trust-Badge anzeigen"
+        },
+        "trust_image": {
+          "label": "Badge-Grafik"
+        },
+        "trust_link": {
+          "label": "Link zu den Bewertungen"
+        },
+        "trust_alt": {
+          "label": "Alt-/Linktext",
+          "info": "Leer = Standard-Übersetzung."
+        },
+        "trust_position_desktop": {
+          "label": "Position (Desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Position (Mobil)"
+        },
+        "trust_pos_options": {
+          "top_left": "Oben links",
+          "top_center": "Oben mittig",
+          "top_right": "Oben rechts",
+          "bottom_left": "Unten links",
+          "bottom_right": "Unten rechts",
+          "hidden": "Ausblenden"
+        },
         "header_text": {
           "content": "Text"
         },

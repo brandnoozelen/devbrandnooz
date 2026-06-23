@@ -1,0 +1,32 @@
+{%- comment -%}
+  brandnooz-hero-burst-trust — Trust-Badge (Bild-Overlay) des Hero, unabhängig
+  für Desktop/Mobil positionierbar. Ausgelagert als Partial (Regel 27).
+
+  Parameter: section (das Hero-Section-Objekt).
+  Rendert nichts, wenn trust_show aus oder kein Bild gesetzt ist.
+{%- endcomment -%}
+{%- liquid
+  unless section.settings.trust_show and section.settings.trust_image != blank
+    break
+  endunless
+  assign trust_alt = section.settings.trust_alt
+  if trust_alt == blank
+    assign trust_alt = 'brandnooz.hero.trust_default_alt' | t
+  endif
+  capture trust_badge_img
+    echo section.settings.trust_image | image_url: width: 360 | image_tag: widths: '120, 180, 240, 360', sizes: '180px', loading: 'lazy', alt: trust_alt, class: 'brandnooz-hero-burst__trust-badge-img'
+  endcapture
+-%}
+<div
+  class="brandnooz-hero-burst__trust-badge"
+  data-trust-desktop="{{ section.settings.trust_position_desktop }}"
+  data-trust-mobile="{{ section.settings.trust_position_mobile }}"
+>
+  {%- if section.settings.trust_link != blank -%}
+    <a class="brandnooz-hero-burst__trust-badge-link" href="{{ section.settings.trust_link }}">
+      {{- trust_badge_img -}}
+    </a>
+  {%- else -%}
+    {{- trust_badge_img -}}
+  {%- endif -%}
+</div>

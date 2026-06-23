@@ -812,6 +812,52 @@
         "name": ""
       },
       "settings": {
+        "text_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "desktop_layout": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "header_trust": {
+          "content": ""
+        },
+        "trust_show": {
+          "label": ""
+        },
+        "trust_image": {
+          "label": ""
+        },
+        "trust_link": {
+          "label": ""
+        },
+        "trust_alt": {
+          "label": "",
+          "info": ""
+        },
+        "trust_position_desktop": {
+          "label": ""
+        },
+        "trust_position_mobile": {
+          "label": ""
+        },
+        "trust_pos_options": {
+          "top_left": "",
+          "top_center": "",
+          "top_right": "",
+          "bottom_left": "",
+          "bottom_right": "",
+          "hidden": ""
+        },
         "header_text": {
           "content": ""
         },
