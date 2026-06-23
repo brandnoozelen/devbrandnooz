@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Encabezado"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "heading_tag": {
+          "label": "Elemento del título"
+        },
+        "heading_size": {
+          "label": "Tamaño del título"
+        },
+        "heading_alignment": {
+          "label": "Alineación del título",
+          "options__1": {
+            "label": "Izquierda"
+          },
+          "options__2": {
+            "label": "Centro"
+          },
+          "options__3": {
+            "label": "Derecha"
+          }
+        },
+        "header_source": {
+          "content": "Origen"
+        },
+        "source": {
+          "label": "Origen de las tarjetas",
+          "options__1": {
+            "label": "Bloques manuales"
+          },
+          "options__2": {
+            "label": "Colección"
+          }
+        },
+        "collection": {
+          "label": "Colección",
+          "info": "Se usa cuando el origen = colección."
+        },
+        "products_limit": {
+          "label": "Número de tarjetas"
+        },
+        "header_cards": {
+          "content": "Tarjetas"
+        },
+        "card_media_bg": {
+          "label": "Color de medios por defecto"
+        },
+        "card_heading_size": {
+          "label": "Tamaño del título de tarjeta"
+        },
+        "card_text_size": {
+          "label": "Tamaño del subtítulo/enlace"
+        },
+        "link_text_default": {
+          "label": "Texto de enlace por defecto"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Tarjeta de producto",
+          "settings": {
+            "product": {
+              "label": "Producto / caja"
+            },
+            "title_override": {
+              "label": "Reemplazo del título"
+            },
+            "subtitle": {
+              "label": "Subtítulo"
+            },
+            "media_bg": {
+              "label": "Color de medios"
+            }
+          }
+        },
+        "custom": {
+          "name": "Tarjeta libre",
+          "settings": {
+            "image": {
+              "label": "Imagen"
+            },
+            "media_bg": {
+              "label": "Color de medios"
+            },
+            "title": {
+              "label": "Título"
+            },
+            "subtitle": {
+              "label": "Subtítulo"
+            },
+            "link_text": {
+              "label": "Texto del enlace"
+            },
+            "link_url": {
+              "label": "URL del enlace"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

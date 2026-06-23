@@ -486,6 +486,14 @@
     }
   },
   "brandnooz": {
+      "box_slider": {
+        "heading_fallback": "More boxes",
+        "carousel_aria": "Boxes carousel",
+        "prev_aria": "Previous boxes",
+        "next_aria": "More boxes",
+        "dots_aria": "Slider pagination",
+        "dot_aria": "Page {{ number }}"
+      },
     "header": {
       "account_login": "Sign in",
       "account_logged_in": "Hi, {{ name }}",

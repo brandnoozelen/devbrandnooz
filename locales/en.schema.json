@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Header"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_tag": {
+          "label": "Heading element"
+        },
+        "heading_size": {
+          "label": "Heading size"
+        },
+        "heading_alignment": {
+          "label": "Heading alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Centre"
+          },
+          "options__3": {
+            "label": "Right"
+          }
+        },
+        "header_source": {
+          "content": "Source"
+        },
+        "source": {
+          "label": "Card source",
+          "options__1": {
+            "label": "Manual blocks"
+          },
+          "options__2": {
+            "label": "Collection"
+          }
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Used when source = collection."
+        },
+        "products_limit": {
+          "label": "Number of cards"
+        },
+        "header_cards": {
+          "content": "Cards"
+        },
+        "card_media_bg": {
+          "label": "Default media colour"
+        },
+        "card_heading_size": {
+          "label": "Card title size"
+        },
+        "card_text_size": {
+          "label": "Card subtitle/link size"
+        },
+        "link_text_default": {
+          "label": "Default link text"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Product card",
+          "settings": {
+            "product": {
+              "label": "Product / box"
+            },
+            "title_override": {
+              "label": "Title override"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "media_bg": {
+              "label": "Media colour"
+            }
+          }
+        },
+        "custom": {
+          "name": "Custom card",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "media_bg": {
+              "label": "Media colour"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "link_text": {
+              "label": "Link text"
+            },
+            "link_url": {
+              "label": "Link URL"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

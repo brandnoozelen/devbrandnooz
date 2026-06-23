@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "Brandnooz Box-Slider",
+      "presets": {
+        "name": "Brandnooz Box-Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Kopfbereich"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "heading_tag": {
+          "label": "Überschrift-Element"
+        },
+        "heading_size": {
+          "label": "Schriftgröße Überschrift"
+        },
+        "heading_alignment": {
+          "label": "Ausrichtung Überschrift",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Mitte"
+          },
+          "options__3": {
+            "label": "Rechts"
+          }
+        },
+        "header_source": {
+          "content": "Quelle"
+        },
+        "source": {
+          "label": "Karten-Quelle",
+          "options__1": {
+            "label": "Manuelle Blöcke"
+          },
+          "options__2": {
+            "label": "Collection"
+          }
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Wird bei Quelle = Collection genutzt."
+        },
+        "products_limit": {
+          "label": "Anzahl Karten"
+        },
+        "header_cards": {
+          "content": "Karten"
+        },
+        "card_media_bg": {
+          "label": "Default-Medienfarbe"
+        },
+        "card_heading_size": {
+          "label": "Schriftgröße Karten-Titel"
+        },
+        "card_text_size": {
+          "label": "Schriftgröße Subtitle/Link"
+        },
+        "link_text_default": {
+          "label": "Default-Linktext"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Produkt-Karte",
+          "settings": {
+            "product": {
+              "label": "Produkt / Box"
+            },
+            "title_override": {
+              "label": "Titel-Override"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "media_bg": {
+              "label": "Medienfarbe"
+            }
+          }
+        },
+        "custom": {
+          "name": "Freie Karte",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "media_bg": {
+              "label": "Medienfarbe"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "link_text": {
+              "label": "Linktext"
+            },
+            "link_url": {
+              "label": "Link-Ziel"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Kategorien",
       "settings": {

@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "heading_alignment": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "header_source": {
+          "content": ""
+        },
+        "source": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "collection": {
+          "label": "",
+          "info": ""
+        },
+        "products_limit": {
+          "label": ""
+        },
+        "header_cards": {
+          "content": ""
+        },
+        "card_media_bg": {
+          "label": ""
+        },
+        "card_heading_size": {
+          "label": ""
+        },
+        "card_text_size": {
+          "label": ""
+        },
+        "link_text_default": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "",
+          "settings": {
+            "product": {
+              "label": ""
+            },
+            "title_override": {
+              "label": ""
+            },
+            "subtitle": {
+              "label": ""
+            },
+            "media_bg": {
+              "label": ""
+            }
+          }
+        },
+        "custom": {
+          "name": "",
+          "settings": {
+            "image": {
+              "label": ""
+            },
+            "media_bg": {
+              "label": ""
+            },
+            "title": {
+              "label": ""
+            },
+            "subtitle": {
+              "label": ""
+            },
+            "link_text": {
+              "label": ""
+            },
+            "link_url": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

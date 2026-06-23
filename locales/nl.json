@@ -486,6 +486,14 @@
     }
   },
   "brandnooz": {
+      "box_slider": {
+        "heading_fallback": "Meer boxen",
+        "carousel_aria": "Box-carrousel",
+        "prev_aria": "Vorige boxen",
+        "next_aria": "Meer boxen",
+        "dots_aria": "Slider-paginering",
+        "dot_aria": "Pagina {{ number }}"
+      },
     "header": {
       "account_login": "",
       "account_logged_in": "",

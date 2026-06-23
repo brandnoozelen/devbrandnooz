@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Intestazione"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "heading_alignment": {
+          "label": "Allineamento del titolo",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          },
+          "options__3": {
+            "label": "Destra"
+          }
+        },
+        "header_source": {
+          "content": "Origine"
+        },
+        "source": {
+          "label": "Origine delle schede",
+          "options__1": {
+            "label": "Blocchi manuali"
+          },
+          "options__2": {
+            "label": "Collezione"
+          }
+        },
+        "collection": {
+          "label": "Collezione",
+          "info": "Usata quando l'origine = collezione."
+        },
+        "products_limit": {
+          "label": "Numero di schede"
+        },
+        "header_cards": {
+          "content": "Schede"
+        },
+        "card_media_bg": {
+          "label": "Colore media predefinito"
+        },
+        "card_heading_size": {
+          "label": "Dimensione del titolo della scheda"
+        },
+        "card_text_size": {
+          "label": "Dimensione del sottotitolo/link"
+        },
+        "link_text_default": {
+          "label": "Testo del link predefinito"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Scheda prodotto",
+          "settings": {
+            "product": {
+              "label": "Prodotto / box"
+            },
+            "title_override": {
+              "label": "Sostituzione del titolo"
+            },
+            "subtitle": {
+              "label": "Sottotitolo"
+            },
+            "media_bg": {
+              "label": "Colore media"
+            }
+          }
+        },
+        "custom": {
+          "name": "Scheda libera",
+          "settings": {
+            "image": {
+              "label": "Immagine"
+            },
+            "media_bg": {
+              "label": "Colore media"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "subtitle": {
+              "label": "Sottotitolo"
+            },
+            "link_text": {
+              "label": "Testo del link"
+            },
+            "link_url": {
+              "label": "URL del link"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

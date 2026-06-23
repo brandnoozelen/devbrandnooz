@@ -432,6 +432,114 @@
     }
   },
   "sections": {
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Koptekst"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "heading_alignment": {
+          "label": "Uitlijning kop",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Midden"
+          },
+          "options__3": {
+            "label": "Rechts"
+          }
+        },
+        "header_source": {
+          "content": "Bron"
+        },
+        "source": {
+          "label": "Kaartbron",
+          "options__1": {
+            "label": "Handmatige blokken"
+          },
+          "options__2": {
+            "label": "Collectie"
+          }
+        },
+        "collection": {
+          "label": "Collectie",
+          "info": "Gebruikt wanneer bron = collectie."
+        },
+        "products_limit": {
+          "label": "Aantal kaarten"
+        },
+        "header_cards": {
+          "content": "Kaarten"
+        },
+        "card_media_bg": {
+          "label": "Standaard mediakleur"
+        },
+        "card_heading_size": {
+          "label": "Tekengrootte kaarttitel"
+        },
+        "card_text_size": {
+          "label": "Tekengrootte subtitel/link"
+        },
+        "link_text_default": {
+          "label": "Standaard linktekst"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Productkaart",
+          "settings": {
+            "product": {
+              "label": "Product / box"
+            },
+            "title_override": {
+              "label": "Titel-override"
+            },
+            "subtitle": {
+              "label": "Subtitel"
+            },
+            "media_bg": {
+              "label": "Mediakleur"
+            }
+          }
+        },
+        "custom": {
+          "name": "Vrije kaart",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "media_bg": {
+              "label": "Mediakleur"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "subtitle": {
+              "label": "Subtitel"
+            },
+            "link_text": {
+              "label": "Linktekst"
+            },
+            "link_url": {
+              "label": "Link-URL"
+            }
+          }
+        }
+      }
+    },
     "category_tiles": {
       "name": "Brandnooz Category tiles",
       "settings": {

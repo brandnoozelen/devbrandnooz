@@ -1,0 +1,257 @@
+/* ---------------------------------------------------------------------------
+ * bn-box-slider.css — „Entdecke unsere weiteren Boxen": Karten-Slider.
+ *
+ * BEM-Prefix `.bn-box-slider`. Mobil: Scroll-Snap mit Peek der letzten Karte.
+ * Desktop: mehrere Karten + Pfeile + Dots. Settings → CSS-Custom-Properties.
+ * ------------------------------------------------------------------------- */
+
+.bn-box-slider {
+  --bn-bs-gap: 20px;
+  --bn-bs-peek: 80%;
+  --bn-bs-radius: 16px;
+  --bn-bs-nav: 40px;
+  --bn-bs-card-desktop: calc((100% - 5 * var(--bn-bs-gap)) / 6);
+  --bn-bs-card-tablet: calc((100% - 2 * var(--bn-bs-gap)) / 3);
+
+  padding: 48px 20px;
+  background: var(--brandnooz-color-bg, #fbf8ef);
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-box-slider__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* --- Header / Ausrichtung --- */
+.bn-box-slider__header {
+  margin-bottom: 24px;
+}
+
+.bn-box-slider--align-left .bn-box-slider__header {
+  text-align: left;
+}
+.bn-box-slider--align-center .bn-box-slider__header {
+  text-align: center;
+}
+.bn-box-slider--align-right .bn-box-slider__header {
+  text-align: right;
+}
+
+.bn-box-slider__heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  font-size: var(--bn-text-size, var(--bn-bs-heading-size, 32px));
+  line-height: 1.1;
+}
+
+/* --- Viewport + Track --- */
+.bn-box-slider__viewport {
+  position: relative;
+}
+
+.bn-box-slider__track {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  display: flex;
+  gap: var(--bn-bs-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bn-box-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-box-slider__card {
+  flex: 0 0 var(--bn-bs-peek);
+  scroll-snap-align: start;
+}
+
+.bn-box-slider__card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 4px;
+}
+
+.bn-box-slider__card-link:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 3px;
+}
+
+.bn-box-slider__media {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--bn-bs-radius);
+  overflow: hidden;
+  background: var(--bn-bs-media-bg, var(--bn-bs-media-bg-default, #eef3ec));
+}
+
+.bn-box-slider__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bn-box-slider__body {
+  padding: 14px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bn-box-slider__title {
+  font-weight: 700;
+  font-size: var(--bn-bs-card-heading-size, 18px);
+  line-height: 1.2;
+}
+
+.bn-box-slider__subtitle {
+  font-size: var(--bn-bs-card-text-size, 14px);
+  opacity: 0.8;
+}
+
+.bn-box-slider__more {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--bn-bs-card-text-size, 14px);
+  font-weight: 600;
+  color: var(--brandnooz-color-accent, #1d886c);
+}
+
+.bn-box-slider__card-link:hover .bn-box-slider__more-text,
+.bn-box-slider__card-link:focus-visible .bn-box-slider__more-text {
+  text-decoration: underline;
+}
+
+/* Caret (nach unten) → nach rechts gedreht für den Link-Pfeil. */
+.bn-box-slider__more-icon .icon-caret {
+  width: 11px;
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+/* --- Navigation (Pfeile) --- */
+.bn-box-slider__nav {
+  position: absolute;
+  top: calc(50% - 30px);
+  z-index: 3;
+  width: var(--bn-bs-nav);
+  height: var(--bn-bs-nav);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  background: var(--brandnooz-color-bg, #fff);
+  color: var(--brandnooz-color-ink, #01322c);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.bn-box-slider__nav--prev {
+  left: -6px;
+}
+
+.bn-box-slider__nav--next {
+  right: -6px;
+}
+
+.bn-box-slider__nav .icon-caret {
+  width: 14px;
+  height: auto;
+}
+
+.bn-box-slider__nav--prev .icon-caret {
+  transform: rotate(90deg);
+}
+
+.bn-box-slider__nav--next .icon-caret {
+  transform: rotate(-90deg);
+}
+
+.bn-box-slider__nav:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 2px;
+}
+
+.bn-box-slider__nav[disabled] {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* --- Dots --- */
+.bn-box-slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.bn-box-slider__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.22;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.bn-box-slider__dot.is-active {
+  opacity: 1;
+  background: var(--brandnooz-color-accent, #1d886c);
+  transform: scale(1.2);
+}
+
+.bn-box-slider__dot:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-box-slider__track {
+    scroll-behavior: auto;
+  }
+  .bn-box-slider__nav,
+  .bn-box-slider__dot {
+    transition: none;
+  }
+}
+
+/* --- Tablet --- */
+@media screen and (min-width: 750px) {
+  .bn-box-slider__card {
+    flex-basis: var(--bn-bs-card-tablet);
+  }
+}
+
+/* --- Desktop --- */
+@media screen and (min-width: 990px) {
+  .bn-box-slider__card {
+    flex-basis: var(--bn-bs-card-desktop);
+  }
+
+  .bn-box-slider__nav--prev {
+    left: -18px;
+  }
+  .bn-box-slider__nav--next {
+    right: -18px;
+  }
+}
