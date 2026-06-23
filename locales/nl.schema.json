@@ -1104,6 +1104,52 @@
         "name": ""
       },
       "settings": {
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = themastandaard."
+        },
+        "header_layout": {
+          "content": "Lay-out (desktop)"
+        },
+        "desktop_layout": {
+          "label": "Indeling (desktop)",
+          "options__1": {
+            "label": "Tekst links / afbeelding rechts"
+          },
+          "options__2": {
+            "label": "Tekst rechts / afbeelding links"
+          }
+        },
+        "header_trust": {
+          "content": "Trust-badge (beoordeling)"
+        },
+        "trust_show": {
+          "label": "Trust-badge tonen"
+        },
+        "trust_image": {
+          "label": "Badge-afbeelding"
+        },
+        "trust_link": {
+          "label": "Link naar beoordelingen"
+        },
+        "trust_alt": {
+          "label": "Alt-/linktekst",
+          "info": "Leeg = standaardvertaling."
+        },
+        "trust_position_desktop": {
+          "label": "Positie (desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Positie (mobiel)"
+        },
+        "trust_pos_options": {
+          "top_left": "Linksboven",
+          "top_center": "Bovenaan midden",
+          "top_right": "Rechtsboven",
+          "bottom_left": "Linksonder",
+          "bottom_right": "Rechtsonder",
+          "hidden": "Verborgen"
+        },
         "header_text": {
           "content": ""
         },

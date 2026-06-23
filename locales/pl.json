@@ -848,6 +848,7 @@
       "widget_fallback_link": ""
     },
     "hero": {
+      "trust_default_alt": "",
       "role_description": "",
       "slide_role": "",
       "slide_label": "",

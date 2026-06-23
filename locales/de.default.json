@@ -860,6 +860,7 @@
       "widget_fallback_link": "Bewertungen auf Trustpilot lesen"
     },
     "hero": {
+      "trust_default_alt": "Kundenbewertungen ansehen",
       "role_description": "Hero-Slideshow",
       "slide_role": "Slide",
       "slide_label": "Slide {{ index }} von {{ total }}",

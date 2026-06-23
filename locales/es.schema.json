@@ -1104,6 +1104,52 @@
         "name": ""
       },
       "settings": {
+        "text_color": {
+          "label": "Color del texto",
+          "info": "Vacío = valor del tema."
+        },
+        "header_layout": {
+          "content": "Diseño (escritorio)"
+        },
+        "desktop_layout": {
+          "label": "Disposición (escritorio)",
+          "options__1": {
+            "label": "Texto a la izquierda / imagen a la derecha"
+          },
+          "options__2": {
+            "label": "Texto a la derecha / imagen a la izquierda"
+          }
+        },
+        "header_trust": {
+          "content": "Insignia de confianza (valoración)"
+        },
+        "trust_show": {
+          "label": "Mostrar insignia"
+        },
+        "trust_image": {
+          "label": "Imagen de la insignia"
+        },
+        "trust_link": {
+          "label": "Enlace a las reseñas"
+        },
+        "trust_alt": {
+          "label": "Texto alternativo / del enlace",
+          "info": "Vacío = traducción predeterminada."
+        },
+        "trust_position_desktop": {
+          "label": "Posición (escritorio)"
+        },
+        "trust_position_mobile": {
+          "label": "Posición (móvil)"
+        },
+        "trust_pos_options": {
+          "top_left": "Arriba a la izquierda",
+          "top_center": "Arriba al centro",
+          "top_right": "Arriba a la derecha",
+          "bottom_left": "Abajo a la izquierda",
+          "bottom_right": "Abajo a la derecha",
+          "hidden": "Oculto"
+        },
         "header_text": {
           "content": ""
         },
