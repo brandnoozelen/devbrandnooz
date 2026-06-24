@@ -55,6 +55,9 @@
     else
       echo '--bn-comm-heading-align:left;'
     endif
+    if section.settings.section_bg != blank
+      echo '--section-bg:' | append: section.settings.section_bg | append: ';'
+    endif
   endcapture
 
   assign video_label = 'brandnooz.community.video_label' | t
@@ -181,7 +184,10 @@
     { "type": "image_picker", "id": "video_poster", "label": "Poster-/Vorschaubild" },
     { "type": "checkbox", "id": "video_autoplay", "label": "Autoplay (immer stumm, respektiert „reduzierte Bewegung“)", "default": true },
     { "type": "checkbox", "id": "video_loop", "label": "Endlosschleife", "default": true },
-    { "type": "checkbox", "id": "video_controls", "label": "Steuerelemente anzeigen", "default": false }
+    { "type": "checkbox", "id": "video_controls", "label": "Steuerelemente anzeigen", "default": false },
+
+    { "type": "header", "content": "Hintergrund" },
+    { "type": "color", "id": "section_bg", "label": "Hintergrund der Section", "default": "#f6f6ec" }
   ],
   "blocks": [
     {
