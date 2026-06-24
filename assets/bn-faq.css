@@ -1,0 +1,244 @@
+/* bn-faq — Brandnooz FAQ Felder.
+ *
+ * Akzent-Kopplung (Pattern aus bn-community): EINE Variable --bn-faq-accent
+ * faerbt Eyebrow-Text/-Icon, den Headline-Akzent UND die Feld-Icons (+ deren
+ * Kreis-Tint) gemeinsam. Aufklappen rein nativ via <details>/<summary> + CSS.
+ * Breakpoint Desktop = 750px (Theme-Konvention).
+ */
+
+.bn-faq {
+  --bn-faq-accent: var(--brandnooz-color-accent, #2f7b3f);
+  --bn-faq-field-bg: #ffffff;
+  --bn-faq-heading-size: 44px;
+  --bn-faq-sub-size: 17px;
+  --bn-faq-cols: 2;
+  padding: 56px 20px;
+  background: var(--bn-scheme-bg, var(--section-bg, var(--bn-off-white, #f6f6ec)));
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-faq__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* --- Kopf (zentriert) --- */
+.bn-faq__header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.bn-faq__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #eaf1ea;
+  background: color-mix(in srgb, var(--bn-faq-accent) 12%, transparent);
+  color: var(--bn-faq-accent);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.bn-faq__eyebrow-icon {
+  display: inline-flex;
+  color: var(--bn-faq-accent);
+}
+
+.bn-faq__eyebrow-icon .bn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.bn-faq__eyebrow--link:hover {
+  text-decoration: underline;
+}
+
+.bn-faq__eyebrow--link:focus-visible {
+  outline: 2px solid var(--bn-faq-accent);
+  outline-offset: 2px;
+}
+
+.bn-faq__heading {
+  margin: 16px 0 10px;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 800;
+  font-size: var(--bn-faq-heading-size, 44px);
+  line-height: 1.1;
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-faq__heading-accent {
+  color: var(--bn-faq-accent);
+}
+
+.bn-faq__sub {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: var(--bn-faq-sub-size, 17px);
+  line-height: 1.5;
+  color: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.7;
+}
+
+/* --- Grid --- */
+.bn-faq__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 750px) {
+  .bn-faq {
+    padding: 72px 40px;
+  }
+
+  .bn-faq__grid {
+    grid-template-columns: repeat(var(--bn-faq-cols, 2), 1fr);
+    gap: 20px;
+  }
+}
+
+/* --- Feld --- */
+.bn-faq__field {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--bn-faq-field-bg, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.bn-faq__field:not(.bn-faq__field--toggle),
+.bn-faq__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bn-faq__summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.bn-faq__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bn-faq__summary:focus-visible {
+  outline: 2px solid var(--bn-faq-accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Icon im Kreis — Farbe + Kreis-Tint folgen dem Akzent. */
+.bn-faq__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #eaf1ea;
+  background: color-mix(in srgb, var(--bn-faq-accent) 14%, transparent);
+  color: var(--bn-faq-accent);
+}
+
+.bn-faq__icon .bn-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.bn-faq__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bn-faq__question {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-faq__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.75;
+}
+
+.bn-faq__text p {
+  margin: 0;
+}
+
+/* Chevron (dekorativ) — rotiert per details[open]. */
+.bn-faq__chevron {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  margin-left: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  color: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.4;
+  transition: transform 0.2s ease;
+}
+
+.bn-faq__field--toggle[open] .bn-faq__chevron {
+  transform: rotate(-135deg);
+}
+
+/* Aufklapp-Panel — unter dem Text, buendig zur Content-Spalte (Icon 48 + Gap 16). */
+.bn-faq__panel {
+  padding: 12px 0 0 64px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.85;
+}
+
+.bn-faq__panel p {
+  margin: 0 0 8px;
+}
+
+.bn-faq__panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* Feld-Link */
+.bn-faq__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--bn-faq-accent);
+}
+
+.bn-faq__link:hover {
+  text-decoration: underline;
+}
+
+.bn-faq__link:focus-visible {
+  outline: 2px solid var(--bn-faq-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-faq__chevron {
+    transition: none;
+  }
+}
