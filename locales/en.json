@@ -770,14 +770,13 @@
       "vendor_logo_aria": "{{ vendor }} brand logo"
     },
     "box_showcase": {
+      "heading_fallback": "Our products",
       "carousel_aria": "Product showcase",
       "prev_aria": "Previous products",
       "next_aria": "More products",
       "dots_aria": "Slider pagination",
       "dot_aria": "Page {{ number }}",
-      "cta_default": "Discover all boxes",
-      "cta_aria": "Go to all boxes",
-      "no_products": "No boxes available yet.",
+      "no_products": "No products available yet.",
       "card_link_aria": "View {{ title }}",
       "mock_brand": "brand",
       "mock_nooz": "NOOZ",

@@ -37,7 +37,8 @@
   position: absolute;
   inset: 0;
   border-radius: 28px;
-  background: var(--bn-color-white);
+  /* Vollflaechige Kachel: Showcase setzt --card-tile-bg; sonst weiss. */
+  background: var(--card-tile-bg, var(--bn-color-white));
   overflow: hidden;
 }
 
@@ -141,7 +142,8 @@
   padding: 0;
   background: transparent;
   border: 0;
-  color: var(--brandnooz-color-bg);
+  /* Herz individuell einfaerbbar (Showcase: --card-heart), sonst Theme-Default. */
+  color: var(--card-heart, var(--brandnooz-color-bg));
   cursor: pointer;
   transition: transform 120ms ease;
 }
