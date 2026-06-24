@@ -219,9 +219,11 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--brandnooz-color-bg, #fff);
-  color: var(--brandnooz-color-ink, #01322c);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  /* Wie im Product-Showcase: lila Default, per Block-Setting einfaerbbar
+     (--bn-cart-bg / --bn-cart-icon). Icon erbt die Button-Farbe (currentColor). */
+  background: var(--bn-cart-bg, var(--bn-color-purple, #5d279e));
+  color: var(--bn-cart-icon, var(--bn-color-white, #fff));
+  box-shadow: 0 6px 18px rgba(93, 39, 158, 0.28);
   cursor: pointer;
   text-decoration: none;
   transition: transform 0.15s ease;
