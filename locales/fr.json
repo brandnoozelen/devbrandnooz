@@ -496,6 +496,10 @@
     }
   },
   "brandnooz": {
+    "community": {
+      "heading_fallback": "Communauté",
+      "video_label": "Vidéo de la communauté"
+    },
     "akkordeon": {
       "heading_fallback": "Accordéon"
     },

@@ -1,0 +1,211 @@
+/* bn-community — Community-Section.
+ *
+ * Eine DOM-Struktur, per CSS-Grid umgeschichtet:
+ *   Mobil  → header / video / tiles (untereinander)
+ *   Desktop→ header (volle Breite), darunter video links + tiles rechts.
+ *
+ * Farb-Kopplung: --bn-comm-bg faerbt die Kachel-Flaeche, --bn-comm-accent
+ * faerbt Icon UND Zahl gemeinsam (beide beziehen sich auf dieselbe Variable).
+ * Breakpoint Desktop = 750px (Theme-Konvention).
+ */
+
+.bn-community {
+  --bn-comm-heading-size: 30px;
+  --bn-comm-heading-align: left;
+  padding: 48px 20px;
+  background: var(--bn-scheme-bg, var(--section-bg, var(--bn-off-white, #f6f6ec)));
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-community__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "video"
+    "tiles";
+}
+
+/* --- Kopfzeile: Headline (links/mittig) + rechtsbuendiger Link --- */
+.bn-community__header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.bn-community__heading {
+  flex: 1 1 auto;
+  margin: 0;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 700;
+  font-size: var(--bn-comm-heading-size, 30px);
+  line-height: 1.1;
+  text-align: var(--bn-comm-heading-align, left);
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-community__link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--brandnooz-color-accent, #2f7b3f);
+}
+
+.bn-community__link:hover {
+  text-decoration: underline;
+}
+
+.bn-community__link:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #2f7b3f);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- Video --- */
+.bn-community__video {
+  grid-area: video;
+}
+
+.bn-community__video-el,
+.bn-community__facade,
+.bn-community__video iframe {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 18px;
+}
+
+.bn-community__video-el {
+  height: auto;
+  object-fit: cover;
+  background: #000;
+}
+
+.bn-community__facade {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  background-color: #0a0a0a;
+  background-size: cover;
+  background-position: center;
+}
+
+.bn-community__facade:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #2f7b3f);
+  outline-offset: 2px;
+}
+
+.bn-community__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.bn-community__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--brandnooz-color-ink, #01322c);
+  transform: translateX(2px);
+}
+
+/* --- Kacheln (gestapelt) --- */
+.bn-community__tiles {
+  grid-area: tiles;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bn-community__tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--bn-comm-bg, #f3f5ef);
+}
+
+/* Icon + Zahl teilen sich --bn-comm-accent → aendern sich gemeinsam. */
+.bn-community__icon {
+  flex: 0 0 auto;
+  color: var(--bn-comm-accent, var(--brandnooz-color-accent, #2f7b3f));
+}
+
+.bn-community__icon .bn-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.bn-community__tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bn-community__number {
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--bn-comm-accent, var(--brandnooz-color-accent, #2f7b3f));
+}
+
+.bn-community__tile-heading {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brandnooz-color-ink, #01322c);
+}
+
+.bn-community__tile-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--brandnooz-color-ink, #01322c);
+  opacity: 0.8;
+}
+
+.bn-community__tile-text p {
+  margin: 0;
+}
+
+/* --- Desktop: Headline volle Breite, darunter Video links + Kacheln rechts --- */
+@media (min-width: 750px) {
+  .bn-community {
+    padding: 64px 40px;
+  }
+
+  .bn-community__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-areas:
+      "header header"
+      "video  tiles";
+    column-gap: 40px;
+    row-gap: 28px;
+  }
+
+  .bn-community__tiles {
+    justify-content: center;
+  }
+}
