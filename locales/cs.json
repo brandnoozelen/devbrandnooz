@@ -790,6 +790,11 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
+      "carousel_aria": "",
+      "prev_aria": "",
+      "next_aria": "",
+      "dots_aria": "",
+      "dot_aria": "",
       "cta_default": "",
       "cta_aria": "",
       "no_products": "",

@@ -1,0 +1,36 @@
+{%- comment -%}
+  Sterne-Bewertung fuer die Produktkarte (Showcase). Quelle umschaltbar.
+
+  Akzeptiert:
+    product               — Produkt im Scope (Pflicht)
+    rating_source         — 'okendo' (Default) | 'trusted_shops' | 'none'
+    okendo_subscriber_id  — Okendo Subscriber-ID; leer → Okendo-Sterne aus
+    trusted_shops_id      — Trusted-Shops-ID; leer → TS-Sterne aus
+
+  Fehlende Account-ID → Sterne sauber ausblenden (kein Layout-Bruch, kein JS-Fehler).
+  Das jeweilige Anbieter-Skript wird vom App-Theme-Embed global geladen (Okendo)
+  bzw. hier einmalig async (Trusted Shops). Regel 24 (https + async).
+{%- endcomment -%}
+
+{%- liquid
+  assign rating_source = rating_source | default: 'okendo'
+  assign okendo_subscriber_id = okendo_subscriber_id | default: ''
+  assign trusted_shops_id = trusted_shops_id | default: ''
+-%}
+
+{%- if rating_source == 'okendo' and okendo_subscriber_id != blank -%}
+  <div
+    class="brandnooz-product-card__rating"
+    data-oke-star-rating
+    data-oke-reviews-product-id="shopify-{{ product.id }}"
+  ></div>
+{%- elsif rating_source == 'trusted_shops' and trusted_shops_id != blank -%}
+  {%- comment -%} TODO: Produkt-SKU/GTIN-Mapping je nach TS-Widget-Variante ergaenzen. {%- endcomment -%}
+  {% # theme-check-disable RemoteAsset %}
+  <script src="https://widgets.trustedshops.com/js/{{ trusted_shops_id | escape }}.js" async></script>
+  {% # theme-check-enable RemoteAsset %}
+  <div
+    class="brandnooz-product-card__rating"
+    data-trusted-shops-product-sku="{{ product.selected_or_first_available_variant.sku | escape }}"
+  ></div>
+{%- endif -%}

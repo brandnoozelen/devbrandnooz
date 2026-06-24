@@ -151,6 +151,174 @@
   }
 }
 
+/* ===========================================================================
+ * Produkt-Showcase-Modus (Einzelprodukt-Karten, weiss). Header-Typografie,
+ * Slider-Pfeile/Dots, sowie Karten-Typografie je Rolle ueber CSS-Variablen,
+ * die die Section per Inline-Style setzt (--bn-sc-*).
+ * ======================================================================== */
+
+.brandnooz-box-showcase__heading--showcase {
+  font-family: var(--brandnooz-font-display);
+  font-style: var(--bn-sc-heading-style, normal);
+  font-weight: var(--bn-sc-heading-weight, 700);
+  font-size: var(--bn-sc-heading-size, 34px);
+  text-decoration: var(--bn-sc-heading-decoration, none);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  color: var(--bn-scheme-text, var(--brandnooz-color-ink));
+}
+
+.brandnooz-box-showcase__subheading--showcase {
+  font-size: var(--bn-sc-sub-size, 15px);
+  font-weight: var(--bn-sc-sub-weight, 400);
+  font-style: var(--bn-sc-sub-style, normal);
+  text-decoration: var(--bn-sc-sub-decoration, none);
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* --- Slider-Viewport + Pfeile --- */
+
+.brandnooz-box-showcase__viewport {
+  position: relative;
+}
+
+.brandnooz-box-showcase__nav {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bn-color-white);
+  color: var(--brandnooz-color-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+
+@media (min-width: 1000px) {
+  .brandnooz-box-showcase__nav {
+    display: flex;
+  }
+}
+
+/* Mobil bleibt der Slider „Peek"-only (letzte Karte angeschnitten, kein Pfeil). */
+@media (max-width: 999px) {
+  .brandnooz-box-showcase__nav {
+    display: none !important;
+  }
+}
+
+.brandnooz-box-showcase__nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brandnooz-box-showcase__nav--prev {
+  left: -8px;
+}
+
+.brandnooz-box-showcase__nav--prev svg {
+  transform: rotate(90deg);
+}
+
+.brandnooz-box-showcase__nav--next {
+  right: -8px;
+}
+
+.brandnooz-box-showcase__nav--next svg {
+  transform: rotate(-90deg);
+}
+
+.brandnooz-box-showcase__nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.brandnooz-box-showcase__nav:focus-visible {
+  outline: 2px solid var(--brandnooz-color-ink);
+  outline-offset: 2px;
+}
+
+/* --- Dots --- */
+
+.brandnooz-box-showcase__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.brandnooz-box-showcase__dots:empty {
+  display: none;
+}
+
+.brandnooz-box-showcase__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.brandnooz-box-showcase__dot.is-active {
+  background: var(--brandnooz-color-ink);
+}
+
+.brandnooz-box-showcase__dot:focus-visible {
+  outline: 2px solid var(--brandnooz-color-ink);
+  outline-offset: 2px;
+}
+
+/* --- Karten-Typografie je Rolle (Section-Setting → CSS-Variable) --- */
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__title {
+  font-family: var(--font-body-family);
+  font-size: var(--bn-sc-title-size, 16px);
+  font-weight: var(--bn-sc-title-weight, 700);
+  font-style: var(--bn-sc-title-style, normal);
+  text-decoration: var(--bn-sc-title-decoration, none);
+}
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__vendor-weight {
+  font-size: var(--bn-sc-meta-size, 13px);
+  font-weight: var(--bn-sc-meta-weight, 400);
+  font-style: var(--bn-sc-meta-style, normal);
+  text-decoration: var(--bn-sc-meta-decoration, none);
+}
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__price {
+  font-size: var(--bn-sc-price-size, 16px);
+}
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__price strong {
+  font-weight: var(--bn-sc-price-weight, 700);
+  font-style: var(--bn-sc-price-style, normal);
+  text-decoration: var(--bn-sc-price-decoration, none);
+}
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__compare-at {
+  font-size: var(--bn-sc-compare-size, 13px);
+  font-style: var(--bn-sc-compare-style, normal);
+  text-decoration: var(--bn-sc-compare-decoration, line-through);
+}
+
+.brandnooz-box-showcase--showcase .brandnooz-product-card__unit-price {
+  font-size: var(--bn-sc-unit-size, 12px);
+  font-weight: var(--bn-sc-unit-weight, 400);
+  font-style: var(--bn-sc-unit-style, normal);
+  text-decoration: var(--bn-sc-unit-decoration, none);
+}
+
 @media (min-width: 1000px) {
   .brandnooz-box-showcase {
     padding: 60px 84px; /* Figma px-84 py-60 */

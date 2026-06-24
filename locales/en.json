@@ -770,6 +770,11 @@
       "vendor_logo_aria": "{{ vendor }} brand logo"
     },
     "box_showcase": {
+      "carousel_aria": "Product showcase",
+      "prev_aria": "Previous products",
+      "next_aria": "More products",
+      "dots_aria": "Slider pagination",
+      "dot_aria": "Page {{ number }}",
       "cta_default": "Discover all boxes",
       "cta_aria": "Go to all boxes",
       "no_products": "No boxes available yet.",
