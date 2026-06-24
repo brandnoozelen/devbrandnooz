@@ -39,6 +39,57 @@
   assign show_rating = show_rating | default: false
 
   comment
+    Produkt-Showcase-Modus (Einzelprodukt-Karte wie im Live-Shop).
+    Alle Params default-aus → bestehende Box-/Collection-Caller unveraendert.
+      show_vendor_weight  — Zeile „Marke | Gramm" unter dem Titel
+      show_unit_price     — Grundpreis „xx € / kg" unter dem Preis
+      rating_source       — okendo | trusted_shops | none
+      card_ratio          — portrait (Default 4:5) | square (1:1)
+      card_cart_bg / _fg  — Warenkorb-Button-Farben (Section-weit)
+  endcomment
+  assign show_vendor_weight = show_vendor_weight | default: false
+  assign show_unit_price = show_unit_price | default: false
+  assign rating_source = rating_source | default: 'okendo'
+  assign okendo_subscriber_id = okendo_subscriber_id | default: ''
+  assign trusted_shops_id = trusted_shops_id | default: ''
+  assign card_ratio = card_ratio | default: ''
+  assign card_cart_bg = card_cart_bg | default: ''
+  assign card_cart_fg = card_cart_fg | default: ''
+
+  comment Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges. endcomment
+  assign badge_new_text = badge_new_text | default: ''
+  assign badge_new_color = badge_new_color | default: ''
+  assign badge_new_text_color = badge_new_text_color | default: ''
+  assign badge_new_days = badge_new_days | default: 30
+  assign badge_limited_text = badge_limited_text | default: ''
+  assign badge_limited_color = badge_limited_color | default: ''
+  assign badge_limited_text_color = badge_limited_text_color | default: ''
+
+  comment Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight. endcomment
+  assign card_variant = card_product.selected_or_first_available_variant
+  assign weight_display = ''
+  if card_variant.weight > 0
+    assign weight_display = card_variant.weight | weight_with_unit: card_variant.weight_unit
+  elsif card_product.metafields.custom.weight != blank
+    assign weight_display = card_product.metafields.custom.weight
+  endif
+
+  assign vendor_weight_line = ''
+  if card_product.vendor != blank and weight_display != blank
+    assign vendor_weight_line = card_product.vendor | append: ' | ' | append: weight_display
+  elsif card_product.vendor != blank
+    assign vendor_weight_line = card_product.vendor
+  elsif weight_display != blank
+    assign vendor_weight_line = weight_display
+  endif
+
+  assign unit_measure = card_variant.unit_price_measurement
+  assign has_unit_price = false
+  if show_unit_price and unit_measure != blank and unit_measure.reference_unit != blank
+    assign has_unit_price = true
+  endif
+
+  comment
     Frei wählbare Karten-Farben (Section-Settings) überschreiben das Schema.
     card_bg/card_fg/card_dome sind Hex-Werte aus color-Settings.
   endcomment
@@ -111,6 +162,9 @@
   elsif card_format == 'hoch'
     assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--hoch'
   endif
+  if card_ratio == 'square'
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--ratio-square'
+  endif
 
   # Inline-Style für frei gewählte Farben + Titel-Größe (überschreibt Schema-Tokens).
   capture card_inline_style
@@ -125,6 +179,12 @@
     endif
     if card_button_fg != blank
       echo '--card-button-fg:' | append: card_button_fg | append: ';'
+    endif
+    if card_cart_bg != blank
+      echo '--card-cart-bg:' | append: card_cart_bg | append: ';'
+    endif
+    if card_cart_fg != blank
+      echo '--card-cart-fg:' | append: card_cart_fg | append: ';'
     endif
     if card_title_color != blank
       echo '--card-title-color:' | append: card_title_color | append: ';'
@@ -207,9 +267,20 @@
       </span>
     {%- endif -%}
 
-    {%- render 'brandnooz-product-badges', product: card_product -%}
+    {%- render 'brandnooz-product-badges',
+        product: card_product,
+        new_days: badge_new_days,
+        new_text: badge_new_text,
+        new_color: badge_new_color,
+        new_text_color: badge_new_text_color,
+        limited_text: badge_limited_text,
+        limited_color: badge_limited_color,
+        limited_text_color: badge_limited_text_color
+    -%}
 
-    {%- render 'brandnooz-wishlist-button', product: card_product -%}
+    {%- unless show_wishlist == false -%}
+      {%- render 'brandnooz-wishlist-button', product: card_product -%}
+    {%- endunless -%}
 
     <a
       href="{{ card_product.url }}"
@@ -313,7 +384,16 @@
         {%- endif -%}
       </div>
     {%- else -%}
-      {%- if show_vendor and card_product.vendor != blank -%}
+      {%- if show_rating -%}
+        {%- render 'brandnooz-card-rating',
+            product: card_product,
+            rating_source: rating_source,
+            okendo_subscriber_id: okendo_subscriber_id,
+            trusted_shops_id: trusted_shops_id
+        -%}
+      {%- endif -%}
+
+      {%- if show_vendor and card_product.vendor != blank and show_vendor_weight == false -%}
         <p class="brandnooz-product-card__vendor">{{ card_product.vendor | escape }}</p>
       {%- endif -%}
 
@@ -323,7 +403,11 @@
         </a>
       </h3>
 
-      {%- if subline != blank -%}
+      {%- if show_vendor_weight -%}
+        {%- if vendor_weight_line != blank -%}
+          <p class="brandnooz-product-card__vendor-weight">{{ vendor_weight_line | escape }}</p>
+        {%- endif -%}
+      {%- elsif subline != blank -%}
         <p class="brandnooz-product-card__subline">{{ subline | escape }}</p>
       {%- elsif show_contents_count and contents_count != blank and contents_count > 0 -%}
         <p class="brandnooz-product-card__subline">
@@ -344,6 +428,20 @@
           <s class="brandnooz-product-card__compare-at">{{ card_product.compare_at_price | money }}</s>
         {%- endif -%}
       </p>
+
+      {%- if has_unit_price -%}
+        <small class="brandnooz-product-card__unit-price">
+          <span>{{ card_variant.unit_price | money }}</span>
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+          <span>
+            {%- if unit_measure.reference_value != 1 -%}
+              {{- unit_measure.reference_value }}&nbsp;
+            {%- endif -%}
+            {{- unit_measure.reference_unit -}}
+          </span>
+        </small>
+      {%- endif -%}
     {%- endif -%}
   </div>
 </article>

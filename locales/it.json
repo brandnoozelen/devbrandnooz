@@ -780,6 +780,11 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
+      "carousel_aria": "Vetrina prodotti",
+      "prev_aria": "Prodotti precedenti",
+      "next_aria": "Altri prodotti",
+      "dots_aria": "Impaginazione slider",
+      "dot_aria": "Pagina {{ number }}",
       "cta_default": "",
       "cta_aria": "",
       "no_products": "",

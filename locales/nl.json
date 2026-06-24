@@ -770,6 +770,11 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
+      "carousel_aria": "Productetalage",
+      "prev_aria": "Vorige producten",
+      "next_aria": "Meer producten",
+      "dots_aria": "Sliderpaginering",
+      "dot_aria": "Pagina {{ number }}",
       "cta_default": "",
       "cta_aria": "",
       "no_products": "",

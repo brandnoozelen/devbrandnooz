@@ -42,7 +42,7 @@
         class="brandnooz-product-card__add-button"
         aria-label="{{ 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title }}"
       >
-        <span class="brandnooz-product-card__add-icon">{%- render 'icon-cart' -%}</span>
+        <span class="brandnooz-product-card__add-icon">{%- render 'icon-cart-trolley' -%}</span>
         <span class="loading-overlay__spinner hidden">
           <svg
             aria-hidden="true"
@@ -63,6 +63,6 @@
     class="brandnooz-product-card__add-button{% unless product.available %} brandnooz-product-card__add-button--disabled{% endunless %}"
     aria-label="{{ 'brandnooz.product_card.quick_add_aria' | t: title: product.title }}"
   >
-    {%- render 'icon-cart' -%}
+    {%- render 'icon-cart-trolley' -%}
   </a>
 {%- endif -%}
