@@ -3,7 +3,7 @@
   Störer (Preis), optionalem Eck-Tag und Warenkorb-Button. Desktop: Grid (max. 6
   Kacheln / 2 Reihen). Mobil: Scroll-Snap-Slider (1 + Peek) mit Dot-Indikator.
 
-  Reuse (Regel 26): brandnooz-text (Headline), icon-arrow (Link), icon-cart +
+  Reuse (Regel 26): brandnooz-text (Headline), icon-arrow (Link), icon-cart-trolley +
   <product-form>/product-form.js (Add-to-Cart → Cart-Drawer), Tile-Partial.
 
   Regel 22 (kein innerHTML) · 28 (externes CSS) · 29/30/40 (ES/IIFE, addEventListener) ·
@@ -165,7 +165,9 @@
           ]
         },
         { "type": "url", "id": "button_link", "label": "t:sections.bn-boxen.blocks.box.settings.button_link.label" },
-        { "type": "text", "id": "selling_plan_id", "label": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.label", "info": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.info" }
+        { "type": "text", "id": "selling_plan_id", "label": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.label", "info": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.info" },
+        { "type": "color", "id": "cart_color", "label": "Warenkorb-Button — Hintergrund", "default": "#5d279e" },
+        { "type": "color", "id": "cart_icon_color", "label": "Warenkorb-Button — Icon", "default": "#ffffff" }
       ]
     }
   ],
