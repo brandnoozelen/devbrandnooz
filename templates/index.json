@@ -260,8 +260,8 @@
         "cta_style": "inherit"
       }
     },
-    "brandnooz-box-showcase": {
-      "type": "brandnooz-box-showcase",
+    "brandnooz-product-showcase": {
+      "type": "brandnooz-product-showcase",
       "settings": {
         "heading": "Surprise Box Angebote",
         "subheading": "",
@@ -397,7 +397,7 @@
     "brandnooz-press-logos",
     "brandnooz-how-it-works",
     "bn-akkordeon",
-    "brandnooz-box-showcase",
+    "brandnooz-product-showcase",
     "brandnooz-testimonials"
   ]
 }

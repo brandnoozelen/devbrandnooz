@@ -1,8 +1,9 @@
 {% comment %}
-  brandnooz-box-showcase — Produkt-Showcase-Slider (Einzelprodukte).
+  brandnooz-product-showcase — Produkt-Showcase-Slider (Einzelprodukte).
 
-  Handle bewusst beibehalten (brandnooz-box-showcase), damit bestehende
-  Template-/Group-Referenzen nicht brechen. Schema-name = „Produkt-Showcase".
+  Schema-name = „Product Showcase". Section-/Asset-/BEM-Namen auf
+  brandnooz-product-showcase vereinheitlicht (Setting-IDs stabil → Instanzwerte
+  bleiben erhalten).
 
   Karte = universelles Snippet brandnooz-box-card (weisser KoRo-Look) im
   Showcase-Modus: Sterne, Marke|Gramm, Grundpreis, Auto-NEU/LIMITIERT, Herz,
@@ -13,14 +14,14 @@
   37-40 (Carousel-Rollen, Buttons, Fokus, reduced-motion), E3 (lazy/srcset).
 {% endcomment %}
 
-{{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-product-showcase.css' | asset_url | stylesheet_tag }}
 {{ 'brandnooz-product-card.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
-<script src="{{ 'brandnooz-box-showcase.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'brandnooz-product-showcase.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
   assign s = section.settings
-  assign heading_id = 'brandnooz-box-showcase-heading-' | append: section.id
+  assign heading_id = 'brandnooz-product-showcase-heading-' | append: section.id
 
   comment Quelle: Collection oder manuelle Produkt-Blocks. endcomment
   assign products = ''
@@ -119,6 +120,23 @@
       echo '--bn-sc-unit-decoration:underline;'
     endif
 
+    comment Eine Farbe je Textrolle unter der Kachel (leer = Theme-Textfarbe). endcomment
+    if s.title_color != blank
+      echo '--bn-sc-title-color:' | append: s.title_color | append: ';'
+    endif
+    if s.meta_color != blank
+      echo '--bn-sc-meta-color:' | append: s.meta_color | append: ';'
+    endif
+    if s.price_color != blank
+      echo '--bn-sc-price-color:' | append: s.price_color | append: ';'
+    endif
+    if s.compare_color != blank
+      echo '--bn-sc-compare-color:' | append: s.compare_color | append: ';'
+    endif
+    if s.unit_color != blank
+      echo '--bn-sc-unit-color:' | append: s.unit_color | append: ';'
+    endif
+
     if s.section_bg != blank
       echo '--section-bg:' | append: s.section_bg | append: ';'
     endif
@@ -126,34 +144,34 @@
 -%}
 
 <section
-  class="brandnooz-box-showcase brandnooz-box-showcase--showcase color-{{ s.color_scheme }}"
+  class="brandnooz-product-showcase brandnooz-product-showcase--showcase color-{{ s.color_scheme }}"
   aria-labelledby="{{ heading_id }}"
   style="{{ sc_style | strip }}"
 >
   <div class="page-width">
     {%- if s.heading != blank or s.subheading != blank -%}
-      <header class="brandnooz-box-showcase__header">
+      <header class="brandnooz-product-showcase__header">
         {%- if s.heading != blank -%}
-          <{{ heading_tag }} id="{{ heading_id }}" class="brandnooz-box-showcase__heading brandnooz-box-showcase__heading--showcase">
+          <{{ heading_tag }} id="{{ heading_id }}" class="brandnooz-product-showcase__heading brandnooz-product-showcase__heading--showcase">
             {{- s.heading | escape -}}
           </{{ heading_tag }}>
         {%- else -%}
-          <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.cta_default' | t }}</h2>
+          <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.heading_fallback' | t }}</h2>
         {%- endif -%}
         {%- if s.subheading != blank -%}
-          <p class="brandnooz-box-showcase__subheading brandnooz-box-showcase__subheading--showcase">{{ s.subheading | escape }}</p>
+          <p class="brandnooz-product-showcase__subheading brandnooz-product-showcase__subheading--showcase">{{ s.subheading | escape }}</p>
         {%- endif -%}
       </header>
     {%- else -%}
-      <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.cta_default' | t }}</h2>
+      <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.heading_fallback' | t }}</h2>
     {%- endif -%}
 
     {%- if products != blank and products.size > 0 -%}
-      <div class="brandnooz-box-showcase__viewport">
+      <div class="brandnooz-product-showcase__viewport">
         {%- if s.show_arrows -%}
           <button
             type="button"
-            class="brandnooz-box-showcase__nav brandnooz-box-showcase__nav--prev"
+            class="brandnooz-product-showcase__nav brandnooz-product-showcase__nav--prev"
             data-bn-sc-prev
             aria-label="{{ 'brandnooz.box_showcase.prev_aria' | t }}"
           >
@@ -162,7 +180,7 @@
         {%- endif -%}
 
         <ul
-          class="brandnooz-box-showcase__grid brandnooz-box-showcase__grid--slider"
+          class="brandnooz-product-showcase__grid brandnooz-product-showcase__grid--slider"
           role="list"
           data-bn-sc-track
           aria-roledescription="carousel"
@@ -179,7 +197,7 @@
               endif
             -%}
             {%- if card_product != blank -%}
-              <li class="brandnooz-box-showcase__item" {{ card_attrs }}>
+              <li class="brandnooz-product-showcase__item" {{ card_attrs }}>
                 {%- render 'brandnooz-box-card',
                     box: card_product,
                     show_wishlist: s.wishlist_show,
@@ -190,6 +208,8 @@
                     show_vendor_weight: true,
                     show_unit_price: true,
                     card_ratio: s.image_ratio,
+                    card_tile_bg: s.tile_bg,
+                    card_heart: s.heart_color,
                     card_cart_bg: s.cart_btn_color,
                     card_cart_fg: s.cart_btn_icon_color,
                     badge_new_text: s.badge_new_text,
@@ -209,7 +229,7 @@
         {%- if s.show_arrows -%}
           <button
             type="button"
-            class="brandnooz-box-showcase__nav brandnooz-box-showcase__nav--next"
+            class="brandnooz-product-showcase__nav brandnooz-product-showcase__nav--next"
             data-bn-sc-next
             aria-label="{{ 'brandnooz.box_showcase.next_aria' | t }}"
           >
@@ -220,7 +240,7 @@
 
       {%- if s.show_dots -%}
         <div
-          class="brandnooz-box-showcase__dots"
+          class="brandnooz-product-showcase__dots"
           role="tablist"
           aria-label="{{ 'brandnooz.box_showcase.dots_aria' | t }}"
           data-bn-sc-dots
@@ -228,22 +248,15 @@
         ></div>
       {%- endif -%}
 
-      {%- if s.show_cta and s.cta_link != blank -%}
-        <div class="brandnooz-box-showcase__cta-wrapper">
-          <a href="{{ s.cta_link }}" class="brandnooz-box-showcase__cta" aria-label="{{ 'brandnooz.box_showcase.cta_aria' | t }}">
-            {%- if s.cta_text != blank -%}{{ s.cta_text | escape }}{%- else -%}{{ 'brandnooz.box_showcase.cta_default' | t }}{%- endif -%}
-          </a>
-        </div>
-      {%- endif -%}
     {%- else -%}
-      <p class="brandnooz-box-showcase__empty">{{ 'brandnooz.box_showcase.no_products' | t }}</p>
+      <p class="brandnooz-product-showcase__empty">{{ 'brandnooz.box_showcase.no_products' | t }}</p>
     {%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Brandnooz Produkt-Slider",
+  "name": "Product Showcase",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -299,6 +312,8 @@
     { "type": "text", "id": "trusted_shops_id", "label": "Trusted-Shops-ID", "info": "Aus dem Trusted-Shops-Account. Leer = TS-Sterne aus." },
     { "type": "color", "id": "cart_btn_color", "label": "Warenkorb-Button — Hintergrund", "default": "#1f8a5b" },
     { "type": "color", "id": "cart_btn_icon_color", "label": "Warenkorb-Button — Icon", "default": "#ffffff" },
+    { "type": "color", "id": "tile_bg", "label": "Kachel-Hintergrund (vollflächig)", "default": "#ffffff" },
+    { "type": "color", "id": "heart_color", "label": "Wunschlisten-Herz — Farbe", "info": "Leer = Standard." },
 
     { "type": "header", "content": "Badges (NEU / LIMITIERT)" },
     { "type": "text", "id": "badge_new_text", "label": "NEU — Text", "default": "NEU" },
@@ -310,29 +325,34 @@
     { "type": "color", "id": "badge_limited_text_color", "label": "LIMITIERT — Textfarbe", "default": "#ffffff" },
 
     { "type": "header", "content": "Karten-Typografie: Titel" },
+    { "type": "color", "id": "title_color", "label": "Titel — Farbe", "info": "Leer = Theme-Textfarbe." },
     { "type": "range", "id": "title_size", "label": "Titel — Größe", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
     { "type": "checkbox", "id": "title_bold", "label": "Titel — fett", "default": true },
     { "type": "checkbox", "id": "title_italic", "label": "Titel — kursiv", "default": false },
     { "type": "checkbox", "id": "title_underline", "label": "Titel — unterstrichen", "default": false },
 
     { "type": "header", "content": "Karten-Typografie: Marke | Gramm" },
+    { "type": "color", "id": "meta_color", "label": "Marke/Gramm — Farbe", "info": "Leer = Theme-Textfarbe." },
     { "type": "range", "id": "meta_size", "label": "Marke/Gramm — Größe", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
     { "type": "checkbox", "id": "meta_bold", "label": "Marke/Gramm — fett", "default": false },
     { "type": "checkbox", "id": "meta_italic", "label": "Marke/Gramm — kursiv", "default": false },
     { "type": "checkbox", "id": "meta_underline", "label": "Marke/Gramm — unterstrichen", "default": false },
 
     { "type": "header", "content": "Karten-Typografie: Preis" },
+    { "type": "color", "id": "price_color", "label": "Preis — Farbe", "info": "Leer = Theme-Textfarbe." },
     { "type": "range", "id": "price_size", "label": "Preis — Größe", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
     { "type": "checkbox", "id": "price_bold", "label": "Preis — fett", "default": true },
     { "type": "checkbox", "id": "price_italic", "label": "Preis — kursiv", "default": false },
     { "type": "checkbox", "id": "price_underline", "label": "Preis — unterstrichen", "default": false },
 
     { "type": "header", "content": "Karten-Typografie: Streichpreis" },
+    { "type": "color", "id": "compare_color", "label": "Streichpreis — Farbe", "info": "Leer = Theme-Textfarbe." },
     { "type": "range", "id": "compare_size", "label": "Streichpreis — Größe", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
     { "type": "checkbox", "id": "compare_italic", "label": "Streichpreis — kursiv", "default": false },
     { "type": "checkbox", "id": "compare_underline", "label": "Streichpreis — unterstrichen", "default": false },
 
     { "type": "header", "content": "Karten-Typografie: Grundpreis (€/kg)" },
+    { "type": "color", "id": "unit_color", "label": "Grundpreis — Farbe", "info": "Leer = Theme-Textfarbe." },
     { "type": "range", "id": "unit_size", "label": "Grundpreis — Größe", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 12 },
     { "type": "checkbox", "id": "unit_bold", "label": "Grundpreis — fett", "default": false },
     { "type": "checkbox", "id": "unit_italic", "label": "Grundpreis — kursiv", "default": false },
@@ -342,12 +362,9 @@
     { "type": "checkbox", "id": "show_arrows", "label": "Pfeile anzeigen (Desktop)", "default": true },
     { "type": "checkbox", "id": "show_dots", "label": "Punkte anzeigen", "default": true },
 
-    { "type": "header", "content": "Hintergrund & Call-to-Action" },
+    { "type": "header", "content": "Hintergrund" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema (Dawn)", "default": "background-1" },
-    { "type": "color", "id": "section_bg", "label": "Hintergrund der Section", "default": "#f6f6ec" },
-    { "type": "checkbox", "id": "show_cta", "label": "CTA-Button anzeigen", "default": false },
-    { "type": "text", "id": "cta_text", "label": "CTA-Text", "default": "Alle Produkte entdecken" },
-    { "type": "url", "id": "cta_link", "label": "CTA-Link" }
+    { "type": "color", "id": "section_bg", "label": "Hintergrund der Section", "default": "#f6f6ec" }
   ],
   "blocks": [
     {
@@ -360,7 +377,7 @@
   ],
   "max_blocks": 20,
   "presets": [
-    { "name": "Brandnooz Produkt-Slider" }
+    { "name": "Product Showcase" }
   ]
 }
 {% endschema %}

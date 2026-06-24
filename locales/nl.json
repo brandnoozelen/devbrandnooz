@@ -770,14 +770,13 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
+      "heading_fallback": "Onze producten",
       "carousel_aria": "Productetalage",
       "prev_aria": "Vorige producten",
       "next_aria": "Meer producten",
       "dots_aria": "Sliderpaginering",
       "dot_aria": "Pagina {{ number }}",
-      "cta_default": "",
-      "cta_aria": "",
-      "no_products": "",
+      "no_products": "Nog geen producten beschikbaar.",
       "card_link_aria": "",
       "mock_brand": "",
       "mock_nooz": "",

@@ -780,14 +780,13 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
+      "heading_fallback": "Nos produits",
       "carousel_aria": "Vitrine de produits",
       "prev_aria": "Produits précédents",
       "next_aria": "Plus de produits",
       "dots_aria": "Pagination du carrousel",
       "dot_aria": "Page {{ number }}",
-      "cta_default": "",
-      "cta_aria": "",
-      "no_products": "",
+      "no_products": "Aucun produit disponible pour le moment.",
       "card_link_aria": "",
       "mock_brand": "",
       "mock_nooz": "",

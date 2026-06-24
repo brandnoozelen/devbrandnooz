@@ -1,10 +1,11 @@
-/* Brandnooz Box-Showcase Section — Container-Styles (BR-08.1 konsolidiert).
+/* Brandnooz Product-Showcase Section — Container-Styles.
  *
  * Card-Styling kommt zentral aus brandnooz-product-card.css (one card to rule them all).
- * Diese Datei enthaelt nur noch Section-Layout (Header, Grid, CTA-Footer, Empty-State).
+ * Diese Datei enthaelt nur Section-Layout (Header, Slider, Empty-State) sowie die
+ * Karten-Typografie/-Farben je Rolle (CSS-Variablen, von der Section gesetzt).
  */
 
-.brandnooz-box-showcase {
+.brandnooz-product-showcase {
   --box-showcase-columns-desktop: 4;
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
@@ -12,25 +13,17 @@
   color: var(--bn-scheme-text, var(--brandnooz-color-ink)); /* lesbare Textfarbe */
 }
 
-.brandnooz-box-showcase .page-width {
+.brandnooz-product-showcase .page-width {
   max-width: 1440px;
   margin: 0 auto;
 }
 
-.brandnooz-box-showcase__header {
+.brandnooz-product-showcase__header {
   margin-bottom: 32px;
   text-align: left;
 }
 
-/* Überschrift + „new"-Sprechblase nebeneinander */
-.brandnooz-box-showcase__header-top {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.brandnooz-box-showcase__heading {
+.brandnooz-product-showcase__heading {
   font-family: var(--brandnooz-font-display);
   font-weight: var(--bn-text-weight, var(--brandnooz-font-display-weight));
   font-style: italic;
@@ -41,26 +34,7 @@
   color: var(--bn-text-color, var(--brandnooz-color-ink));
 }
 
-/* Lila „new"-Blob (wie Figma): organische Sprechblase, leicht gekippt */
-.brandnooz-box-showcase__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  background: var(--bn-color-purple);
-  color: var(--bn-green-500);
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
-  font-style: italic;
-  font-size: clamp(20px, 3.4vw, 32px);
-  line-height: 1;
-  padding: 14px 26px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  transform: rotate(-9deg);
-  white-space: nowrap;
-}
-
-.brandnooz-box-showcase__subheading {
+.brandnooz-product-showcase__subheading {
   font-size: 14px;
   line-height: 1.5;
   opacity: 0.75;
@@ -68,7 +42,7 @@
   margin: 0;
 }
 
-.brandnooz-box-showcase__grid {
+.brandnooz-product-showcase__grid {
   display: grid;
   grid-template-columns: repeat(var(--box-showcase-columns-mobile, 1), 1fr);
   gap: 24px;
@@ -77,41 +51,22 @@
   padding: 0;
 }
 
-.brandnooz-box-showcase__item {
+.brandnooz-product-showcase__item {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.brandnooz-box-showcase__empty {
+.brandnooz-product-showcase__empty {
   text-align: center;
   font-size: 14px;
   opacity: 0.7;
   padding: 32px 0;
 }
 
-.brandnooz-box-showcase__cta-wrapper {
-  text-align: center;
-  margin-top: 40px;
-}
-
-.brandnooz-box-showcase__cta {
-  display: inline-block;
-  background: transparent;
-  border: 0;
-  border-bottom: 1.5px solid var(--brandnooz-color-ink);
-  color: var(--brandnooz-color-ink);
-  padding: 6px 0;
-  font-family: var(--brandnooz-font-mono);
-  font-weight: var(--brandnooz-font-mono-weight);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
 /* --- Horizontaler Slider (Figma): Karten in einer Reihe, Scroll-Snap, Peek ---
  * Doppelte Klasse → überschreibt die Grid-Regeln (auch in den Media-Queries). */
-.brandnooz-box-showcase__grid.brandnooz-box-showcase__grid--slider {
+.brandnooz-product-showcase__grid.brandnooz-product-showcase__grid--slider {
   display: flex;
   grid-template-columns: none;
   gap: 18px;
@@ -122,11 +77,11 @@
   padding-bottom: 6px;
 }
 
-.brandnooz-box-showcase__grid--slider::-webkit-scrollbar {
+.brandnooz-product-showcase__grid--slider::-webkit-scrollbar {
   display: none;
 }
 
-.brandnooz-box-showcase__grid--slider > .brandnooz-box-showcase__item {
+.brandnooz-product-showcase__grid--slider > .brandnooz-product-showcase__item {
   flex: 0 0 auto;
   width: 80vw;
   max-width: 340px;
@@ -134,18 +89,18 @@
 }
 
 @media (min-width: 600px) {
-  .brandnooz-box-showcase__grid {
+  .brandnooz-product-showcase__grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
   }
 }
 
 @media (min-width: 1000px) {
-  .brandnooz-box-showcase__grid.brandnooz-box-showcase__grid--slider {
+  .brandnooz-product-showcase__grid.brandnooz-product-showcase__grid--slider {
     gap: 24px;
   }
 
-  .brandnooz-box-showcase__grid--slider > .brandnooz-box-showcase__item {
+  .brandnooz-product-showcase__grid--slider > .brandnooz-product-showcase__item {
     width: 300px;
     max-width: none;
   }
@@ -157,7 +112,7 @@
  * die die Section per Inline-Style setzt (--bn-sc-*).
  * ======================================================================== */
 
-.brandnooz-box-showcase__heading--showcase {
+.brandnooz-product-showcase__heading--showcase {
   font-family: var(--brandnooz-font-display);
   font-style: var(--bn-sc-heading-style, normal);
   font-weight: var(--bn-sc-heading-weight, 700);
@@ -169,7 +124,7 @@
   color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
 
-.brandnooz-box-showcase__subheading--showcase {
+.brandnooz-product-showcase__subheading--showcase {
   font-size: var(--bn-sc-sub-size, 15px);
   font-weight: var(--bn-sc-sub-weight, 400);
   font-style: var(--bn-sc-sub-style, normal);
@@ -180,11 +135,11 @@
 
 /* --- Slider-Viewport + Pfeile --- */
 
-.brandnooz-box-showcase__viewport {
+.brandnooz-product-showcase__viewport {
   position: relative;
 }
 
-.brandnooz-box-showcase__nav {
+.brandnooz-product-showcase__nav {
   position: absolute;
   top: 40%;
   transform: translateY(-50%);
@@ -204,63 +159,63 @@
 }
 
 @media (min-width: 1000px) {
-  .brandnooz-box-showcase__nav {
+  .brandnooz-product-showcase__nav {
     display: flex;
   }
 }
 
 /* Mobil bleibt der Slider „Peek"-only (letzte Karte angeschnitten, kein Pfeil). */
 @media (max-width: 999px) {
-  .brandnooz-box-showcase__nav {
+  .brandnooz-product-showcase__nav {
     display: none !important;
   }
 }
 
-.brandnooz-box-showcase__nav svg {
+.brandnooz-product-showcase__nav svg {
   width: 18px;
   height: 18px;
 }
 
-.brandnooz-box-showcase__nav--prev {
+.brandnooz-product-showcase__nav--prev {
   left: -8px;
 }
 
-.brandnooz-box-showcase__nav--prev svg {
+.brandnooz-product-showcase__nav--prev svg {
   transform: rotate(90deg);
 }
 
-.brandnooz-box-showcase__nav--next {
+.brandnooz-product-showcase__nav--next {
   right: -8px;
 }
 
-.brandnooz-box-showcase__nav--next svg {
+.brandnooz-product-showcase__nav--next svg {
   transform: rotate(-90deg);
 }
 
-.brandnooz-box-showcase__nav:disabled {
+.brandnooz-product-showcase__nav:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-.brandnooz-box-showcase__nav:focus-visible {
+.brandnooz-product-showcase__nav:focus-visible {
   outline: 2px solid var(--brandnooz-color-ink);
   outline-offset: 2px;
 }
 
 /* --- Dots --- */
 
-.brandnooz-box-showcase__dots {
+.brandnooz-product-showcase__dots {
   display: flex;
   justify-content: center;
   gap: 8px;
   margin-top: 18px;
 }
 
-.brandnooz-box-showcase__dots:empty {
+.brandnooz-product-showcase__dots:empty {
   display: none;
 }
 
-.brandnooz-box-showcase__dot {
+.brandnooz-product-showcase__dot {
   width: 8px;
   height: 8px;
   padding: 0;
@@ -270,69 +225,74 @@
   cursor: pointer;
 }
 
-.brandnooz-box-showcase__dot.is-active {
+.brandnooz-product-showcase__dot.is-active {
   background: var(--brandnooz-color-ink);
 }
 
-.brandnooz-box-showcase__dot:focus-visible {
+.brandnooz-product-showcase__dot:focus-visible {
   outline: 2px solid var(--brandnooz-color-ink);
   outline-offset: 2px;
 }
 
 /* --- Karten-Typografie je Rolle (Section-Setting → CSS-Variable) --- */
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__title {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__title {
   font-family: var(--font-body-family);
   font-size: var(--bn-sc-title-size, 16px);
   font-weight: var(--bn-sc-title-weight, 700);
   font-style: var(--bn-sc-title-style, normal);
   text-decoration: var(--bn-sc-title-decoration, none);
+  color: var(--bn-sc-title-color, var(--card-text));
 }
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__vendor-weight {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__vendor-weight {
   font-size: var(--bn-sc-meta-size, 13px);
   font-weight: var(--bn-sc-meta-weight, 400);
   font-style: var(--bn-sc-meta-style, normal);
   text-decoration: var(--bn-sc-meta-decoration, none);
+  color: var(--bn-sc-meta-color, var(--card-text));
 }
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__price {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__price {
   font-size: var(--bn-sc-price-size, 16px);
+  color: var(--bn-sc-price-color, var(--card-text));
 }
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__price strong {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__price strong {
   font-weight: var(--bn-sc-price-weight, 700);
   font-style: var(--bn-sc-price-style, normal);
   text-decoration: var(--bn-sc-price-decoration, none);
 }
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__compare-at {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__compare-at {
   font-size: var(--bn-sc-compare-size, 13px);
   font-style: var(--bn-sc-compare-style, normal);
   text-decoration: var(--bn-sc-compare-decoration, line-through);
+  color: var(--bn-sc-compare-color, var(--card-text));
 }
 
-.brandnooz-box-showcase--showcase .brandnooz-product-card__unit-price {
+.brandnooz-product-showcase--showcase .brandnooz-product-card__unit-price {
   font-size: var(--bn-sc-unit-size, 12px);
   font-weight: var(--bn-sc-unit-weight, 400);
   font-style: var(--bn-sc-unit-style, normal);
   text-decoration: var(--bn-sc-unit-decoration, none);
+  color: var(--bn-sc-unit-color, var(--card-text));
 }
 
 @media (min-width: 1000px) {
-  .brandnooz-box-showcase {
+  .brandnooz-product-showcase {
     padding: 60px 84px; /* Figma px-84 py-60 */
   }
 
-  .brandnooz-box-showcase__header {
+  .brandnooz-product-showcase__header {
     margin-bottom: 48px;
   }
 
-  .brandnooz-box-showcase__subheading {
+  .brandnooz-product-showcase__subheading {
     font-size: 16px;
   }
 
-  .brandnooz-box-showcase__grid {
+  .brandnooz-product-showcase__grid {
     grid-template-columns: repeat(var(--box-showcase-columns-desktop, 4), 1fr);
     gap: 24px; /* Figma Grid-Gutter */
   }

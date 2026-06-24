@@ -53,6 +53,7 @@
   assign okendo_subscriber_id = okendo_subscriber_id | default: ''
   assign trusted_shops_id = trusted_shops_id | default: ''
   assign card_ratio = card_ratio | default: ''
+  assign card_tile_bg = card_tile_bg | default: ''
   assign card_cart_bg = card_cart_bg | default: ''
   assign card_cart_fg = card_cart_fg | default: ''
 
@@ -179,6 +180,9 @@
     endif
     if card_button_fg != blank
       echo '--card-button-fg:' | append: card_button_fg | append: ';'
+    endif
+    if card_tile_bg != blank
+      echo '--card-tile-bg:' | append: card_tile_bg | append: ';'
     endif
     if card_cart_bg != blank
       echo '--card-cart-bg:' | append: card_cart_bg | append: ';'
