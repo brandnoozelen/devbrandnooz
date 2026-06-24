@@ -23,7 +23,7 @@
   assign s = section.settings
   assign heading_id = 'brandnooz-product-showcase-heading-' | append: section.id
 
-  comment Quelle: Collection oder manuelle Produkt-Blocks. endcomment
+  # Quelle: Collection oder manuelle Produkt-Blocks.
   assign products = ''
   if s.source == 'products'
     assign products = section.blocks
@@ -37,7 +37,7 @@
     assign rating_on = false
   endif
 
-  comment Typografie-Helfer: Checkbox-Trio (B/I/U) → CSS-Werte. endcomment
+  # Typografie-Helfer: Checkbox-Trio (B/I/U) → CSS-Werte.
   assign heading_tag = s.heading_tag | default: 'h2'
 
   capture sc_style
@@ -120,7 +120,7 @@
       echo '--bn-sc-unit-decoration:underline;'
     endif
 
-    comment Eine Farbe je Textrolle unter der Kachel (leer = Theme-Textfarbe). endcomment
+    # Eine Farbe je Textrolle unter der Kachel (leer = Theme-Textfarbe).
     if s.title_color != blank
       echo '--bn-sc-title-color:' | append: s.title_color | append: ';'
     endif

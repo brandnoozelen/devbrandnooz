@@ -57,7 +57,7 @@
   assign card_cart_bg = card_cart_bg | default: ''
   assign card_cart_fg = card_cart_fg | default: ''
 
-  comment Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges. endcomment
+  # Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges.
   assign badge_new_text = badge_new_text | default: ''
   assign badge_new_color = badge_new_color | default: ''
   assign badge_new_text_color = badge_new_text_color | default: ''
@@ -66,7 +66,7 @@
   assign badge_limited_color = badge_limited_color | default: ''
   assign badge_limited_text_color = badge_limited_text_color | default: ''
 
-  comment Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight. endcomment
+  # Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight.
   assign card_variant = card_product.selected_or_first_available_variant
   assign weight_display = ''
   if card_variant.weight > 0
