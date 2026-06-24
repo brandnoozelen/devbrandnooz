@@ -506,6 +506,9 @@
     }
   },
   "brandnooz": {
+    "faq": {
+      "heading_fallback": ""
+    },
     "community": {
       "heading_fallback": "",
       "video_label": ""

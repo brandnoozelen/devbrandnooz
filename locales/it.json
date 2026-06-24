@@ -496,6 +496,9 @@
     }
   },
   "brandnooz": {
+    "faq": {
+      "heading_fallback": "Domande frequenti"
+    },
     "community": {
       "heading_fallback": "Community",
       "video_label": "Video della community"
