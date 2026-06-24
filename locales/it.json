@@ -496,6 +496,10 @@
     }
   },
   "brandnooz": {
+    "community": {
+      "heading_fallback": "Community",
+      "video_label": "Video della community"
+    },
     "akkordeon": {
       "heading_fallback": "Fisarmonica"
     },

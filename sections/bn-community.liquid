@@ -1,0 +1,221 @@
+{%- comment -%}
+  bn-community — „Community": Kopfzeile (Headline links/mittig + rechtsbuendiger
+  Link), darunter Desktop links Video, rechts zwei gestapelte Stat-Kacheln.
+  Mobil: Video zuerst, dann Kacheln. Eine DOM-Struktur, per CSS-Grid umgeschichtet.
+
+  Reuse (Regel 26): bn-icon (geteiltes Icon-Snippet), Dawn-Video-Pattern.
+  Regel 22 (kein innerHTML) · 28 (externes CSS/JS) · 30/40 (IIFE, addEventListener) ·
+  31-33 (i18n) · 37-40 (A11y: dekorative Icons, echtes <a>, reduced-motion).
+
+  Farb-Kopplung: pro Kachel nur --bn-comm-bg (Flaeche) und --bn-comm-accent
+  (Icon + Zahl gemeinsam, eine Variable).
+{%- endcomment -%}
+
+{{ 'bn-community.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_id = 'bn-community-heading-' | append: section.id
+  assign tiles = section.blocks | where: 'type', 'tile'
+
+  assign has_native = false
+  if section.settings.video != blank
+    assign has_native = true
+  endif
+
+  assign poster = section.settings.video_poster | default: section.settings.video.preview_image
+
+  assign embed_url = ''
+  if has_native == false and section.settings.video_url != blank
+    if section.settings.video_url.type == 'youtube'
+      assign embed_url = 'https://www.youtube.com/embed/' | append: section.settings.video_url.id
+    elsif section.settings.video_url.type == 'vimeo'
+      assign embed_url = 'https://player.vimeo.com/video/' | append: section.settings.video_url.id
+    endif
+  endif
+
+  assign has_video = false
+  if has_native or embed_url != blank
+    assign has_video = true
+  endif
+
+  # Autoplay nur, wenn gewuenscht — reduced-motion entscheidet das JS zur Laufzeit.
+  assign want_autoplay = false
+  if section.settings.video_autoplay
+    assign want_autoplay = true
+  endif
+
+  if has_native or embed_url != blank
+    assign needs_js = true
+  endif
+
+  capture root_style
+    echo '--bn-comm-heading-size:' | append: section.settings.heading_size | append: 'px;'
+    if section.settings.heading_alignment == 'center'
+      echo '--bn-comm-heading-align:center;'
+    else
+      echo '--bn-comm-heading-align:left;'
+    endif
+  endcapture
+
+  assign video_label = 'brandnooz.community.video_label' | t
+-%}
+
+{%- if needs_js -%}
+  <script src="{{ 'bn-community.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section class="bn-community" style="{{ root_style | strip }}" aria-labelledby="{{ heading_id }}">
+  <div class="bn-community__inner">
+    <header class="bn-community__header">
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag | default: 'h2' }} id="{{ heading_id }}" class="bn-community__heading">
+          {{- section.settings.heading | escape -}}
+        </{{ section.settings.heading_tag | default: 'h2' }}>
+      {%- else -%}
+        <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.community.heading_fallback' | t }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.link_text != blank and section.settings.link_url != blank -%}
+        <a class="bn-community__link" href="{{ section.settings.link_url }}">{{ section.settings.link_text | escape }}</a>
+      {%- endif -%}
+    </header>
+
+    {%- if has_video -%}
+      <div class="bn-community__video">
+        {%- if has_native -%}
+          <video
+            class="bn-community__video-el"
+            {% if poster != blank %}poster="{{ poster | image_url: width: 1200 }}"{% endif %}
+            {% if section.settings.video_controls %}controls{% endif %}
+            {% if section.settings.video_loop %}loop{% endif %}
+            muted
+            playsinline
+            preload="metadata"
+            data-bn-autoplay="{{ want_autoplay }}"
+            aria-label="{{ video_label }}"
+          >
+            {%- for source in section.settings.video.sources -%}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endfor -%}
+          </video>
+        {%- else -%}
+          {%- comment -%} Externes Video als Facade: erst Poster + Play, Klick laedt den iFrame (kein Autoplay → reduced-motion sicher). {%- endcomment -%}
+          <button
+            type="button"
+            class="bn-community__facade"
+            data-bn-facade
+            data-src="{{ embed_url }}"
+            aria-label="{{ video_label }}"
+            {% if poster != blank %}style="background-image:url({{ poster | image_url: width: 1200 }});"{% endif %}
+          >
+            <span class="bn-community__play" aria-hidden="true"></span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if tiles.size > 0 -%}
+      <ul class="bn-community__tiles" role="list">
+        {%- for block in tiles -%}
+          {%- liquid
+            capture tile_style
+              if block.settings.tile_bg_color != blank
+                echo '--bn-comm-bg:' | append: block.settings.tile_bg_color | append: ';'
+              endif
+              if block.settings.accent_color != blank
+                echo '--bn-comm-accent:' | append: block.settings.accent_color | append: ';'
+              endif
+            endcapture
+          -%}
+          <li class="bn-community__tile" style="{{ tile_style | strip }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank and block.settings.icon != 'none' -%}
+              <span class="bn-community__icon">{%- render 'bn-icon', icon: block.settings.icon -%}</span>
+            {%- endif -%}
+            <div class="bn-community__tile-body">
+              {%- if block.settings.number != blank -%}
+                <span class="bn-community__number">{{ block.settings.number | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.tile_heading != blank -%}
+                <p class="bn-community__tile-heading">{{ block.settings.tile_heading | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.tile_text != blank -%}
+                <div class="bn-community__tile-text">{{ block.settings.tile_text }}</div>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Community",
+  "tag": "section",
+  "class": "section-bn-community",
+  "settings": [
+    { "type": "header", "content": "Kopfzeile" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Gemeinsam entdecken. Gemeinsam besser." },
+    {
+      "type": "select", "id": "heading_tag", "label": "Überschrift — Element/Ebene", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }
+      ]
+    },
+    { "type": "range", "id": "heading_size", "label": "Überschrift — Größe", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 30 },
+    {
+      "type": "select", "id": "heading_alignment", "label": "Überschrift — Ausrichtung", "default": "left",
+      "options": [
+        { "value": "left", "label": "Links" },
+        { "value": "center", "label": "Mittig" }
+      ]
+    },
+    { "type": "text", "id": "link_text", "label": "Link-Text (rechts)", "default": "Zur Community ›" },
+    { "type": "url", "id": "link_url", "label": "Link-Ziel" },
+
+    { "type": "header", "content": "Video" },
+    { "type": "video", "id": "video", "label": "Video (Shopify-nativ)" },
+    { "type": "video_url", "id": "video_url", "label": "Externes Video (YouTube/Vimeo)", "accept": ["youtube", "vimeo"] },
+    { "type": "image_picker", "id": "video_poster", "label": "Poster-/Vorschaubild" },
+    { "type": "checkbox", "id": "video_autoplay", "label": "Autoplay (immer stumm, respektiert „reduzierte Bewegung“)", "default": true },
+    { "type": "checkbox", "id": "video_loop", "label": "Endlosschleife", "default": true },
+    { "type": "checkbox", "id": "video_controls", "label": "Steuerelemente anzeigen", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Kachel",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "people",
+          "options": [
+            { "value": "none", "label": "Kein Icon" },
+            { "value": "people", "label": "Personen" },
+            { "value": "chat-star", "label": "Bewertung (Sprechblase + Stern)" },
+            { "value": "heart-handshake", "label": "Partnerschaft (Herz + Hände)" },
+            { "value": "box", "label": "Box" }
+          ]
+        },
+        { "type": "text", "id": "number", "label": "Zahl/Headline (fett)", "default": "10.000+" },
+        { "type": "text", "id": "tile_heading", "label": "Headline", "default": "Aktive Tester" },
+        { "type": "inline_richtext", "id": "tile_text", "label": "Text", "default": "Jeden Tag tauschen sich unsere Mitglieder aus und entdecken neue Lieblingsprodukte." },
+        { "type": "color", "id": "tile_bg_color", "label": "Kachel-Hintergrund (vollflächig)", "default": "#f3f5ef" },
+        { "type": "color", "id": "accent_color", "label": "Icon + Zahl (gemeinsame Farbe)", "default": "#2f7b3f" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Community",
+      "blocks": [
+        { "type": "tile", "settings": { "icon": "people", "number": "10.000+", "tile_heading": "Aktive Tester", "tile_text": "Jeden Tag tauschen sich unsere Mitglieder aus und entdecken neue Lieblingsprodukte." } },
+        { "type": "tile", "settings": { "icon": "chat-star", "number": "100.000+", "tile_heading": "Produktbewertungen", "tile_text": "Echte Meinungen, ehrliches Feedback und hilfreiche Bewertungen von unserer Community." } }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["index", "page"] }
+}
+{% endschema %}
