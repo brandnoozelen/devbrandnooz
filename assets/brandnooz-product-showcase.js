@@ -1,5 +1,5 @@
 /*
- * brandnooz-box-showcase.js — Pfeile + Dots + Scroll-Sync fuer den
+ * brandnooz-product-showcase.js — Pfeile + Dots + Scroll-Sync fuer den
  * Produkt-Showcase-Slider. Dots = Seiten (track.clientWidth), Pfeile scrollen
  * seitenweise und werden an den Enden disabled; ohne Overflow keine Dots.
  * Aktiver Dot/Disabled-State per passivem Scroll-Listener (rAF-gedrosselt).
@@ -20,7 +20,7 @@
     var next = section.querySelector('[data-bn-sc-next]');
     var dotsWrap = section.querySelector('[data-bn-sc-dots]');
     var cards = Array.prototype.slice.call(
-      track.querySelectorAll('.brandnooz-box-showcase__item')
+      track.querySelectorAll('.brandnooz-product-showcase__item')
     );
     if (cards.length === 0) {
       return;
@@ -58,7 +58,7 @@
       for (var i = 0; i < pageCount; i += 1) {
         var dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = 'brandnooz-box-showcase__dot';
+        dot.className = 'brandnooz-product-showcase__dot';
         dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-label', template.replace('__N__', String(i + 1)));
         dot.addEventListener(
@@ -138,7 +138,7 @@
     update();
   }
 
-  var sections = document.querySelectorAll('.brandnooz-box-showcase');
+  var sections = document.querySelectorAll('.brandnooz-product-showcase');
   for (var i = 0; i < sections.length; i += 1) {
     init(sections[i]);
   }

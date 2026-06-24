@@ -391,7 +391,7 @@
               </div>
             {%- when 'used_in_boxes' -%}
               {{ 'component-brandnooz-box-pdp.css' | asset_url | stylesheet_tag }}
-              {{ 'brandnooz-box-showcase.css' | asset_url | stylesheet_tag }}
+              {{ 'brandnooz-product-showcase.css' | asset_url | stylesheet_tag }}
               <div {{ block.shopify_attributes }}>
                 {%- render 'brandnooz-used-in-boxes',
                     product: product,

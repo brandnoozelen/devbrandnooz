@@ -53,10 +53,11 @@
   assign okendo_subscriber_id = okendo_subscriber_id | default: ''
   assign trusted_shops_id = trusted_shops_id | default: ''
   assign card_ratio = card_ratio | default: ''
+  assign card_tile_bg = card_tile_bg | default: ''
   assign card_cart_bg = card_cart_bg | default: ''
   assign card_cart_fg = card_cart_fg | default: ''
 
-  comment Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges. endcomment
+  # Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges.
   assign badge_new_text = badge_new_text | default: ''
   assign badge_new_color = badge_new_color | default: ''
   assign badge_new_text_color = badge_new_text_color | default: ''
@@ -65,7 +66,7 @@
   assign badge_limited_color = badge_limited_color | default: ''
   assign badge_limited_text_color = badge_limited_text_color | default: ''
 
-  comment Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight. endcomment
+  # Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight.
   assign card_variant = card_product.selected_or_first_available_variant
   assign weight_display = ''
   if card_variant.weight > 0
@@ -179,6 +180,9 @@
     endif
     if card_button_fg != blank
       echo '--card-button-fg:' | append: card_button_fg | append: ';'
+    endif
+    if card_tile_bg != blank
+      echo '--card-tile-bg:' | append: card_tile_bg | append: ';'
     endif
     if card_cart_bg != blank
       echo '--card-cart-bg:' | append: card_cart_bg | append: ';'
