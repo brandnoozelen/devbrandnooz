@@ -39,7 +39,7 @@
     <div class="brandnooz-hero__track" data-hero-track>
       {%- liquid
         assign content_box_color = section.settings.content_box_color | default: '#ffffff'
-        assign content_box_alpha = section.settings.content_box_opacity | default: 78 | divided_by: 100.0
+        assign content_box_alpha = section.settings.content_box_opacity | default: 80 | divided_by: 100.0
         assign content_box_bg = content_box_color | color_modify: 'alpha', content_box_alpha
       -%}
       {%- for block in section.blocks -%}
@@ -234,7 +234,7 @@
     },
     { "type": "header", "content": "Textbox-Hintergrund (alle Slides)" },
     { "type": "color", "id": "content_box_color", "label": "Hintergrundfarbe der Textbox", "default": "#ffffff", "info": "Box hinter Text/Buttons. Wird nur angezeigt, wenn der Slide Inhalt hat." },
-    { "type": "range", "id": "content_box_opacity", "label": "Deckkraft der Textbox", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 78, "info": "0 % = vollständig transparent, 100 % = deckend." },
+    { "type": "range", "id": "content_box_opacity", "label": "Deckkraft der Textbox", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 80, "info": "0 % = vollständig transparent, 100 % = deckend." },
     { "type": "header", "content": "Überschrift — Typografie (alle Slides)" },
     { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
       { "value": "inherit", "label": "Standard (h2)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
