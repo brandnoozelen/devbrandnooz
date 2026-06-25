@@ -37,9 +37,29 @@
 
   <div class="brandnooz-hero__viewport">
     <div class="brandnooz-hero__track" data-hero-track>
+      {%- liquid
+        assign content_box_color = section.settings.content_box_color | default: '#ffffff'
+        assign content_box_alpha = section.settings.content_box_opacity | default: 78 | divided_by: 100.0
+        assign content_box_bg = content_box_color | color_modify: 'alpha', content_box_alpha
+      -%}
       {%- for block in section.blocks -%}
         {%- assign slide_id = 'brandnooz-hero-slide-' | append: section.id | append: '-' | append: forloop.index -%}
         {%- assign is_first = forloop.first -%}
+        {%- liquid
+          assign has_cta_1 = false
+          if block.settings.cta_1_label != blank and block.settings.cta_1_link != blank
+            assign has_cta_1 = true
+          endif
+          assign has_cta_2 = false
+          if block.settings.cta_2_label != blank and block.settings.cta_2_link != blank
+            assign has_cta_2 = true
+          endif
+          assign has_content = false
+          if block.settings.eyebrow != blank or block.settings.heading != blank or block.settings.subline != blank or block.settings.countdown_to != blank or has_cta_1 or has_cta_2
+            assign has_content = true
+          endif
+          assign slide_bg_color = block.settings.slide_bg_color | default: '#f5f5f5'
+        -%}
         <article
           id="{{ slide_id }}"
           class="brandnooz-hero__slide{% if is_first %} is-active{% endif %}"
@@ -73,13 +93,18 @@
                     class: 'brandnooz-hero__image'
               }}
             {%- else -%}
-              <div class="brandnooz-hero__image-placeholder">
-                {{ 'lifestyle-1' | placeholder_svg_tag: 'brandnooz-hero__image brandnooz-hero__image--placeholder' }}
-              </div>
+              <div
+                class="brandnooz-hero__image-placeholder"
+                style="background: {{ slide_bg_color }};"
+              ></div>
             {%- endif -%}
           </div>
 
-          <div class="brandnooz-hero__content brandnooz-hero__content--{{ block.settings.content_alignment }}">
+          {%- if has_content -%}
+          <div
+            class="brandnooz-hero__content brandnooz-hero__content--{{ block.settings.content_alignment }}"
+            style="background: {{ content_box_bg }};"
+          >
             {%- if block.settings.eyebrow != blank -%}
               <p class="brandnooz-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
             {%- endif -%}
@@ -122,19 +147,22 @@
               </div>
             {%- endif -%}
 
+            {%- if has_cta_1 or has_cta_2 -%}
             <div class="brandnooz-hero__cta-row">
-              {%- if block.settings.cta_1_label != blank and block.settings.cta_1_link != blank -%}
+              {%- if has_cta_1 -%}
                 <a href="{{ block.settings.cta_1_link }}" class="brandnooz-hero__cta brandnooz-hero__cta--primary">
                   {{ block.settings.cta_1_label | escape }}
                 </a>
               {%- endif -%}
-              {%- if block.settings.cta_2_label != blank and block.settings.cta_2_link != blank -%}
+              {%- if has_cta_2 -%}
                 <a href="{{ block.settings.cta_2_link }}" class="brandnooz-hero__cta brandnooz-hero__cta--secondary">
                   {{ block.settings.cta_2_label | escape }}
                 </a>
               {%- endif -%}
             </div>
+            {%- endif -%}
           </div>
+          {%- endif -%}
         </article>
       {%- endfor -%}
     </div>
@@ -204,6 +232,9 @@
       ],
       "default": "background-1"
     },
+    { "type": "header", "content": "Textbox-Hintergrund (alle Slides)" },
+    { "type": "color", "id": "content_box_color", "label": "Hintergrundfarbe der Textbox", "default": "#ffffff", "info": "Box hinter Text/Buttons. Wird nur angezeigt, wenn der Slide Inhalt hat." },
+    { "type": "range", "id": "content_box_opacity", "label": "Deckkraft der Textbox", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 78, "info": "0 % = vollständig transparent, 100 % = deckend." },
     { "type": "header", "content": "Überschrift — Typografie (alle Slides)" },
     { "type": "select", "id": "heading_tag", "label": "Element/Ebene", "default": "inherit", "options": [
       { "value": "inherit", "label": "Standard (h2)" }, { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" }, { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }, { "value": "p", "label": "Fließtext (p)" } ] },
@@ -236,6 +267,7 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Bild (1800x1000 empfohlen)" },
         { "type": "text", "id": "image_alt", "label": "Bild-Alt-Text" },
+        { "type": "color", "id": "slide_bg_color", "label": "Hintergrundfarbe (ohne Bild)", "default": "#f5f5f5", "info": "Vollflächige Fläche, falls kein Bild hochgeladen wurde." },
         { "type": "text", "id": "eyebrow", "label": "Eyebrow (Überschrift drüber)" },
         { "type": "text", "id": "heading", "label": "Headline", "default": "Entdecke neue Marken" },
         { "type": "textarea", "id": "subline", "label": "Subline" },
