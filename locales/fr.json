@@ -496,6 +496,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "Mettre en pause la rotation des mots",
+      "play_label": "Lancer la rotation des mots",
+      "list_label": "Mots-clés en rotation"
+    },
     "faq": {
       "heading_fallback": "FAQ"
     },

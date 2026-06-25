@@ -1,0 +1,126 @@
+{%- comment -%}
+  bn-wordrotator — ein sehr grosses Wort, das im festen Takt durch eine
+  Wortliste wechselt (Cross-Fade oder hart). Schrift fuellt nahezu die Flaeche.
+
+  A11y (WCAG 2.2.2): das animierte Wort ist aria-hidden; eine visuell versteckte
+  statische Liste traegt den SR-Kontext; ein fokussierbarer Pause/Play-Button
+  haelt die Rotation an. prefers-reduced-motion → statisches erstes Wort.
+
+  Regel 22 (kein innerHTML) · 28 (externes CSS) · 29/30/40 (IIFE, addEventListener,
+  ===) · 31-33 (i18n) · 37-40 (A11y).
+{%- endcomment -%}
+
+{{ 'bn-wordrotator.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign s = section.settings
+  assign words = section.blocks | where: 'type', 'word'
+
+  capture root_style
+    if s.text_color != blank
+      echo '--bn-wr-text:' | append: s.text_color | append: ';'
+    endif
+    if s.background_color != blank
+      echo '--bn-wr-bg:' | append: s.background_color | append: ';'
+    endif
+    echo '--bn-wr-size-desktop:' | append: s.font_size_desktop | append: 'px;'
+    echo '--bn-wr-size-mobile:' | append: s.font_size_mobile | append: 'px;'
+    echo '--bn-wr-min-h:' | append: s.min_height | append: 'px;'
+  endcapture
+
+  assign root_class = 'bn-wordrotator'
+  if s.transition == 'none'
+    assign root_class = root_class | append: ' bn-wordrotator--no-fade'
+  endif
+-%}
+
+{%- if words.size > 0 -%}
+  <section
+    class="{{ root_class }}"
+    style="{{ root_style | strip }}"
+    data-bn-wr
+    data-interval="{{ s.interval }}"
+  >
+    <div class="bn-wordrotator__stage" aria-hidden="true">
+      {%- for block in words -%}
+        <span
+          class="bn-wordrotator__word{% if forloop.first %} is-active{% endif %}"
+          data-bn-wr-word
+          {{ block.shopify_attributes }}
+        >{{ block.settings.word | escape }}</span>
+      {%- endfor -%}
+    </div>
+
+    <ul class="visually-hidden" aria-label="{{ 'brandnooz.wordrotator.list_label' | t }}">
+      {%- for block in words -%}
+        <li>{{ block.settings.word | escape }}</li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if words.size > 1 -%}
+      <button
+        type="button"
+        class="bn-wordrotator__toggle"
+        data-bn-wr-toggle
+        aria-pressed="false"
+        aria-label="{{ 'brandnooz.wordrotator.pause_label' | t }}"
+        data-label-pause="{{ 'brandnooz.wordrotator.pause_label' | t }}"
+        data-label-play="{{ 'brandnooz.wordrotator.play_label' | t }}"
+      >
+        <svg class="bn-wordrotator__icon bn-wordrotator__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="7" y="5" width="3.5" height="14" rx="1"/>
+          <rect x="13.5" y="5" width="3.5" height="14" rx="1"/>
+        </svg>
+        <svg class="bn-wordrotator__icon bn-wordrotator__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 5.5v13l11-6.5z"/>
+        </svg>
+      </button>
+
+      <script src="{{ 'bn-wordrotator.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brandnooz Wort-Wechsler",
+  "tag": "section",
+  "class": "section-bn-wordrotator",
+  "settings": [
+    { "type": "range", "id": "interval", "label": "Wechsel-Takt", "min": 1, "max": 3, "step": 0.5, "unit": "s", "default": 1 },
+    { "type": "select", "id": "transition", "label": "Übergang", "default": "fade", "options": [
+      { "value": "fade", "label": "Sanftes Cross-Fade" },
+      { "value": "none", "label": "Harter Wechsel" }
+    ] },
+    { "type": "header", "content": "Schriftgröße" },
+    { "type": "range", "id": "font_size_desktop", "label": "Größe Desktop", "min": 48, "max": 280, "step": 2, "unit": "px", "default": 160 },
+    { "type": "range", "id": "font_size_mobile", "label": "Größe Mobil", "min": 28, "max": 140, "step": 2, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Farben & Höhe" },
+    { "type": "color", "id": "text_color", "label": "Schriftfarbe", "default": "#0a0a0a" },
+    { "type": "color", "id": "background_color", "label": "Hintergrundfarbe", "default": "#ffffff" },
+    { "type": "range", "id": "min_height", "label": "Höhe des Bandes", "min": 120, "max": 600, "step": 10, "unit": "px", "default": 280 }
+  ],
+  "blocks": [
+    {
+      "type": "word",
+      "name": "Wort",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "word", "label": "Wort", "default": "FLAVOUR" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brandnooz Wort-Wechsler",
+      "blocks": [
+        { "type": "word", "settings": { "word": "FLAVOUR" } },
+        { "type": "word", "settings": { "word": "SURPRISE" } },
+        { "type": "word", "settings": { "word": "DISCOVER" } },
+        { "type": "word", "settings": { "word": "ENJOY" } }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["index", "page"] }
+}
+{% endschema %}

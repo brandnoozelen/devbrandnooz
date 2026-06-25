@@ -1,0 +1,120 @@
+/* bn-wordrotator — grosses, durchwechselndes Wort.
+ *
+ * Alle Woerter liegen gestapelt (position:absolute) und werden per .is-active
+ * (Opacity) ein-/ausgeblendet → sauberes Cross-Fade. Groessen/Farben/Hoehe
+ * kommen aus CSS-Custom-Properties (von der Section gesetzt).
+ * Breakpoint Desktop = 750px (Theme-Konvention).
+ */
+
+.bn-wordrotator {
+  --bn-wr-text: #0a0a0a;
+  --bn-wr-bg: #ffffff;
+  --bn-wr-size-desktop: 160px;
+  --bn-wr-size-mobile: 64px;
+  --bn-wr-min-h: 280px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--bn-wr-min-h, 280px);
+  padding: 24px 20px;
+  overflow: hidden;
+  background: var(--bn-wr-bg);
+  color: var(--bn-wr-text);
+}
+
+.bn-wordrotator__stage {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+}
+
+.bn-wordrotator__word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+  font-family: var(--brandnooz-font-display, inherit);
+  font-weight: 800;
+  font-size: var(--bn-wr-size-mobile, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.bn-wordrotator__word.is-active {
+  opacity: 1;
+}
+
+/* Harter Wechsel (Setting) oder reduzierte Bewegung → kein Fade. */
+.bn-wordrotator--no-fade .bn-wordrotator__word {
+  transition: none;
+}
+
+/* --- Pause/Play-Button --- */
+.bn-wordrotator__toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bn-wr-text) 10%, transparent);
+  color: var(--bn-wr-text);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.bn-wordrotator__toggle:hover,
+.bn-wordrotator__toggle:focus-visible {
+  opacity: 1;
+}
+
+.bn-wordrotator__toggle:focus-visible {
+  outline: 2px solid var(--bn-wr-text);
+  outline-offset: 2px;
+}
+
+.bn-wordrotator__icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Pause sichtbar wenn laufend, Play wenn pausiert (rein per aria-pressed). */
+.bn-wordrotator__icon--play {
+  display: none;
+}
+
+.bn-wordrotator__toggle[aria-pressed="true"] .bn-wordrotator__icon--pause {
+  display: none;
+}
+
+.bn-wordrotator__toggle[aria-pressed="true"] .bn-wordrotator__icon--play {
+  display: inline;
+}
+
+@media (min-width: 750px) {
+  .bn-wordrotator__word {
+    font-size: var(--bn-wr-size-desktop, 160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-wordrotator__word {
+    transition: none;
+  }
+}

@@ -486,6 +486,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "Woordrotatie pauzeren",
+      "play_label": "Woordrotatie afspelen",
+      "list_label": "Roterende trefwoorden"
+    },
     "faq": {
       "heading_fallback": "Veelgestelde vragen"
     },

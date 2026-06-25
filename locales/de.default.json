@@ -486,6 +486,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "Wortwechsel pausieren",
+      "play_label": "Wortwechsel abspielen",
+      "list_label": "Wechselnde Schlagwörter"
+    },
     "faq": {
       "heading_fallback": "Häufige Fragen"
     },

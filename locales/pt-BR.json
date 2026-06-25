@@ -496,6 +496,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "",
+      "play_label": "",
+      "list_label": ""
+    },
     "faq": {
       "heading_fallback": ""
     },
