@@ -496,6 +496,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "Pausar la rotación de palabras",
+      "play_label": "Reproducir la rotación de palabras",
+      "list_label": "Palabras clave rotativas"
+    },
     "faq": {
       "heading_fallback": "Preguntas frecuentes"
     },

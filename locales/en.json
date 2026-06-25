@@ -486,6 +486,11 @@
     }
   },
   "brandnooz": {
+    "wordrotator": {
+      "pause_label": "Pause word rotation",
+      "play_label": "Play word rotation",
+      "list_label": "Rotating keywords"
+    },
     "faq": {
       "heading_fallback": "FAQ"
     },
