@@ -496,6 +496,13 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Inserisci un indirizzo email valido.",
+      "error_generic": "Si è verificato un errore. Riprova più tardi.",
+      "error_config": "L'iscrizione alla newsletter non è ancora configurata.",
+      "submitting": "Invio in corso…",
+      "honeypot_label": "Lascia vuoto questo campo"
+    },
     "wordrotator": {
       "pause_label": "Metti in pausa la rotazione delle parole",
       "play_label": "Avvia la rotazione delle parole",

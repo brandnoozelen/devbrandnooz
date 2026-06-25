@@ -486,6 +486,13 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "",
+      "error_generic": "",
+      "error_config": "",
+      "submitting": "",
+      "honeypot_label": ""
+    },
     "wordrotator": {
       "pause_label": "",
       "play_label": "",

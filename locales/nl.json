@@ -486,6 +486,13 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Voer een geldig e-mailadres in.",
+      "error_generic": "Er is iets misgegaan. Probeer het later opnieuw.",
+      "error_config": "De nieuwsbriefaanmelding is nog niet geconfigureerd.",
+      "submitting": "Versturen…",
+      "honeypot_label": "Laat dit veld leeg"
+    },
     "wordrotator": {
       "pause_label": "Woordrotatie pauzeren",
       "play_label": "Woordrotatie afspelen",

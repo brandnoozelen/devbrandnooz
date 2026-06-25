@@ -486,6 +486,13 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "error_generic": "Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.",
+      "error_config": "Die Newsletter-Anmeldung ist noch nicht konfiguriert.",
+      "submitting": "Wird gesendet…",
+      "honeypot_label": "Dieses Feld bitte leer lassen"
+    },
     "wordrotator": {
       "pause_label": "Wortwechsel pausieren",
       "play_label": "Wortwechsel abspielen",
