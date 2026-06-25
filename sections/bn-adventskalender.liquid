@@ -1,0 +1,149 @@
+{%- comment -%}
+  bn-adventskalender — Brandnooz Adventskalender.
+
+  Mischung aus drei bestehenden Komponenten (Regel 26 — DRY):
+    - bn-how-it-works : große Bild-Kacheln, image_ratio (portrait/square),
+      Desktop-Grid (columns_desktop) + Mobil-Peek-Slider (reines Scroll-Snap,
+      kein JS). CSS-Pattern gespiegelt.
+    - bn-boxen        : Warenkorb-Button unten rechts + Add-to-Cart via
+      <product-form> + product-form.js + icon-cart-trolley (über bn-advent-tile).
+    - bn-box-slider   : Bildquelle manuell ODER Produkt (featured_image-Fallback).
+
+  Kachel: sauberes Bild (kein Overlay-Text), in <a href> verlinkt, Warenkorb-
+  Button unten rechts; darunter Caption (Headline, section-weit gestylt).
+
+  Regel 22 (kein innerHTML) · 27 (Tile-Partial) · 28 (externes CSS, settings-
+  gebundene Custom-Props) · 31-33 (i18n) · 37-40 (A11y: echtes <a>/<button>,
+  Fokus, prefers-reduced-motion via Slider-CSS).
+{%- endcomment -%}
+
+{{ 'bn-adventskalender.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign columns = section.settings.columns_desktop | default: 3
+  assign align = section.settings.heading_alignment | default: 'center'
+
+  assign ratio_value = '3 / 4'
+  if section.settings.image_ratio == 'square'
+    assign ratio_value = '1 / 1'
+  endif
+
+  assign is_slider = false
+  if section.blocks.size > columns
+    assign is_slider = true
+  endif
+
+  assign grid_class = 'bn-advent__grid'
+  if is_slider
+    assign grid_class = grid_class | append: ' bn-advent__grid--slider'
+  endif
+
+  assign has_add = false
+  for block in section.blocks
+    if block.settings.product != blank and block.settings.product.available
+      assign has_add = true
+      break
+    endif
+  endfor
+
+  capture root_style
+    if section.settings.background_color != blank
+      echo '--bn-advent-bg:' | append: section.settings.background_color | append: ';'
+    endif
+    if section.settings.cart_btn_color != blank
+      echo '--bn-advent-cart-bg:' | append: section.settings.cart_btn_color | append: ';'
+    endif
+    if section.settings.cart_btn_icon_color != blank
+      echo '--bn-advent-cart-icon:' | append: section.settings.cart_btn_icon_color | append: ';'
+    endif
+    echo '--bn-advent-ratio:' | append: ratio_value | append: ';'
+    echo '--bn-advent-cols:' | append: columns | append: ';'
+  endcapture
+-%}
+
+{%- if has_add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  class="bn-advent bn-advent--align-{{ align }}"
+  style="{{ root_style | strip }}"
+  aria-label="{{ section.settings.heading | default: 'Adventskalender' | escape }}"
+>
+  <div class="bn-advent__inner">
+    {%- if section.blocks.size > 0 -%}
+      <ul class="{{ grid_class }}" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tile' -%}
+            {%- render 'bn-advent-tile',
+              block: block,
+              heading_tag: section.settings.heading_tag,
+              heading_size: section.settings.heading_size,
+              heading_color: section.settings.heading_color
+            -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brandnooz Adventskalender",
+  "tag": "section",
+  "class": "section-bn-adventskalender",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "image_ratio", "label": "Bildformat", "default": "portrait", "options": [
+      { "value": "portrait", "label": "Hochformat (3:4)" },
+      { "value": "square", "label": "Quadratisch (1:1)" }
+    ] },
+    { "type": "range", "id": "columns_desktop", "label": "Kacheln nebeneinander (Desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "color", "id": "background_color", "label": "Hintergrundfarbe der Komponente" },
+
+    { "type": "header", "content": "Caption (Headline unter dem Bild)" },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift-Ebene", "default": "h3", "options": [
+      { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" },
+      { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }
+    ] },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 16, "max": 40, "step": 1, "unit": "px", "default": 22 },
+    { "type": "color", "id": "heading_color", "label": "Schriftfarbe", "info": "Leer = Theme-Standard." },
+    { "type": "select", "id": "heading_alignment", "label": "Ausrichtung", "default": "center", "options": [
+      { "value": "left", "label": "Links" },
+      { "value": "center", "label": "Mittig" },
+      { "value": "right", "label": "Rechts" }
+    ] },
+
+    { "type": "header", "content": "Warenkorb-Button" },
+    { "type": "color", "id": "cart_btn_color", "label": "Button-Hintergrund", "default": "#5d279e" },
+    { "type": "color", "id": "cart_btn_icon_color", "label": "Icon-Farbe", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Kachel",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild (optional)", "info": "Leer = Produktbild wird verwendet." },
+        { "type": "product", "id": "product", "label": "Produkt", "info": "Bild-Fallback und Quelle für Add-to-Cart." },
+        { "type": "url", "id": "link_url", "label": "Link der Kachel", "info": "Leer = Produktseite (falls Produkt gesetzt)." },
+        { "type": "text", "id": "heading", "label": "Caption (Headline)", "info": "Leer = Produkttitel." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Brandnooz Adventskalender",
+      "blocks": [
+        { "type": "tile" },
+        { "type": "tile" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

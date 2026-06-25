@@ -1,0 +1,109 @@
+{%- comment -%}
+  bn-advent-tile — eine Kachel der Section `bn-adventskalender`. Als Partial
+  ausgelagert (Regel 27), damit die Section schlank bleibt.
+
+  Parameter:
+    block         (Block vom Typ `tile`)
+    heading_tag   (h1-h6 — section-weit)
+    heading_size  (px — section-weit)
+    heading_color (Hex|'' — section-weit)
+
+  Reuse (Regel 26):
+    - Bildquelle manuell ODER Produkt-Fallback  → aus bn-box-slider
+    - Warenkorb-Button <product-form> + product-form.js + icon-cart-trolley
+      (AJAX-Add → Cart-Drawer + Fehler-Feedback) → aus bn-boxen(-tile)
+    - Caption via brandnooz-text (Tag/Größe/Farbe section-weit)
+  Adventskalender = Einmalkauf → kein Selling-Plan (Pre-Order/Versand auf
+  Produkt-/Checkout-Ebene).
+{%- endcomment -%}
+{%- liquid
+  assign tile_product = block.settings.product
+  assign tile_image = block.settings.image
+  if tile_image == blank and tile_product != blank
+    assign tile_image = tile_product.featured_image
+  endif
+
+  assign caption = block.settings.heading
+  if caption == blank and tile_product != blank
+    assign caption = tile_product.title
+  endif
+
+  assign tile_link = block.settings.link_url
+  if tile_link == blank and tile_product != blank
+    assign tile_link = tile_product.url
+  endif
+
+  assign img_alt = block.settings.image.alt | default: caption
+
+  assign variant = null
+  if tile_product != blank
+    assign variant = tile_product.selected_or_first_available_variant
+  endif
+  assign do_add = false
+  if variant != blank and tile_product.available
+    assign do_add = true
+  endif
+
+  assign link_aria = caption
+  if link_aria == blank
+    assign link_aria = 'brandnooz.adventskalender.tile_link_aria' | t
+  endif
+  assign cart_aria = 'brandnooz.adventskalender.cart_aria' | t: title: caption
+-%}
+<li class="bn-advent__tile" role="listitem" {{ block.shopify_attributes }}>
+  <div class="bn-advent__media">
+    {%- if tile_link != blank -%}
+      <a class="bn-advent__media-link" href="{{ tile_link }}" aria-label="{{ link_aria | strip | escape }}">
+    {%- endif -%}
+      {%- if tile_image != blank -%}
+        {{
+          tile_image
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            widths: '300, 450, 600, 800, 1000, 1200',
+            sizes: '(min-width: 750px) 33vw, 86vw',
+            alt: img_alt,
+            class: 'bn-advent__image'
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'bn-advent__image bn-advent__image--placeholder' }}
+      {%- endif -%}
+    {%- if tile_link != blank -%}
+      </a>
+    {%- endif -%}
+
+    {%- if do_add -%}
+      <div class="bn-advent__cart">
+        <product-form class="bn-advent__add-form" data-hide-errors="false">
+          <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="form_type" value="product">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="bn-advent__cart-btn" aria-label="{{ cart_aria | strip | escape }}">
+              <span class="bn-advent__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
+              <span class="bn-advent__spinner hidden" aria-hidden="true">
+                <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </span>
+            </button>
+          </form>
+        </product-form>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if caption != blank -%}
+    {% render 'brandnooz-text',
+      role: 'heading',
+      text: caption,
+      tag: heading_tag,
+      default_tag: 'h3',
+      class: 'bn-advent__caption',
+      size: heading_size,
+      color: heading_color
+    %}
+  {%- endif -%}
+</li>

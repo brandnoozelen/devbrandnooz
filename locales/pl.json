@@ -506,6 +506,10 @@
     }
   },
   "brandnooz": {
+    "adventskalender": {
+      "cart_aria": "",
+      "tile_link_aria": ""
+    },
     "wordrotator": {
       "pause_label": "",
       "play_label": "",

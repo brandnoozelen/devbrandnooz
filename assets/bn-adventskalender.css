@@ -1,0 +1,183 @@
+/* ---------------------------------------------------------------------------
+ * bn-adventskalender.css — Brandnooz Adventskalender.
+ *
+ * BEM-Prefix `.bn-advent`. Layout-Pattern aus bn-how-it-works gespiegelt
+ * (Regel 26): mobil Scroll-Snap-Peek-Slider, Desktop Grid (columns_desktop),
+ * Bild-Ratio + Farben via Settings → CSS-Custom-Properties. Warenkorb-Button
+ * aus bn-boxen übernommen. Breakpoints/Maße als benannte Konstanten (Regel 43).
+ * ------------------------------------------------------------------------- */
+
+.bn-advent {
+  --bn-advent-bp: 750px;
+  --bn-advent-peek: 80%;
+  --bn-advent-gap: 12px;
+  --bn-advent-gap-desktop: 20px;
+  --bn-advent-radius: 14px;
+  --bn-advent-pad: 12px;
+  --bn-advent-cart: 44px;
+
+  padding: 48px 20px;
+  background: var(--bn-advent-bg, transparent);
+}
+
+.bn-advent__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* --- Kacheln: mobil Scroll-Snap-Slider (1 + Peek der nächsten) --- */
+.bn-advent__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px;
+  display: flex;
+  gap: var(--bn-advent-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bn-advent__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-advent__tile {
+  flex: 0 0 var(--bn-advent-peek);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bn-advent__media {
+  position: relative;
+  aspect-ratio: var(--bn-advent-ratio, 3 / 4);
+  border-radius: var(--bn-advent-radius);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.bn-advent__media-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.bn-advent__media-link:focus-visible {
+  outline: 3px solid var(--brandnooz-color-accent, #25b590);
+  outline-offset: -3px;
+}
+
+.bn-advent__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bn-advent__image--placeholder {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* --- Warenkorb-Button unten rechts (Reuse-Pattern aus bn-boxen) --- */
+.bn-advent__cart {
+  position: absolute;
+  right: var(--bn-advent-pad);
+  bottom: var(--bn-advent-pad);
+  z-index: 2;
+}
+
+.bn-advent__add-form {
+  margin: 0;
+}
+
+.bn-advent__cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bn-advent-cart);
+  height: var(--bn-advent-cart);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--bn-advent-cart-bg, var(--bn-color-purple, #5d279e));
+  color: var(--bn-advent-cart-icon, #fff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.bn-advent__cart-btn:hover,
+.bn-advent__cart-btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.bn-advent__cart-btn:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 2px;
+}
+
+.bn-advent__cart-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bn-advent__spinner .spinner {
+  width: 22px;
+  height: 22px;
+  animation: bn-advent-rotate 0.7s linear infinite;
+}
+
+.bn-advent__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+@keyframes bn-advent-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Caption unter dem Bild (Tag/Größe/Farbe via brandnooz-text) --- */
+.bn-advent__caption {
+  margin: 0;
+  font-size: var(--bn-text-size, 22px);
+  line-height: 1.2;
+  color: var(--bn-text-color, inherit);
+}
+
+.bn-advent--align-left .bn-advent__caption { text-align: left; }
+.bn-advent--align-center .bn-advent__caption { text-align: center; }
+.bn-advent--align-right .bn-advent__caption { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-advent__cart-btn { transition: none; }
+  .bn-advent__grid { scroll-behavior: auto; }
+}
+
+/* --- Desktop: Grid statt Slider --- */
+@media screen and (min-width: 750px) {
+  .bn-advent__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bn-advent-cols, 3), 1fr);
+    gap: var(--bn-advent-gap-desktop);
+    overflow: visible;
+  }
+
+  .bn-advent__tile {
+    flex: none;
+  }
+
+  /* Mehr Kacheln als Spalten → Slider auch auf Desktop. */
+  .bn-advent__grid--slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .bn-advent__grid--slider .bn-advent__tile {
+    flex: 0 0 calc((100% - (var(--bn-advent-cols) - 1) * var(--bn-advent-gap-desktop)) / var(--bn-advent-cols));
+  }
+}
