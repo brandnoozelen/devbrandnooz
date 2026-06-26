@@ -3,10 +3,11 @@
   ausgelagert (Regel 27), damit die Section schlank bleibt.
 
   Parameter:
-    block         (Block vom Typ `tile`)
-    heading_tag   (h1-h6 — section-weit)
-    heading_size  (px — section-weit)
-    heading_color (Hex|'' — section-weit)
+    block            (Block vom Typ `tile`)
+    heading_tag      (h1-h6 — section-weit)
+    heading_size     (px — section-weit)
+    heading_color    (Hex|'' — section-weit)
+    caption_sub_size (px — section-weit, Caption-Zusatztext)
 
   Reuse (Regel 26):
     - Bildquelle manuell ODER Produkt-Fallback  → aus bn-box-slider
@@ -27,6 +28,8 @@
   if caption == blank and tile_product != blank
     assign caption = tile_product.title
   endif
+
+  assign caption_sub = block.settings.subheading
 
   assign tile_link = block.settings.link_url
   if tile_link == blank and tile_product != blank
@@ -73,8 +76,8 @@
       </a>
     {%- endif -%}
 
-    {%- if do_add -%}
-      <div class="bn-advent__cart">
+    <div class="bn-advent__cart">
+      {%- if do_add -%}
         <product-form class="bn-advent__add-form" data-hide-errors="false">
           <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="form_type" value="product">
@@ -91,19 +94,37 @@
             </button>
           </form>
         </product-form>
-      </div>
-    {%- endif -%}
+      {%- else -%}
+        <a class="bn-advent__cart-btn" href="{{ tile_link | default: '#' }}" aria-label="{{ link_aria | strip | escape }}">
+          <span class="bn-advent__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
+        </a>
+      {%- endif -%}
+    </div>
   </div>
 
-  {%- if caption != blank -%}
-    {% render 'brandnooz-text',
-      role: 'heading',
-      text: caption,
-      tag: heading_tag,
-      default_tag: 'h3',
-      class: 'bn-advent__caption',
-      size: heading_size,
-      color: heading_color
-    %}
+  {%- if caption != blank or caption_sub != blank -%}
+    <div class="bn-advent__caption-group">
+      {%- if caption != blank -%}
+        {% render 'brandnooz-text',
+          role: 'heading',
+          text: caption,
+          tag: heading_tag,
+          default_tag: 'h3',
+          class: 'bn-advent__caption',
+          size: heading_size,
+          color: heading_color
+        %}
+      {%- endif -%}
+      {%- if caption_sub != blank -%}
+        {% render 'brandnooz-text',
+          role: 'body',
+          text: caption_sub,
+          tag: 'p',
+          class: 'bn-advent__caption-sub',
+          size: caption_sub_size,
+          color: heading_color
+        %}
+      {%- endif -%}
+    </div>
   {%- endif -%}
 </li>
