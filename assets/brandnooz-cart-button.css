@@ -1,0 +1,159 @@
+/* ---------------------------------------------------------------------------
+ * brandnooz-cart-button.css — globaler Warenkorb-Button (Snippet
+ * `brandnooz-cart-button`). Single Source of Truth für Farbe, Größe, Form,
+ * Icon/Text und Ausrichtung. Größen/Maße als benannte Custom-Props (Regel 43).
+ *
+ * Positionierung: `.bn-cart` legt sich als volle Breiten-Reihe an den unteren
+ * Rand des nächstgelegenen positionierten Containers (Kachel/Medienfläche) und
+ * richtet den Button per `justify-content` aus. `pointer-events: none` lässt
+ * Klicks auf die freie Fläche zum darunterliegenden Bild-Link durch.
+ * ------------------------------------------------------------------------- */
+
+.bn-cart {
+  --bn-cart-inset: 14px;
+  position: absolute;
+  inset-inline: var(--bn-cart-inset);
+  inset-block-end: var(--bn-cart-inset);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bn-cart--left { justify-content: flex-start; }
+.bn-cart--center { justify-content: center; }
+.bn-cart--right { justify-content: flex-end; }
+
+.bn-cart__form {
+  margin: 0;
+}
+
+.bn-cart__btn {
+  --bn-cart-dim: 56px;
+  --bn-cart-icon: 28px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: var(--bn-cart-dim);
+  height: var(--bn-cart-dim);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bn-cart-bg, #5d279e);
+  color: var(--bn-cart-fg, #ffffff);
+  box-shadow: 0 6px 18px rgba(93, 39, 158, 0.28);
+  cursor: pointer;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: transform 0.15s ease;
+}
+
+.bn-cart__btn:hover,
+.bn-cart__btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.bn-cart__btn:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
+  outline-offset: 3px;
+}
+
+/* --- Größen --- */
+.bn-cart__btn--sm { --bn-cart-dim: 48px; --bn-cart-icon: 24px; }
+.bn-cart__btn--md { --bn-cart-dim: 56px; --bn-cart-icon: 28px; }
+.bn-cart__btn--lg { --bn-cart-dim: 64px; --bn-cart-icon: 32px; }
+
+/* --- Form (nur Icon = Kreis/Quadrat) --- */
+.bn-cart__btn--round { border-radius: 50%; }
+.bn-cart__btn--square { border-radius: 14px; }
+
+/* --- Text- und Icon+Text-Modus = Pille mit Auto-Breite --- */
+.bn-cart__btn--text,
+.bn-cart__btn--icon_text {
+  width: auto;
+  padding: 0 20px;
+}
+
+.bn-cart__btn--text.bn-cart__btn--round,
+.bn-cart__btn--icon_text.bn-cart__btn--round {
+  border-radius: 999px;
+}
+
+.bn-cart__btn--text.bn-cart__btn--square,
+.bn-cart__btn--icon_text.bn-cart__btn--square {
+  border-radius: 14px;
+}
+
+.bn-cart__text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* --- Icon: füllt den Button optisch zentriert aus --- */
+.bn-cart__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bn-cart__icon svg {
+  width: var(--bn-cart-icon);
+  height: var(--bn-cart-icon);
+  display: block;
+}
+
+/* --- Ausverkauft --- */
+.bn-cart__btn--disabled {
+  background: rgba(93, 39, 158, 0.35);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --- Loading (product-form.js setzt .loading + zeigt Spinner) --- */
+.bn-cart__btn.loading {
+  pointer-events: none;
+}
+
+.bn-cart__btn.loading .bn-cart__icon,
+.bn-cart__btn.loading .bn-cart__text {
+  visibility: hidden;
+}
+
+.bn-cart__btn .loading-overlay__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--bn-cart-icon, 26px);
+  height: var(--bn-cart-icon, 26px);
+  transform: translate(-50%, -50%);
+}
+
+.bn-cart__btn .loading-overlay__spinner.hidden {
+  display: none;
+}
+
+.bn-cart__btn .spinner {
+  width: 100%;
+  height: 100%;
+  animation: bn-cart-spin 0.7s linear infinite;
+}
+
+.bn-cart__btn .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+@keyframes bn-cart-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-cart__btn { transition: none; }
+  .bn-cart__btn .spinner { animation: none; }
+}

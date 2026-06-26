@@ -97,66 +97,8 @@
   background: rgba(0, 0, 0, 0.04);
 }
 
-/* --- Warenkorb-Button unten rechts (Reuse-Pattern aus bn-boxen) --- */
-.bn-advent__cart {
-  position: absolute;
-  right: var(--bn-advent-pad);
-  bottom: var(--bn-advent-pad);
-  z-index: 2;
-}
-
-.bn-advent__add-form {
-  margin: 0;
-}
-
-.bn-advent__cart-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--bn-advent-cart);
-  height: var(--bn-advent-cart);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  text-decoration: none;
-  background: var(--bn-advent-cart-bg, var(--bn-color-purple, #5d279e));
-  color: var(--bn-advent-cart-icon, #fff);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: transform 0.15s ease;
-}
-
-.bn-advent__cart-btn:hover,
-.bn-advent__cart-btn:focus-visible {
-  transform: translateY(-2px);
-}
-
-.bn-advent__cart-btn:focus-visible {
-  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
-  outline-offset: 2px;
-}
-
-.bn-advent__cart-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.bn-advent__spinner .spinner {
-  width: 22px;
-  height: 22px;
-  animation: bn-advent-rotate 0.7s linear infinite;
-}
-
-.bn-advent__spinner .path {
-  stroke: currentColor;
-  stroke-linecap: round;
-}
-
-@keyframes bn-advent-rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* Warenkorb-Button: globaler Shared-Button (brandnooz-cart-button.css),
+   positioniert sich selbst unten in `.bn-advent__media`. */
 
 /* --- Caption unter dem Bild (Tag/Größe/Farbe via brandnooz-text) --- */
 .bn-advent__caption-group {

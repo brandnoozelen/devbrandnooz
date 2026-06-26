@@ -17,6 +17,21 @@
   assign heading_id = 'bn-boxen-heading-' | append: section.id
   assign columns = section.settings.columns_desktop | default: 3
 
+  assign media_ratio = ''
+  case section.settings.image_ratio
+    when 'square'
+      assign media_ratio = '1 / 1'
+    when 'landscape'
+      assign media_ratio = '4 / 3'
+    when 'portrait'
+      assign media_ratio = '3 / 4'
+  endcase
+
+  assign boxen_classes = 'bn-boxen'
+  if media_ratio != blank
+    assign boxen_classes = boxen_classes | append: ' bn-boxen--has-ratio'
+  endif
+
   assign has_add = false
   for block in section.blocks
     if block.settings.button_action == 'add_to_cart'
@@ -32,6 +47,9 @@
     echo '--bn-boxen-tile-heading-size:' | append: section.settings.tile_heading_size | append: 'px;'
     echo '--bn-boxen-tile-sub-size:' | append: section.settings.tile_subheading_size | append: 'px;'
     echo '--bn-boxen-badge-size:' | append: section.settings.badge_size | append: 'px;'
+    if media_ratio != blank
+      echo '--bn-boxen-media-ratio:' | append: media_ratio | append: ';'
+    endif
   endcapture
 -%}
 
@@ -39,7 +57,7 @@
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
-<section class="bn-boxen" style="{{ root_style | strip }}" aria-labelledby="{{ heading_id }}">
+<section class="{{ boxen_classes }}" style="{{ root_style | strip }}" aria-labelledby="{{ heading_id }}">
   <div class="bn-boxen__inner">
     <div class="bn-boxen__header">
       <div class="bn-boxen__header-text">
@@ -125,6 +143,12 @@
     { "type": "text", "id": "link_text", "label": "t:sections.bn-boxen.settings.link_text.label", "default": "Alle Boxen ansehen" },
     { "type": "url", "id": "link_url", "label": "t:sections.bn-boxen.settings.link_url.label" },
     { "type": "header", "content": "t:sections.bn-boxen.settings.header_layout.content" },
+    { "type": "select", "id": "image_ratio", "label": "Bildformat", "info": "Automatisch = Bild behält seine Originalhöhe.", "default": "auto", "options": [
+      { "value": "auto", "label": "Automatisch" },
+      { "value": "square", "label": "Quadratisch (1:1)" },
+      { "value": "landscape", "label": "Querformat (4:3)" },
+      { "value": "portrait", "label": "Hochformat (3:4)" }
+    ] },
     { "type": "range", "id": "columns_desktop", "label": "t:sections.bn-boxen.settings.columns_desktop.label", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "range", "id": "tile_heading_size", "label": "t:sections.bn-boxen.settings.tile_heading_size.label", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 28 },
     { "type": "range", "id": "tile_subheading_size", "label": "t:sections.bn-boxen.settings.tile_subheading_size.label", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
@@ -166,8 +190,8 @@
         },
         { "type": "url", "id": "button_link", "label": "t:sections.bn-boxen.blocks.box.settings.button_link.label" },
         { "type": "text", "id": "selling_plan_id", "label": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.label", "info": "t:sections.bn-boxen.blocks.box.settings.selling_plan_id.info" },
-        { "type": "color", "id": "cart_color", "label": "Warenkorb-Button — Hintergrund", "default": "#5d279e" },
-        { "type": "color", "id": "cart_icon_color", "label": "Warenkorb-Button — Icon", "default": "#ffffff" }
+        { "type": "color", "id": "cart_color", "label": "Warenkorb-Button — Hintergrund (optional)", "info": "Leer = globaler Standard (Theme-Einstellungen)." },
+        { "type": "color", "id": "cart_icon_color", "label": "Warenkorb-Button — Icon/Text (optional)", "info": "Leer = globaler Standard." }
       ]
     }
   ],

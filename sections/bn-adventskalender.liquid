@@ -39,32 +39,14 @@
     assign grid_class = grid_class | append: ' bn-advent__grid--slider'
   endif
 
-  assign has_add = false
-  for block in section.blocks
-    if block.settings.product != blank and block.settings.product.available
-      assign has_add = true
-      break
-    endif
-  endfor
-
   capture root_style
     if section.settings.background_color != blank
       echo '--bn-advent-bg:' | append: section.settings.background_color | append: ';'
-    endif
-    if section.settings.cart_btn_color != blank
-      echo '--bn-advent-cart-bg:' | append: section.settings.cart_btn_color | append: ';'
-    endif
-    if section.settings.cart_btn_icon_color != blank
-      echo '--bn-advent-cart-icon:' | append: section.settings.cart_btn_icon_color | append: ';'
     endif
     echo '--bn-advent-ratio:' | append: ratio_value | append: ';'
     echo '--bn-advent-cols:' | append: columns | append: ';'
   endcapture
 -%}
-
-{%- if has_add -%}
-  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
 
 <section
   class="bn-advent bn-advent--align-{{ align }}"
@@ -103,7 +85,9 @@
               heading_tag: section.settings.heading_tag,
               heading_size: section.settings.heading_size,
               heading_color: section.settings.heading_color,
-              caption_sub_size: section.settings.caption_sub_size
+              caption_sub_size: section.settings.caption_sub_size,
+              cart_bg: section.settings.cart_btn_color,
+              cart_fg: section.settings.cart_btn_icon_color
             -%}
           {%- endif -%}
         {%- endfor -%}
@@ -157,8 +141,9 @@
     ] },
 
     { "type": "header", "content": "Warenkorb-Button" },
-    { "type": "color", "id": "cart_btn_color", "label": "Button-Hintergrund", "default": "#5d279e" },
-    { "type": "color", "id": "cart_btn_icon_color", "label": "Icon-Farbe", "default": "#ffffff" }
+    { "type": "paragraph", "content": "Größe, Form, Icon/Text & Ausrichtung kommen aus den globalen Theme-Einstellungen (Warenkorb-Button — brandnooz). Hier nur optionale Farb-Overrides." },
+    { "type": "color", "id": "cart_btn_color", "label": "Button-Hintergrund (optional)", "info": "Leer = globaler Standard." },
+    { "type": "color", "id": "cart_btn_icon_color", "label": "Icon-/Textfarbe (optional)", "info": "Leer = globaler Standard." }
   ],
   "blocks": [
     {

@@ -8,6 +8,8 @@
     heading_size     (px — section-weit)
     heading_color    (Hex|'' — section-weit)
     caption_sub_size (px — section-weit, Caption-Zusatztext)
+    cart_bg          (Hex|'' — Warenkorb-Button-Override, sonst global)
+    cart_fg          (Hex|'' — Warenkorb-Icon/Text-Override, sonst global)
 
   Reuse (Regel 26):
     - Bildquelle manuell ODER Produkt-Fallback  → aus bn-box-slider
@@ -76,30 +78,20 @@
       </a>
     {%- endif -%}
 
-    <div class="bn-advent__cart">
-      {%- if do_add -%}
-        <product-form class="bn-advent__add-form" data-hide-errors="false">
-          <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="form_type" value="product">
-            <input type="hidden" name="utf8" value="✓">
-            <input type="hidden" name="id" value="{{ variant.id }}">
-            <input type="hidden" name="quantity" value="1">
-            <button type="submit" class="bn-advent__cart-btn" aria-label="{{ cart_aria | strip | escape }}">
-              <span class="bn-advent__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
-              <span class="bn-advent__spinner hidden" aria-hidden="true">
-                <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-                </svg>
-              </span>
-            </button>
-          </form>
-        </product-form>
-      {%- else -%}
-        <a class="bn-advent__cart-btn" href="{{ tile_link | default: '#' }}" aria-label="{{ link_aria | strip | escape }}">
-          <span class="bn-advent__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
-        </a>
-      {%- endif -%}
-    </div>
+    {%- liquid
+      assign advent_aria = link_aria
+      if do_add
+        assign advent_aria = cart_aria
+      endif
+    -%}
+    {%- render 'brandnooz-cart-button',
+      add: do_add,
+      variant_id: variant.id,
+      href: tile_link,
+      aria: advent_aria,
+      bg: cart_bg,
+      fg: cart_fg
+    -%}
   </div>
 
   {%- if caption != blank or caption_sub != blank -%}

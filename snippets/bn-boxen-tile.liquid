@@ -40,12 +40,6 @@
     if block.settings.badge_text_color != blank
       echo '--bn-badge-text:' | append: block.settings.badge_text_color | append: ';'
     endif
-    if block.settings.cart_color != blank
-      echo '--bn-cart-bg:' | append: block.settings.cart_color | append: ';'
-    endif
-    if block.settings.cart_icon_color != blank
-      echo '--bn-cart-icon:' | append: block.settings.cart_icon_color | append: ';'
-    endif
   endcapture
 
   assign cart_aria = 'brandnooz.boxen.cart_aria' | t: title: block.settings.tile_heading
@@ -93,31 +87,19 @@
     {%- endif -%}
   </div>
 
-  <div class="bn-boxen__cart">
-    {%- if do_add -%}
-      <product-form class="bn-boxen__add-form" data-hide-errors="false">
-        <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
-          <input type="hidden" name="form_type" value="product">
-          <input type="hidden" name="utf8" value="✓">
-          <input type="hidden" name="id" value="{{ variant.id }}">
-          <input type="hidden" name="quantity" value="1">
-          {%- if block.settings.selling_plan_id != blank -%}
-            <input type="hidden" name="selling_plan" value="{{ block.settings.selling_plan_id }}">
-          {%- endif -%}
-          <button type="submit" class="bn-boxen__cart-btn" aria-label="{{ cart_aria }}">
-            <span class="bn-boxen__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
-            <span class="bn-boxen__spinner hidden" aria-hidden="true">
-              <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-              </svg>
-            </span>
-          </button>
-        </form>
-      </product-form>
-    {%- else -%}
-      <a class="bn-boxen__cart-btn" href="{{ box_url | default: '#' }}" aria-label="{{ view_aria }}">
-        <span class="bn-boxen__cart-icon">{%- render 'icon-cart-trolley' -%}</span>
-      </a>
-    {%- endif -%}
-  </div>
+  {%- liquid
+    assign boxen_aria = view_aria
+    if do_add
+      assign boxen_aria = cart_aria
+    endif
+  -%}
+  {%- render 'brandnooz-cart-button',
+    add: do_add,
+    variant_id: variant.id,
+    selling_plan_id: block.settings.selling_plan_id,
+    href: box_url,
+    aria: boxen_aria,
+    bg: block.settings.cart_color,
+    fg: block.settings.cart_icon_color
+  -%}
 </li>
