@@ -549,6 +549,24 @@
         "unit": "px",
         "label": "t:settings_schema.global.settings.blur.label",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Farben (global überschreiben)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Gilt für alle primären Buttons. Leer lassen = Farbe kommt aus dem jeweiligen Farbschema der Section. Outline-/Sekundär-Buttons bleiben unberührt."
+      },
+      {
+        "type": "color",
+        "id": "buttons_bg_color",
+        "label": "Flächenfarbe"
+      },
+      {
+        "type": "color",
+        "id": "buttons_text_color",
+        "label": "Schriftfarbe"
       }
     ]
   },
