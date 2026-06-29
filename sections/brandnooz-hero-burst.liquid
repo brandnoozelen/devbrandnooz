@@ -14,6 +14,7 @@
   {%- if section.settings.dome_size != 100 %}--hero-dome-size:{{ section.settings.dome_size | divided_by: 100.0 }};{% endif -%}
   {%- if section.settings.dome_offset_y != 0 %}--hero-dome-offset-y:{{ section.settings.dome_offset_y }}%;{% endif -%}
   {%- if section.settings.visual_scale != 100 %}--hero-visual-scale:{{ section.settings.visual_scale | divided_by: 100.0 }};{% endif -%}
+  {%- if section.settings.section_min_height > 0 %}--hero-min-height:{{ section.settings.section_min_height }}px;{% endif -%}
   {%- if section.settings.cta_shape == 'rounded' %}--hero-cta-radius:14px;{% elsif section.settings.cta_shape == 'square' %}--hero-cta-radius:6px;{% endif -%}
   {%- if section.settings.cta_bg_color != blank %}--hero-cta-bg:{{ section.settings.cta_bg_color }};{% endif -%}
   {%- if section.settings.cta_text_color != blank %}--hero-cta-text:{{ section.settings.cta_text_color }};{% endif -%}
@@ -134,6 +135,17 @@
       "id": "bg_image",
       "label": "Hintergrundbild (optional)",
       "info": "Füllt die ganze Section und überlagert die Hintergrundfarbe."
+    },
+    {
+      "type": "range",
+      "id": "section_min_height",
+      "label": "Höhe (Hintergrundbild)",
+      "min": 0,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "Macht die Section – und damit das Hintergrundbild – höher. 0 = automatisch (passt sich dem Inhalt an)."
     },
     {
       "type": "range",

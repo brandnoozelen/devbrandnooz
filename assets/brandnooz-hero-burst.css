@@ -5,6 +5,10 @@
   padding: 32px 20px 56px;
   position: relative;
   overflow: hidden;
+  min-height: var(--hero-min-height, auto);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--bn-scheme-bg, var(--hero-bg, var(--brandnooz-color-bg)));
   color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
