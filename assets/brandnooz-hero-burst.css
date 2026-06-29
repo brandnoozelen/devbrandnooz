@@ -268,12 +268,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 340px;
+  min-height: calc(340px * var(--hero-visual-scale, 1));
 }
 
 .brandnooz-hero-burst__portrait {
-  width: 280px;
-  height: 320px;
+  width: calc(280px * var(--hero-visual-scale, 1));
+  height: calc(320px * var(--hero-visual-scale, 1));
   background: var(--brandnooz-color-accent);
   position: relative;
   -webkit-mask-image: var(--burst-shape);
@@ -399,13 +399,13 @@
   }
 
   .brandnooz-hero-burst__visual {
-    min-height: 520px;
+    min-height: calc(520px * var(--hero-visual-scale, 1));
     max-width: none;
   }
 
   .brandnooz-hero-burst__portrait {
-    width: 380px;
-    height: 440px;
+    width: calc(380px * var(--hero-visual-scale, 1));
+    height: calc(440px * var(--hero-visual-scale, 1));
   }
 
   .brandnooz-hero-burst__bubble {

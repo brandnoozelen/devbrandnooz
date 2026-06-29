@@ -13,6 +13,7 @@
   {%- if section.settings.dome_color != blank %}--hero-dome:{{ section.settings.dome_color }};{% endif -%}
   {%- if section.settings.dome_size != 100 %}--hero-dome-size:{{ section.settings.dome_size | divided_by: 100.0 }};{% endif -%}
   {%- if section.settings.dome_offset_y != 0 %}--hero-dome-offset-y:{{ section.settings.dome_offset_y }}%;{% endif -%}
+  {%- if section.settings.visual_scale != 100 %}--hero-visual-scale:{{ section.settings.visual_scale | divided_by: 100.0 }};{% endif -%}
   {%- if section.settings.heading_color != blank %}--hero-heading:{{ section.settings.heading_color }};{% endif -%}
   {%- if section.settings.heading_accent_color != blank %}--hero-heading-accent:{{ section.settings.heading_accent_color }};{% endif -%}
   {%- if section.settings.heading_weight == 'bold' %}--hero-heading-weight:700;{% elsif section.settings.heading_weight == 'normal' %}--hero-heading-weight:400;{% endif -%}
@@ -23,10 +24,9 @@
   {%- if section.settings.text_color != blank %}--hero-text-color:{{ section.settings.text_color }};{% endif -%}
 {%- endcapture -%}
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
-{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %} {{ bn_scheme_class | strip }}"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -160,10 +160,6 @@
         { "value": "text_right_image_left", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__2.label" }
       ]
     },
-    { "type": "header", "content": "Marken-Farbschema" },
-    { "type": "select", "id": "bn_scheme", "label": "Farbschema dieser Section", "default": "inherit", "options": [
-      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
-    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "checkbox",
       "id": "show_dome",
@@ -345,6 +341,17 @@
       "default": true,
       "label": "Visual-Bereich anzeigen",
       "info": "Schaltet Bild + Sprechblase/Oval/Stapel rechts komplett ab."
+    },
+    {
+      "type": "range",
+      "id": "visual_scale",
+      "label": "Bildgröße",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "Skaliert das Visual-Bild und die Feldhöhe. 100 % = Standard, größer = Bild größer."
     },
     {
       "type": "select",
