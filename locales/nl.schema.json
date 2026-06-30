@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Gekoppelde box (product)"
             },
+            "collection": {
+              "label": "Gekoppelde collectie",
+              "info": "Alternatief voor product: knop linkt naar de collectiepagina."
+            },
             "button_action": {
               "label": "Knopactie",
               "info": "Standaard = link (veilig voor abonnementsboxen).",

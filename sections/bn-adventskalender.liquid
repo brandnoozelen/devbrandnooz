@@ -153,7 +153,12 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Bild (optional)", "info": "Leer = Produktbild wird verwendet." },
         { "type": "product", "id": "product", "label": "Produkt", "info": "Bild-Fallback und Quelle für Add-to-Cart." },
-        { "type": "url", "id": "link_url", "label": "Link der Kachel", "info": "Leer = Produktseite (falls Produkt gesetzt)." },
+        { "type": "collection", "id": "collection", "label": "Collection (optional)", "info": "Alternativ zum Produkt: Link-Ziel für Kachel & Warenkorb-Button (im Link-Modus)." },
+        { "type": "url", "id": "link_url", "label": "Link der Kachel", "info": "Leer = Collection- bzw. Produktseite (falls gesetzt). Im Link-Modus auch Ziel des Buttons." },
+        { "type": "select", "id": "button_action", "label": "Warenkorb-Button-Aktion", "info": "In den Warenkorb (Produkt nötig) oder Link (zu Kachel-Link/Collection/Produkt).", "default": "add_to_cart", "options": [
+          { "value": "add_to_cart", "label": "In den Warenkorb" },
+          { "value": "link", "label": "Link" }
+        ] },
         { "type": "text", "id": "heading", "label": "Caption (Headline)", "info": "Leer = Produkttitel." },
         { "type": "text", "id": "subheading", "label": "Caption (Text darunter)", "info": "Optionaler Zusatztext unter der Headline." }
       ]

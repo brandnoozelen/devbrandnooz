@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Box collegata (prodotto)"
             },
+            "collection": {
+              "label": "Collezione collegata",
+              "info": "Alternativa al prodotto: il pulsante rimanda alla pagina della collezione."
+            },
             "button_action": {
               "label": "Azione del pulsante",
               "info": "Predefinito = link (sicuro per le box in abbonamento).",

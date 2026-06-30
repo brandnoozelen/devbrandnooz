@@ -33,7 +33,11 @@
 
   assign caption_sub = block.settings.subheading
 
+  assign tile_collection = block.settings.collection
   assign tile_link = block.settings.link_url
+  if tile_link == blank and tile_collection != blank
+    assign tile_link = tile_collection.url
+  endif
   if tile_link == blank and tile_product != blank
     assign tile_link = tile_product.url
   endif
@@ -44,8 +48,9 @@
   if tile_product != blank
     assign variant = tile_product.selected_or_first_available_variant
   endif
+  assign action = block.settings.button_action | default: 'add_to_cart'
   assign do_add = false
-  if variant != blank and tile_product.available
+  if action == 'add_to_cart' and variant != blank and tile_product.available
     assign do_add = true
   endif
 

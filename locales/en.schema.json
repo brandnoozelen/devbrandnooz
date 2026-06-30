@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Linked box (product)"
             },
+            "collection": {
+              "label": "Linked collection",
+              "info": "Alternative to product: button links to the collection page."
+            },
             "button_action": {
               "label": "Button action",
               "info": "Default = link (safe for subscription boxes).",

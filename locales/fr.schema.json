@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Box liée (produit)"
             },
+            "collection": {
+              "label": "Collection liée",
+              "info": "Alternative au produit : le bouton renvoie vers la page de la collection."
+            },
             "button_action": {
               "label": "Action du bouton",
               "info": "Par défaut = lien (sûr pour les box par abonnement).",

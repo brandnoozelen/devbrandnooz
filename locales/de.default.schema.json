@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Verknüpfte Box (Produkt)"
             },
+            "collection": {
+              "label": "Verknüpfte Collection",
+              "info": "Alternativ zum Produkt: Button verlinkt auf die Collection-Seite."
+            },
             "button_action": {
               "label": "Button-Aktion",
               "info": "Standard = Link (sicher für Abo-Boxen).",
