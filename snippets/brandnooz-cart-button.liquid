@@ -1,0 +1,97 @@
+{%- comment -%}
+  brandnooz-cart-button — EIN globaler Warenkorb-Button für alle brandnooz-
+  Sections (Boxen, Adventskalender, Produktkarten, Showcase). Single Source of
+  Truth (Regel 26 DRY): Aussehen kommt aus den globalen Theme-Settings
+  (settings.bn_cart_*), jede Section kann pro Aufruf überschreiben.
+
+  Auflösung je Eigenschaft: Aufruf-Override -> globaler Default -> Hard-Default.
+
+  Parameter:
+    add          (Bool)   — true = AJAX-Add-to-Cart (<product-form>), sonst Link
+    href         (String) — Linkziel (Link-/Fallback-/Disabled-Modus)
+    variant_id   (ID)     — Pflicht bei add
+    selling_plan_id (ID)  — optional (Abo/Pre-Order)
+    aria         (String) — Pflicht: Accessible Label
+    disabled     (Bool)   — ausverkauft-Look (rendert als Link, nicht klickbar)
+    bg / fg      (Hex|'')  — Farb-Override (sonst settings.bn_cart_bg/_icon_color)
+    size         ('sm'|'md'|'lg'|'') — Größen-Override
+    shape        ('round'|'square'|'') — Form-Override
+    display      ('icon'|'text'|'icon_text'|'') — Anzeige-Override
+    text         (String|'') — Button-Text-Override (Text-Modi)
+    align        ('left'|'center'|'right'|'') — Ausrichtungs-Override
+
+  product-form.js erwartet im <product-form> zwingend `.loading-overlay__spinner`
+  (unguarded querySelector) — ist hier immer enthalten.
+{%- endcomment -%}
+{{ 'brandnooz-cart-button.css' | asset_url | stylesheet_tag }}
+{%- if add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- liquid
+  assign r_bg = bg | default: settings.bn_cart_bg
+  assign r_fg = fg | default: settings.bn_cart_icon_color
+  assign r_size = size | default: settings.bn_cart_size | default: 'md'
+  assign r_shape = shape | default: settings.bn_cart_shape | default: 'round'
+  assign r_display = display | default: settings.bn_cart_display | default: 'icon'
+  assign r_align = align | default: settings.bn_cart_align | default: 'right'
+  assign r_text = text | default: settings.bn_cart_text | default: 'In den Warenkorb'
+
+  assign btn_classes = 'bn-cart__btn bn-cart__btn--' | append: r_size | append: ' bn-cart__btn--' | append: r_shape | append: ' bn-cart__btn--' | append: r_display
+  if disabled
+    assign btn_classes = btn_classes | append: ' bn-cart__btn--disabled'
+  endif
+
+  capture btn_style
+    if r_bg != blank
+      echo '--bn-cart-bg:' | append: r_bg | append: ';'
+    endif
+    if r_fg != blank
+      echo '--bn-cart-fg:' | append: r_fg | append: ';'
+    endif
+  endcapture
+
+  capture btn_inner
+    if r_display contains 'icon'
+      echo '<span class="bn-cart__icon">'
+      render 'icon-cart-trolley'
+      echo '</span>'
+    endif
+    if r_display contains 'text'
+      assign safe_text = r_text | escape
+      echo '<span class="bn-cart__text">' | append: safe_text | append: '</span>'
+    endif
+  endcapture
+-%}
+<div class="bn-cart bn-cart--{{ r_align }}">
+  {%- if add and disabled == false -%}
+    <product-form class="bn-cart__form" data-hide-errors="true">
+      <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="id" value="{{ variant_id }}">
+        <input type="hidden" name="quantity" value="1">
+        {%- if selling_plan_id != blank -%}
+          <input type="hidden" name="selling_plan" value="{{ selling_plan_id }}">
+        {%- endif -%}
+        <button type="submit" class="{{ btn_classes }}" style="{{ btn_style | strip }}" aria-label="{{ aria | strip | escape }}">
+          {{ btn_inner }}
+          <span class="loading-overlay__spinner hidden" aria-hidden="true">
+            <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </product-form>
+  {%- else -%}
+    <a
+      class="{{ btn_classes }}"
+      href="{{ href | default: '#' }}"
+      style="{{ btn_style | strip }}"
+      aria-label="{{ aria | strip | escape }}"
+      {% if disabled %}aria-disabled="true"{% endif %}
+    >
+      {{ btn_inner }}
+    </a>
+  {%- endif -%}
+</div>

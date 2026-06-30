@@ -89,7 +89,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--bn-bs-ratio, 1 / 1);
   border-radius: var(--bn-bs-radius);
   overflow: hidden;
   background: var(--bn-bs-media-bg, var(--bn-bs-media-bg-default, #eef3ec));

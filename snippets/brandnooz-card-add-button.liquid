@@ -1,68 +1,41 @@
 {%- comment -%}
-  Floating Add-to-Cart-Button unten rechts auf der Produkt-Karte (BR-08).
+  Floating Add-to-Cart-Button unten in der Produkt-Karte (BR-08). Delegiert an
+  den globalen Shared-Button `brandnooz-cart-button` (Regel 26 DRY) — Größe,
+  Form, Icon/Text und Ausrichtung kommen aus den globalen Theme-Settings.
 
   Verhalten:
-    - Single-Variant + verfuegbar  → <product-form> mit AJAX-Add (öffnet Cart-Drawer,
-                                       kein Seitenwechsel). Noscript-Fallback = nativer POST.
-    - Multi-Variant ODER not avail → <a> zur PDP
+    - Single-Variant + verfügbar  → AJAX-Add (<product-form>, öffnet Cart-Drawer)
+    - Multi-Variant ODER verfügbar → Link zur PDP
     - Ausverkauft                  → disabled-Look + Link zur PDP
 
-  Erwartet: product im Liquid-Scope. Optional: section_id (fuer aria scoping).
+  Erwartet: product im Liquid-Scope.
+  Optional: cart_bg / cart_fg (Farb-Override, z. B. aus dem Product-Showcase).
 {%- endcomment -%}
-
 {%- liquid
   assign default_variant = product.selected_or_first_available_variant
+
+  assign is_sold_out = false
+  unless product.available
+    assign is_sold_out = true
+  endunless
+
   assign can_direct_add = false
-  if product.available
-    if product.has_only_default_variant
-      assign can_direct_add = true
-    endif
+  if product.available and product.has_only_default_variant
+    assign can_direct_add = true
+  endif
+
+  if can_direct_add
+    assign add_aria = 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title
+  else
+    assign add_aria = 'brandnooz.product_card.quick_add_aria' | t: title: product.title
   endif
 -%}
-
-{%- if can_direct_add -%}
-  {%- comment -%} product-form.js übernimmt den Submit per AJAX und öffnet den Drawer.
-    Mehrfach-Einbindung ist unkritisch: Browser dedupliziert die URL, und product-form.js
-    re-definiert das Custom-Element dank customElements.get-Guard nicht. {%- endcomment -%}
-  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-  <product-form class="brandnooz-product-card__add-form" data-hide-errors="true">
-    <form
-      method="post"
-      action="{{ routes.cart_add_url }}"
-      accept-charset="UTF-8"
-      enctype="multipart/form-data"
-      novalidate
-    >
-      <input type="hidden" name="form_type" value="product">
-      <input type="hidden" name="utf8" value="✓">
-      <input type="hidden" name="id" value="{{ default_variant.id }}">
-      <input type="hidden" name="quantity" value="1">
-      <button
-        type="submit"
-        class="brandnooz-product-card__add-button"
-        aria-label="{{ 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title }}"
-      >
-        <span class="brandnooz-product-card__add-icon">{%- render 'icon-cart-trolley' -%}</span>
-        <span class="loading-overlay__spinner hidden">
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            class="spinner"
-            viewBox="0 0 66 66"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-          </svg>
-        </span>
-      </button>
-    </form>
-  </product-form>
-{%- else -%}
-  <a
-    href="{{ product.url | default: '#' }}"
-    class="brandnooz-product-card__add-button{% unless product.available %} brandnooz-product-card__add-button--disabled{% endunless %}"
-    aria-label="{{ 'brandnooz.product_card.quick_add_aria' | t: title: product.title }}"
-  >
-    {%- render 'icon-cart-trolley' -%}
-  </a>
-{%- endif -%}
+{%- render 'brandnooz-cart-button',
+  add: can_direct_add,
+  disabled: is_sold_out,
+  variant_id: default_variant.id,
+  href: product.url,
+  aria: add_aria,
+  bg: cart_bg,
+  fg: cart_fg
+-%}

@@ -4471,6 +4471,10 @@
             "product": {
               "label": "Caja vinculada (producto)"
             },
+            "collection": {
+              "label": "Colección vinculada",
+              "info": "Alternativa al producto: el botón enlaza a la página de la colección."
+            },
             "button_action": {
               "label": "Acción del botón",
               "info": "Predeterminado = enlace (seguro para cajas de suscripción).",

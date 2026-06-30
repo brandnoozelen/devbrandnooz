@@ -496,6 +496,10 @@
     }
   },
   "brandnooz": {
+    "adventskalender": {
+      "cart_aria": "Añadir {{ title }} al carrito",
+      "tile_link_aria": "Abrir la página"
+    },
     "wordrotator": {
       "pause_label": "Pausar la rotación de palabras",
       "play_label": "Reproducir la rotación de palabras",

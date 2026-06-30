@@ -338,9 +338,8 @@
     {%- endif -%}
     </div>
 
-    <div class="brandnooz-product-card__add-wrap">
-      {%- render 'brandnooz-card-add-button', product: card_product -%}
-    </div>
+    {%- comment -%} Shared-Button positioniert sich selbst (`.bn-cart`) unten in `.__art`. {%- endcomment -%}
+    {%- render 'brandnooz-card-add-button', product: card_product, cart_bg: card_cart_bg, cart_fg: card_cart_fg -%}
   </div>
 
   <div class="brandnooz-product-card__meta">

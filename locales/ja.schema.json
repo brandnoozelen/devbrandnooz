@@ -4471,6 +4471,10 @@
             "product": {
               "label": ""
             },
+            "collection": {
+              "label": "",
+              "info": ""
+            },
             "button_action": {
               "label": "",
               "info": "",

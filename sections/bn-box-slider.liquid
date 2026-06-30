@@ -18,10 +18,19 @@
   assign link_default = section.settings.link_text_default | default: 'Mehr erfahren'
   assign align = section.settings.heading_alignment | default: 'left'
 
+  assign bs_ratio = '1 / 1'
+  case section.settings.image_ratio
+    when 'landscape'
+      assign bs_ratio = '4 / 3'
+    when 'portrait'
+      assign bs_ratio = '3 / 4'
+  endcase
+
   capture root_style
     echo '--bn-bs-heading-size:' | append: section.settings.heading_size | append: 'px;'
     echo '--bn-bs-card-heading-size:' | append: section.settings.card_heading_size | append: 'px;'
     echo '--bn-bs-card-text-size:' | append: section.settings.card_text_size | append: 'px;'
+    echo '--bn-bs-ratio:' | append: bs_ratio | append: ';'
     if section.settings.card_media_bg != blank
       echo '--bn-bs-media-bg-default:' | append: section.settings.card_media_bg | append: ';'
     endif
@@ -167,6 +176,11 @@
     { "type": "collection", "id": "collection", "label": "t:sections.bn-box-slider.settings.collection.label", "info": "t:sections.bn-box-slider.settings.collection.info" },
     { "type": "range", "id": "products_limit", "label": "t:sections.bn-box-slider.settings.products_limit.label", "min": 2, "max": 12, "step": 1, "default": 6 },
     { "type": "header", "content": "t:sections.bn-box-slider.settings.header_cards.content" },
+    { "type": "select", "id": "image_ratio", "label": "Bildformat", "default": "square", "options": [
+      { "value": "square", "label": "Quadratisch (1:1)" },
+      { "value": "landscape", "label": "Querformat (4:3)" },
+      { "value": "portrait", "label": "Hochformat (3:4)" }
+    ] },
     { "type": "color", "id": "card_media_bg", "label": "t:sections.bn-box-slider.settings.card_media_bg.label", "default": "#eef3ec" },
     { "type": "range", "id": "card_heading_size", "label": "t:sections.bn-box-slider.settings.card_heading_size.label", "min": 14, "max": 28, "step": 1, "unit": "px", "default": 18 },
     { "type": "range", "id": "card_text_size", "label": "t:sections.bn-box-slider.settings.card_text_size.label", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 14 },

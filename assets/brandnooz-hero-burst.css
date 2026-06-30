@@ -5,6 +5,10 @@
   padding: 32px 20px 56px;
   position: relative;
   overflow: hidden;
+  min-height: var(--hero-min-height, auto);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--bn-scheme-bg, var(--hero-bg, var(--brandnooz-color-bg)));
   color: var(--bn-scheme-text, var(--brandnooz-color-ink));
 }
@@ -212,15 +216,15 @@
 .brandnooz-hero-burst__cta {
   height: 54px;
   padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
+  border: var(--hero-cta-border, 0);
+  border-radius: var(--hero-cta-radius, 999px);
   font-size: 15px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--brandnooz-color-accent);
-  color: var(--brandnooz-color-bg);
+  background: var(--hero-cta-bg, var(--brandnooz-color-accent));
+  color: var(--hero-cta-text, var(--brandnooz-color-bg));
   transition: transform 0.15s, box-shadow 0.15s;
   text-decoration: none;
 }
@@ -236,7 +240,7 @@
   padding: 0 20px;
   background: transparent;
   border: 1.5px solid var(--brandnooz-color-ink);
-  border-radius: 999px;
+  border-radius: var(--hero-cta-radius, 999px);
   font-size: 14px;
   font-weight: 600;
   color: var(--brandnooz-color-ink);
@@ -268,12 +272,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 340px;
+  min-height: calc(340px * var(--hero-visual-scale, 1));
 }
 
 .brandnooz-hero-burst__portrait {
-  width: 280px;
-  height: 320px;
+  width: calc(280px * var(--hero-visual-scale, 1));
+  height: calc(320px * var(--hero-visual-scale, 1));
   background: var(--brandnooz-color-accent);
   position: relative;
   -webkit-mask-image: var(--burst-shape);
@@ -399,13 +403,13 @@
   }
 
   .brandnooz-hero-burst__visual {
-    min-height: 520px;
+    min-height: calc(520px * var(--hero-visual-scale, 1));
     max-width: none;
   }
 
   .brandnooz-hero-burst__portrait {
-    width: 380px;
-    height: 440px;
+    width: calc(380px * var(--hero-visual-scale, 1));
+    height: calc(440px * var(--hero-visual-scale, 1));
   }
 
   .brandnooz-hero-burst__bubble {

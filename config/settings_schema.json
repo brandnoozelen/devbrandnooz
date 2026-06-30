@@ -322,6 +322,77 @@
     ]
   },
   {
+    "name": "Warenkorb-Button — brandnooz (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globaler Standard für alle Warenkorb-Buttons (Boxen, Adventskalender, Produktkarten, Showcase). Jede Section kann Farbe, Größe usw. einzeln überschreiben; leer/Standard = es greift dieser globale Wert."
+      },
+      {
+        "type": "color",
+        "id": "bn_cart_bg",
+        "label": "Hintergrundfarbe",
+        "default": "#5d279e"
+      },
+      {
+        "type": "color",
+        "id": "bn_cart_icon_color",
+        "label": "Icon-/Textfarbe",
+        "default": "#ffffff"
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_size",
+        "label": "Größe",
+        "default": "md",
+        "options": [
+          { "value": "sm", "label": "Klein" },
+          { "value": "md", "label": "Mittel" },
+          { "value": "lg", "label": "Groß" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_shape",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          { "value": "round", "label": "Rund" },
+          { "value": "square", "label": "Eckig" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_display",
+        "label": "Anzeige",
+        "default": "icon",
+        "options": [
+          { "value": "icon", "label": "Nur Icon" },
+          { "value": "text", "label": "Nur Text" },
+          { "value": "icon_text", "label": "Icon + Text" }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "bn_cart_text",
+        "label": "Button-Text",
+        "default": "In den Warenkorb",
+        "info": "Wird bei „Nur Text“ und „Icon + Text“ angezeigt."
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_align",
+        "label": "Ausrichtung",
+        "default": "right",
+        "options": [
+          { "value": "left", "label": "Links" },
+          { "value": "center", "label": "Mittig" },
+          { "value": "right", "label": "Rechts" }
+        ]
+      }
+    ]
+  },
+  {
     "name": "Marken-Farbschema (global)",
     "settings": [
       {
@@ -478,6 +549,24 @@
         "unit": "px",
         "label": "t:settings_schema.global.settings.blur.label",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Farben (global überschreiben)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Gilt für alle primären Buttons. Leer lassen = Farbe kommt aus dem jeweiligen Farbschema der Section. Outline-/Sekundär-Buttons bleiben unberührt."
+      },
+      {
+        "type": "color",
+        "id": "buttons_bg_color",
+        "label": "Flächenfarbe"
+      },
+      {
+        "type": "color",
+        "id": "buttons_text_color",
+        "label": "Schriftfarbe"
       }
     ]
   },

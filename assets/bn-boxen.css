@@ -198,71 +198,21 @@
   object-fit: contain;
 }
 
-/* Warenkorb-Button unten rechts. */
-.bn-boxen__cart {
-  position: absolute;
-  right: var(--bn-boxen-tile-pad);
-  bottom: var(--bn-boxen-tile-pad);
-  z-index: 4;
+/* Festes Bildformat (Setting „Bildformat" ≠ Automatisch). */
+.bn-boxen--has-ratio .bn-boxen__media {
+  aspect-ratio: var(--bn-boxen-media-ratio, 1 / 1);
+  min-height: 0;
 }
 
-.bn-boxen__add-form {
-  margin: 0;
+.bn-boxen--has-ratio .bn-boxen__image {
+  max-height: 100%;
 }
 
-.bn-boxen__cart-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--bn-boxen-cart);
-  height: var(--bn-boxen-cart);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  /* Wie im Product-Showcase: lila Default, per Block-Setting einfaerbbar
-     (--bn-cart-bg / --bn-cart-icon). Icon erbt die Button-Farbe (currentColor). */
-  background: var(--bn-cart-bg, var(--bn-color-purple, #5d279e));
-  color: var(--bn-cart-icon, var(--bn-color-white, #fff));
-  box-shadow: 0 6px 18px rgba(93, 39, 158, 0.28);
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.15s ease;
-}
-
-.bn-boxen__cart-btn:hover,
-.bn-boxen__cart-btn:focus-visible {
-  transform: translateY(-2px);
-}
-
-.bn-boxen__cart-btn:focus-visible {
-  outline: 2px solid var(--brandnooz-color-accent, #1d886c);
-  outline-offset: 2px;
-}
-
-.bn-boxen__cart-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.bn-boxen__spinner .spinner {
-  width: 22px;
-  height: 22px;
-  animation: bn-boxen-rotate 0.7s linear infinite;
-}
-
-.bn-boxen__spinner .path {
-  stroke: currentColor;
-  stroke-linecap: round;
-}
+/* Warenkorb-Button: globaler Shared-Button (brandnooz-cart-button.css),
+   positioniert sich selbst unten in `.bn-boxen__tile`. */
 
 .hidden {
   display: none !important;
-}
-
-@keyframes bn-boxen-rotate {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* --- Dots (mobil) --- */
