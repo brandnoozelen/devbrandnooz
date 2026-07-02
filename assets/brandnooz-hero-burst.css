@@ -135,6 +135,76 @@
   max-width: 480px;
 }
 
+/* Rich-Text-Inhalt der Subline (fett/kursiv/Aufzählung/Links). */
+.brandnooz-hero-burst__subline > :first-child { margin-top: 0; }
+.brandnooz-hero-burst__subline > :last-child { margin-bottom: 0; }
+.brandnooz-hero-burst__subline p { margin: 0 0 12px; }
+.brandnooz-hero-burst__subline ul,
+.brandnooz-hero-burst__subline ol { margin: 0 0 12px; padding-inline-start: 1.2em; }
+.brandnooz-hero-burst__subline li { margin: 0 0 4px; }
+.brandnooz-hero-burst__subline strong { font-weight: 700; }
+.brandnooz-hero-burst__subline em { font-style: italic; }
+.brandnooz-hero-burst__subline a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- Feature-Liste (Häkchen-Bullets, wie „Über 30 € Warenwert“) --- */
+.brandnooz-hero-burst__features {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.brandnooz-hero-burst__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: var(--brandnooz-font-mono-weight);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.brandnooz-hero-burst__feature-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+}
+
+.brandnooz-hero-burst__feature-icon .icon-tick {
+  width: 22px;
+  height: 22px;
+}
+
+.brandnooz-hero-burst--align-center .brandnooz-hero-burst__features { align-items: center; }
+.brandnooz-hero-burst--align-right .brandnooz-hero-burst__features { align-items: flex-end; }
+
+/* --- Visual-Modus „Einzelbild“ (füllt die Spalte, ohne Deko) --- */
+.brandnooz-hero-burst--visual-single .brandnooz-hero-burst__visual {
+  max-width: none;
+  min-height: 0;
+}
+
+.brandnooz-hero-burst__single {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.brandnooz-hero-burst__single-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Optionale Schriftfarbe (Setting): färbt den Text-Bereich. Heading behält
    --hero-heading, Eyebrow den Akzent. Leer = unverändert. */
 .brandnooz-hero-burst__text {
@@ -405,6 +475,21 @@
   .brandnooz-hero-burst__visual {
     min-height: calc(520px * var(--hero-visual-scale, 1));
     max-width: none;
+  }
+
+  /* Einzelbild füllt die Spalte auf voller Höhe. */
+  .brandnooz-hero-burst--visual-single .brandnooz-hero-burst__grid {
+    align-items: stretch;
+  }
+
+  .brandnooz-hero-burst--visual-single .brandnooz-hero-burst__visual {
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .brandnooz-hero-burst--visual-single .brandnooz-hero-burst__single {
+    height: 100%;
+    min-height: calc(460px * var(--hero-visual-scale, 1));
   }
 
   .brandnooz-hero-burst__portrait {
