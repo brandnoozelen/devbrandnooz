@@ -99,34 +99,55 @@
                 aria-hidden="true"
                 data-mega-panel
               >
-                {%- if block.settings.column_image != blank -%}
-                  <div class="brandnooz-mega-menu__panel-image">
-                    {{
-                      block.settings.column_image
-                      | image_url: width: 480
-                      | image_tag:
-                          loading: 'lazy',
-                          widths: '240, 480, 720',
-                          sizes: '(min-width: 990px) 240px, 0px',
-                          alt: block.settings.column_image_alt | default: block.settings.heading
-                    }}
-                  </div>
-                {%- endif -%}
+                <div class="brandnooz-mega-menu__panel-inner">
+                  {%- comment -%}
+                    Mehrspaltiges Panel: jede Top-Ebene der Sublink-Linklist ist
+                    eine Spalte (Überschrift = Link-Titel), ihre Kind-Links sind
+                    die Spalten-Einträge. Spalten ohne Kinder = reine Überschrift
+                    (z. B. „Alle Boxen"). 2-stufiges Menü im Theme-Admin pflegen.
+                  {%- endcomment -%}
+                  {%- for column in block.settings.sublinks.links -%}
+                    <div class="brandnooz-mega-menu__col">
+                      {%- if column.url != blank and column.url != '#' -%}
+                        <a
+                          href="{{ column.url }}"
+                          class="brandnooz-mega-menu__col-heading"
+                          {%- if column.current %} aria-current="page"{% endif -%}
+                        >{{ column.title | escape }}</a>
+                      {%- else -%}
+                        <span class="brandnooz-mega-menu__col-heading">{{ column.title | escape }}</span>
+                      {%- endif -%}
 
-                <ul class="brandnooz-mega-menu__sublist" role="menu" aria-label="{{ block.settings.heading | escape }}">
-                  {%- for sublink in block.settings.sublinks.links -%}
-                    <li class="brandnooz-mega-menu__subitem" role="none">
-                      <a
-                        href="{{ sublink.url }}"
-                        class="brandnooz-mega-menu__sublink"
-                        role="menuitem"
-                        {%- if sublink.current %} aria-current="page"{% endif -%}
-                      >
-                        {{ sublink.title | escape }}
-                      </a>
-                    </li>
+                      {%- if column.links.size > 0 -%}
+                        <ul class="brandnooz-mega-menu__sublist">
+                          {%- for item in column.links -%}
+                            <li class="brandnooz-mega-menu__subitem">
+                              <a
+                                href="{{ item.url }}"
+                                class="brandnooz-mega-menu__sublink"
+                                {%- if item.current %} aria-current="page"{% endif -%}
+                              >{{ item.title | escape }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
                   {%- endfor -%}
-                </ul>
+
+                  {%- if block.settings.column_image != blank -%}
+                    <div class="brandnooz-mega-menu__col brandnooz-mega-menu__panel-image">
+                      {{
+                        block.settings.column_image
+                        | image_url: width: 480
+                        | image_tag:
+                            loading: 'lazy',
+                            widths: '240, 480, 720',
+                            sizes: '(min-width: 990px) 240px, 0px',
+                            alt: block.settings.column_image_alt | default: block.settings.heading
+                      }}
+                    </div>
+                  {%- endif -%}
+                </div>
               </div>
             {%- else -%}
               <a
