@@ -34,17 +34,17 @@
     assign is_slider = true
   endif
 
-  assign grid_class = 'bn-advent__grid'
+  assign grid_class = 'bn-tile-grid bn-advent__grid'
   if is_slider
-    assign grid_class = grid_class | append: ' bn-advent__grid--slider'
+    assign grid_class = grid_class | append: ' bn-tile-grid--slider'
   endif
 
   capture root_style
     if section.settings.background_color != blank
       echo '--bn-advent-bg:' | append: section.settings.background_color | append: ';'
     endif
-    echo '--bn-advent-ratio:' | append: ratio_value | append: ';'
-    echo '--bn-advent-cols:' | append: columns | append: ';'
+    echo '--bn-tile-portrait-ratio:' | append: ratio_value | append: ';'
+    echo '--bn-tile-cols-desktop:' | append: columns | append: ';'
   endcapture
 -%}
 

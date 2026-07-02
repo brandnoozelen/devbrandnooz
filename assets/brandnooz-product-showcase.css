@@ -6,7 +6,10 @@
  */
 
 .brandnooz-product-showcase {
-  --box-showcase-columns-desktop: 4;
+  /* Spalten aus dem Shared-Kachel-Standard (bn-tokens.css) → gleiche Desktop-
+   * Spaltenzahl wie Adventskalender. Karten-Proportion bleibt Setting-gesteuert
+   * (Bildformat: 4:5 / 1:1) — footprint-Angleichung ohne Optik-Bruch. */
+  --box-showcase-columns-desktop: var(--bn-tile-cols-desktop, 3);
   --box-showcase-columns-mobile: 1;
   padding: 56px 20px;
   background: var(--bn-scheme-bg, var(--section-bg, var(--bn-off-white))); /* Schema > Setting > Default */
@@ -45,7 +48,7 @@
 .brandnooz-product-showcase__grid {
   display: grid;
   grid-template-columns: repeat(var(--box-showcase-columns-mobile, 1), 1fr);
-  gap: 24px;
+  gap: var(--bn-tile-grid-gap-mobile, 24px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -69,7 +72,7 @@
 .brandnooz-product-showcase__grid.brandnooz-product-showcase__grid--slider {
   display: flex;
   grid-template-columns: none;
-  gap: 18px;
+  gap: var(--bn-tile-grid-gap-mobile, 18px);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -91,13 +94,13 @@
 @media (min-width: 600px) {
   .brandnooz-product-showcase__grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    gap: var(--bn-tile-grid-gap, 28px);
   }
 }
 
 @media (min-width: 1000px) {
   .brandnooz-product-showcase__grid.brandnooz-product-showcase__grid--slider {
-    gap: 24px;
+    gap: var(--bn-tile-grid-gap, 24px);
   }
 
   .brandnooz-product-showcase__grid--slider > .brandnooz-product-showcase__item {
@@ -293,7 +296,7 @@
   }
 
   .brandnooz-product-showcase__grid {
-    grid-template-columns: repeat(var(--box-showcase-columns-desktop, 4), 1fr);
-    gap: 24px; /* Figma Grid-Gutter */
+    grid-template-columns: repeat(var(--box-showcase-columns-desktop, 3), 1fr);
+    gap: var(--bn-tile-grid-gap, 24px); /* Figma Grid-Gutter → Shared-Standard */
   }
 }

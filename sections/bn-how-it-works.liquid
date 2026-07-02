@@ -17,7 +17,7 @@
 
 {%- liquid
   assign heading_id = 'bn-hiw-heading-' | append: section.id
-  assign columns = section.settings.columns_desktop | default: 4
+  assign columns = section.settings.columns_desktop | default: 3
 
   assign ratio_value = '3 / 4'
   if section.settings.image_ratio == 'square'
@@ -200,7 +200,7 @@
       "min": 2,
       "max": 4,
       "step": 1,
-      "default": 4
+      "default": 3
     },
     {
       "type": "checkbox",

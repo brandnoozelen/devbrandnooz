@@ -235,14 +235,17 @@
  * Indem wir die Variablen selbst ueberschreiben, ziehen Breite UND Gap denselben
  * Wert -> die Zeile passt an jedem Breakpoint exakt (auch 5/4/3/2 Spalten). */
 .brandnooz-collection-grid {
-  --grid-mobile-horizontal-spacing: 20px;
-  --grid-mobile-vertical-spacing: 20px;
+  /* Gap aus dem Shared-Kachel-Standard (bn-tokens.css) → gleiche Gap-Rhythmik
+   * wie Adventskalender & Co. Dawn nutzt dieselbe Variable für Spaltenbreite
+   * UND column-gap, daher Breite+Gap immer denselben Token (siehe oben). */
+  --grid-mobile-horizontal-spacing: var(--bn-tile-grid-gap-mobile, 20px);
+  --grid-mobile-vertical-spacing: var(--bn-tile-grid-gap-mobile, 20px);
 }
 
 @media (min-width: 750px) {
   .brandnooz-collection-grid {
-    --grid-desktop-horizontal-spacing: 28px;
-    --grid-desktop-vertical-spacing: 28px;
+    --grid-desktop-horizontal-spacing: var(--bn-tile-grid-gap, 28px);
+    --grid-desktop-vertical-spacing: var(--bn-tile-grid-gap, 28px);
   }
 }
 
