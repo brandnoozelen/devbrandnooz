@@ -102,7 +102,10 @@
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
-  min-height: 320px;
+  /* Feste Hochkant-Proportion aus dem Shared-Standard → gleiche Kachelgröße
+   * wie Adventskalender (kein „lang gezogen"/Stretch mehr). Inhalt (Badge/
+   * Titel/Bild/Button) bleibt, sitzt jetzt in der 3/4-Fläche. */
+  aspect-ratio: var(--bn-tile-portrait-ratio, 3 / 4);
   padding: var(--bn-boxen-tile-pad);
   border-radius: var(--bn-boxen-radius);
   background: var(--bn-box-bg, var(--brandnooz-color-surface, #eef3ec));
@@ -192,7 +195,7 @@
   align-items: flex-end;
   justify-content: center;
   margin-top: 12px;
-  min-height: 160px;
+  min-height: 0;
 }
 
 .bn-boxen__image {
