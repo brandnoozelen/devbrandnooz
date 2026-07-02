@@ -4,6 +4,8 @@
  */
 
 .brandnooz-mega-menu {
+  /* Schließ-Verzögerung des Hover-Panels (von brandnooz-mega-menu.js gelesen). */
+  --bn-megamenu-close-delay: 150ms;
   display: block;
   position: relative;
 }
@@ -117,6 +119,26 @@
   padding: 0.5rem 0 1rem 1rem;
 }
 
+/* Mehrspaltiges Panel: mobil untereinander (Akkordeon), Desktop nebeneinander. */
+.brandnooz-mega-menu__panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brandnooz-mega-menu__col-heading {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.brandnooz-mega-menu__col-heading:hover,
+a.brandnooz-mega-menu__col-heading:focus {
+  text-decoration: underline;
+}
+
 .brandnooz-mega-menu__panel-image {
   margin-bottom: 1rem;
 }
@@ -198,5 +220,32 @@
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
+  }
+
+  /* Mehrspaltiges Panel nebeneinander (wie Screenshot). */
+  .brandnooz-mega-menu__panel-inner {
+    flex-direction: row;
+    gap: 2.5rem;
+  }
+
+  .brandnooz-mega-menu__col {
+    min-width: 150px;
+  }
+
+  .brandnooz-mega-menu__col-heading {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(var(--color-foreground, 0 0 0), 0.15);
+    white-space: nowrap;
+  }
+}
+
+/* Regel 37/E6: keine Öffnungs-/Schließ-Animation bei reduzierter Bewegung. */
+@media (prefers-reduced-motion: reduce) {
+  .brandnooz-mega-menu__toggle-bar,
+  .brandnooz-mega-menu__drawer,
+  .brandnooz-mega-menu__panel,
+  .brandnooz-mega-menu__chevron {
+    transition: none;
   }
 }
