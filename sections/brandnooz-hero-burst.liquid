@@ -31,7 +31,7 @@
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}"
+  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}{% if section.settings.visual_style == 'single_image' %} brandnooz-hero-burst--visual-single{% endif %}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -77,7 +77,26 @@
       </{{ heading_tag }}>
 
       {%- if section.settings.subline != blank -%}
-        <p class="brandnooz-hero-burst__subline">{{ section.settings.subline | escape }}</p>
+        <div class="brandnooz-hero-burst__subline">{{ section.settings.subline }}</div>
+      {%- endif -%}
+
+      {%- assign has_features = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'feature' and block.settings.text != blank -%}
+          {%- assign has_features = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if has_features -%}
+        <ul class="brandnooz-hero-burst__features" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature' and block.settings.text != blank -%}
+              <li class="brandnooz-hero-burst__feature" {{ block.shopify_attributes }}>
+                <span class="brandnooz-hero-burst__feature-icon">{%- render 'icon-tick' -%}</span>
+                <span class="brandnooz-hero-burst__feature-text">{{ block.settings.text | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
       {%- endif -%}
 
       <div class="brandnooz-hero-burst__ctas">
@@ -316,10 +335,15 @@
       "default": "überraschen."
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "subline",
       "label": "t:sections.brandnooz-hero-burst.settings.subline.label",
-      "default": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause."
+      "info": "Formatierung möglich: fett, kursiv, Aufzählung, Links.",
+      "default": "<p>Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tipp: Für eine Häkchen-Liste (wie „Über 30 € Warenwert“) unten Blöcke vom Typ „Feature (Häkchen)“ hinzufügen."
     },
     {
       "type": "header",
@@ -407,6 +431,17 @@
       "default": true,
       "label": "Visual-Bereich anzeigen",
       "info": "Schaltet Bild + Sprechblase/Oval/Stapel rechts komplett ab."
+    },
+    {
+      "type": "select",
+      "id": "visual_style",
+      "label": "Visual-Stil",
+      "default": "burst",
+      "options": [
+        { "value": "burst", "label": "Burst-Composite (Bild + Sprechblase/Oval/Stapel)" },
+        { "value": "single_image", "label": "Einzelbild (füllt die Spalte)" }
+      ],
+      "info": "Einzelbild zeigt nur das ausgewählte Bild groß und spaltenfüllend – ideal für ein Lifestyle-Hero-Bild."
     },
     {
       "type": "range",
@@ -530,6 +565,19 @@
     }
   ],
   "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature (Häkchen)",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Über 30 € Warenwert"
+        }
+      ]
+    },
     {
       "type": "trust_item",
       "name": "t:sections.brandnooz-hero-burst.blocks.trust_item.name",

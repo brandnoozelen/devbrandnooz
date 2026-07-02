@@ -8,8 +8,29 @@
 {%- liquid
   assign portrait = section.settings.portrait
   assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
+  assign single_image = false
+  if section.settings.visual_style == 'single_image'
+    assign single_image = true
+  endif
 -%}
 <div class="brandnooz-hero-burst__visual">
+  {%- if single_image -%}
+    {%- if portrait != blank -%}
+      <div class="brandnooz-hero-burst__single">
+        {{
+          portrait
+          | image_url: width: 1600
+          | image_tag:
+              widths: '600, 900, 1200, 1600',
+              sizes: '(min-width: 900px) 46vw, 92vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: portrait_alt,
+              class: 'brandnooz-hero-burst__single-img'
+        }}
+      </div>
+    {%- endif -%}
+  {%- else -%}
   {%- if portrait != blank -%}
     <div class="brandnooz-hero-burst__portrait{% if section.settings.portrait_shape == 'plain' %} brandnooz-hero-burst__portrait--plain{% endif %}">
       {{
@@ -51,5 +72,6 @@
         </span>
       {%- endif -%}
     </div>
+  {%- endif -%}
   {%- endif -%}
 </div>
