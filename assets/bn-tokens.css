@@ -52,3 +52,25 @@
   --bn-color-purple: var(--bn-purple-400);
   --bn-color-purple-light: var(--bn-purple-300);
 }
+
+/* ---------------------------------------------------------------------------
+ * Hochkant-Kachel-Standard (`bn-tile`) — Single Source of Truth für Kachel-
+ * Proportion, -Radius, Grid-Gap und Spaltenzahl. Werte 1:1 aus der Referenz-
+ * Section „Brandnooz Adventskalender" (bn-adventskalender) übernommen, damit
+ * alle Kachel-Sektionen seitenübergreifend gleich groß wirken (Regel 26/43).
+ *
+ * Verbraucher: shared assets/bn-tile.css (.bn-tile-grid/.bn-tile--portrait)
+ * sowie die Section-Stylesheets (bn-how-it-works, bn-boxen,
+ * brandnooz-product-showcase, brandnooz-collection). Sektionen dürfen einzelne
+ * Tokens lokal per --bn-tile-*-Override anpassen (z. B. Spaltenzahl aus einem
+ * Merchant-Setting), ohne den globalen Default zu verändern.
+ * ------------------------------------------------------------------------- */
+:root {
+  --bn-tile-portrait-ratio: 3 / 4;   /* AK-Media aspect-ratio (Hochformat) */
+  --bn-tile-portrait-radius: 14px;   /* AK-Media border-radius */
+  --bn-tile-grid-gap: 20px;          /* Desktop-Grid gap (AK Desktop) */
+  --bn-tile-grid-gap-mobile: 12px;   /* Mobile-Slider gap (AK Mobil) */
+  --bn-tile-cols-desktop: 3;         /* Default-Spalten Desktop (AK) */
+  --bn-tile-peek-mobile: 80%;        /* Mobile-Slider: 1 Kachel + Peek (AK) */
+  --bn-tile-bp: 750px;               /* Umschaltpunkt Slider → Grid (AK) */
+}

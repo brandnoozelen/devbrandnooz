@@ -1,0 +1,74 @@
+/* ---------------------------------------------------------------------------
+ * bn-tile.css — Wiederverwendbarer Hochkant-Kachel-Standard.
+ *
+ * BEM-Prefix `.bn-tile`. Kapselt das Grid-/Slider-Layout der Referenz-Section
+ * „Brandnooz Adventskalender" als Single Source of Truth (Regel 26): mobil
+ * Scroll-Snap-Peek-Slider (1 Kachel + Peek), Desktop-Grid mit N Spalten, bei
+ * mehr Kacheln als Spalten Slider auch auf Desktop. Alle Maße kommen aus den
+ * Tokens in bn-tokens.css (--bn-tile-*, Regel 43) und lassen sich je Section
+ * lokal überschreiben (z. B. Spaltenzahl aus einem Merchant-Setting).
+ *
+ * Optik = Adventskalender. Andere Sektionen konsumieren wahlweise diese
+ * Klassen ODER nur die Tokens (footprint-Angleichung), behalten aber ihr
+ * eigenes inneres Karten-Design.
+ * ------------------------------------------------------------------------- */
+
+.bn-tile-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px;
+  display: flex;
+  gap: var(--bn-tile-grid-gap-mobile);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bn-tile-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.bn-tile {
+  flex: 0 0 var(--bn-tile-peek-mobile);
+  scroll-snap-align: start;
+}
+
+/* Hochkant-Bildfläche: feste Proportion + Rundung, kein Beschnitt/Verzerrung
+   (Bilder darin mit object-fit: cover, Text als HTML-Overlay). */
+.bn-tile--portrait {
+  aspect-ratio: var(--bn-tile-portrait-ratio);
+  border-radius: var(--bn-tile-portrait-radius);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-tile-grid {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- Desktop: Grid statt Slider --- */
+@media screen and (min-width: 750px) {
+  .bn-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bn-tile-cols-desktop), 1fr);
+    gap: var(--bn-tile-grid-gap);
+    overflow: visible;
+  }
+
+  .bn-tile {
+    flex: none;
+  }
+
+  /* Mehr Kacheln als Spalten → Slider auch auf Desktop. */
+  .bn-tile-grid--slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .bn-tile-grid--slider .bn-tile {
+    flex: 0 0 calc((100% - (var(--bn-tile-cols-desktop) - 1) * var(--bn-tile-grid-gap)) / var(--bn-tile-cols-desktop));
+  }
+}

@@ -1,21 +1,15 @@
 /* ---------------------------------------------------------------------------
  * bn-adventskalender.css — Brandnooz Adventskalender.
  *
- * BEM-Prefix `.bn-advent`. Layout-Pattern aus bn-how-it-works gespiegelt
- * (Regel 26): mobil Scroll-Snap-Peek-Slider, Desktop Grid (columns_desktop),
- * Bild-Ratio + Farben via Settings → CSS-Custom-Properties. Warenkorb-Button
- * aus bn-boxen übernommen. Breakpoints/Maße als benannte Konstanten (Regel 43).
+ * BEM-Prefix `.bn-advent`. Referenz-Section des Hochkant-Kachel-Standards:
+ * das Grid-/Slider-Layout + die Kachel-Proportion kommen aus dem Shared-Layer
+ * assets/bn-tile.css (.bn-tile-grid / .bn-tile / .bn-tile--portrait) und den
+ * Tokens in bn-tokens.css (--bn-tile-*, Regel 26/43). Diese Datei enthält nur
+ * noch das AK-spezifische Design: Section-Rahmen, Kopf, Caption, Bild-Link.
+ * Warenkorb-Button aus dem globalen Shared-Snippet (brandnooz-cart-button).
  * ------------------------------------------------------------------------- */
 
 .bn-advent {
-  --bn-advent-bp: 750px;
-  --bn-advent-peek: 80%;
-  --bn-advent-gap: 12px;
-  --bn-advent-gap-desktop: 20px;
-  --bn-advent-radius: 14px;
-  --bn-advent-pad: 12px;
-  --bn-advent-cart: 44px;
-
   padding: 48px 20px;
   background: var(--bn-advent-bg, transparent);
 }
@@ -42,26 +36,8 @@
 .bn-advent__header--align-center { text-align: center; }
 .bn-advent__header--align-right { text-align: right; }
 
-/* --- Kacheln: mobil Scroll-Snap-Slider (1 + Peek der nächsten) --- */
-.bn-advent__grid {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 4px;
-  display: flex;
-  gap: var(--bn-advent-gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.bn-advent__grid::-webkit-scrollbar {
-  display: none;
-}
-
+/* --- Kachel: Bild oben (Shared-Portrait) + Caption darunter --- */
 .bn-advent__tile {
-  flex: 0 0 var(--bn-advent-peek);
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -69,9 +45,6 @@
 
 .bn-advent__media {
   position: relative;
-  aspect-ratio: var(--bn-advent-ratio, 3 / 4);
-  border-radius: var(--bn-advent-radius);
-  overflow: hidden;
   background: rgba(0, 0, 0, 0.05);
 }
 
@@ -124,33 +97,3 @@
 .bn-advent--align-left .bn-advent__caption-group { text-align: left; }
 .bn-advent--align-center .bn-advent__caption-group { text-align: center; }
 .bn-advent--align-right .bn-advent__caption-group { text-align: right; }
-
-@media (prefers-reduced-motion: reduce) {
-  .bn-advent__cart-btn { transition: none; }
-  .bn-advent__grid { scroll-behavior: auto; }
-}
-
-/* --- Desktop: Grid statt Slider --- */
-@media screen and (min-width: 750px) {
-  .bn-advent__grid {
-    display: grid;
-    grid-template-columns: repeat(var(--bn-advent-cols, 3), 1fr);
-    gap: var(--bn-advent-gap-desktop);
-    overflow: visible;
-  }
-
-  .bn-advent__tile {
-    flex: none;
-  }
-
-  /* Mehr Kacheln als Spalten → Slider auch auf Desktop. */
-  .bn-advent__grid--slider {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-
-  .bn-advent__grid--slider .bn-advent__tile {
-    flex: 0 0 calc((100% - (var(--bn-advent-cols) - 1) * var(--bn-advent-gap-desktop)) / var(--bn-advent-cols));
-  }
-}

@@ -60,8 +60,8 @@
   endif
   assign cart_aria = 'brandnooz.adventskalender.cart_aria' | t: title: caption
 -%}
-<li class="bn-advent__tile" role="listitem" {{ block.shopify_attributes }}>
-  <div class="bn-advent__media">
+<li class="bn-tile bn-advent__tile" role="listitem" {{ block.shopify_attributes }}>
+  <div class="bn-tile--portrait bn-advent__media">
     {%- if tile_link != blank -%}
       <a class="bn-advent__media-link" href="{{ tile_link }}" aria-label="{{ link_aria | strip | escape }}">
     {%- endif -%}

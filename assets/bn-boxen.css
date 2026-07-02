@@ -7,9 +7,13 @@
  * ------------------------------------------------------------------------- */
 
 .bn-boxen {
-  --bn-boxen-bp: 750px;
+  /* Footprint (Grid-Gap) aus dem Shared-Kachel-Standard (bn-tokens.css) →
+   * gleiche Spalten-/Gap-Rhythmik wie Adventskalender. Radius, Innen-Padding,
+   * min-height, Preis-Störer und `contain`-Bild bleiben Info-Card-spezifisch
+   * (bewusst kein Hochkant-Coverbild — kein Optik-Bruch). */
+  --bn-boxen-bp: var(--bn-tile-bp, 750px);
   --bn-boxen-peek: 86%;
-  --bn-boxen-gap: 16px;
+  --bn-boxen-gap: var(--bn-tile-grid-gap-mobile, 16px);
   --bn-boxen-radius: 20px;
   --bn-boxen-tile-pad: 24px;
   --bn-boxen-badge: 92px;
@@ -259,9 +263,9 @@
 @media screen and (min-width: 750px) {
   .bn-boxen__grid {
     display: grid;
-    grid-template-columns: repeat(var(--bn-boxen-cols, 3), 1fr);
+    grid-template-columns: repeat(var(--bn-boxen-cols, var(--bn-tile-cols-desktop, 3)), 1fr);
     overflow: visible;
-    gap: 24px;
+    gap: var(--bn-tile-grid-gap, 24px);
   }
 
   .bn-boxen__tile {
