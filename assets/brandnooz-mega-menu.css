@@ -6,6 +6,16 @@
 .brandnooz-mega-menu {
   /* Schließ-Verzögerung des Hover-Panels (von brandnooz-mega-menu.js gelesen). */
   --bn-megamenu-close-delay: 150ms;
+
+  /* Grid-Tokens für das vollflächige Panel (Regel 43 — keine Magic Numbers). */
+  --bn-mega-promo-col: 260px;
+  --bn-mega-col-min: 180px;
+  --bn-mega-gap: 2.5rem;
+  --bn-mega-panel-pad-block: 2rem;
+  --bn-mega-panel-pad-inline: 1.5rem;
+  --bn-mega-promo-ratio: 3 / 4;
+  --bn-mega-promo-radius: var(--card-corner-radius, 12px);
+
   display: block;
   position: relative;
 }
@@ -139,14 +149,74 @@ a.brandnooz-mega-menu__col-heading:focus {
   text-decoration: underline;
 }
 
-.brandnooz-mega-menu__panel-image {
+/* Promo-Card (erste Spalte). Bild als Hintergrund via object-fit cover,
+ * Heading/Sub/CTA als HTML-Overlay — kein Text ins Bild gebacken. */
+.brandnooz-mega-menu__promo {
+  display: block;
   margin-bottom: 1rem;
+  color: inherit;
+  text-decoration: none;
 }
 
-.brandnooz-mega-menu__panel-image img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--card-corner-radius, 8px);
+.brandnooz-mega-menu__promo--mobile-hidden {
+  display: none;
+}
+
+.brandnooz-mega-menu__promo-media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--bn-mega-promo-ratio);
+  overflow: hidden;
+  border-radius: var(--bn-mega-promo-radius);
+}
+
+.brandnooz-mega-menu__promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brandnooz-mega-menu__promo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 1rem;
+  /* Lesbarkeits-Scrim (kein Text im Bild, nur CSS-Verlauf). */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
+  color: rgb(255 255 255);
+}
+
+.brandnooz-mega-menu__promo-heading {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.brandnooz-mega-menu__promo-sub {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  opacity: 0.9;
+}
+
+.brandnooz-mega-menu__promo-cta {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--buttons-radius, 999px);
+  background-color: rgb(var(--color-button, 0 0 0));
+  color: rgb(var(--color-button-text, 255 255 255));
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.brandnooz-mega-menu__promo:hover .brandnooz-mega-menu__promo-cta,
+.brandnooz-mega-menu__promo:focus-visible .brandnooz-mega-menu__promo-cta {
+  text-decoration: underline;
 }
 
 .brandnooz-mega-menu__sublist {
@@ -191,29 +261,40 @@ a.brandnooz-mega-menu__col-heading:focus {
     display: none;
   }
 
+  /* Nav-Zeile auf Inhaltsbreite zentriert (wie Screenshot); das Panel darunter
+   * spannt dagegen über die volle Breite von .brandnooz-mega-menu. */
   .brandnooz-mega-menu__list {
     display: flex;
+    justify-content: center;
     gap: 1.5rem;
+    max-width: var(--page-width, 1400px);
+    margin-inline: auto;
+    padding-inline: var(--bn-mega-panel-pad-inline);
   }
 
   .brandnooz-mega-menu__item {
     border: 0;
-    position: relative;
+    /* NICHT position:relative — das Panel ankert an .brandnooz-mega-menu
+     * (volle Sektionsbreite), damit es vollflächig wird. */
+    position: static;
   }
 
+  /* Vollflächiges Panel: linke bis rechte Kante von .brandnooz-mega-menu,
+   * top:100% = direkt unter der Nav-Zeile. Kein 100vw → kein H-Overflow. */
   .brandnooz-mega-menu__panel {
     position: absolute;
     top: 100%;
     left: 0;
-    min-width: 240px;
+    right: 0;
     max-height: none;
     background-color: rgb(var(--color-background, 255 255 255));
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    padding: 1rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    padding: 0;
     transform: translateY(-4px);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease;
     pointer-events: none;
+    z-index: 60;
   }
 
   .brandnooz-mega-menu__panel.is-open {
@@ -222,14 +303,34 @@ a.brandnooz-mega-menu__col-heading:focus {
     pointer-events: auto;
   }
 
-  /* Mehrspaltiges Panel nebeneinander (wie Screenshot). */
+  /* Innencontainer: Grid. Default page-width & zentriert; --fullbleed = randlos. */
   .brandnooz-mega-menu__panel-inner {
-    flex-direction: row;
-    gap: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--bn-mega-col-min), 1fr));
+    gap: var(--bn-mega-gap);
+    max-width: var(--page-width, 1400px);
+    margin-inline: auto;
+    padding: var(--bn-mega-panel-pad-block) var(--bn-mega-panel-pad-inline);
+  }
+
+  /* Mit Promo-Bild: feste erste Spalte + auto-fit-Link-Spalten. */
+  .brandnooz-mega-menu__panel-inner--with-promo {
+    grid-template-columns: var(--bn-mega-promo-col) repeat(auto-fit, minmax(var(--bn-mega-col-min), 1fr));
+  }
+
+  .brandnooz-mega-menu--fullbleed .brandnooz-mega-menu__panel-inner {
+    max-width: none;
+  }
+
+  /* Promo im Panel immer sichtbar (Desktop), Mobil-Toggle greift nur < Breakpoint. */
+  .brandnooz-mega-menu__promo,
+  .brandnooz-mega-menu__promo--mobile-hidden {
+    display: block;
+    margin-bottom: 0;
   }
 
   .brandnooz-mega-menu__col {
-    min-width: 150px;
+    min-width: 0;
   }
 
   .brandnooz-mega-menu__col-heading {
