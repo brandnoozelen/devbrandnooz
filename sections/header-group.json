@@ -49,14 +49,14 @@
         "logo": "shopify://shop_images/Logo.png",
         "logo_width": 80,
         "enable_sticky": true,
+        "show_nav": false,
         "menu": "main-menu",
         "show_search": true,
         "show_account_link": true,
         "show_wishlist": true,
         "show_cart": true,
         "show_cart_total": false,
-        "show_cart_count": true,
-        "show_nav": false
+        "show_cart_count": true
       }
     },
     "brandnooz-mega-menu": {
@@ -66,21 +66,29 @@
           "type": "category",
           "settings": {
             "heading": "Boxen",
+            "sublinks": "boxen",
             "column_image": "shopify://shop_images/3ei51bag8i4qgrogfaoz4xrzsskb.png",
             "promo_heading": "Classic Box",
+            "promo_subheading": "Unsere beliebteste Box",
             "promo_link": "https://brandnooz-de.myshopify.com/pages/boxen-bestellen"
           }
         },
-        "category_niceria": {
+        "category_neuprodukte": {
           "type": "category",
           "settings": {
-            "heading": "Niceria"
+            "heading": "Neuprodukte"
           }
         },
-        "category_shop": {
+        "category_produkttests": {
           "type": "category",
           "settings": {
-            "heading": "Shop"
+            "heading": "Produkttests"
+          }
+        },
+        "category_highlights": {
+          "type": "category",
+          "settings": {
+            "heading": "Highlights"
           }
         },
         "category_community": {
@@ -92,8 +100,9 @@
       },
       "block_order": [
         "category_boxen",
-        "category_niceria",
-        "category_shop",
+        "category_neuprodukte",
+        "category_produkttests",
+        "category_highlights",
         "category_community"
       ],
       "settings": {
