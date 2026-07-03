@@ -27,8 +27,17 @@
 {{ 'brandnooz-mega-menu.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'brandnooz-mega-menu.js' | asset_url }}" type="module" defer></script>
 
+{%- liquid
+  # Full-bleed (randlos) vs. page-width Innencontainer — nur ein Modifier-Klassen-Suffix,
+  # das Layout selbst steckt im CSS (Regel 28/43).
+  assign width_modifier = ''
+  if section.settings.panel_width == 'full'
+    assign width_modifier = ' brandnooz-mega-menu--fullbleed'
+  endif
+-%}
+
 <brandnooz-mega-menu
-  class="brandnooz-mega-menu"
+  class="brandnooz-mega-menu{{ width_modifier }}"
   data-section-id="{{ section.id }}"
   data-breakpoint="{{ section.settings.mobile_breakpoint }}"
 >
@@ -99,13 +108,70 @@
                 aria-hidden="true"
                 data-mega-panel
               >
-                <div class="brandnooz-mega-menu__panel-inner">
+                {%- liquid
+                  # Promo-Bild = erste Spalte (Regel: kein Text ins Bild gebacken,
+                  # Heading/Sub/CTA als HTML-Overlay). Nur rendern, wenn ein Bild
+                  # gepflegt ist — sonst füllen die Link-Spalten die Fläche (Fallback,
+                  # kein Layout-Bruch). --with-promo steuert die Grid-Spaltenbreite.
+                  assign has_promo = false
+                  if block.settings.column_image != blank
+                    assign has_promo = true
+                  endif
+                  assign inner_modifier = ''
+                  if has_promo
+                    assign inner_modifier = ' brandnooz-mega-menu__panel-inner--with-promo'
+                  endif
+                -%}
+                <div class="brandnooz-mega-menu__panel-inner{{ inner_modifier }}">
                   {%- comment -%}
                     Mehrspaltiges Panel: jede Top-Ebene der Sublink-Linklist ist
                     eine Spalte (Überschrift = Link-Titel), ihre Kind-Links sind
                     die Spalten-Einträge. Spalten ohne Kinder = reine Überschrift
                     (z. B. „Alle Boxen"). 2-stufiges Menü im Theme-Admin pflegen.
                   {%- endcomment -%}
+
+                  {%- if has_promo -%}
+                    {%- liquid
+                      assign promo_alt = block.settings.column_image_alt | default: block.settings.heading
+                      assign promo_class = 'brandnooz-mega-menu__promo'
+                      unless block.settings.show_promo_mobile
+                        assign promo_class = promo_class | append: ' brandnooz-mega-menu__promo--mobile-hidden'
+                      endunless
+                    -%}
+                    {%- capture promo_media -%}
+                      <span class="brandnooz-mega-menu__promo-media">
+                        {{-
+                          block.settings.column_image
+                          | image_url: width: 520
+                          | image_tag:
+                              loading: 'lazy',
+                              widths: '260, 400, 520, 640',
+                              sizes: '(min-width: 990px) 260px, 100vw',
+                              width: block.settings.column_image.width,
+                              height: block.settings.column_image.height,
+                              class: 'brandnooz-mega-menu__promo-img',
+                              alt: promo_alt
+                        -}}
+                        <span class="brandnooz-mega-menu__promo-overlay">
+                          {%- if block.settings.promo_heading != blank -%}
+                            <span class="brandnooz-mega-menu__promo-heading">{{ block.settings.promo_heading | escape }}</span>
+                          {%- endif -%}
+                          {%- if block.settings.promo_subheading != blank -%}
+                            <span class="brandnooz-mega-menu__promo-sub">{{ block.settings.promo_subheading | escape }}</span>
+                          {%- endif -%}
+                          {%- if block.settings.promo_button_label != blank and block.settings.promo_link != blank -%}
+                            <span class="brandnooz-mega-menu__promo-cta">{{ block.settings.promo_button_label | escape }}</span>
+                          {%- endif -%}
+                        </span>
+                      </span>
+                    {%- endcapture -%}
+                    {%- if block.settings.promo_link != blank -%}
+                      <a href="{{ block.settings.promo_link }}" class="{{ promo_class }}">{{ promo_media }}</a>
+                    {%- else -%}
+                      <div class="{{ promo_class }}">{{ promo_media }}</div>
+                    {%- endif -%}
+                  {%- endif -%}
+
                   {%- for column in block.settings.sublinks.links -%}
                     <div class="brandnooz-mega-menu__col">
                       {%- if column.url != blank and column.url != '#' -%}
@@ -133,20 +199,6 @@
                       {%- endif -%}
                     </div>
                   {%- endfor -%}
-
-                  {%- if block.settings.column_image != blank -%}
-                    <div class="brandnooz-mega-menu__col brandnooz-mega-menu__panel-image">
-                      {{
-                        block.settings.column_image
-                        | image_url: width: 480
-                        | image_tag:
-                            loading: 'lazy',
-                            widths: '240, 480, 720',
-                            sizes: '(min-width: 990px) 240px, 0px',
-                            alt: block.settings.column_image_alt | default: block.settings.heading
-                      }}
-                    </div>
-                  {%- endif -%}
                 </div>
               </div>
             {%- else -%}
@@ -181,6 +233,17 @@
       "step": 10,
       "default": 990,
       "info": "Unter dieser Breite wird der Burger-Drawer aktiviert."
+    },
+    {
+      "type": "select",
+      "id": "panel_width",
+      "label": "Panel-Breite (Desktop)",
+      "options": [
+        { "value": "page", "label": "Inhaltsbreite (page-width)" },
+        { "value": "full", "label": "Randlos (full-bleed)" }
+      ],
+      "default": "page",
+      "info": "Steuert die Breite des Innencontainers im vollflächigen Mega-Panel."
     }
   ],
   "blocks": [
@@ -207,14 +270,46 @@
           "info": "Aktiviert Mega-Panel. Wenn leer, ist nur der Top-Level-Link aktiv."
         },
         {
+          "type": "header",
+          "content": "Promo-Spalte (erste Spalte)"
+        },
+        {
           "type": "image_picker",
           "id": "column_image",
-          "label": "Panel-Bild (optional)"
+          "label": "Promo-Bild (optional)",
+          "info": "Wird als erste Spalte im Panel gezeigt. Ohne Bild füllen die Link-Spalten die Fläche."
         },
         {
           "type": "text",
           "id": "column_image_alt",
           "label": "Bild-Alt-Text"
+        },
+        {
+          "type": "text",
+          "id": "promo_heading",
+          "label": "Promo-Überschrift (optional)"
+        },
+        {
+          "type": "text",
+          "id": "promo_subheading",
+          "label": "Promo-Unterzeile (optional)"
+        },
+        {
+          "type": "url",
+          "id": "promo_link",
+          "label": "Promo-Link (optional)"
+        },
+        {
+          "type": "text",
+          "id": "promo_button_label",
+          "label": "Button-Text (optional)",
+          "info": "Nur sichtbar, wenn zusätzlich ein Promo-Link gesetzt ist."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_promo_mobile",
+          "label": "Promo-Bild mobil anzeigen",
+          "default": false
         }
       ]
     }
