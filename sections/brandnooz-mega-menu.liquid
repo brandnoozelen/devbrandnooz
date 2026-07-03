@@ -1,5 +1,10 @@
 {% comment %}
-  brandnooz-mega-menu — Section S4-T01.
+  brandnooz-mega-menu — Section S4-T01. DEPRECATED.
+
+  Die Mega-Navigation lebt jetzt in der Header-Kopfzeile (sections/brandnooz-header.liquid,
+  'category'-Blocks + {% render 'brandnooz-mega-nav' %}). Diese eigenstaendige Section ist
+  nicht mehr addierbar (kein preset/enabled_on) und dient nur noch als duenner Wrapper um
+  dasselbe Snippet. Nicht wieder in die Header-Group aufnehmen (sonst doppelte Nav-Zeile).
 
   Block-basierte Mega-Menu-Section fuer den Brandnooz-Header. Wird im
   Theme-Editor zur Header-Group hinzugefuegt; max. 8 Top-Level-Kategorien
@@ -24,199 +29,16 @@
   - Regel 30: kein globaler Code — alles ES-Modules via brandnooz-mega-menu.js
 {% endcomment %}
 
-{{ 'brandnooz-mega-menu.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'brandnooz-mega-menu.js' | asset_url }}" type="module" defer></script>
-
-{%- liquid
-  # Full-bleed (randlos) vs. page-width Innencontainer — nur ein Modifier-Klassen-Suffix,
-  # das Layout selbst steckt im CSS (Regel 28/43).
-  assign width_modifier = ''
-  if section.settings.panel_width == 'full'
-    assign width_modifier = ' brandnooz-mega-menu--fullbleed'
-  endif
+{%- comment -%}
+  Markup ist ins geteilte Snippet brandnooz-mega-nav ausgelagert (Regel 26 DRY);
+  dieselbe Nav rendert der Header in seiner Kopfzeile.
+{%- endcomment -%}
+{%- render 'brandnooz-mega-nav',
+  blocks: section.blocks,
+  nav_id: section.id,
+  mobile_breakpoint: section.settings.mobile_breakpoint,
+  panel_width: section.settings.panel_width
 -%}
-
-<brandnooz-mega-menu
-  class="brandnooz-mega-menu{{ width_modifier }}"
-  data-section-id="{{ section.id }}"
-  data-breakpoint="{{ section.settings.mobile_breakpoint }}"
->
-  <button
-    type="button"
-    class="brandnooz-mega-menu__toggle"
-    aria-label="{{ 'brandnooz.header.menu_toggle_aria_label' | t }}"
-    aria-expanded="false"
-    aria-controls="brandnooz-mega-menu-drawer-{{ section.id }}"
-    data-mega-toggle
-  >
-    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
-    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
-    <span class="brandnooz-mega-menu__toggle-bar" aria-hidden="true"></span>
-  </button>
-
-  <nav
-    id="brandnooz-mega-menu-drawer-{{ section.id }}"
-    class="brandnooz-mega-menu__drawer"
-    aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
-    aria-hidden="true"
-    data-mega-drawer
-  >
-    <div class="brandnooz-mega-menu__drawer-header">
-      <button
-        type="button"
-        class="brandnooz-mega-menu__close"
-        aria-label="{{ 'brandnooz.header.menu_close_aria_label' | t }}"
-        data-mega-close
-      >
-        &times;
-      </button>
-    </div>
-
-    <ul
-      class="brandnooz-mega-menu__list"
-      role="menubar"
-      aria-label="{{ 'brandnooz.header.menu_list_aria_label' | t }}"
-    >
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'category' -%}
-          {%- assign panel_id = 'brandnooz-mega-panel-' | append: block.id -%}
-          {%- assign has_sublinks = false -%}
-          {%- if block.settings.sublinks != blank -%}{%- assign has_sublinks = true -%}{%- endif -%}
-
-          <li
-            class="brandnooz-mega-menu__item"
-            role="none"
-            {{ block.shopify_attributes }}
-          >
-            {%- if has_sublinks -%}
-              <button
-                type="button"
-                class="brandnooz-mega-menu__item-button"
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded="false"
-                aria-controls="{{ panel_id }}"
-                data-mega-item-toggle
-              >
-                {{ block.settings.heading | escape }}
-                <span class="brandnooz-mega-menu__chevron" aria-hidden="true">&#x25BE;</span>
-              </button>
-
-              <div
-                id="{{ panel_id }}"
-                class="brandnooz-mega-menu__panel"
-                aria-hidden="true"
-                data-mega-panel
-              >
-                {%- liquid
-                  # Promo-Bild = erste Spalte (Regel: kein Text ins Bild gebacken,
-                  # Heading/Sub/CTA als HTML-Overlay). Nur rendern, wenn ein Bild
-                  # gepflegt ist — sonst füllen die Link-Spalten die Fläche (Fallback,
-                  # kein Layout-Bruch). --with-promo steuert die Grid-Spaltenbreite.
-                  assign has_promo = false
-                  if block.settings.column_image != blank
-                    assign has_promo = true
-                  endif
-                  assign inner_modifier = ''
-                  if has_promo
-                    assign inner_modifier = ' brandnooz-mega-menu__panel-inner--with-promo'
-                  endif
-                -%}
-                <div class="brandnooz-mega-menu__panel-inner{{ inner_modifier }}">
-                  {%- comment -%}
-                    Mehrspaltiges Panel: jede Top-Ebene der Sublink-Linklist ist
-                    eine Spalte (Überschrift = Link-Titel), ihre Kind-Links sind
-                    die Spalten-Einträge. Spalten ohne Kinder = reine Überschrift
-                    (z. B. „Alle Boxen"). 2-stufiges Menü im Theme-Admin pflegen.
-                  {%- endcomment -%}
-
-                  {%- if has_promo -%}
-                    {%- liquid
-                      assign promo_alt = block.settings.column_image_alt | default: block.settings.heading
-                      assign promo_class = 'brandnooz-mega-menu__promo'
-                      unless block.settings.show_promo_mobile
-                        assign promo_class = promo_class | append: ' brandnooz-mega-menu__promo--mobile-hidden'
-                      endunless
-                    -%}
-                    {%- capture promo_media -%}
-                      <span class="brandnooz-mega-menu__promo-media">
-                        {{-
-                          block.settings.column_image
-                          | image_url: width: 520
-                          | image_tag:
-                              loading: 'lazy',
-                              widths: '260, 400, 520, 640',
-                              sizes: '(min-width: 990px) 260px, 100vw',
-                              width: block.settings.column_image.width,
-                              height: block.settings.column_image.height,
-                              class: 'brandnooz-mega-menu__promo-img',
-                              alt: promo_alt
-                        -}}
-                        <span class="brandnooz-mega-menu__promo-overlay">
-                          {%- if block.settings.promo_heading != blank -%}
-                            <span class="brandnooz-mega-menu__promo-heading">{{ block.settings.promo_heading | escape }}</span>
-                          {%- endif -%}
-                          {%- if block.settings.promo_subheading != blank -%}
-                            <span class="brandnooz-mega-menu__promo-sub">{{ block.settings.promo_subheading | escape }}</span>
-                          {%- endif -%}
-                          {%- if block.settings.promo_button_label != blank and block.settings.promo_link != blank -%}
-                            <span class="brandnooz-mega-menu__promo-cta">{{ block.settings.promo_button_label | escape }}</span>
-                          {%- endif -%}
-                        </span>
-                      </span>
-                    {%- endcapture -%}
-                    {%- if block.settings.promo_link != blank -%}
-                      <a href="{{ block.settings.promo_link }}" class="{{ promo_class }}">{{ promo_media }}</a>
-                    {%- else -%}
-                      <div class="{{ promo_class }}">{{ promo_media }}</div>
-                    {%- endif -%}
-                  {%- endif -%}
-
-                  {%- for column in block.settings.sublinks.links -%}
-                    <div class="brandnooz-mega-menu__col">
-                      {%- if column.url != blank and column.url != '#' -%}
-                        <a
-                          href="{{ column.url }}"
-                          class="brandnooz-mega-menu__col-heading"
-                          {%- if column.current %} aria-current="page"{% endif -%}
-                        >{{ column.title | escape }}</a>
-                      {%- else -%}
-                        <span class="brandnooz-mega-menu__col-heading">{{ column.title | escape }}</span>
-                      {%- endif -%}
-
-                      {%- if column.links.size > 0 -%}
-                        <ul class="brandnooz-mega-menu__sublist">
-                          {%- for item in column.links -%}
-                            <li class="brandnooz-mega-menu__subitem">
-                              <a
-                                href="{{ item.url }}"
-                                class="brandnooz-mega-menu__sublink"
-                                {%- if item.current %} aria-current="page"{% endif -%}
-                              >{{ item.title | escape }}</a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </div>
-                  {%- endfor -%}
-                </div>
-              </div>
-            {%- else -%}
-              <a
-                href="{{ block.settings.link | default: '#' }}"
-                class="brandnooz-mega-menu__item-link"
-                role="menuitem"
-                {%- if block.settings.link == request.path %} aria-current="page"{% endif -%}
-              >
-                {{ block.settings.heading | escape }}
-              </a>
-            {%- endif -%}
-          </li>
-        {%- endif -%}
-      {%- endfor -%}
-    </ul>
-  </nav>
-</brandnooz-mega-menu>
 
 {% schema %}
 {
@@ -313,20 +135,6 @@
         }
       ]
     }
-  ],
-  "presets": [
-    {
-      "name": "Brandnooz Mega-Menu",
-      "blocks": [
-        { "type": "category", "settings": { "heading": "Boxen" } },
-        { "type": "category", "settings": { "heading": "Niceria" } },
-        { "type": "category", "settings": { "heading": "Shop" } },
-        { "type": "category", "settings": { "heading": "Community" } }
-      ]
-    }
-  ],
-  "enabled_on": {
-    "groups": ["header"]
-  }
+  ]
 }
 {% endschema %}

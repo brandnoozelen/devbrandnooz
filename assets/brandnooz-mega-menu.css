@@ -341,6 +341,45 @@ a.brandnooz-mega-menu__col-heading:focus {
   }
 }
 
+/* ---------- Mega-Nav eingebettet in die Header-Kopfzeile ----------
+ * Die Nav liegt in der mittleren Grid-Spalte des Headers (Logo | Nav | Aktionen).
+ * Mobil ist sie aus — dort uebernimmt der bestehende Header-Burger. */
+.brandnooz-header__mega {
+  display: none;
+}
+
+@media (min-width: 990px) {
+  /* Positions-Anker fuer die vollflaechigen Panels = volle Header-Breite. */
+  .brandnooz-header {
+    position: relative;
+  }
+
+  .brandnooz-header__mega {
+    display: block;
+    min-width: 0;
+  }
+
+  /* Das Custom-Element soll NICHT selbst der Anker sein — sonst spannt das Panel
+   * nur ueber die mittlere Spalte statt ueber die volle Header-Breite. */
+  .brandnooz-header__mega .brandnooz-mega-menu {
+    position: static;
+  }
+
+  /* Trigger-Zeile fuellt die Spalte, Items zentriert (Screenshot-Look). */
+  .brandnooz-header__mega .brandnooz-mega-menu__list {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Panel ankert am .brandnooz-header → volle Breite, direkt unter der Kopfzeile. */
+  .brandnooz-header__mega .brandnooz-mega-menu__panel {
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
 /* Regel 37/E6: keine Öffnungs-/Schließ-Animation bei reduzierter Bewegung. */
 @media (prefers-reduced-motion: reduce) {
   .brandnooz-mega-menu__toggle-bar,
