@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "name": "t:sections.header.name",
   "type": "header",
@@ -36,15 +27,18 @@
         "message_newsletter"
       ],
       "settings": {
+        "bg_color": "#f3c9ac",
+        "text_color": "",
         "font_size": 24,
         "bar_height": 44,
         "primary_text": "NOOZ",
         "secondary_text": "Probier was Neues",
+        "link": "",
         "separator_type": "text",
         "separator_text": "→",
         "separator_icon": "arrow-right",
         "repetitions": 6,
-        "scroll_speed": 40,
+        "scroll_speed": 120,
         "direction": "left",
         "pause_on_hover": true
       }
@@ -52,16 +46,65 @@
     "brandnooz-header": {
       "type": "brandnooz-header",
       "settings": {
-        "logo_width": 140,
+        "logo": "shopify://shop_images/Logo.png",
+        "logo_width": 80,
+        "enable_sticky": true,
         "menu": "main-menu",
+        "show_search": true,
         "show_account_link": true,
-        "show_cart_total": true,
-        "show_cart_count": true
+        "show_wishlist": true,
+        "show_cart": true,
+        "show_cart_total": false,
+        "show_cart_count": true,
+        "show_nav": false
+      }
+    },
+    "brandnooz-mega-menu": {
+      "type": "brandnooz-mega-menu",
+      "blocks": {
+        "category_boxen": {
+          "type": "category",
+          "settings": {
+            "heading": "Boxen",
+            "column_image": "shopify://shop_images/3ei51bag8i4qgrogfaoz4xrzsskb.png",
+            "promo_heading": "Classic Box",
+            "promo_link": "https://brandnooz-de.myshopify.com/pages/boxen-bestellen"
+          }
+        },
+        "category_niceria": {
+          "type": "category",
+          "settings": {
+            "heading": "Niceria"
+          }
+        },
+        "category_shop": {
+          "type": "category",
+          "settings": {
+            "heading": "Shop"
+          }
+        },
+        "category_community": {
+          "type": "category",
+          "settings": {
+            "heading": "Community"
+          }
+        }
+      },
+      "block_order": [
+        "category_boxen",
+        "category_niceria",
+        "category_shop",
+        "category_community"
+      ],
+      "settings": {
+        "mobile_breakpoint": 990,
+        "panel_width": "page"
       }
     }
   },
   "order": [
     "brandnooz-marquee",
-    "brandnooz-header"
+    "brandnooz-header",
+    "brandnooz-mega-menu"
   ]
 }

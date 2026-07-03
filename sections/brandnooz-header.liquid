@@ -59,7 +59,7 @@
       {%- endif -%}
     </a>
 
-    {%- if menu != blank and menu.links.size > 0 -%}
+    {%- if section.settings.show_nav and menu != blank and menu.links.size > 0 -%}
       <nav
         class="brandnooz-header__nav"
         aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
@@ -170,7 +170,7 @@
       </a>
       {%- endif -%}
 
-      {%- if menu != blank and menu.links.size > 0 -%}
+      {%- if section.settings.show_nav and menu != blank and menu.links.size > 0 -%}
         <details class="brandnooz-header__mobile">
           <summary
             class="brandnooz-header__burger"
@@ -239,6 +239,13 @@
       "id": "enable_sticky",
       "label": "Menueleiste beim Scrollen fixieren (sticky)",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "Inline-Navigation & Mobile-Menue anzeigen",
+      "default": true,
+      "info": "Ausschalten, wenn die separate Brandnooz Mega-Menu-Section die Navigation uebernimmt (verhindert doppelte Navigation)."
     },
     {
       "type": "link_list",
