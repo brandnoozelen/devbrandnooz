@@ -120,6 +120,25 @@
                     (z. B. „Alle Boxen"). 2-stufiges Menü im Theme-Admin pflegen.
                   {%- endcomment -%}
 
+                  {%- liquid
+                    # Das zugewiesene Menue kann die Kategorie selbst als oberste
+                    # Ebene enthalten (z. B. main-menu: Boxen → Jeden Monat neu →
+                    # Produkte). Dann liegen die Spalten eine Ebene tiefer. Wir
+                    # suchen ein Top-Level-Item, dessen Titel dem Block-Heading
+                    # entspricht, und nehmen dessen Kinder als Spalten. Kein
+                    # Treffer → Top-Level ist bereits die Spaltenebene (dediziertes
+                    # Kategorie-Menue). Verhindert das doppelte Hauptmenue.
+                    assign column_source = block.settings.sublinks.links
+                    assign heading_key = block.settings.heading | downcase | strip
+                    for top in block.settings.sublinks.links
+                      assign top_key = top.title | downcase | strip
+                      if top_key == heading_key
+                        assign column_source = top.links
+                        break
+                      endif
+                    endfor
+                  -%}
+
                   {%- if has_promo -%}
                     {%- liquid
                       assign promo_alt = block.settings.column_image_alt | default: block.settings.heading
@@ -162,7 +181,7 @@
                     {%- endif -%}
                   {%- endif -%}
 
-                  {%- for column in block.settings.sublinks.links -%}
+                  {%- for column in column_source -%}
                     <div class="brandnooz-mega-menu__col">
                       {%- if column.url != blank and column.url != '#' -%}
                         <a
