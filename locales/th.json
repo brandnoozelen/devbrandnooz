@@ -116,6 +116,8 @@
   "products": {
     "product": {
       "brand_label": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
       "description": "คำอธิบาย",
       "on_sale": "ลดราคา",

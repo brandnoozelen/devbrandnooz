@@ -117,6 +117,8 @@
   "products": {
     "product": {
       "brand_label": "Marca",
+      "bn_per_month": "/ mes",
+      "bn_recommended": "Más popular",
       "add_to_cart": "Agregar al carrito",
       "description": "Descripción",
       "on_sale": "Oferta",

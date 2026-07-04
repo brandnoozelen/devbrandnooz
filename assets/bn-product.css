@@ -158,6 +158,158 @@
   display: none;
 }
 
+/* ---- Plan-Karten aus Varianten-Option (Laufzeit) ---- */
+.bn-product__plan-cards {
+  display: block;
+}
+
+.bn-product__plan-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bn-product__plan-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bn-product__plan-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--bn-plan-border-color, #d4d4d4);
+  border-radius: var(--bn-plan-radius, 4px);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.bn-product__plan-card:hover {
+  border-color: var(--brandnooz-color-ink, #1d1d1f);
+}
+
+.bn-product__plan-card.is-recommended {
+  border-color: var(--brandnooz-color-accent, #6b5ce7);
+}
+
+.bn-product__plan-radio:checked + .bn-product__plan-card {
+  background: var(--bn-plan-selected-bg, #1d1d1f);
+  border-color: var(--bn-plan-selected-bg, #1d1d1f);
+}
+
+.bn-product__plan-radio:checked + .bn-product__plan-card .bn-product__plan-card-title,
+.bn-product__plan-radio:checked + .bn-product__plan-card .bn-product__plan-card-flag,
+.bn-product__plan-radio:checked + .bn-product__plan-card .bn-product__plan-card-price {
+  color: var(--bn-plan-selected-color, #fff);
+}
+
+.bn-product__plan-radio:focus-visible + .bn-product__plan-card {
+  outline: 2px solid var(--brandnooz-color-accent, #6b5ce7);
+  outline-offset: 2px;
+}
+
+.bn-product__plan-radio.disabled + .bn-product__plan-card {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bn-product__plan-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bn-product__plan-card-title {
+  font-family: var(--brandnooz-font-display);
+  font-weight: var(--brandnooz-font-display-weight);
+  font-size: 17px;
+  color: var(--brandnooz-color-ink, #1d1d1f);
+}
+
+.bn-product__plan-card-flag {
+  font-family: var(--brandnooz-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  color: var(--brandnooz-color-ink, #1d1d1f);
+}
+
+.bn-product__plan-card-price {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--brandnooz-color-ink, #1d1d1f);
+}
+
+.bn-product--hide-plan-subtitle .bn-product__plan-card-flag {
+  display: none;
+}
+
+/* ---- Generischer Varianten-Picker (Mehr-Options-Fallback) ---- */
+.bn-product__variant-group {
+  border: 0;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bn-product__variant-legend {
+  flex: 1 0 100%;
+  margin: 0 0 2px;
+}
+
+.bn-product__variant-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.bn-product__variant-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1.5px solid var(--bn-plan-border-color, #d4d4d4);
+  border-radius: var(--bn-buy-radius, 4px);
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.bn-product__variant-radio:checked + .bn-product__variant-chip {
+  background: var(--bn-plan-selected-bg, #1d1d1f);
+  border-color: var(--bn-plan-selected-bg, #1d1d1f);
+  color: var(--bn-plan-selected-color, #fff);
+}
+
+.bn-product__variant-radio:focus-visible + .bn-product__variant-chip {
+  outline: 2px solid var(--brandnooz-color-accent, #6b5ce7);
+  outline-offset: 2px;
+}
+
 /* ----------------------------------------------------------------------------
    8. Menge + Warenkorb
    ---------------------------------------------------------------------------- */
@@ -257,7 +409,9 @@
    Reduced Motion (E6 / WCAG)
    ---------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .bn-product__plans .brandnooz-selling-plans__option {
+  .bn-product__plans .brandnooz-selling-plans__option,
+  .bn-product__plan-card,
+  .bn-product__variant-chip {
     transition: none;
   }
 }

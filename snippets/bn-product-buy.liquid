@@ -30,10 +30,46 @@
 -%}
 
 <div class="bn-product__buy">
-  {%- comment -%} Variant-Picker nur bei echten Varianten {%- endcomment -%}
-  {%- unless product.has_only_default_variant -%}
-    {%- render 'product-variant-picker', product: product, product_form_id: product_form_id -%}
-  {%- endunless -%}
+  {%- comment -%}
+    Varianten: Bei genau EINEM Option + Selling Plan werden sie als Plan-Karten
+    (bn-product-plans, Position 7) gezeigt — hier dann NICHT. Sonst blockunabhaengiger
+    variant-radios-Picker (Dawn-JS-kompatibel; product-variant-picker braucht einen
+    Block fuer picker_type, den es im festen Layout nicht gibt).
+  {%- endcomment -%}
+  {%- assign shown_as_cards = false -%}
+  {%- if product.has_only_default_variant == false and product.options_with_values.size == 1 and product.selling_plan_groups.size > 0 -%}
+    {%- assign shown_as_cards = true -%}
+  {%- endif -%}
+  {%- if product.has_only_default_variant == false and shown_as_cards == false -%}
+    <variant-radios
+      id="variant-radios-{{ section.id }}"
+      class="no-js-hidden bn-product__variants"
+      data-section="{{ section.id }}"
+      data-url="{{ product.url }}"
+    >
+      {%- for option in product.options_with_values -%}
+        <fieldset class="bn-product__variant-group">
+          <legend class="form__label bn-product__variant-legend">{{ option.name }}</legend>
+          {%- for value in option.values -%}
+            {%- assign vopt_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+            <input
+              type="radio"
+              id="{{ vopt_id }}"
+              name="{{ option.name }}"
+              value="{{ value | escape }}"
+              form="{{ product_form_id }}"
+              class="bn-product__variant-radio"
+              {% if option.selected_value == value %}checked{% endif %}
+            >
+            <label for="{{ vopt_id }}" class="bn-product__variant-chip">{{ value }}</label>
+          {%- endfor -%}
+        </fieldset>
+      {%- endfor -%}
+      <script type="application/json">
+        {{ product.variants | json }}
+      </script>
+    </variant-radios>
+  {%- endif -%}
 
   {%- comment -%} Menge (eckiges Dropdown) + Warenkorb-Button {%- endcomment -%}
   <div class="bn-product__buy-row">

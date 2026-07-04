@@ -118,6 +118,8 @@
   "products": {
     "product": {
       "brand_label": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "Dodaj do koszyka",
       "description": "Opis",
       "on_sale": "W promocji",

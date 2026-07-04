@@ -116,6 +116,8 @@
   "products": {
     "product": {
       "brand_label": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "カートに追加する",
       "description": "商品説明",
       "on_sale": "セール",

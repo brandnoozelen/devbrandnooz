@@ -116,6 +116,8 @@
   "products": {
     "product": {
       "brand_label": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "加入購物車",
       "description": "說明",
       "on_sale": "特價",
