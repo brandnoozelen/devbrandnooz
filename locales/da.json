@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "Læg i indkøbskurv",
       "description": "Beskrivelse",
       "on_sale": "Udsalg",

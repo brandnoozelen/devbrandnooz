@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
       "description": "คำอธิบาย",
       "on_sale": "ลดราคา",

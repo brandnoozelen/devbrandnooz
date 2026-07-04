@@ -432,6 +432,169 @@
     }
   },
   "sections": {
+    "bn-product": {
+      "headers": {
+        "layout": "",
+        "title": "",
+        "badge": "",
+        "vendor": "",
+        "price": "",
+        "bullets": "",
+        "plans": "",
+        "buy": "",
+        "small_texts": "",
+        "reviews": "",
+        "general": ""
+      },
+      "settings": {
+        "bn_pdp_layout": {
+          "label": "",
+          "info": ""
+        },
+        "bn_title_size": {
+          "label": ""
+        },
+        "bn_title_weight": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          },
+          "options__4": {
+            "label": ""
+          },
+          "options__5": {
+            "label": ""
+          }
+        },
+        "bn_title_color": {
+          "label": ""
+        },
+        "bn_badge_enabled": {
+          "label": ""
+        },
+        "bn_badge_tag": {
+          "label": "",
+          "info": ""
+        },
+        "bn_badge_text": {
+          "label": ""
+        },
+        "bn_badge_bg": {
+          "label": ""
+        },
+        "bn_badge_color": {
+          "label": ""
+        },
+        "bn_vendor_color": {
+          "label": ""
+        },
+        "bn_vendor_size": {
+          "label": ""
+        },
+        "bn_price_size": {
+          "label": ""
+        },
+        "bn_price_color": {
+          "label": ""
+        },
+        "bn_bullet_icon_color": {
+          "label": ""
+        },
+        "bn_bullet_text_size": {
+          "label": ""
+        },
+        "bn_plan_border_color": {
+          "label": ""
+        },
+        "bn_plan_radius": {
+          "label": ""
+        },
+        "bn_plan_selected_bg": {
+          "label": ""
+        },
+        "bn_plan_selected_color": {
+          "label": ""
+        },
+        "bn_plan_show_subtitle": {
+          "label": ""
+        },
+        "bn_buy_bg": {
+          "label": ""
+        },
+        "bn_buy_color": {
+          "label": ""
+        },
+        "bn_buy_radius": {
+          "label": ""
+        },
+        "bn_buy_size": {
+          "label": ""
+        },
+        "bn_paypal_enabled": {
+          "label": ""
+        },
+        "bn_paypal_text": {
+          "label": ""
+        },
+        "bn_availability_enabled": {
+          "label": ""
+        },
+        "bn_availability_text": {
+          "label": ""
+        },
+        "bn_availability_color": {
+          "label": ""
+        },
+        "bn_availability_icon": {
+          "label": ""
+        },
+        "bn_reviews_fallback": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "",
+          "info": ""
+        },
+        "bn_gallery_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_info_gap": {
+          "label": ""
+        },
+        "show_view_full_details": {
+          "label": "",
+          "info": ""
+        },
+        "enable_sticky_info": {
+          "label": "",
+          "info": ""
+        }
+      }
+    },
     "bn-akkordeon": {
       "name": "Brandnooz Fisarmonica",
       "presets": {

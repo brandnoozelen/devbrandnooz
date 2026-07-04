@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "Sepete ekle",
       "description": "Açıklama",
       "on_sale": "İndirim",

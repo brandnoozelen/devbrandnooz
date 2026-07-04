@@ -117,6 +117,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "Pridať do košíka",
       "description": "Popis",
       "on_sale": "Zľava",

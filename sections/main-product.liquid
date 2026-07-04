@@ -11,6 +11,7 @@
   {{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
   {{ 'brandnooz-selling-plans.css' | asset_url | stylesheet_tag }}
+  {{ 'bn-product.css' | asset_url | stylesheet_tag }}
 
   {%- style -%}
     .section-{{ section.id }}-padding {
@@ -74,7 +75,10 @@
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
-  <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+  <div
+    class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}{% if section.settings.bn_pdp_layout %} bn-product-grid{% endif %}"
+    {% if section.settings.bn_pdp_layout %}style="{% render 'bn-product-vars', section: section %}"{% endif %}
+  >
     <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
       {% render 'product-media-gallery', variant_images: variant_images %}
     </div>
@@ -88,7 +92,29 @@
         {%- render 'brandnooz-tracking-product-data', product: product -%}
         {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
+        {%- comment -%} Brandnooz PDP-Layout: feste Info-Spalte (Pos. 1–9) aus Shared Snippets {%- endcomment -%}
+        {%- assign bn_use_fixed = false -%}
+        {%- if section.settings.bn_pdp_layout and product != blank -%}
+          {%- assign bn_use_fixed = true -%}
+          <div class="bn-product__info">
+            {%- render 'bn-product-info', product: product, section: section, heading_tag: 'h1' -%}
+            {%- render 'bn-product-plans', product: product, section: section -%}
+            {%- render 'bn-product-buy', product: product, section: section, product_form_id: product_form_id -%}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          Blocks: im festen Layout nur Akkordeon-/Zusatz-Blocks (+ @app); die Kern-Blocks
+          (Titel/Preis/Kaufzeile/…) stecken in den Shared Snippets oben. Sonst voller Loop.
+        {%- endcomment -%}
+        {%- assign bn_core_blocks = ',text,title,price,sku,inventory,quantity_selector,variant_picker,buy_buttons,rating,description,' -%}
         {%- for block in section.blocks -%}
+          {%- if bn_use_fixed -%}
+            {%- assign bn_block_key = ',' | append: block.type | append: ',' -%}
+            {%- if bn_core_blocks contains bn_block_key -%}
+              {%- continue -%}
+            {%- endif -%}
+          {%- endif -%}
           {%- case block.type -%}
             {%- when '@app' -%}
               {% render block %}
@@ -490,10 +516,12 @@
               %}
           {%- endcase -%}
         {%- endfor -%}
-        <a href="{{ product.url }}" class="link product__view-details animate-arrow">
-          {{ 'products.product.view_full_details' | t }}
-          {% render 'icon-arrow' %}
-        </a>
+        {%- unless bn_use_fixed -%}
+          <a href="{{ product.url }}" class="link product__view-details animate-arrow">
+            {{ 'products.product.view_full_details' | t }}
+            {% render 'icon-arrow' %}
+          </a>
+        {%- endunless -%}
       </product-info>
     </div>
     {%- if section.settings.media_position == 'right' -%}
@@ -784,7 +812,7 @@
         {
           "type": "checkbox",
           "id": "show_dynamic_checkout",
-          "default": true,
+          "default": false,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
         },
@@ -2046,6 +2074,306 @@
     }
   ],
   "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_pdp_layout",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_pdp_layout.label",
+      "info": "t:sections.bn-product.settings.bn_pdp_layout.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.title"
+    },
+    {
+      "type": "range",
+      "id": "bn_title_size",
+      "min": 20,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 38,
+      "label": "t:sections.bn-product.settings.bn_title_size.label"
+    },
+    {
+      "type": "select",
+      "id": "bn_title_weight",
+      "default": "800",
+      "options": [
+        { "value": "400", "label": "t:sections.bn-product.settings.bn_title_weight.options__1.label" },
+        { "value": "500", "label": "t:sections.bn-product.settings.bn_title_weight.options__2.label" },
+        { "value": "600", "label": "t:sections.bn-product.settings.bn_title_weight.options__3.label" },
+        { "value": "700", "label": "t:sections.bn-product.settings.bn_title_weight.options__4.label" },
+        { "value": "800", "label": "t:sections.bn-product.settings.bn_title_weight.options__5.label" }
+      ],
+      "label": "t:sections.bn-product.settings.bn_title_weight.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_title_color",
+      "default": "#1d1d1f",
+      "label": "t:sections.bn-product.settings.bn_title_color.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_badge_enabled",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_badge_enabled.label"
+    },
+    {
+      "type": "text",
+      "id": "bn_badge_tag",
+      "default": "neu",
+      "label": "t:sections.bn-product.settings.bn_badge_tag.label",
+      "info": "t:sections.bn-product.settings.bn_badge_tag.info"
+    },
+    {
+      "type": "text",
+      "id": "bn_badge_text",
+      "default": "NEU",
+      "label": "t:sections.bn-product.settings.bn_badge_text.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_badge_bg",
+      "default": "#6b5ce7",
+      "label": "t:sections.bn-product.settings.bn_badge_bg.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_badge_color",
+      "default": "#ffffff",
+      "label": "t:sections.bn-product.settings.bn_badge_color.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.vendor"
+    },
+    {
+      "type": "color",
+      "id": "bn_vendor_color",
+      "default": "#1d1d1f",
+      "label": "t:sections.bn-product.settings.bn_vendor_color.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_vendor_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "label": "t:sections.bn-product.settings.bn_vendor_size.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.price"
+    },
+    {
+      "type": "range",
+      "id": "bn_price_size",
+      "min": 16,
+      "max": 44,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.bn-product.settings.bn_price_size.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_price_color",
+      "default": "#1d1d1f",
+      "label": "t:sections.bn-product.settings.bn_price_color.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.bullets"
+    },
+    {
+      "type": "color",
+      "id": "bn_bullet_icon_color",
+      "default": "#1a7f4b",
+      "label": "t:sections.bn-product.settings.bn_bullet_icon_color.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_bullet_text_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "label": "t:sections.bn-product.settings.bn_bullet_text_size.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.plans"
+    },
+    {
+      "type": "color",
+      "id": "bn_plan_border_color",
+      "default": "#d4d4d4",
+      "label": "t:sections.bn-product.settings.bn_plan_border_color.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_plan_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 4,
+      "label": "t:sections.bn-product.settings.bn_plan_radius.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_plan_selected_bg",
+      "default": "#1d1d1f",
+      "label": "t:sections.bn-product.settings.bn_plan_selected_bg.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_plan_selected_color",
+      "default": "#ffffff",
+      "label": "t:sections.bn-product.settings.bn_plan_selected_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_plan_show_subtitle",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_plan_show_subtitle.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.buy"
+    },
+    {
+      "type": "color",
+      "id": "bn_buy_bg",
+      "default": "#163d2b",
+      "label": "t:sections.bn-product.settings.bn_buy_bg.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_buy_color",
+      "default": "#ffffff",
+      "label": "t:sections.bn-product.settings.bn_buy_color.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_buy_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 4,
+      "label": "t:sections.bn-product.settings.bn_buy_radius.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_buy_size",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "label": "t:sections.bn-product.settings.bn_buy_size.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.small_texts"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_paypal_enabled",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_paypal_enabled.label"
+    },
+    {
+      "type": "text",
+      "id": "bn_paypal_text",
+      "default": "Bezahle nach 30 Tagen.",
+      "label": "t:sections.bn-product.settings.bn_paypal_text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_availability_enabled",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_availability_enabled.label"
+    },
+    {
+      "type": "text",
+      "id": "bn_availability_text",
+      "default": "Sofort verfügbar, Lieferzeit: 1-3 Werktage",
+      "label": "t:sections.bn-product.settings.bn_availability_text.label"
+    },
+    {
+      "type": "color",
+      "id": "bn_availability_color",
+      "default": "#1a7f4b",
+      "label": "t:sections.bn-product.settings.bn_availability_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bn_availability_icon",
+      "default": true,
+      "label": "t:sections.bn-product.settings.bn_availability_icon.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.reviews"
+    },
+    {
+      "type": "select",
+      "id": "bn_reviews_fallback",
+      "default": "okendo",
+      "options": [
+        { "value": "okendo", "label": "t:sections.bn-product.settings.bn_reviews_fallback.options__1.label" },
+        { "value": "metafield", "label": "t:sections.bn-product.settings.bn_reviews_fallback.options__2.label" },
+        { "value": "hidden", "label": "t:sections.bn-product.settings.bn_reviews_fallback.options__3.label" }
+      ],
+      "label": "t:sections.bn-product.settings.bn_reviews_fallback.label"
+    },
+    {
+      "type": "text",
+      "id": "bn_okendo_subscriber_id",
+      "default": "",
+      "label": "t:sections.bn-product.settings.bn_okendo_subscriber_id.label",
+      "info": "t:sections.bn-product.settings.bn_okendo_subscriber_id.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-product.headers.general"
+    },
+    {
+      "type": "select",
+      "id": "bn_gallery_ratio",
+      "default": "1.2fr 1fr",
+      "options": [
+        { "value": "1fr 1fr", "label": "t:sections.bn-product.settings.bn_gallery_ratio.options__1.label" },
+        { "value": "1.2fr 1fr", "label": "t:sections.bn-product.settings.bn_gallery_ratio.options__2.label" },
+        { "value": "1.4fr 1fr", "label": "t:sections.bn-product.settings.bn_gallery_ratio.options__3.label" }
+      ],
+      "label": "t:sections.bn-product.settings.bn_gallery_ratio.label"
+    },
+    {
+      "type": "range",
+      "id": "bn_info_gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18,
+      "label": "t:sections.bn-product.settings.bn_info_gap.label"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_info",

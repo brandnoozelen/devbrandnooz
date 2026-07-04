@@ -1,0 +1,89 @@
+{%- comment -%}
+  Brandnooz PDP — Kaufbereich (Positionen 8–9), identisch in main-product und
+  featured-product. Variant-Picker (falls noetig) → Menge + Warenkorb → PayPal-Zeile
+  → Verfuegbarkeits-Zeile.
+
+  Akzeptiert:
+    product          — Produkt im Scope (Pflicht)
+    section          — Section-Objekt (Pflicht)
+    product_form_id  — Id des Produkt-Formulars (Pflicht)
+
+  Der dynamische Checkout-Button entfaellt hier bewusst (kein `block` an buy-buttons →
+  show_dynamic_checkout = false). PayPal + alle Wallets bleiben im echten Checkout.
+  Styling: assets/bn-product.css.
+{%- endcomment -%}
+
+{%- liquid
+  assign st = section.settings
+  assign variant = product.selected_or_first_available_variant
+
+  assign q_min = variant.quantity_rule.min | default: 1
+  if variant.quantity_rule.max == null or variant.quantity_rule.max == blank
+    assign q_end = q_min | plus: 9
+  else
+    assign q_end = variant.quantity_rule.max
+  endif
+  assign q_cap = q_min | plus: 19
+  if q_end > q_cap
+    assign q_end = q_cap
+  endif
+-%}
+
+<div class="bn-product__buy">
+  {%- comment -%} Variant-Picker nur bei echten Varianten {%- endcomment -%}
+  {%- unless product.has_only_default_variant -%}
+    {%- render 'product-variant-picker', product: product, product_form_id: product_form_id -%}
+  {%- endunless -%}
+
+  {%- comment -%} Menge (eckiges Dropdown) + Warenkorb-Button {%- endcomment -%}
+  <div class="bn-product__buy-row">
+    <div class="bn-product__qty">
+      <label class="visually-hidden" for="Quantity-{{ section.id }}">
+        {{- 'products.product.quantity.label' | t -}}
+      </label>
+      <select
+        class="bn-product__qty-select"
+        id="Quantity-{{ section.id }}"
+        name="quantity"
+        form="{{ product_form_id }}"
+        aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+      >
+        {%- for qty in (q_min..q_end) -%}
+          <option value="{{ qty }}"{% if qty == q_min %} selected{% endif %}>{{ qty }}</option>
+        {%- endfor -%}
+      </select>
+    </div>
+    <div class="bn-product__submit">
+      {%- render 'buy-buttons',
+        product: product,
+        product_form_id: product_form_id,
+        section_id: section.id,
+        show_pickup_availability: false
+      -%}
+    </div>
+  </div>
+
+  {%- comment -%} PayPal-Zeile {%- endcomment -%}
+  {%- if st.bn_paypal_enabled and st.bn_paypal_text != blank -%}
+    <p class="bn-product__paypal">
+      <svg class="bn-product__paypal-logo" viewBox="0 0 101 32" role="img" aria-label="PayPal" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#003087" d="M12.2 4.7H6.4c-.4 0-.7.3-.8.7L3.3 21.6c0 .3.2.5.5.5h2.8c.4 0 .7-.3.8-.7l.6-4.1c.1-.4.4-.7.8-.7h1.8c3.8 0 6-1.9 6.6-5.5.3-1.6 0-2.9-.7-3.8-.9-1-2.4-1.5-4.5-1.5z"/>
+        <path fill="#0070E0" d="M42.2 10.7c-.3 2-1.9 2-3.4 2h-.9l.6-3.9c0-.2.2-.4.5-.4h.4c1 0 2 0 2.5.6.3.3.4.7.3 1.1z"/>
+        <path fill="#003087" d="M35.9 4.7h-5.8c-.4 0-.7.3-.8.7l-2.3 14.9c0 .3.2.5.5.5h3c.3 0 .5-.2.5-.5l.7-4.2c.1-.4.4-.7.8-.7h1.8c3.8 0 6-1.9 6.6-5.5.3-1.6 0-2.9-.7-3.8-.9-1.1-2.4-1.6-4.5-1.6z"/>
+      </svg>
+      <span>{{ st.bn_paypal_text | escape }}</span>
+    </p>
+  {%- endif -%}
+
+  {%- comment -%} Verfuegbarkeits-Zeile {%- endcomment -%}
+  {%- if st.bn_availability_enabled and st.bn_availability_text != blank -%}
+    <p class="bn-product__availability">
+      {%- if st.bn_availability_icon -%}
+        <svg class="bn-product__availability-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 7 9.5 17.5 4 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      {%- endif -%}
+      <span>{{ st.bn_availability_text | escape }}</span>
+    </p>
+  {%- endif -%}
+</div>

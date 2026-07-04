@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "Hozzáadás a kosárhoz",
       "description": "Leírás",
       "on_sale": "Akciós",

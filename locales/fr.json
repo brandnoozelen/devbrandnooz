@@ -116,6 +116,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "Marque",
       "add_to_cart": "Ajouter au panier",
       "description": "Description",
       "on_sale": "En vente",

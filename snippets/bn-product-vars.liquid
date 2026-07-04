@@ -1,0 +1,33 @@
+{%- comment -%}
+  Brandnooz PDP — gibt die konfigurierbaren CSS Custom Properties als Inline-Deklarationen
+  aus (fuer das style-Attribut des .product-Grids). Eine Quelle fuer main-product und
+  featured-product, damit beide Sections identisch konfigurierbar sind. Konsumiert von
+  assets/bn-product.css. Nur Werte — kein Selektor, kein <style>.
+
+  Akzeptiert: section — Section-Objekt (Pflicht).
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+-%}
+--bn-info-gap: {{ st.bn_info_gap }}px;
+--bn-gallery-cols: {{ st.bn_gallery_ratio }};
+--bn-title-size: {{ st.bn_title_size }}px;
+--bn-title-weight: {{ st.bn_title_weight }};
+--bn-title-color: {{ st.bn_title_color }};
+--bn-badge-bg: {{ st.bn_badge_bg }};
+--bn-badge-color: {{ st.bn_badge_color }};
+--bn-vendor-color: {{ st.bn_vendor_color }};
+--bn-vendor-size: {{ st.bn_vendor_size }}px;
+--bn-price-size: {{ st.bn_price_size }}px;
+--bn-price-color: {{ st.bn_price_color }};
+--bn-bullet-icon-color: {{ st.bn_bullet_icon_color }};
+--bn-bullet-text-size: {{ st.bn_bullet_text_size }}px;
+--bn-plan-border-color: {{ st.bn_plan_border_color }};
+--bn-plan-radius: {{ st.bn_plan_radius }}px;
+--bn-plan-selected-bg: {{ st.bn_plan_selected_bg }};
+--bn-plan-selected-color: {{ st.bn_plan_selected_color }};
+--bn-buy-bg: {{ st.bn_buy_bg }};
+--bn-buy-color: {{ st.bn_buy_color }};
+--bn-buy-radius: {{ st.bn_buy_radius }}px;
+--bn-buy-size: {{ st.bn_buy_size }}px;
+--bn-availability-color: {{ st.bn_availability_color }};

@@ -116,6 +116,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "Adăugați în coș",
       "description": "Descriere",
       "on_sale": "Vânzare",

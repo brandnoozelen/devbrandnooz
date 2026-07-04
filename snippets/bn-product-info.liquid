@@ -1,0 +1,99 @@
+{%- comment -%}
+  Brandnooz PDP — gemeinsame Info-Spalte (Positionen 1–6), identisch in
+  sections/main-product.liquid und sections/featured-product.liquid.
+
+  Akzeptiert:
+    product      — Produkt im Scope (Pflicht)
+    section      — Section-Objekt (fuer section.settings.*) (Pflicht)
+    heading_tag  — 'h1' (PDP) | 'h2' (Featured Product). Default 'h1'.
+
+  Reihenfolge: Bewertungen → Titel → NEU-Badge → Marke → Preis (nur ohne
+  Selling Plans) → Beschreibungs-Bullets. Styling: assets/bn-product.css.
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h1'
+  assign st = section.settings
+  assign has_plans = false
+  if product.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+-%}
+
+{%- comment -%} 1. Bewertungen — Okendo-Slot mit Fallback {%- endcomment -%}
+<div class="bn-product__reviews">
+  {%- if st.bn_reviews_fallback == 'okendo' and st.bn_okendo_subscriber_id != blank -%}
+    <div data-oke-star-rating data-oke-reviews-product-id="shopify-{{ product.id }}"></div>
+  {%- elsif st.bn_reviews_fallback == 'metafield' and product.metafields.reviews.rating.value != blank -%}
+    {%- liquid
+      assign rating_decimal = 0
+      assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+      if decimal >= 0.3 and decimal <= 0.7
+        assign rating_decimal = 0.5
+      elsif decimal > 0.7
+        assign rating_decimal = 1
+      endif
+    -%}
+    <div
+      class="rating"
+      role="img"
+      aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+    >
+      <span
+        aria-hidden="true"
+        class="rating-star color-icon-{{ settings.accent_icons }}"
+        style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+      ></span>
+    </div>
+    <p class="rating-count caption">
+      <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
+      <span class="visually-hidden">
+        {{- product.metafields.reviews.rating_count }} {{ 'accessibility.total_reviews' | t -}}
+      </span>
+    </p>
+  {%- endif -%}
+</div>
+
+{%- comment -%} 2. Titel {%- endcomment -%}
+{%- if heading_tag == 'h2' -%}
+  <h2 class="bn-product__title">{{ product.title | escape }}</h2>
+{%- else -%}
+  <h1 class="bn-product__title">{{ product.title | escape }}</h1>
+{%- endif -%}
+
+{%- comment -%} 3. NEU-Badge — sichtbar bei Tag {%- endcomment -%}
+{%- if st.bn_badge_enabled and product.tags contains st.bn_badge_tag -%}
+  <span class="bn-product__badge">{{ st.bn_badge_text | escape }}</span>
+{%- endif -%}
+
+{%- comment -%} 4. Marke {%- endcomment -%}
+{%- if product.vendor != blank -%}
+  <p class="bn-product__vendor">
+    <span class="bn-product__vendor-label">{{ 'products.product.brand_label' | t }}:</span>
+    {{ product.vendor | escape }}
+  </p>
+{%- endif -%}
+
+{%- comment -%} 5. Preis — nur bei Produkten OHNE Selling Plans {%- endcomment -%}
+{%- unless has_plans -%}
+  <div class="bn-product__price no-js-hidden" id="price-{{ section.id }}" role="status">
+    {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+  </div>
+  {%- if shop.taxes_included or shop.shipping_policy.body != blank -%}
+    <div class="bn-product__tax caption rte">
+      {%- if shop.taxes_included -%}
+        {{ 'products.product.include_taxes' | t }}
+      {%- endif -%}
+      {%- if shop.shipping_policy.body != blank -%}
+        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endunless -%}
+
+{%- comment -%} 6. Beschreibungs-Bullets — <ul> aus product.description via CSS als Haekchen {%- endcomment -%}
+{%- if product.description != blank -%}
+  <div class="bn-product__bullets rte">
+    {{ product.description }}
+  </div>
+{%- endif -%}

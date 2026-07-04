@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
       "add_to_cart": "添加到购物车",
       "description": "描述",
       "on_sale": "促销",

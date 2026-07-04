@@ -115,6 +115,7 @@
   },
   "products": {
     "product": {
+      "brand_label": "Merk",
       "add_to_cart": "Aan winkelwagen toevoegen",
       "description": "Beschrijving",
       "on_sale": "Aanbieding",

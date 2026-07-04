@@ -1,0 +1,263 @@
+/* Brandnooz PDP — gemeinsame Info-Spalte fuer sections/main-product.liquid und
+ * sections/featured-product.liquid (PDP-Redesign, Feature feature/pdp-redesign-shared-info).
+ *
+ * Eine CSS-Datei fuer beide Sections (Regel 26 / DRY). BEM-Namensraum `bn-product__*`
+ * (E5). Alle konfigurierbaren Werte kommen als CSS Custom Properties vom Section-Root
+ * (im jeweiligen {% style %}-Block gesetzt) — Defaults hier = Referenzdesign (mymuesli).
+ *
+ * Ergaenzt/ueberschreibt das bestehende brandnooz-selling-plans.css (spaeter geladen),
+ * um die Plan-Karten per Settings steuerbar zu machen — kein Duplikat der Basis-Styles.
+ */
+
+/* ----------------------------------------------------------------------------
+   Info-Spalte: vertikaler Fluss mit einheitlichem Abstand
+   ---------------------------------------------------------------------------- */
+.bn-product__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bn-info-gap, 18px);
+}
+
+/* Spaltenverhaeltnis Galerie/Info (nur Desktop; Mobile bleibt 1-spaltig wie Dawn) */
+@media screen and (min-width: 990px) {
+  .bn-product-grid.grid--2-col-tablet {
+    grid-template-columns: var(--bn-gallery-cols, 1fr 1fr);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   1. Bewertungen
+   ---------------------------------------------------------------------------- */
+.bn-product__reviews {
+  min-height: 1.2em;
+}
+
+.bn-product__reviews:empty {
+  display: none;
+}
+
+.bn-product__reviews .rating {
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Titel
+   ---------------------------------------------------------------------------- */
+.bn-product__title {
+  margin: 0;
+  font-family: var(--brandnooz-font-display);
+  font-size: var(--bn-title-size, 2.4rem);
+  font-weight: var(--bn-title-weight, 800);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--bn-title-color, var(--brandnooz-color-ink, #1d1d1f));
+}
+
+/* ----------------------------------------------------------------------------
+   3. NEU-Badge
+   ---------------------------------------------------------------------------- */
+.bn-product__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--brandnooz-font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  background: var(--bn-badge-bg, #6b5ce7);
+  color: var(--bn-badge-color, #fff);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Marke
+   ---------------------------------------------------------------------------- */
+.bn-product__vendor {
+  margin: 0;
+  font-size: var(--bn-vendor-size, 1.4rem);
+  color: var(--bn-vendor-color, var(--brandnooz-color-ink, #1d1d1f));
+}
+
+.bn-product__vendor-label {
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Preis (nur bei Produkten OHNE Selling Plans)
+   ---------------------------------------------------------------------------- */
+.bn-product__price .price {
+  font-size: var(--bn-price-size, 2rem);
+  color: var(--bn-price-color, var(--brandnooz-color-ink, #1d1d1f));
+}
+
+.bn-product__tax {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* ----------------------------------------------------------------------------
+   6. Beschreibungs-Bullets — <ul> aus product.description als Haekchen-Liste
+   ---------------------------------------------------------------------------- */
+.bn-product__bullets {
+  font-size: var(--bn-bullet-text-size, 1.5rem);
+  line-height: 1.5;
+}
+
+.bn-product__bullets ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bn-product__bullets ul li {
+  position: relative;
+  padding-inline-start: 28px;
+}
+
+.bn-product__bullets ul li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.15em;
+  width: 18px;
+  height: 18px;
+  background-color: var(--bn-bullet-icon-color, #1a7f4b);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Plan-Karten — Settings-Overrides fuer brandnooz-selling-plans.css
+   (jene Datei wird zuerst geladen; hier nur die konfigurierbaren Hebel)
+   ---------------------------------------------------------------------------- */
+.bn-product__plans .brandnooz-selling-plans {
+  margin-top: 0;
+  --bn-sp-line: var(--bn-plan-border-color, rgba(0, 0, 0, 0.16));
+  --bn-sp-radius: var(--bn-plan-radius, 4px);
+}
+
+.bn-product__plans .brandnooz-selling-plans__option:has(.brandnooz-selling-plans__radio:checked) {
+  background: var(--bn-plan-selected-bg, #1d1d1f);
+  border-color: var(--bn-plan-selected-bg, #1d1d1f);
+}
+
+.bn-product__plans .brandnooz-selling-plans__option:has(.brandnooz-selling-plans__radio:checked) .brandnooz-selling-plans__option-title,
+.bn-product__plans .brandnooz-selling-plans__option:has(.brandnooz-selling-plans__radio:checked) .brandnooz-selling-plans__option-flag,
+.bn-product__plans .brandnooz-selling-plans__option:has(.brandnooz-selling-plans__radio:checked) .brandnooz-selling-plans__option-price {
+  color: var(--bn-plan-selected-color, #fff);
+}
+
+/* Hervorhebungs-Unterzeile („Besonders beliebt") ein-/ausblendbar */
+.bn-product--hide-plan-subtitle .brandnooz-selling-plans__option-flag {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+   8. Menge + Warenkorb
+   ---------------------------------------------------------------------------- */
+.bn-product__buy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bn-product__buy-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.bn-product__qty {
+  flex: 0 0 auto;
+}
+
+.bn-product__qty-select {
+  height: 100%;
+  min-height: 4.6rem;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 34px 0 16px;
+  border: 1.5px solid rgba(0, 0, 0, 0.16);
+  border-radius: var(--bn-buy-radius, 4px);
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231d1d1f' d='M14.769,5.36a1,1,0,0,0-1.41-.128L8,9.7,2.641,5.232A1,1,0,1,0,1.359,6.768l6,5a1,1,0,0,0,1.282,0l6-5A1,1,0,0,0,14.769,5.36Z'/%3E%3C/svg%3E")
+    right 12px center / 12px no-repeat;
+  font-family: var(--brandnooz-font-mono);
+  font-size: var(--bn-buy-size, 1.5rem);
+  color: var(--brandnooz-color-ink, #1d1d1f);
+  cursor: pointer;
+}
+
+.bn-product__qty-select:focus-visible {
+  outline: 2px solid var(--brandnooz-color-accent, #6b5ce7);
+  outline-offset: 2px;
+}
+
+.bn-product__submit {
+  flex: 1 1 auto;
+}
+
+/* Warenkorb-Button per Settings (ueberschreibt Dawn .button innerhalb der Kaufzeile) */
+.bn-product__submit .product-form__submit {
+  min-height: 4.6rem;
+  border-radius: var(--bn-buy-radius, 4px);
+  font-size: var(--bn-buy-size, 1.5rem);
+}
+
+.bn-product__submit .product-form__submit.button--primary {
+  background: var(--bn-buy-bg, #163d2b);
+  color: var(--bn-buy-color, #fff);
+}
+
+/* Dawn-Hover-Overlay auf die gewaehlte Button-Farbe abstimmen */
+.bn-product__submit .product-form__submit.button--primary::after {
+  border-color: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+   9. Kleintexte — PayPal-Zeile + Verfuegbarkeit
+   ---------------------------------------------------------------------------- */
+.bn-product__paypal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--brandnooz-color-ink, #1d1d1f);
+}
+
+.bn-product__paypal-logo {
+  flex: 0 0 auto;
+  height: 18px;
+  width: auto;
+}
+
+.bn-product__availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--bn-availability-color, #1a7f4b);
+}
+
+.bn-product__availability-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+/* ----------------------------------------------------------------------------
+   Reduced Motion (E6 / WCAG)
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .bn-product__plans .brandnooz-selling-plans__option {
+    transition: none;
+  }
+}

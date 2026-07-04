@@ -1,0 +1,16 @@
+{%- comment -%}
+  Brandnooz PDP — Plan-Karten (Position 7). Wrapper um den bestehenden nativen
+  Selling-Plans-Picker (snippets/selling-plans.liquid → <product-subscriptions>).
+  Zeigt sich nur bei Produkten MIT Selling Plans. Kein Neubau — nur Umplatzierung
+  und Settings-Haken (Hervorhebungs-Unterzeile ein/aus). Styling: bn-product.css.
+
+  Akzeptiert:
+    product  — Produkt im Scope (Pflicht)
+    section  — Section-Objekt (Pflicht)
+{%- endcomment -%}
+
+{%- if product.selling_plan_groups.size > 0 -%}
+  <div class="bn-product__plans{% unless section.settings.bn_plan_show_subtitle %} bn-product--hide-plan-subtitle{% endunless %}">
+    {%- render 'selling-plans', product: product -%}
+  </div>
+{%- endif -%}

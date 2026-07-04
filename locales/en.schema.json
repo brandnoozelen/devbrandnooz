@@ -432,6 +432,169 @@
     }
   },
   "sections": {
+    "bn-product": {
+      "headers": {
+        "layout": "Brandnooz PDP layout",
+        "title": "Title",
+        "badge": "\"New\" badge",
+        "vendor": "Brand",
+        "price": "Price",
+        "bullets": "Description bullets",
+        "plans": "Subscription plan cards",
+        "buy": "Quantity & add-to-cart button",
+        "small_texts": "Small texts (PayPal, availability)",
+        "reviews": "Reviews",
+        "general": "General"
+      },
+      "settings": {
+        "bn_pdp_layout": {
+          "label": "Enable fixed info column",
+          "info": "Renders title, price, plan cards & buy row in a fixed order (template). Off = classic block layout."
+        },
+        "bn_title_size": {
+          "label": "Title font size"
+        },
+        "bn_title_weight": {
+          "label": "Title font weight",
+          "options__1": {
+            "label": "Normal (400)"
+          },
+          "options__2": {
+            "label": "Medium (500)"
+          },
+          "options__3": {
+            "label": "Semibold (600)"
+          },
+          "options__4": {
+            "label": "Bold (700)"
+          },
+          "options__5": {
+            "label": "Extra bold (800)"
+          }
+        },
+        "bn_title_color": {
+          "label": "Title color"
+        },
+        "bn_badge_enabled": {
+          "label": "Show \"New\" badge"
+        },
+        "bn_badge_tag": {
+          "label": "Product tag",
+          "info": "Badge shows only on products with this tag."
+        },
+        "bn_badge_text": {
+          "label": "Badge text"
+        },
+        "bn_badge_bg": {
+          "label": "Badge background"
+        },
+        "bn_badge_color": {
+          "label": "Badge text color"
+        },
+        "bn_vendor_color": {
+          "label": "Brand color"
+        },
+        "bn_vendor_size": {
+          "label": "Brand font size"
+        },
+        "bn_price_size": {
+          "label": "Price font size"
+        },
+        "bn_price_color": {
+          "label": "Price color"
+        },
+        "bn_bullet_icon_color": {
+          "label": "Checkmark color"
+        },
+        "bn_bullet_text_size": {
+          "label": "Bullet font size"
+        },
+        "bn_plan_border_color": {
+          "label": "Card border color"
+        },
+        "bn_plan_radius": {
+          "label": "Card corner radius"
+        },
+        "bn_plan_selected_bg": {
+          "label": "Selected: background"
+        },
+        "bn_plan_selected_color": {
+          "label": "Selected: text color"
+        },
+        "bn_plan_show_subtitle": {
+          "label": "Show highlight subtitle"
+        },
+        "bn_buy_bg": {
+          "label": "Button background"
+        },
+        "bn_buy_color": {
+          "label": "Button text color"
+        },
+        "bn_buy_radius": {
+          "label": "Button corner radius"
+        },
+        "bn_buy_size": {
+          "label": "Button font size"
+        },
+        "bn_paypal_enabled": {
+          "label": "Show PayPal line"
+        },
+        "bn_paypal_text": {
+          "label": "PayPal text"
+        },
+        "bn_availability_enabled": {
+          "label": "Show availability line"
+        },
+        "bn_availability_text": {
+          "label": "Availability text"
+        },
+        "bn_availability_color": {
+          "label": "Availability color"
+        },
+        "bn_availability_icon": {
+          "label": "Show availability icon"
+        },
+        "bn_reviews_fallback": {
+          "label": "Reviews source",
+          "options__1": {
+            "label": "Okendo widget"
+          },
+          "options__2": {
+            "label": "Metafield stars (fallback)"
+          },
+          "options__3": {
+            "label": "Hide"
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "Okendo subscriber ID",
+          "info": "From your Okendo account. Empty = Okendo stars off."
+        },
+        "bn_gallery_ratio": {
+          "label": "Gallery/info column ratio",
+          "options__1": {
+            "label": "50 / 50"
+          },
+          "options__2": {
+            "label": "55 / 45"
+          },
+          "options__3": {
+            "label": "60 / 40"
+          }
+        },
+        "bn_info_gap": {
+          "label": "Gap between elements"
+        },
+        "show_view_full_details": {
+          "label": "Show \"View full details\" link",
+          "info": "Toggles the link under the buy buttons."
+        },
+        "enable_sticky_info": {
+          "label": "Sticky product info on scroll",
+          "info": "Title, price and buy buttons follow while scrolling."
+        }
+      }
+    },
     "bn-akkordeon": {
       "name": "Brandnooz Accordion",
       "presets": {
