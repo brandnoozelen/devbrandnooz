@@ -405,6 +405,17 @@
 }
 
 /* ----------------------------------------------------------------------------
+   Seal-App-Widget ausblenden — die Laufzeit-Karten uebernehmen die Auswahl.
+   Das Abo wird weiterhin angewandt: Seals verstecktes selling_plan-Feld bleibt
+   im Formular (display:none entfernt es nicht aus dem Submit/Bridge).
+   ---------------------------------------------------------------------------- */
+.bn-product__info .sealsubs-target-element,
+.bn-product__info .sealsubs-container,
+.bn-product__info .sealsubs-full {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------------------------
    Reduced Motion (E6 / WCAG)
    ---------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
