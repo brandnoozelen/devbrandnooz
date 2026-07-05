@@ -116,6 +116,7 @@
   "products": {
     "product": {
       "brand_label": "",
+      "reviews_count": "",
       "bn_per_month": "",
       "bn_recommended": "",
       "add_to_cart": "Προσθήκη στο καλάθι",

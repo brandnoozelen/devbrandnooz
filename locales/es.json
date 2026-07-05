@@ -117,6 +117,7 @@
   "products": {
     "product": {
       "brand_label": "Marca",
+      "reviews_count": "reseñas",
       "bn_per_month": "/ mes",
       "bn_recommended": "Más popular",
       "add_to_cart": "Agregar al carrito",

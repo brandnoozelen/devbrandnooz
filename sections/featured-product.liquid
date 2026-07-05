@@ -59,7 +59,7 @@
       {% if section.settings.bn_pdp_layout %}style="{% render 'bn-product-vars', section: section %}"{% endif %}
     >
       <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}">
-        {% render 'product-media-gallery', variant_images: variant_images %}
+        {% render 'product-media-gallery', product: product, variant_images: variant_images %}
       </div>
       <div class="product__info-wrapper grid__item">
         <product-info
@@ -316,11 +316,11 @@
       </div>
       {%- if section.settings.media_position == 'right' -%}
         <div class="grid__item product__media-wrapper small-hide">
-          {% render 'product-media-gallery', variant_images: variant_images, is_duplicate: true %}
+          {% render 'product-media-gallery', product: product, variant_images: variant_images, is_duplicate: true %}
         </div>
       {%- endif -%}
     </div>
-    {% render 'product-media-modal', variant_images: variant_images %}
+    {% render 'product-media-modal', product: product, variant_images: variant_images %}
   </div>
 </section>
 

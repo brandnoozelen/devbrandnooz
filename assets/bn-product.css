@@ -29,7 +29,9 @@
    1. Bewertungen
    ---------------------------------------------------------------------------- */
 .bn-product__reviews {
-  min-height: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .bn-product__reviews:empty {
@@ -38,6 +40,11 @@
 
 .bn-product__reviews .rating {
   margin: 0;
+}
+
+.bn-product__reviews-count {
+  font-size: 1.4rem;
+  color: var(--brandnooz-color-ink, #1d1d1f);
 }
 
 /* ----------------------------------------------------------------------------
@@ -352,6 +359,23 @@
 
 .bn-product__submit {
   flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.bn-product__submit > div,
+.bn-product__submit .product-form,
+.bn-product__submit .product-form .form,
+.bn-product__submit .product-form__buttons {
+  width: 100%;
+  margin: 0;
+}
+
+/* Dawn-Default margin-bottom des Buttons entfernen — sonst ist die Kaufzeile 10px
+   hoeher als das Mengen-Feld und beide fluchten nicht. */
+.bn-product__submit .product-form__submit {
+  margin: 0;
 }
 
 /* Warenkorb-Button per Settings (ueberschreibt Dawn .button innerhalb der Kaufzeile) */
@@ -412,6 +436,12 @@
 .bn-product__info .sealsubs-target-element,
 .bn-product__info .sealsubs-container,
 .bn-product__info .sealsubs-full {
+  display: none !important;
+}
+
+/* Doppelte Okendo-Sterne-Zusammenfassung aus dem @app-Block (unten) ausblenden —
+   die Zusammenfassung steht oben im Reviews-Slot; das volle Reviews-Widget bleibt. */
+.bn-product__info ~ * [data-oke-star-rating] {
   display: none !important;
 }
 
