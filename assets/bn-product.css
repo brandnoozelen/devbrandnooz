@@ -321,7 +321,7 @@
 
 .bn-product__buy-row {
   display: flex;
-  align-items: stretch;
+  align-items: flex-end;
   gap: 12px;
 }
 
@@ -330,7 +330,6 @@
 }
 
 .bn-product__qty-select {
-  height: 100%;
   min-height: 4.6rem;
   appearance: none;
   -webkit-appearance: none;
