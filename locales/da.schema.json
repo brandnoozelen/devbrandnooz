@@ -4603,6 +4603,94 @@
           }
         }
       }
+    },
+    "bn-box-inhalt": {
+      "name": "",
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "headline": {
+          "label": ""
+        },
+        "headline_tag": {
+          "label": ""
+        },
+        "headline_bold": {
+          "label": ""
+        },
+        "headline_italic": {
+          "label": ""
+        },
+        "header_media": {
+          "content": ""
+        },
+        "image": {
+          "label": "",
+          "info": ""
+        },
+        "image_position": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "header_style": {
+          "content": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "icon_color": {
+          "label": "",
+          "info": ""
+        },
+        "text_color": {
+          "label": "",
+          "info": ""
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__snacks": {
+                "label": ""
+              },
+              "options__getraenke": {
+                "label": ""
+              },
+              "options__fruehstueck": {
+                "label": ""
+              },
+              "options__kochen_backen": {
+                "label": ""
+              },
+              "options__veggie_vegan": {
+                "label": ""
+              },
+              "options__drogerie": {
+                "label": ""
+              },
+              "options__box": {
+                "label": ""
+              }
+            },
+            "label": {
+              "label": ""
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": ""
+      }
     }
   }
 }

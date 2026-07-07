@@ -486,6 +486,10 @@
     }
   },
   "brandnooz": {
+    "box_inhalt": {
+      "heading_fallback": "What’s typically in your box?",
+      "list_aria": "Product categories"
+    },
     "adventskalender": {
       "cart_aria": "Add {{ title }} to cart",
       "tile_link_aria": "Open page"

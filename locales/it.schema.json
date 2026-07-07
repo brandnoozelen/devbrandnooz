@@ -4603,6 +4603,94 @@
           }
         }
       }
+    },
+    "bn-box-inhalt": {
+      "name": "Contenuto della box Brandnooz",
+      "settings": {
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "headline": {
+          "label": "Titolo"
+        },
+        "headline_tag": {
+          "label": "Tag del titolo (SEO)"
+        },
+        "headline_bold": {
+          "label": "Titolo in grassetto"
+        },
+        "headline_italic": {
+          "label": "Titolo in corsivo"
+        },
+        "header_media": {
+          "content": "Immagine"
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Foto prodotto senza testo incorporato: il testo arriva dal tema."
+        },
+        "image_position": {
+          "label": "Posizione dell’immagine (desktop)",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "header_style": {
+          "content": "Colori"
+        },
+        "background_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = trasparente."
+        },
+        "icon_color": {
+          "label": "Colore delle icone",
+          "info": "Vuoto = accento del brand."
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = predefinito del tema."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Categoria",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__snacks": {
+                "label": "Snack e dolci"
+              },
+              "options__getraenke": {
+                "label": "Bevande"
+              },
+              "options__fruehstueck": {
+                "label": "Colazione"
+              },
+              "options__kochen_backen": {
+                "label": "Cucina e pasticceria"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie e vegano"
+              },
+              "options__drogerie": {
+                "label": "Cura casa e non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Etichetta"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Contenuto della box Brandnooz"
+      }
     }
   }
 }

@@ -4603,6 +4603,94 @@
           }
         }
       }
+    },
+    "bn-box-inhalt": {
+      "name": "Brandnooz box-inhoud",
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "headline": {
+          "label": "Kop"
+        },
+        "headline_tag": {
+          "label": "Kop-tag (SEO)"
+        },
+        "headline_bold": {
+          "label": "Kop vet"
+        },
+        "headline_italic": {
+          "label": "Kop cursief"
+        },
+        "header_media": {
+          "content": "Afbeelding"
+        },
+        "image": {
+          "label": "Afbeelding",
+          "info": "Zuivere productfoto zonder ingebrande tekst – tekst komt uit het thema."
+        },
+        "image_position": {
+          "label": "Afbeeldingspositie (desktop)",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "header_style": {
+          "content": "Kleuren"
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = transparant."
+        },
+        "icon_color": {
+          "label": "Icoonkleur",
+          "info": "Leeg = merkaccent."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = themastandaard."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Categorie",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__snacks": {
+                "label": "Snacks & zoet"
+              },
+              "options__getraenke": {
+                "label": "Dranken"
+              },
+              "options__fruehstueck": {
+                "label": "Ontbijt"
+              },
+              "options__kochen_backen": {
+                "label": "Koken & bakken"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie & vegan"
+              },
+              "options__drogerie": {
+                "label": "Drogisterij & non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Brandnooz box-inhoud"
+      }
     }
   }
 }

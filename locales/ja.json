@@ -486,6 +486,10 @@
     }
   },
   "brandnooz": {
+    "box_inhalt": {
+      "heading_fallback": "",
+      "list_aria": ""
+    },
     "adventskalender": {
       "cart_aria": "",
       "tile_link_aria": ""

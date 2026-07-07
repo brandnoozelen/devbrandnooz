@@ -4603,6 +4603,94 @@
           }
         }
       }
+    },
+    "bn-box-inhalt": {
+      "name": "Brandnooz box contents",
+      "settings": {
+        "header_content": {
+          "content": "Content"
+        },
+        "headline": {
+          "label": "Heading"
+        },
+        "headline_tag": {
+          "label": "Heading tag (SEO)"
+        },
+        "headline_bold": {
+          "label": "Bold heading"
+        },
+        "headline_italic": {
+          "label": "Italic heading"
+        },
+        "header_media": {
+          "content": "Image"
+        },
+        "image": {
+          "label": "Image",
+          "info": "Plain product photo without baked-in text – text comes from the theme."
+        },
+        "image_position": {
+          "label": "Image position (desktop)",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "header_style": {
+          "content": "Colours"
+        },
+        "background_color": {
+          "label": "Background colour",
+          "info": "Empty = transparent."
+        },
+        "icon_color": {
+          "label": "Icon colour",
+          "info": "Empty = brand accent."
+        },
+        "text_color": {
+          "label": "Text colour",
+          "info": "Empty = theme default."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Category",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__snacks": {
+                "label": "Snacks & sweets"
+              },
+              "options__getraenke": {
+                "label": "Drinks"
+              },
+              "options__fruehstueck": {
+                "label": "Breakfast"
+              },
+              "options__kochen_backen": {
+                "label": "Cooking & baking"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie & vegan"
+              },
+              "options__drogerie": {
+                "label": "Drugstore & non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Brandnooz box contents"
+      }
     }
   }
 }

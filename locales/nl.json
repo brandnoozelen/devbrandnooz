@@ -486,6 +486,10 @@
     }
   },
   "brandnooz": {
+    "box_inhalt": {
+      "heading_fallback": "Wat zit er meestal in je box?",
+      "list_aria": "Productcategorieën"
+    },
     "adventskalender": {
       "cart_aria": "{{ title }} aan winkelwagen toevoegen",
       "tile_link_aria": "Pagina openen"

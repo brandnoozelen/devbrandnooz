@@ -486,6 +486,10 @@
     }
   },
   "brandnooz": {
+    "box_inhalt": {
+      "heading_fallback": "Was steckt in deiner Box?",
+      "list_aria": "Produktkategorien"
+    },
     "adventskalender": {
       "cart_aria": "{{ title }} in den Warenkorb legen",
       "tile_link_aria": "Seite öffnen"

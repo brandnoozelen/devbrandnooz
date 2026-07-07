@@ -496,6 +496,10 @@
     }
   },
   "brandnooz": {
+    "box_inhalt": {
+      "heading_fallback": "¿Qué suele haber en tu caja?",
+      "list_aria": "Categorías de productos"
+    },
     "adventskalender": {
       "cart_aria": "Añadir {{ title }} al carrito",
       "tile_link_aria": "Abrir la página"
