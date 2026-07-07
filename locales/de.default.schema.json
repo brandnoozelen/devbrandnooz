@@ -1154,21 +1154,6 @@
         "bubble_text": {
           "label": "Bubble-Text (Zeilenumbruch erlaubt)"
         },
-        "show_oval": {
-          "label": "Oval-Label anzeigen"
-        },
-        "oval_text": {
-          "label": "Oval-Label-Text"
-        },
-        "show_stack": {
-          "label": "Stack-Card anzeigen"
-        },
-        "stack_symbol": {
-          "label": "Stack-Symbol (z. B. ?)"
-        },
-        "stack_caption": {
-          "label": "Stack-Caption (Zeilenumbruch erlaubt)"
-        },
         "text_color": {
           "label": "Schriftfarbe",
           "info": "Leer = Theme-Standard."

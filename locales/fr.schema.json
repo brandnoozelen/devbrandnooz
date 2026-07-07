@@ -1154,21 +1154,6 @@
         "bubble_text": {
           "label": ""
         },
-        "show_oval": {
-          "label": ""
-        },
-        "oval_text": {
-          "label": ""
-        },
-        "show_stack": {
-          "label": ""
-        },
-        "stack_symbol": {
-          "label": ""
-        },
-        "stack_caption": {
-          "label": ""
-        },
         "text_color": {
           "label": "Couleur du texte",
           "info": "Vide = valeur du thème."
