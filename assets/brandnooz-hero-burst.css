@@ -37,27 +37,6 @@
   pointer-events: none;
 }
 
-/* Figma-Dome: heller grüner Bogen steigt von unten auf (wie Karten/Hero-Vorlage). */
-.brandnooz-hero-burst::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  bottom: calc(-45% + var(--hero-dome-offset-y, 0%));
-  transform: translateX(-50%);
-  width: calc(min(1000px, 92%) * var(--hero-dome-size, 1));
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: var(--hero-dome, var(--bn-green-600));
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Bogen abschaltbar (Setting). */
-.brandnooz-hero-burst--no-dome::before {
-  display: none;
-}
-
 .brandnooz-hero-burst__grid {
   position: relative;
   z-index: 1;
@@ -401,61 +380,6 @@
   white-space: pre-line;
 }
 
-.brandnooz-hero-burst__oval {
-  position: absolute;
-  bottom: 8px;
-  left: -4px;
-  z-index: 5;
-  display: inline-block;
-  border: 1.5px solid var(--brandnooz-color-ink);
-  color: var(--brandnooz-color-ink);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 11px;
-  font-weight: 600;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(6px);
-}
-
-.brandnooz-hero-burst__stack {
-  position: absolute;
-  bottom: -20px;
-  right: -12px;
-  width: 140px;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--brandnooz-color-surface);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 4;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-}
-
-.brandnooz-hero-burst__stack-symbol {
-  font-family: var(--brandnooz-font-display);
-  font-size: 54px;
-  font-weight: var(--brandnooz-font-display-weight);
-  line-height: 0.7;
-  font-style: italic;
-  color: var(--brandnooz-color-accent);
-}
-
-.brandnooz-hero-burst__stack-caption {
-  font-family: var(--brandnooz-font-mono);
-  font-weight: var(--brandnooz-font-mono-weight);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  white-space: pre-line;
-}
-
-.brandnooz-hero-burst__stack-caption strong {
-  font-family: var(--font-body-family);
-  font-size: 13px;
-  font-weight: 700;
-  display: block;
-}
-
 @media (min-width: 900px) {
   .brandnooz-hero-burst {
     padding: 64px 48px 96px;
@@ -502,32 +426,6 @@
     right: 0;
     width: 120px;
     height: 120px;
-    font-size: 14px;
-  }
-
-  .brandnooz-hero-burst__oval {
-    bottom: 24px;
-    left: 0;
-    padding: 8px 18px;
-    font-size: 13px;
-  }
-
-  .brandnooz-hero-burst__stack {
-    width: 200px;
-    padding: 20px;
-    bottom: -32px;
-    right: -32px;
-  }
-
-  .brandnooz-hero-burst__stack-symbol {
-    font-size: 80px;
-  }
-
-  .brandnooz-hero-burst__stack-caption {
-    font-size: 11px;
-  }
-
-  .brandnooz-hero-burst__stack-caption strong {
     font-size: 14px;
   }
 

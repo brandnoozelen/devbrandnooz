@@ -10,9 +10,6 @@
 
 {%- capture hero_style -%}
   {%- if section.settings.bg_color != blank %}--hero-bg:{{ section.settings.bg_color }};{% endif -%}
-  {%- if section.settings.dome_color != blank %}--hero-dome:{{ section.settings.dome_color }};{% endif -%}
-  {%- if section.settings.dome_size != 100 %}--hero-dome-size:{{ section.settings.dome_size | divided_by: 100.0 }};{% endif -%}
-  {%- if section.settings.dome_offset_y != 0 %}--hero-dome-offset-y:{{ section.settings.dome_offset_y }}%;{% endif -%}
   {%- if section.settings.visual_scale != 100 %}--hero-visual-scale:{{ section.settings.visual_scale | divided_by: 100.0 }};{% endif -%}
   {%- if section.settings.section_min_height > 0 %}--hero-min-height:{{ section.settings.section_min_height }}px;{% endif -%}
   {%- if section.settings.cta_shape == 'rounded' %}--hero-cta-radius:14px;{% elsif section.settings.cta_shape == 'square' %}--hero-cta-radius:6px;{% endif -%}
@@ -31,7 +28,7 @@
 {%- assign hero_style = hero_style | strip_newlines | strip -%}
 
 <section
-  class="brandnooz-hero-burst{% unless section.settings.show_dome %} brandnooz-hero-burst--no-dome{% endunless %}{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}{% if section.settings.visual_style == 'single_image' %} brandnooz-hero-burst--visual-single{% endif %}"
+  class="brandnooz-hero-burst{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}{% if section.settings.visual_style == 'single_image' %} brandnooz-hero-burst--visual-single{% endif %}"
   {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
@@ -194,39 +191,6 @@
         { "value": "text_left_image_right", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__1.label" },
         { "value": "text_right_image_left", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__2.label" }
       ]
-    },
-    {
-      "type": "checkbox",
-      "id": "show_dome",
-      "default": true,
-      "label": "Grünen Bogen anzeigen"
-    },
-    {
-      "type": "color",
-      "id": "dome_color",
-      "label": "Farbe des grünen Bogens",
-      "info": "Leer = Standard-Grün."
-    },
-    {
-      "type": "range",
-      "id": "dome_size",
-      "label": "Größe des grünen Bogens",
-      "min": 40,
-      "max": 180,
-      "step": 5,
-      "unit": "%",
-      "default": 100
-    },
-    {
-      "type": "range",
-      "id": "dome_offset_y",
-      "label": "Bogen vertikal verschieben",
-      "min": -60,
-      "max": 40,
-      "step": 5,
-      "unit": "%",
-      "default": 0,
-      "info": "Negativ = nach oben, positiv = nach unten."
     },
     {
       "type": "header",
@@ -430,7 +394,7 @@
       "id": "show_visual",
       "default": true,
       "label": "Visual-Bereich anzeigen",
-      "info": "Schaltet Bild + Sprechblase/Oval/Stapel rechts komplett ab."
+      "info": "Schaltet Bild + Sprechblase rechts komplett ab."
     },
     {
       "type": "select",
@@ -438,7 +402,7 @@
       "label": "Visual-Stil",
       "default": "burst",
       "options": [
-        { "value": "burst", "label": "Burst-Composite (Bild + Sprechblase/Oval/Stapel)" },
+        { "value": "burst", "label": "Burst-Composite (Bild + Sprechblase)" },
         { "value": "single_image", "label": "Einzelbild (füllt die Spalte)" }
       ],
       "info": "Einzelbild zeigt nur das ausgewählte Bild groß und spaltenfüllend – ideal für ein Lifestyle-Hero-Bild."
@@ -486,36 +450,6 @@
       "id": "bubble_text",
       "label": "t:sections.brandnooz-hero-burst.settings.bubble_text.label",
       "default": "Probier\nwas\nneues!"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_oval",
-      "default": true,
-      "label": "t:sections.brandnooz-hero-burst.settings.show_oval.label"
-    },
-    {
-      "type": "text",
-      "id": "oval_text",
-      "label": "t:sections.brandnooz-hero-burst.settings.oval_text.label",
-      "default": "Suprise Box"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_stack",
-      "default": true,
-      "label": "t:sections.brandnooz-hero-burst.settings.show_stack.label"
-    },
-    {
-      "type": "text",
-      "id": "stack_symbol",
-      "label": "t:sections.brandnooz-hero-burst.settings.stack_symbol.label",
-      "default": "?"
-    },
-    {
-      "type": "textarea",
-      "id": "stack_caption",
-      "label": "t:sections.brandnooz-hero-burst.settings.stack_caption.label",
-      "default": "8–12 Produkte\nim Wert von 25€+"
     },
     { "type": "header", "content": "t:sections.brandnooz-hero-burst.settings.header_trust.content" },
     { "type": "checkbox", "id": "trust_show", "label": "t:sections.brandnooz-hero-burst.settings.trust_show.label", "default": false },
