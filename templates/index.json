@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "brandnooz-hero-burst": {
@@ -37,33 +28,49 @@
         "trust_3"
       ],
       "settings": {
-        "eyebrow": "→ Suprise Box",
-        "heading_lead": "Achtung:",
-        "heading_main": "Könnte dich",
-        "heading_accent": "überraschen.",
-        "subline": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.",
-        "cta_primary_label": "Classic Box",
-        "cta_primary_link": "shopify://collections/all",
-        "cta_secondary_label": "Produkttest",
-        "cta_secondary_link": "shopify://pages/produkttest",
+        "bg_image": "shopify:\/\/shop_images\/ChatGPT_Image_24.jpg",
+        "section_min_height": 900,
+        "bg_overlay": 0,
+        "bg_color": "#f4f7dc",
+        "text_color": "",
+        "desktop_layout": "text_left_image_right",
+        "heading_tag": "h1",
+        "heading_size": 108,
+        "heading_color": "",
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "heading_accent_color": "",
+        "text_align": "left",
+        "heading_offset_x": 0,
+        "heading_offset_y": 0,
+        "eyebrow": "",
+        "heading_lead": "Heute Pool,",
+        "heading_main": "morgen Plätzchen.",
+        "heading_accent": "",
+        "subline": "<ul><li>Mehr als 30 € Warenwert<\/li><li>Versankostenfrei<\/li><li>Jetzt testen<\/li><\/ul>",
+        "cta_primary_label": "Adventskalender",
+        "cta_primary_link": "shopify:\/\/collections\/all",
+        "cta_secondary_label": "",
+        "cta_secondary_link": "shopify:\/\/pages\/produkttest",
+        "cta_shape": "square",
+        "cta_bg_color": "#5d279e",
+        "cta_text_color": "",
+        "cta_border": true,
+        "cta_border_width": 1,
+        "cta_border_color": "",
+        "show_visual": false,
+        "visual_style": "burst",
+        "visual_scale": 100,
+        "portrait_shape": "plain",
         "portrait_alt": "",
         "show_bubble": false,
         "bubble_text": "Probier\nwas\nneues!",
-        "show_oval": false,
-        "oval_text": "Suprise Box",
-        "show_stack": false,
-        "stack_symbol": "?",
-        "stack_caption": "8–12 Produkte\nim Wert von 25€+"
-      }
-    },
-    "brandnooz-marquee": {
-      "type": "brandnooz-marquee",
-      "settings": {
-        "text_primary": "NOOZ",
-        "text_secondary": "Probier was neues",
-        "separator": "→",
-        "repeats": 8,
-        "aria_label": ""
+        "trust_show": false,
+        "trust_link": "",
+        "trust_alt": "",
+        "trust_position_desktop": "top_right",
+        "trust_position_mobile": "top_right"
       }
     },
     "brandnooz-press-logos": {
@@ -145,155 +152,760 @@
         "logo_rtl"
       ],
       "settings": {
-        "heading": "Bekannt aus"
+        "heading": "Bekannt aus",
+        "heading_tag": "inherit",
+        "heading_color": "#000000",
+        "heading_size": 13,
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "bn_scheme": "weiss",
+        "bn_scheme_bordered": false
       }
     },
-    "brandnooz-how-it-works": {
-      "type": "brandnooz-how-it-works",
+    "bn_adventskalender_prTB6k": {
+      "type": "bn-adventskalender",
       "blocks": {
-        "step_1": {
-          "type": "step",
+        "tile_Dt43im": {
+          "type": "tile",
           "settings": {
-            "number": "",
-            "headline": "Abo starten",
-            "description": "Wähle dein Lieblings-Abo und konfiguriere Liefertermin und Bezahlweise. Monatlich kündbar."
+            "image": "shopify:\/\/shop_images\/Sommer_Kindheit_1080x1350_75cc1705-1728-4425-b6a3-75e495bef79a.jpg",
+            "product": "",
+            "collection": "",
+            "link_url": "",
+            "button_action": "add_to_cart",
+            "heading": "XXL Classic",
+            "subheading": "Besten Produkte 2026"
           }
         },
-        "step_2": {
-          "type": "step",
+        "tile_MLwqEG": {
+          "type": "tile",
           "settings": {
-            "number": "",
-            "headline": "Box erhalten",
-            "description": "Jeden Monat kommt eine neue Box voll handverlesener Produkte direkt zu dir nach Hause."
+            "image": "shopify:\/\/shop_images\/Sommer_Candy_1080x1350_fc6e03fe-5170-4c24-b48c-f4e41e990170.jpg",
+            "product": "",
+            "collection": "",
+            "link_url": "shopify:\/\/pages\/adventskalender",
+            "button_action": "add_to_cart",
+            "heading": "XXL Classic",
+            "subheading": "Besten Produkte 2026"
           }
         },
-        "step_3": {
-          "type": "step",
+        "tile_hVVgNx": {
+          "type": "tile",
           "settings": {
-            "number": "",
-            "headline": "Marken entdecken",
-            "description": "Lerne 8–12 neue Lieblinge aus über 500 Marken kennen — bewerten und im Shop nachkaufen."
+            "image": "shopify:\/\/shop_images\/Sommer_Classic_1080x1350_2dbcd06f-1acb-4cb3-8e35-fddc80e1ba13.jpg",
+            "product": "",
+            "collection": "",
+            "link_url": "",
+            "button_action": "add_to_cart",
+            "heading": "XXL Classic",
+            "subheading": "Besten Produkte 2026"
+          }
+        },
+        "tile_gtGbyg": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Sommer_Cozy_1080x1350_3d24888d-b85c-42ef-b1c4-1778e1946ce2.jpg",
+            "product": "",
+            "collection": "",
+            "link_url": "",
+            "button_action": "add_to_cart",
+            "heading": "XXL Classic",
+            "subheading": "Besten Produkte 2026"
+          }
+        },
+        "tile_GV3PG4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Sommer_Kindheit_1080x1350_75cc1705-1728-4425-b6a3-75e495bef79a.jpg",
+            "product": "",
+            "collection": "",
+            "link_url": "",
+            "button_action": "add_to_cart",
+            "heading": "XXL Classic",
+            "subheading": "Besten Produkte 2026"
           }
         }
       },
       "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
+        "tile_Dt43im",
+        "tile_MLwqEG",
+        "tile_hVVgNx",
+        "tile_gtGbyg",
+        "tile_GV3PG4"
       ],
+      "name": "Brandnooz Adventskalender",
       "settings": {
-        "eyebrow": "→ So funktioniert's",
-        "heading": "In drei Schritten zur Lieblings-Box",
-        "subheading": "Kein Aufwand, keine Überraschungen — außer in der Box.",
-        "color_scheme": "accent-2",
-        "cta_primary_label": "Box wählen",
-        "cta_primary_link": "shopify://collections/all",
-        "cta_secondary_label": "Mehr erfahren",
-        "cta_secondary_link": ""
+        "section_heading": "Unsere Adventskalender",
+        "section_heading_tag": "h2",
+        "section_heading_size": 34,
+        "section_subheading": "Jetzt die ultimativen Mega Kalender sichern!",
+        "section_subheading_size": 16,
+        "section_header_color": "",
+        "section_header_alignment": "left",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "background_color": "",
+        "heading_tag": "h3",
+        "heading_size": 22,
+        "caption_sub_size": 15,
+        "heading_color": "#5d279e",
+        "heading_alignment": "left",
+        "cart_btn_color": "#5d279e",
+        "cart_btn_icon_color": "#ffffff"
       }
     },
-    "bn-akkordeon": {
+    "bn_akkordeon_YHRX7W": {
       "type": "bn-akkordeon",
       "blocks": {
-        "item_1": {
+        "item_DbLyLa": {
           "type": "item",
           "settings": {
             "icon": "chef",
-            "item_heading": "Handverlesen von Expert:innen",
+            "item_heading": "Chef-prepared",
             "item_heading_bold": true,
-            "item_text": "Unser Team probiert hunderte Produkte und packt nur die spannendsten Neuheiten in deine Box.",
+            "item_text": "Frisch zubereitet von erfahrenen Köch:innen — schneller als die Rezeptbox, besser als Fertigmenü.",
             "open_by_default": true
           }
         },
-        "item_2": {
+        "item_t6BKf7": {
           "type": "item",
           "settings": {
             "icon": "apple",
-            "item_heading": "Echte Lieblinge, nichts Langweiliges",
+            "item_heading": "Echte Zutaten, nichts Künstliches",
             "item_heading_bold": true,
-            "item_text": "Von Snacks über Getränke bis Beauty — jeden Monat eine neue Auswahl zum Entdecken.",
+            "item_text": "Beschreibe hier kurz den Vorteil oder das Detail dieses Eintrags.",
             "open_by_default": false
           }
         },
-        "item_3": {
+        "item_mLFcUJ": {
           "type": "item",
           "settings": {
             "icon": "heart",
-            "item_heading": "Marken mit Haltung",
+            "item_heading": "Gut für die Darmgesundheit",
             "item_heading_bold": true,
-            "item_text": "Wir stellen junge und etablierte Marken vor, die wir selbst lieben.",
+            "item_text": "Beschreibe hier kurz den Vorteil oder das Detail dieses Eintrags.",
             "open_by_default": false
           }
         },
-        "item_4": {
+        "item_qUi6yz": {
           "type": "item",
           "settings": {
             "icon": "leaf",
-            "item_heading": "Nachhaltig, wo immer möglich",
+            "item_heading": "Wo immer möglich in Bio-Qualität",
             "item_heading_bold": true,
-            "item_text": "Achtsam ausgewählte Produkte und ressourcenschonende Verpackung.",
+            "item_text": "Beschreibe hier kurz den Vorteil oder das Detail dieses Eintrags.",
             "open_by_default": false
           }
         }
       },
       "block_order": [
-        "item_1",
-        "item_2",
-        "item_3",
-        "item_4"
+        "item_DbLyLa",
+        "item_t6BKf7",
+        "item_mLFcUJ",
+        "item_qUi6yz"
       ],
+      "name": "t:sections.bn-akkordeon.presets.name",
       "settings": {
         "heading": "Wir liefern Freude ins Haus!",
-        "heading_tag": "h2",
+        "heading_tag": "h3",
         "heading_size": 40,
         "heading_color": "",
         "text_color": "",
-        "background_color": "",
+        "background_color": "#f4f7dc",
         "layout": "image_right",
         "media_type": "image",
+        "image": "shopify:\/\/shop_images\/dwu0sae2ois7qix8xtu58ojx874k.png",
+        "product": "",
         "item_heading_size": 18,
         "body_size": 16,
         "single_open": false,
         "cta_show": true,
-        "cta_text": "Jetzt entdecken",
-        "cta_link": "shopify://collections/all",
-        "cta_style": "inherit"
+        "cta_text": "Jetzt testen",
+        "cta_link": "shopify:\/\/pages\/boxen-bestellen",
+        "cta_style": "secondary"
       }
     },
-    "brandnooz-product-showcase": {
-      "type": "brandnooz-product-showcase",
+    "bn_how_it_works_d7qm9w": {
+      "type": "bn-how-it-works",
+      "blocks": {
+        "step_DaUhD6": {
+          "type": "step",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Bildschirmfoto_2026-06-23_um_16.07.40.png",
+            "title": "Choose your meals",
+            "text": "From a weekly changing menu of restaurant-quality feasts.",
+            "open_by_default": false
+          }
+        },
+        "step_VAczLF": {
+          "type": "step",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Bildschirmfoto_2026-06-23_um_16.07.49.png",
+            "title": "We get cooking",
+            "text": "Our chefs do the hard work for you, cooking sauces, dressings and garnishes from scratch.",
+            "open_by_default": false
+          }
+        },
+        "step_TVLLxL": {
+          "type": "step",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Bildschirmfoto_2026-06-23_um_16.07.59.png",
+            "title": "Delivered nationwide",
+            "text": "Everything arrives cold in a fully recyclable, insulated box.",
+            "open_by_default": false
+          }
+        },
+        "step_XNYzpx": {
+          "type": "step",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Bildschirmfoto_2026-06-23_um_16.08.09.png",
+            "title": "Ready in minutes",
+            "text": "You simply finish and serve your meals, from pack to plate in minutes.",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "step_DaUhD6",
+        "step_VAczLF",
+        "step_TVLLxL",
+        "step_XNYzpx"
+      ],
+      "name": "t:sections.bn-how-it-works.presets.name",
       "settings": {
-        "heading": "Surprise Box Angebote",
-        "subheading": "",
-        "header_badge_text": "new",
-        "collection": "all",
-        "products_to_show": 8,
-        "layout": "slider",
+        "heading": "How it works",
+        "heading_tag": "h2",
+        "heading_size": 36,
+        "background_color": "#ffffff",
+        "image_ratio": "portrait",
         "columns_desktop": 4,
-        "columns_mobile": "1",
+        "show_number": true,
+        "cta_show": true,
+        "cta_text": "TRY US TODAY",
+        "cta_link": "shopify:\/\/pages\/boxen-bestellen",
+        "cta_style": "secondary"
+      }
+    },
+    "bn_boxen_WNpBtU": {
+      "type": "bn-boxen",
+      "blocks": {
+        "box_TtNDqY": {
+          "type": "box",
+          "settings": {
+            "background_color": "#e7f0e6",
+            "text_color": "#01322c",
+            "image": "shopify:\/\/shop_images\/3ei51bag8i4qgrogfaoz4xrzsskb.png",
+            "tile_heading": "Classic Box",
+            "tile_subheading": "Unsere beliebteste Box",
+            "badge_show": true,
+            "badge_label": "Nur",
+            "badge_price": "15,99 €",
+            "badge_compare": "statt 18,99 €",
+            "badge_color": "#2f7b3f",
+            "badge_text_color": "#ffffff",
+            "label_show": true,
+            "label_text": "August",
+            "product": "",
+            "button_action": "link",
+            "button_link": "",
+            "selling_plan_id": "",
+            "cart_color": "#5d279e",
+            "cart_icon_color": "#ffffff"
+          }
+        },
+        "box_X8gHyi": {
+          "type": "box",
+          "settings": {
+            "background_color": "#dbeaf6",
+            "text_color": "#01322c",
+            "image": "shopify:\/\/shop_images\/4v0ualof75pwfh24cxm0auzzhe93.png",
+            "tile_heading": "Cool Box",
+            "tile_subheading": "Für Trendsetter & Neugierige",
+            "badge_show": true,
+            "badge_label": "Nur",
+            "badge_price": "17,99 €",
+            "badge_compare": "statt 20,99 €",
+            "badge_color": "#5d279e",
+            "badge_text_color": "#ffffff",
+            "label_show": false,
+            "label_text": "Cool",
+            "product": "",
+            "button_action": "link",
+            "button_link": "",
+            "selling_plan_id": "",
+            "cart_color": "#5d279e",
+            "cart_icon_color": "#ffffff"
+          }
+        },
+        "box_yKebPR": {
+          "type": "box",
+          "settings": {
+            "background_color": "#ece6f7",
+            "text_color": "#01322c",
+            "image": "shopify:\/\/shop_images\/5e37eocd16j6bkxrspjjyyh5dqg8.png",
+            "tile_heading": "Limited Box",
+            "tile_subheading": "Limitierte Produkte entdecken",
+            "badge_show": true,
+            "badge_label": "Nur",
+            "badge_price": "19,99 €",
+            "badge_compare": "statt 22,99 €",
+            "badge_color": "#1b65ac",
+            "badge_text_color": "#ffffff",
+            "label_show": true,
+            "label_text": "Limitiert",
+            "product": "",
+            "button_action": "link",
+            "button_link": "",
+            "selling_plan_id": "",
+            "cart_color": "#5d279e",
+            "cart_icon_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "box_TtNDqY",
+        "box_X8gHyi",
+        "box_yKebPR"
+      ],
+      "name": "t:sections.bn-boxen.presets.name",
+      "settings": {
+        "heading": "Entdecke unsere Boxen",
+        "heading_tag": "h2",
+        "heading_size": 32,
+        "subheading": "Probier was Neues – jeden Monat!",
+        "subheading_size": 16,
+        "link_show": true,
+        "link_text": "Alle Boxen ansehen",
+        "link_url": "",
+        "image_ratio": "portrait",
+        "columns_desktop": 4,
+        "tile_heading_size": 28,
+        "tile_subheading_size": 15,
+        "badge_size": 14
+      }
+    },
+    "bn_box_slider_cDbJDn": {
+      "type": "bn-box-slider",
+      "blocks": {
+        "custom_Y3pnbL": {
+          "type": "custom",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1200x1200_Kopie.jpg",
+            "media_bg": "#5e7d52",
+            "title": "Die klassische Box",
+            "subtitle": "Für alle, die Vielfalt lieben.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "custom_JE7Hc4": {
+          "type": "custom",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/f9vsv38xci6sv8l5ykk9cm1bujl2.png",
+            "media_bg": "#6fb3b8",
+            "title": "cool box",
+            "subtitle": "Trendige Produkte & Lifestyle",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "custom_xm6teb": {
+          "type": "custom",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/f9vsv38xci6sv8l5ykk9cm1bujl2.png",
+            "media_bg": "#6f9fc4",
+            "title": "Fitness Box",
+            "subtitle": "Für einen aktiven Lifestyle",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "custom_YkgA8t": {
+          "type": "custom",
+          "settings": {
+            "media_bg": "",
+            "title": "WM Box",
+            "subtitle": "Für echte Fußballfans",
+            "link_text": "",
+            "link_url": "shopify:\/\/products\/doppelkeks-energy-cookie-mit-haselnuss-schoko-creme-fuellung"
+          }
+        }
+      },
+      "block_order": [
+        "custom_Y3pnbL",
+        "custom_JE7Hc4",
+        "custom_xm6teb",
+        "custom_YkgA8t"
+      ],
+      "name": "t:sections.bn-box-slider.presets.name",
+      "settings": {
+        "heading": "Entdecke unsere weiteren Boxen",
+        "heading_tag": "h2",
+        "heading_size": 28,
+        "heading_alignment": "center",
+        "source": "blocks",
+        "collection": "classic-boxen",
+        "products_limit": 8,
+        "image_ratio": "portrait",
+        "card_media_bg": "#eef3ec",
+        "card_heading_size": 18,
+        "card_text_size": 14,
+        "link_text_default": "Mehr erfahren"
+      }
+    },
+    "brandnooz_box_showcase_x4kTpF": {
+      "type": "brandnooz-product-showcase",
+      "blocks": {
+        "product_VU4j6Y": {
+          "type": "product",
+          "settings": {
+            "product": "capri-sun-capri-sun-electrolytes-mango-peach"
+          }
+        },
+        "card_xNVt8J": {
+          "type": "product",
+          "settings": {
+            "product": "capri-sun-bubbles-himbeere"
+          }
+        },
+        "card_J3ygXg": {
+          "type": "product",
+          "settings": {
+            "product": "capri-sun-bubbles-kirsche"
+          }
+        },
+        "card_79WiDr": {
+          "type": "product",
+          "settings": {
+            "product": "capri-sun-bubbles-orange"
+          }
+        },
+        "card_RnUik4": {
+          "type": "product",
+          "settings": {
+            "product": "capri-sun-bubbles-himbeere"
+          }
+        }
+      },
+      "block_order": [
+        "product_VU4j6Y",
+        "card_xNVt8J",
+        "card_J3ygXg",
+        "card_79WiDr",
+        "card_RnUik4"
+      ],
+      "settings": {
+        "heading": "Unsere Produkte",
+        "heading_tag": "h2",
+        "heading_size": 34,
+        "heading_bold": true,
+        "heading_italic": false,
+        "heading_underline": false,
+        "subheading": "Alles unsere...",
+        "subheading_size": 15,
+        "subheading_bold": false,
+        "subheading_italic": false,
+        "subheading_underline": false,
+        "source": "products",
+        "collection": "",
+        "products_limit": 8,
+        "image_ratio": "portrait",
+        "wishlist_show": true,
+        "rating_source": "okendo",
+        "okendo_subscriber_id": "",
+        "trusted_shops_id": "",
+        "cart_btn_color": "#5d279e",
+        "cart_btn_icon_color": "#ffffff",
+        "tile_bg": "#d6e6d9",
+        "heart_color": "#5d279e",
+        "badge_new_text": "NEU",
+        "badge_new_color": "#5d279e",
+        "badge_new_text_color": "#ffffff",
+        "badge_new_days": 30,
+        "badge_limited_text": "LIMITIERT",
+        "badge_limited_color": "#01322c",
+        "badge_limited_text_color": "#ffffff",
+        "title_color": "",
+        "title_size": 16,
+        "title_bold": true,
+        "title_italic": false,
+        "title_underline": false,
+        "meta_color": "",
+        "meta_size": 13,
+        "meta_bold": false,
+        "meta_italic": false,
+        "meta_underline": false,
+        "price_color": "",
+        "price_size": 16,
+        "price_bold": true,
+        "price_italic": false,
+        "price_underline": false,
+        "compare_color": "",
+        "compare_size": 13,
+        "compare_italic": false,
+        "compare_underline": false,
+        "unit_color": "",
+        "unit_size": 12,
+        "unit_bold": false,
+        "unit_italic": false,
+        "unit_underline": false,
+        "show_arrows": true,
+        "show_dots": true,
+        "color_scheme": "",
+        "section_bg": "#ffffff"
+      }
+    },
+    "bn_community_gFxQjk": {
+      "type": "bn-community",
+      "blocks": {
+        "tile_DFE7EE": {
+          "type": "tile",
+          "settings": {
+            "icon": "people",
+            "number": "10.000+",
+            "tile_heading": "Aktive Tester",
+            "tile_text": "Jeden Tag tauschen sich unsere Mitglieder aus und entdecken neue Lieblingsprodukte.",
+            "tile_bg_color": "#f3f5ef",
+            "accent_color": "#2f7b3f"
+          }
+        },
+        "tile_kPxEJi": {
+          "type": "tile",
+          "settings": {
+            "icon": "chat-star",
+            "number": "100.000+",
+            "tile_heading": "Produktbewertungen",
+            "tile_text": "Echte Meinungen, ehrliches Feedback und hilfreiche Bewertungen von unserer Community.",
+            "tile_bg_color": "#f3f5ef",
+            "accent_color": "#2f7b3f"
+          }
+        }
+      },
+      "block_order": [
+        "tile_DFE7EE",
+        "tile_kPxEJi"
+      ],
+      "name": "Community",
+      "settings": {
+        "heading": "Gemeinsam entdecken. Gemeinsam besser.",
+        "heading_tag": "h2",
+        "heading_size": 30,
+        "heading_alignment": "left",
+        "link_text": "Zur Community ›",
+        "link_url": "shopify:\/\/pages\/boxen-bestellen",
+        "video": "shopify:\/\/files\/videos\/Classic Box Unboxing Moments.mp4",
+        "video_url": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "video_controls": false,
+        "section_bg": "#ffffff"
+      }
+    },
+    "bn_faq_dbnnmd": {
+      "type": "bn-faq",
+      "blocks": {
+        "faq_HN4gED": {
+          "type": "faq",
+          "settings": {
+            "icon": "calendar",
+            "question": "Wann kommt meine Box?",
+            "text": "Deine Box wird in der Regel zwischen dem 1. und 10. des Monats versendet.",
+            "more_text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "faq_BJDHkP": {
+          "type": "faq",
+          "settings": {
+            "icon": "box",
+            "question": "Welche Produkte sind enthalten?",
+            "text": "Jeden Monat erwarten dich 10–15 neue Produkte aus verschiedenen Kategorien. Lass dich überraschen!",
+            "more_text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "faq_AGTAdq": {
+          "type": "faq",
+          "settings": {
+            "icon": "x-circle",
+            "question": "Kann ich jederzeit kündigen?",
+            "text": "Ja, du kannst dein Abo jederzeit und ohne Angabe von Gründen kündigen.",
+            "more_text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "faq_yLgCBq": {
+          "type": "faq",
+          "settings": {
+            "icon": "euro",
+            "question": "Wie hoch ist der Warenwert?",
+            "text": "Der Warenwert deiner Box liegt jeden Monat bei über 30 €.",
+            "more_text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "faq_FxFcyH": {
+          "type": "faq",
+          "settings": {
+            "icon": "truck",
+            "question": "Gibt es Versandkosten?",
+            "text": "Nein, der Versand deiner Box ist für dich immer kostenlos.",
+            "more_text": "",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "faq_CLJmdU": {
+          "type": "faq",
+          "settings": {
+            "icon": "headset",
+            "question": "Noch Fragen?",
+            "text": "Unser Kundenservice hilft dir gerne weiter.",
+            "more_text": "",
+            "link_text": "Zum Kontaktformular",
+            "link_url": "\/pages\/kontakt"
+          }
+        }
+      },
+      "block_order": [
+        "faq_HN4gED",
+        "faq_BJDHkP",
+        "faq_AGTAdq",
+        "faq_yLgCBq",
+        "faq_FxFcyH",
+        "faq_CLJmdU"
+      ],
+      "name": "Brandnooz FAQ Felder",
+      "settings": {
+        "eyebrow_text": "FAQ – HÄUFIGE FRAGEN",
+        "eyebrow_icon": "help",
+        "eyebrow_link": "",
+        "heading": "Häufige Fragen.",
+        "heading_accent": "Ehrliche Antworten.",
+        "heading_tag": "h2",
+        "heading_size": 44,
+        "subheading": "Alles, was du über die brandnooz Box wissen musst.",
+        "subheading_size": 17,
+        "accent_color": "#2f7b3f",
+        "field_bg_color": "#ffffff",
+        "columns_desktop": "2"
+      }
+    },
+    "bn_wordrotator_RmKpNw": {
+      "type": "bn-wordrotator",
+      "blocks": {
+        "word_xaQEdb": {
+          "type": "word",
+          "settings": {
+            "word": "DAS"
+          }
+        },
+        "word_6D7d4W": {
+          "type": "word",
+          "settings": {
+            "word": "IST"
+          }
+        },
+        "word_CYCwVc": {
+          "type": "word",
+          "settings": {
+            "word": "MEGA"
+          }
+        },
+        "word_EYWzrX": {
+          "type": "word",
+          "settings": {
+            "word": "Krass"
+          }
+        }
+      },
+      "block_order": [
+        "word_xaQEdb",
+        "word_6D7d4W",
+        "word_CYCwVc",
+        "word_EYWzrX"
+      ],
+      "name": "Brandnooz Wort-Wechsler",
+      "settings": {
+        "interval": 1,
+        "transition": "none",
+        "font_size_desktop": 176,
+        "font_size_mobile": 64,
+        "text_color": "#0a0a0a",
+        "background_color": "#ffffff",
+        "min_height": 510
+      }
+    },
+    "brandnooz_hero_zEtzeN": {
+      "type": "brandnooz-hero",
+      "blocks": {
+        "slide_fnM7re": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Gemini_Generated_Image_o9bvmo9bvmo9bvmo.png",
+            "image_alt": "",
+            "slide_bg_color": "#f5f5f5",
+            "eyebrow": "",
+            "heading": "",
+            "subline": "",
+            "content_alignment": "center",
+            "cta_1_label": "",
+            "cta_1_link": "",
+            "cta_2_label": "",
+            "cta_2_link": "",
+            "countdown_to": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_fnM7re"
+      ],
+      "name": "Brandnooz Hero",
+      "settings": {
         "color_scheme": "background-1",
-        "section_bg": "#f6f6ec",
-        "card_format": "hoch",
-        "card_title_tag": "h3",
-        "card_title_size": 14,
-        "offer_headline": "Eine Box gratis!",
-        "show_rating": true,
-        "card_a_bg": "#004d43",
-        "card_a_title": "#f6f6ec",
-        "card_a_heart": "#f6f6ec",
-        "card_a_dome": "#25b590",
-        "card_b_bg": "#25b590",
-        "card_b_title": "#01322c",
-        "card_b_heart": "#01322c",
-        "card_b_dome": "#004d43",
-        "card_button": "#25b590",
-        "card_button_icon": "#01322c",
-        "show_target_value": true,
-        "show_contents_count": true,
-        "show_vendor": false,
-        "show_cta": true,
-        "cta_text": "Alle Boxen entdecken",
-        "cta_link": "shopify://collections/all"
+        "content_box_color": "#ffffff",
+        "content_box_opacity": 80,
+        "heading_tag": "inherit",
+        "heading_color": "",
+        "heading_size": 0,
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "body_color": "",
+        "body_size": 0,
+        "body_weight": "inherit",
+        "body_underline": false,
+        "body_italic": false,
+        "autorotate_seconds": 6
+      }
+    },
+    "bn_newsletter_bJNbET": {
+      "type": "bn-newsletter",
+      "name": "Brandnooz Newsletter",
+      "settings": {
+        "heading": "Mach Deine Inbox Tasty",
+        "heading_tag": "h2",
+        "heading_size": 40,
+        "subheading": "<p>Mit unserem Newsletter bist Du ab sofort immer up to date. Melde Dich jetzt an und sicher Dir 5 % Rabatt auf Deine nächste Bestellung!<\/p>",
+        "image": "shopify:\/\/shop_images\/dwu0sae2ois7qix8xtu58ojx874k.png",
+        "input_label": "E-Mail-Adresse",
+        "input_placeholder": "E-Mail-Adresse eingeben…",
+        "button_text": "Anmelden",
+        "consent_text": "<p>Hiermit stimmst Du dem Erhalt von werblichen E-Mails wie oben beschrieben zu. Du kannst deine Einwilligung jederzeit widerrufen, z. B. über den Abmeldelink in der jeweiligen E-Mail.<\/p>",
+        "success_message": "Fast geschafft! Bitte bestätige deine Anmeldung über den Link in unserer E-Mail.",
+        "background_color": "#f4f7dc",
+        "text_color": "#1a1a1a",
+        "button_bg": "#1a1a1a",
+        "button_text_color": "#ffffff",
+        "klaviyo_public_key": "Yy6wXn",
+        "klaviyo_list_id": "WWwfnd",
+        "klaviyo_revision": "2025-07-15",
+        "custom_source": "brandnooz Newsletter"
       }
     },
     "brandnooz-testimonials": {
@@ -379,25 +991,61 @@
       "settings": {
         "eyebrow": "",
         "heading": "Eure Meinungen ist uns wichtig!",
-        "layout": "grid",
+        "heading_tag": "inherit",
+        "heading_color": "",
+        "heading_size": 0,
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "layout": "carousel",
         "section_bg": "#5d279e",
+        "bn_scheme": "inherit",
+        "bn_scheme_bordered": false,
         "color_scheme": "background-1",
-        "rotation_seconds": 6,
+        "rotation_seconds": 3,
+        "reviews_source": "manuell",
+        "okendo_group_id": "",
+        "okendo_badge_url": "",
         "show_trustpilot": true,
         "trustpilot_business_unit_id": "",
         "trustpilot_template_id": "5419b732fbfb950b10de65e5",
         "trustpilot_fallback_rating": "4.8",
         "trustpilot_fallback_count": "1.234"
       }
+    },
+    "1783951308e68b2f9a": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_email_marketing_sms_form_embed_block_Ld4cLK": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "XsFA2S"
+          }
+        }
+      },
+      "block_order": [
+        "klaviyo_email_marketing_sms_form_embed_block_Ld4cLK"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "brandnooz-hero-burst",
-    "brandnooz-marquee",
     "brandnooz-press-logos",
-    "brandnooz-how-it-works",
-    "bn-akkordeon",
-    "brandnooz-product-showcase",
-    "brandnooz-testimonials"
+    "bn_adventskalender_prTB6k",
+    "bn_akkordeon_YHRX7W",
+    "bn_how_it_works_d7qm9w",
+    "bn_boxen_WNpBtU",
+    "bn_box_slider_cDbJDn",
+    "brandnooz_box_showcase_x4kTpF",
+    "bn_community_gFxQjk",
+    "bn_faq_dbnnmd",
+    "bn_wordrotator_RmKpNw",
+    "brandnooz_hero_zEtzeN",
+    "bn_newsletter_bJNbET",
+    "brandnooz-testimonials",
+    "1783951308e68b2f9a"
   ]
 }

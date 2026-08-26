@@ -1,0 +1,434 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_heading": true,
+        "custom_heading": "",
+        "show_content": true,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "brandnooz_hero_burst_76XLFU": {
+      "type": "brandnooz-hero-burst",
+      "blocks": {
+        "trust_item_6PAArA": {
+          "type": "trust_item",
+          "settings": {
+            "text": "4.8 ★★★★★ · 1.234 Bewertungen"
+          }
+        },
+        "trust_item_4m99Gz": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Monatlich kündbar"
+          }
+        },
+        "trust_item_7QCeCd": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Kostenloser Versand"
+          }
+        }
+      },
+      "block_order": [
+        "trust_item_6PAArA",
+        "trust_item_4m99Gz",
+        "trust_item_7QCeCd"
+      ],
+      "name": "t:sections.brandnooz-hero-burst.presets.name",
+      "settings": {
+        "section_min_height": 0,
+        "bg_overlay": 0,
+        "bg_color": "",
+        "text_color": "",
+        "desktop_layout": "text_left_image_right",
+        "heading_tag": "h1",
+        "heading_size": 0,
+        "heading_color": "",
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "heading_accent_color": "",
+        "text_align": "default",
+        "heading_offset_x": 0,
+        "heading_offset_y": 0,
+        "eyebrow": "→ Suprise Box",
+        "heading_lead": "Achtung:",
+        "heading_main": "Könnte dich",
+        "heading_accent": "überraschen.",
+        "subline": "<p>Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.<\/p>",
+        "cta_primary_label": "Classic Box wählen",
+        "cta_primary_link": "",
+        "cta_secondary_label": "So funktioniert's",
+        "cta_secondary_link": "",
+        "cta_shape": "pill",
+        "cta_bg_color": "",
+        "cta_text_color": "",
+        "cta_border": false,
+        "cta_border_width": 2,
+        "cta_border_color": "",
+        "show_visual": true,
+        "visual_style": "burst",
+        "visual_scale": 100,
+        "portrait_shape": "star",
+        "portrait_alt": "",
+        "show_bubble": true,
+        "bubble_text": "Probier\nwas\nneues!",
+        "trust_show": true,
+        "trust_link": "",
+        "trust_alt": "",
+        "trust_position_desktop": "top_right",
+        "trust_position_mobile": "top_right"
+      }
+    },
+    "brandnooz_press_logos_bQhiTR": {
+      "type": "brandnooz-press-logos",
+      "blocks": {
+        "logo_DUge9Y": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "BILD.de",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_VQQLxt": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "Brigitte",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_RUBBgY": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "DER SPIEGEL",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_MgqbYp": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "EatSmarter!",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_VPQFw7": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "Gala",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_nCHmYQ": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "GLAMOUR",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_gGJjG6": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "jolie",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "logo_hn9Hba": {
+          "type": "logo",
+          "settings": {
+            "fallback_text": "RTL",
+            "alt": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_DUge9Y",
+        "logo_VQQLxt",
+        "logo_RUBBgY",
+        "logo_MgqbYp",
+        "logo_VPQFw7",
+        "logo_nCHmYQ",
+        "logo_gGJjG6",
+        "logo_hn9Hba"
+      ],
+      "name": "t:sections.brandnooz-press-logos.presets.name",
+      "settings": {
+        "heading": "Bekannt aus",
+        "heading_tag": "inherit",
+        "heading_color": "",
+        "heading_size": 0,
+        "heading_weight": "inherit",
+        "heading_underline": false,
+        "heading_italic": false,
+        "bn_scheme": "inherit",
+        "bn_scheme_bordered": false
+      }
+    },
+    "bn_how_it_works_8h7nPE": {
+      "type": "bn-how-it-works",
+      "blocks": {
+        "step_6fqjXt": {
+          "type": "step",
+          "settings": {
+            "title": "Choose your meals",
+            "text": "From a weekly changing menu of restaurant-quality feasts.",
+            "open_by_default": true
+          }
+        },
+        "step_J88TW6": {
+          "type": "step",
+          "settings": {
+            "title": "We get cooking",
+            "text": "Our chefs do the hard work for you, cooking sauces, dressings and garnishes from scratch.",
+            "open_by_default": false
+          }
+        },
+        "step_c6HtPV": {
+          "type": "step",
+          "settings": {
+            "title": "Delivered nationwide",
+            "text": "Everything arrives cold in a fully recyclable, insulated box.",
+            "open_by_default": false
+          }
+        },
+        "step_QVibxb": {
+          "type": "step",
+          "settings": {
+            "title": "Ready in minutes",
+            "text": "You simply finish and serve your meals, from pack to plate in minutes.",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "step_6fqjXt",
+        "step_J88TW6",
+        "step_c6HtPV",
+        "step_QVibxb"
+      ],
+      "name": "t:sections.bn-how-it-works.presets.name",
+      "settings": {
+        "heading": "How it works",
+        "heading_tag": "h2",
+        "heading_size": 36,
+        "background_color": "",
+        "image_ratio": "portrait",
+        "columns_desktop": 3,
+        "show_number": true,
+        "cta_show": true,
+        "cta_text": "TRY US TODAY",
+        "cta_link": "",
+        "cta_style": "inherit"
+      }
+    },
+    "featured_product_94rGGn": {
+      "type": "featured-product",
+      "blocks": {
+        "okendo_star_rating_YCRqXX": {
+          "type": "shopify:\/\/apps\/okendo\/blocks\/star-rating\/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_e46Q9d": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_TD7XLy": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_ezDTrg": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector_xC3yQz": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_Xny44M": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "share_eQ9pzA": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_YCRqXX",
+        "title_e46Q9d",
+        "price_TD7XLy",
+        "variant_picker_ezDTrg",
+        "quantity_selector_xC3yQz",
+        "buy_buttons_Xny44M",
+        "share_eQ9pzA"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "bn_pdp_layout": true,
+        "bn_title_size": 38,
+        "bn_title_weight": "800",
+        "bn_title_color": "#1d1d1f",
+        "bn_badge_enabled": true,
+        "bn_badge_tag": "neu",
+        "bn_badge_text": "NEU",
+        "bn_badge_bg": "#6b5ce7",
+        "bn_badge_color": "#ffffff",
+        "bn_vendor_color": "#1d1d1f",
+        "bn_vendor_size": 14,
+        "bn_price_size": 24,
+        "bn_price_color": "#1d1d1f",
+        "bn_bullet_icon_color": "#1a7f4b",
+        "bn_bullet_text_size": 15,
+        "bn_plan_border_color": "#d4d4d4",
+        "bn_plan_radius": 0,
+        "bn_plan_selected_bg": "#1d1d1f",
+        "bn_plan_selected_color": "#ffffff",
+        "bn_plan_show_subtitle": true,
+        "bn_buy_bg": "#163d2b",
+        "bn_buy_color": "#ffffff",
+        "bn_buy_radius": 0,
+        "bn_buy_size": 15,
+        "bn_paypal_enabled": true,
+        "bn_paypal_text": "Bezahle nach 30 Tagen.",
+        "bn_availability_enabled": true,
+        "bn_availability_text": "Sofort verfügbar, Lieferzeit: 1-3 Werktage",
+        "bn_availability_color": "#1a7f4b",
+        "bn_availability_icon": true,
+        "bn_reviews_fallback": "okendo",
+        "bn_okendo_subscriber_id": "",
+        "bn_gallery_ratio": "1.2fr 1fr",
+        "bn_info_gap": 18,
+        "product": "classic-box",
+        "show_view_full_details": true,
+        "enable_sticky_info": true,
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "color_scheme": "background-1",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "bn_box_inhalt_HbUanp": {
+      "type": "bn-box-inhalt",
+      "blocks": {
+        "kategorie_3bV8Pq": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "snacks",
+            "label": "Snacks & Süßes"
+          }
+        },
+        "kategorie_BXcATi": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "getraenke",
+            "label": "Getränke"
+          }
+        },
+        "kategorie_WJM43X": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "fruehstueck",
+            "label": "Frühstück"
+          }
+        },
+        "kategorie_yc9g7w": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "kochen-backen",
+            "label": "Kochen & Backen"
+          }
+        },
+        "kategorie_4TrNNf": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "veggie-vegan",
+            "label": "Veggie & Vegan"
+          }
+        },
+        "kategorie_YqR6W9": {
+          "type": "kategorie",
+          "settings": {
+            "icon": "drogerie",
+            "label": "Drogerie & Non-Food"
+          }
+        }
+      },
+      "block_order": [
+        "kategorie_3bV8Pq",
+        "kategorie_BXcATi",
+        "kategorie_WJM43X",
+        "kategorie_yc9g7w",
+        "kategorie_4TrNNf",
+        "kategorie_YqR6W9"
+      ],
+      "name": "t:sections.bn-box-inhalt.presets.name",
+      "settings": {
+        "headline": "Was steckt typischerweise in deiner Classic Box?",
+        "headline_tag": "h2",
+        "headline_bold": true,
+        "headline_italic": false,
+        "image": "shopify:\/\/shop_images\/aix6u12n998f8umif9gfj6tagle7.jpg",
+        "image_position": "right",
+        "background_color": "#ffffff",
+        "icon_color": "",
+        "text_color": ""
+      }
+    },
+    "17839505097fe98e6b": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_email_marketing_sms_form_embed_block_wqbYqF": {
+          "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/form-embed-block\/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "YeTpKC"
+          }
+        }
+      },
+      "block_order": [
+        "klaviyo_email_marketing_sms_form_embed_block_wqbYqF"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "brandnooz_hero_burst_76XLFU",
+    "brandnooz_press_logos_bQhiTR",
+    "bn_how_it_works_8h7nPE",
+    "featured_product_94rGGn",
+    "bn_box_inhalt_HbUanp",
+    "17839505097fe98e6b"
+  ]
+}
