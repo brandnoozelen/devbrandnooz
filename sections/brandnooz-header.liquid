@@ -84,7 +84,12 @@
           blocks: section.blocks,
           nav_id: section.id,
           mobile_breakpoint: section.settings.mobile_breakpoint,
-          panel_width: section.settings.panel_width
+          panel_width: section.settings.panel_width,
+          heading_size: section.settings.mega_heading_size,
+          link_size: section.settings.mega_link_size,
+          col_gap: section.settings.mega_col_gap,
+          row_gap: section.settings.mega_row_gap,
+          divider_width: section.settings.mega_divider_width
         -%}
       </div>
     {%- elsif section.settings.show_nav and menu != blank and menu.links.size > 0 -%}
@@ -301,6 +306,60 @@
       "info": "Breite des Innencontainers im vollflaechigen Mega-Panel."
     },
     {
+      "type": "header",
+      "content": "Mega-Menue Darstellung"
+    },
+    {
+      "type": "range",
+      "id": "mega_heading_size",
+      "label": "Schriftgroesse Spaltenueberschriften (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_link_size",
+      "label": "Schriftgroesse Links (px)",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_col_gap",
+      "label": "Spaltenabstand (px)",
+      "min": 8,
+      "max": 96,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_row_gap",
+      "label": "Zeilenabstand Links (px)",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_divider_width",
+      "label": "Divider-Laenge unter Ueberschriften (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%"
+    },
+    {
       "type": "link_list",
       "id": "menu",
       "default": "main-menu",
@@ -371,48 +430,6 @@
           "id": "sublinks",
           "label": "Sub-Links (Linklist)",
           "info": "Aktiviert Mega-Panel. Wenn leer, ist nur der Top-Level-Link aktiv."
-        },
-        {
-          "type": "header",
-          "content": "Promo-Spalte (erste Spalte)"
-        },
-        {
-          "type": "image_picker",
-          "id": "column_image",
-          "label": "Promo-Bild (optional)",
-          "info": "Wird als erste Spalte im Panel gezeigt. Ohne Bild füllen die Link-Spalten die Fläche."
-        },
-        {
-          "type": "text",
-          "id": "column_image_alt",
-          "label": "Bild-Alt-Text"
-        },
-        {
-          "type": "text",
-          "id": "promo_heading",
-          "label": "Promo-Überschrift (optional)"
-        },
-        {
-          "type": "text",
-          "id": "promo_subheading",
-          "label": "Promo-Unterzeile (optional)"
-        },
-        {
-          "type": "url",
-          "id": "promo_link",
-          "label": "Promo-Link (optional)"
-        },
-        {
-          "type": "text",
-          "id": "promo_button_label",
-          "label": "Button-Text (optional)",
-          "info": "Nur sichtbar, wenn zusätzlich ein Promo-Link gesetzt ist."
-        },
-        {
-          "type": "checkbox",
-          "id": "show_promo_mobile",
-          "label": "Promo-Bild mobil anzeigen",
-          "default": false
         }
       ]
     }

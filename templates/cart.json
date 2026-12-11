@@ -12,13 +12,31 @@
     "cart-items": {
       "type": "main-cart-items",
       "settings": {
+        "free_shipping_threshold": 4900,
+        "cart_bg_color": "#F4F7DC",
+        "cart_card_color": "#FFFFFF",
+        "cart_text_color": "#0D8C39",
+        "cart_accent_color": "#000000",
+        "cart_heading_size": 0,
+        "cart_override_fonts": false,
+        "cart_heading_font": "archivo_n9",
+        "cart_body_font": "assistant_n4",
         "padding_top": 36,
         "padding_bottom": 36
       }
     },
     "cart-footer": {
       "type": "main-cart-footer",
-      "settings": {}
+      "settings": {
+        "show_discount_form": true,
+        "show_order_note": true,
+        "show_trust_row": true,
+        "trust_free_shipping_amount": "49,00 EUR",
+        "summary_bg_color": "#1E5A4D",
+        "summary_accent_color": "#F4F7DC",
+        "summary_text_color": "#000000",
+        "summary_heading_size": 0
+      }
     }
   },
   "order": [

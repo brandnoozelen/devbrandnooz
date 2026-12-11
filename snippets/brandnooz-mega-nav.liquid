@@ -2,7 +2,7 @@
   brandnooz-mega-nav — geteiltes Mega-Navigations-Markup (Regel 26 DRY).
 
   Rendert das <brandnooz-mega-menu> Custom-Element (Toggle + Drawer + mehrspaltige
-  Panels + Promo-Spalte). Wird sowohl vom Header (sections/brandnooz-header.liquid,
+  Panels). Wird sowohl vom Header (sections/brandnooz-header.liquid,
   Nav in der Header-Zeile) als auch von der eigenstaendigen Section
   (sections/brandnooz-mega-menu.liquid) genutzt.
 
@@ -24,12 +24,27 @@
     assign width_modifier = ' brandnooz-mega-menu--fullbleed'
   endif
   assign bp = mobile_breakpoint | default: 990
+
+  # Darstellungs-Tokens (Regel 43): am Root nur Variablen-Zuweisung, Layout im CSS.
+  assign heading_size = heading_size | default: 16
+  assign link_size = link_size | default: 15
+  assign col_gap = col_gap | default: 40
+  assign row_gap = row_gap | default: 8
+  assign divider_width = divider_width | default: 60
+  capture root_style
+    echo '--bn-mega-heading-size:' | append: heading_size | append: 'px;'
+    echo '--bn-mega-link-size:' | append: link_size | append: 'px;'
+    echo '--bn-mega-col-gap:' | append: col_gap | append: 'px;'
+    echo '--bn-mega-row-gap:' | append: row_gap | append: 'px;'
+    echo '--bn-mega-divider-width:' | append: divider_width | append: '%;'
+  endcapture
 -%}
 
 <brandnooz-mega-menu
   class="brandnooz-mega-menu{{ width_modifier }}"
   data-section-id="{{ nav_id }}"
   data-breakpoint="{{ bp }}"
+  style="{{ root_style }}"
 >
   <button
     type="button"
@@ -99,87 +114,37 @@
                 data-mega-panel
               >
                 {%- liquid
-                  # Promo-Bild = erste Spalte (Regel: kein Text ins Bild gebacken,
-                  # Heading/Sub/CTA als HTML-Overlay). Nur rendern, wenn ein Bild
-                  # gepflegt ist — sonst füllen die Link-Spalten die Fläche (Fallback,
-                  # kein Layout-Bruch). --with-promo steuert die Grid-Spaltenbreite.
-                  assign has_promo = false
-                  if block.settings.column_image != blank
-                    assign has_promo = true
-                  endif
-                  assign inner_modifier = ''
-                  if has_promo
-                    assign inner_modifier = ' brandnooz-mega-menu__panel-inner--with-promo'
+                  # Das zugewiesene Menue kann die Kategorie selbst als oberste
+                  # Ebene enthalten (z. B. main-menu: Boxen → Jeden Monat neu →
+                  # Produkte). Dann liegen die Spalten eine Ebene tiefer. Wir
+                  # suchen ein Top-Level-Item, dessen Titel dem Block-Heading
+                  # entspricht, und nehmen dessen Kinder als Spalten. Kein
+                  # Treffer → Top-Level ist bereits die Spaltenebene (dediziertes
+                  # Kategorie-Menue). Verhindert das doppelte Hauptmenue.
+                  assign column_source = block.settings.sublinks.links
+                  assign heading_key = block.settings.heading | downcase | strip
+                  for top in block.settings.sublinks.links
+                    assign top_key = top.title | downcase | strip
+                    if top_key == heading_key
+                      assign column_source = top.links
+                      break
+                    endif
+                  endfor
+
+                  # Single-Row-Grid: Spaltenzahl = Anzahl Spalten (kein Umbruch).
+                  assign col_count = column_source | size
+                  if col_count < 1
+                    assign col_count = 1
                   endif
                 -%}
-                <div class="brandnooz-mega-menu__panel-inner{{ inner_modifier }}">
+                <div
+                  class="brandnooz-mega-menu__panel-inner"
+                  style="--bn-mega-cols: {{ col_count }};"
+                >
                   {%- comment -%}
-                    Mehrspaltiges Panel: jede Top-Ebene der Sublink-Linklist ist
-                    eine Spalte (Überschrift = Link-Titel), ihre Kind-Links sind
-                    die Spalten-Einträge. Spalten ohne Kinder = reine Überschrift
-                    (z. B. „Alle Boxen"). 2-stufiges Menü im Theme-Admin pflegen.
+                    Alle Ebene-2-Gruppen werden identisch als Spalten gerendert
+                    (Überschrift + Divider + Ebene-3-Links). Keine Sonderspalte.
                   {%- endcomment -%}
-
-                  {%- liquid
-                    # Das zugewiesene Menue kann die Kategorie selbst als oberste
-                    # Ebene enthalten (z. B. main-menu: Boxen → Jeden Monat neu →
-                    # Produkte). Dann liegen die Spalten eine Ebene tiefer. Wir
-                    # suchen ein Top-Level-Item, dessen Titel dem Block-Heading
-                    # entspricht, und nehmen dessen Kinder als Spalten. Kein
-                    # Treffer → Top-Level ist bereits die Spaltenebene (dediziertes
-                    # Kategorie-Menue). Verhindert das doppelte Hauptmenue.
-                    assign column_source = block.settings.sublinks.links
-                    assign heading_key = block.settings.heading | downcase | strip
-                    for top in block.settings.sublinks.links
-                      assign top_key = top.title | downcase | strip
-                      if top_key == heading_key
-                        assign column_source = top.links
-                        break
-                      endif
-                    endfor
-                  -%}
-
-                  {%- if has_promo -%}
-                    {%- liquid
-                      assign promo_alt = block.settings.column_image_alt | default: block.settings.heading
-                      assign promo_class = 'brandnooz-mega-menu__promo'
-                      unless block.settings.show_promo_mobile
-                        assign promo_class = promo_class | append: ' brandnooz-mega-menu__promo--mobile-hidden'
-                      endunless
-                    -%}
-                    {%- capture promo_media -%}
-                      <span class="brandnooz-mega-menu__promo-media">
-                        {{-
-                          block.settings.column_image
-                          | image_url: width: 520
-                          | image_tag:
-                              loading: 'lazy',
-                              widths: '260, 400, 520, 640',
-                              sizes: '(min-width: 990px) 260px, 100vw',
-                              width: block.settings.column_image.width,
-                              height: block.settings.column_image.height,
-                              class: 'brandnooz-mega-menu__promo-img',
-                              alt: promo_alt
-                        -}}
-                        <span class="brandnooz-mega-menu__promo-overlay">
-                          {%- if block.settings.promo_heading != blank -%}
-                            <span class="brandnooz-mega-menu__promo-heading">{{ block.settings.promo_heading | escape }}</span>
-                          {%- endif -%}
-                          {%- if block.settings.promo_subheading != blank -%}
-                            <span class="brandnooz-mega-menu__promo-sub">{{ block.settings.promo_subheading | escape }}</span>
-                          {%- endif -%}
-                          {%- if block.settings.promo_button_label != blank and block.settings.promo_link != blank -%}
-                            <span class="brandnooz-mega-menu__promo-cta">{{ block.settings.promo_button_label | escape }}</span>
-                          {%- endif -%}
-                        </span>
-                      </span>
-                    {%- endcapture -%}
-                    {%- if block.settings.promo_link != blank -%}
-                      <a href="{{ block.settings.promo_link }}" class="{{ promo_class }}">{{ promo_media }}</a>
-                    {%- else -%}
-                      <div class="{{ promo_class }}">{{ promo_media }}</div>
-                    {%- endif -%}
-                  {%- endif -%}
 
                   {%- for column in column_source -%}
                     <div class="brandnooz-mega-menu__col">

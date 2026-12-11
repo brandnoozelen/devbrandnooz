@@ -115,6 +115,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "Marke",
+      "reviews_count": "Bewertungen",
+      "bn_per_month": "/ Monat",
+      "bn_recommended": "Besonders beliebt",
       "add_to_cart": "In den Warenkorb legen",
       "description": "Beschreibung",
       "on_sale": "Sale",
@@ -486,6 +490,17 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "error_generic": "Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.",
+      "error_config": "Die Newsletter-Anmeldung ist noch nicht konfiguriert.",
+      "submitting": "Wird gesendet…",
+      "honeypot_label": "Dieses Feld bitte leer lassen"
+    },
+    "box_inhalt": {
+      "heading_fallback": "Was steckt in deiner Box?",
+      "list_aria": "Produktkategorien"
+    },
     "adventskalender": {
       "cart_aria": "{{ title }} in den Warenkorb legen",
       "tile_link_aria": "Seite öffnen"

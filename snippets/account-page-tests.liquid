@@ -1,20 +1,24 @@
 {% comment %}
   account-page-tests — "Meine Produkttests". Produkttest-Daten liegen in MGT
   (noch nicht in Shopify) -> Erklaerung + Leerzustand + Weitersagen-Banner.
-  Parameter: preview
+  Parameter: preview, app_blocks (gerenderte App-Blöcke, z. B. Survey App „Meine Produkttests“)
 {% endcomment %}
 
 <section class="bn-page bn-tests" aria-labelledby="bn-tests-heading">
   <h1 class="bn-page__heading" id="bn-tests-heading">{{ 'brandnooz.account.tests_heading' | t }}</h1>
   <p class="bn-page__lead">{{ 'brandnooz.account.tests_lead' | t }}</p>
 
-  <div class="bn-page__empty-card">
-    <p>{{ 'brandnooz.account.tests_empty' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="bn-page__cta">
-      {{ 'brandnooz.account.tests_cta' | t }}
-      <span aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
+  {%- if app_blocks != blank -%}
+    {{ app_blocks }}
+  {%- else -%}
+    <div class="bn-page__empty-card">
+      <p>{{ 'brandnooz.account.tests_empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="bn-page__cta">
+        {{ 'brandnooz.account.tests_cta' | t }}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  {%- endif -%}
 
   <div class="bn-share">
     <h2 class="bn-share__heading">{{ 'brandnooz.account.share_heading' | t }}</h2>

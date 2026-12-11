@@ -432,6 +432,169 @@
     }
   },
   "sections": {
+    "bn-product": {
+      "headers": {
+        "layout": "Brandnooz PDP-Layout",
+        "title": "Titel",
+        "badge": "NEU-Badge",
+        "vendor": "Marke",
+        "price": "Preis",
+        "bullets": "Beschreibungs-Bullets",
+        "plans": "Abo-Plan-Karten",
+        "buy": "Menge & Warenkorb-Button",
+        "small_texts": "Kleintexte (PayPal, Verfügbarkeit)",
+        "reviews": "Bewertungen",
+        "general": "Allgemein"
+      },
+      "settings": {
+        "bn_pdp_layout": {
+          "label": "Feste Info-Spalte aktivieren",
+          "info": "Rendert Titel, Preis, Plan-Karten & Kaufzeile in fester Reihenfolge (Vorlage). Aus = klassische Block-Anordnung."
+        },
+        "bn_title_size": {
+          "label": "Titel-Schriftgröße"
+        },
+        "bn_title_weight": {
+          "label": "Titel-Schriftgewicht",
+          "options__1": {
+            "label": "Normal (400)"
+          },
+          "options__2": {
+            "label": "Medium (500)"
+          },
+          "options__3": {
+            "label": "Halbfett (600)"
+          },
+          "options__4": {
+            "label": "Fett (700)"
+          },
+          "options__5": {
+            "label": "Extrafett (800)"
+          }
+        },
+        "bn_title_color": {
+          "label": "Titel-Farbe"
+        },
+        "bn_badge_enabled": {
+          "label": "NEU-Badge anzeigen"
+        },
+        "bn_badge_tag": {
+          "label": "Produkt-Tag",
+          "info": "Badge erscheint nur bei Produkten mit diesem Tag."
+        },
+        "bn_badge_text": {
+          "label": "Badge-Text"
+        },
+        "bn_badge_bg": {
+          "label": "Badge-Hintergrund"
+        },
+        "bn_badge_color": {
+          "label": "Badge-Textfarbe"
+        },
+        "bn_vendor_color": {
+          "label": "Marke-Farbe"
+        },
+        "bn_vendor_size": {
+          "label": "Marke-Schriftgröße"
+        },
+        "bn_price_size": {
+          "label": "Preis-Schriftgröße"
+        },
+        "bn_price_color": {
+          "label": "Preis-Farbe"
+        },
+        "bn_bullet_icon_color": {
+          "label": "Häkchen-Farbe"
+        },
+        "bn_bullet_text_size": {
+          "label": "Bullet-Schriftgröße"
+        },
+        "bn_plan_border_color": {
+          "label": "Karten-Rahmenfarbe"
+        },
+        "bn_plan_radius": {
+          "label": "Karten-Eckenradius"
+        },
+        "bn_plan_selected_bg": {
+          "label": "Ausgewählt: Hintergrund"
+        },
+        "bn_plan_selected_color": {
+          "label": "Ausgewählt: Textfarbe"
+        },
+        "bn_plan_show_subtitle": {
+          "label": "Hervorhebungs-Unterzeile zeigen"
+        },
+        "bn_buy_bg": {
+          "label": "Button-Hintergrund"
+        },
+        "bn_buy_color": {
+          "label": "Button-Textfarbe"
+        },
+        "bn_buy_radius": {
+          "label": "Button-Eckenradius"
+        },
+        "bn_buy_size": {
+          "label": "Button-Schriftgröße"
+        },
+        "bn_paypal_enabled": {
+          "label": "PayPal-Zeile anzeigen"
+        },
+        "bn_paypal_text": {
+          "label": "PayPal-Text"
+        },
+        "bn_availability_enabled": {
+          "label": "Verfügbarkeits-Zeile anzeigen"
+        },
+        "bn_availability_text": {
+          "label": "Verfügbarkeits-Text"
+        },
+        "bn_availability_color": {
+          "label": "Verfügbarkeits-Farbe"
+        },
+        "bn_availability_icon": {
+          "label": "Verfügbarkeits-Icon anzeigen"
+        },
+        "bn_reviews_fallback": {
+          "label": "Bewertungsquelle",
+          "options__1": {
+            "label": "Okendo-Widget"
+          },
+          "options__2": {
+            "label": "Metafeld-Sterne (Fallback)"
+          },
+          "options__3": {
+            "label": "Ausblenden"
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "Okendo Subscriber-ID",
+          "info": "Aus dem Okendo-Account. Leer = Okendo-Sterne aus."
+        },
+        "bn_gallery_ratio": {
+          "label": "Spaltenverhältnis Galerie/Info",
+          "options__1": {
+            "label": "50 / 50"
+          },
+          "options__2": {
+            "label": "55 / 45"
+          },
+          "options__3": {
+            "label": "60 / 40"
+          }
+        },
+        "bn_info_gap": {
+          "label": "Abstand zwischen Elementen"
+        },
+        "show_view_full_details": {
+          "label": "Link „Vollständige Details anzeigen“ zeigen",
+          "info": "Blendet den Link unter den Kauf-Buttons ein/aus."
+        },
+        "enable_sticky_info": {
+          "label": "Produktinfos beim Scrollen fixieren (sticky)",
+          "info": "Titel, Preis und Kauf-Buttons wandern beim Scrollen mit."
+        }
+      }
+    },
     "bn-akkordeon": {
       "name": "Brandnooz Akkordeon",
       "presets": {
@@ -1153,6 +1316,21 @@
         },
         "bubble_text": {
           "label": "Bubble-Text (Zeilenumbruch erlaubt)"
+        },
+        "show_oval": {
+          "label": "Oval-Label anzeigen"
+        },
+        "oval_text": {
+          "label": "Oval-Label-Text"
+        },
+        "show_stack": {
+          "label": "Stack-Card anzeigen"
+        },
+        "stack_symbol": {
+          "label": "Stack-Symbol (z. B. ?)"
+        },
+        "stack_caption": {
+          "label": "Stack-Caption (Zeilenumbruch erlaubt)"
         },
         "text_color": {
           "label": "Schriftfarbe",
@@ -4587,6 +4765,94 @@
             }
           }
         }
+      }
+    },
+    "bn-box-inhalt": {
+      "name": "Brandnooz Box-Inhalt",
+      "settings": {
+        "header_content": {
+          "content": "Inhalt"
+        },
+        "headline": {
+          "label": "Überschrift"
+        },
+        "headline_tag": {
+          "label": "Überschrift-Tag (SEO)"
+        },
+        "headline_bold": {
+          "label": "Überschrift fett"
+        },
+        "headline_italic": {
+          "label": "Überschrift kursiv"
+        },
+        "header_media": {
+          "content": "Bild"
+        },
+        "image": {
+          "label": "Bild",
+          "info": "Reines Produktbild ohne eingebrannten Text – Texte kommen aus dem Theme."
+        },
+        "image_position": {
+          "label": "Bildposition (Desktop)",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "header_style": {
+          "content": "Farben"
+        },
+        "background_color": {
+          "label": "Hintergrundfarbe",
+          "info": "Leer = transparent."
+        },
+        "icon_color": {
+          "label": "Icon-Farbe",
+          "info": "Leer = Marken-Akzent."
+        },
+        "text_color": {
+          "label": "Textfarbe",
+          "info": "Leer = Theme-Standard."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Kategorie",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__snacks": {
+                "label": "Snacks & Süßes"
+              },
+              "options__getraenke": {
+                "label": "Getränke"
+              },
+              "options__fruehstueck": {
+                "label": "Frühstück"
+              },
+              "options__kochen_backen": {
+                "label": "Kochen & Backen"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie & Vegan"
+              },
+              "options__drogerie": {
+                "label": "Drogerie & Non-Food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Beschriftung"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Brandnooz Box-Inhalt"
       }
     }
   }

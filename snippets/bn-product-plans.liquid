@@ -1,0 +1,26 @@
+{%- comment -%}
+  Brandnooz PDP — Plan-Karten (Position 7).
+
+  Zwei Faelle:
+  1) Produkt mit genau EINEM echten Varianten-Option UND Selling Plan (Abo-Box,
+     z. B. Classic Box „Laufzeit" 1/6/12 Monate) → Laufzeit-Varianten als Karten
+     (bn-product-plan-cards). Die Variantenwahl steckt damit in den Karten; der
+     bn-product-buy-Picker entfaellt entsprechend.
+  2) Produkt ohne echte Varianten, aber mit Selling Plans (reines Abo) → nativer
+     Selling-Plans-Picker (snippets/selling-plans).
+
+  Akzeptiert: product, section.
+{%- endcomment -%}
+
+{%- assign show_variant_cards = false -%}
+{%- if product.has_only_default_variant == false and product.options_with_values.size == 1 and product.selling_plan_groups.size > 0 -%}
+  {%- assign show_variant_cards = true -%}
+{%- endif -%}
+
+{%- if show_variant_cards -%}
+  {%- render 'bn-product-plan-cards', product: product, section: section -%}
+{%- elsif product.selling_plan_groups.size > 0 -%}
+  <div class="bn-product__plans{% unless section.settings.bn_plan_show_subtitle %} bn-product--hide-plan-subtitle{% endunless %}">
+    {%- render 'selling-plans', product: product -%}
+  </div>
+{%- endif -%}

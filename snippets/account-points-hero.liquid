@@ -123,6 +123,50 @@
   # --- Gratis-Box-Balken ---
   assign freebox_remaining = freebox_threshold | minus: noozie_points | at_least: 0
 
+  # --- Noozie-Punkte-App (NP-022): Werte aus dem Ledger, sobald vorhanden ---
+  # Quelle: Metafeld $app.status der App „Noozie Points“. Ohne dieses Feld bleibt
+  # die Anzeige wie bisher (brandnooz.*). Schwellen und Box-Preis kommen aus der App.
+  assign tier_color_key = tier_key
+  assign app_next_tier_name = ''
+  assign noozie_app = customer.metafields['app--441827753985'].status.value
+  if noozie_app and preview != true
+    assign has_noozie = true
+    assign noozie_points = noozie_app.balance | default: 0
+    assign has_status = true
+    assign status_points = noozie_app.lifetime | default: 0
+    assign tier_key = noozie_app.tier.key
+    assign tier_name = noozie_app.tier.name
+    case noozie_app.tier.level
+      when 1
+        assign tier_color_key = 'starter'
+      when 2
+        assign tier_color_key = 'bronze'
+      when 3
+        assign tier_color_key = 'silber'
+      else
+        assign tier_color_key = 'gold'
+    endcase
+    assign next_tier_key = ''
+    assign next_threshold = 0
+    assign status_remaining = 0
+    if noozie_app.nextTier
+      assign next_threshold = noozie_app.nextTier.threshold
+      assign status_remaining = noozie_app.nextTier.remaining
+      assign app_next_tier_name = noozie_app.nextTier.name
+    endif
+    assign ring_progress = 1
+    if next_threshold > 0
+      assign ring_progress = status_points | times: 1.0 | divided_by: next_threshold
+      if ring_progress > 1
+        assign ring_progress = 1
+      endif
+    endif
+    if noozie_app.freeBox
+      assign freebox_threshold = noozie_app.freeBox.cost
+      assign freebox_remaining = noozie_app.freeBox.remaining
+    endif
+  endif
+
   # --- Hat der Kunde ueberhaupt Loyalty-Daten? ---
   assign has_loyalty = false
   if has_noozie or has_status or has_reviews or tier_key != blank
@@ -162,8 +206,8 @@
       </h1>
       {%- if tier_key != blank -%}
         <span
-          class="bn-tier-badge bn-tier-badge--{{ tier_key }}"
-          style="--bn-tier-color: var(--bn-tier-{{ tier_key }});"
+          class="bn-tier-badge bn-tier-badge--{{ tier_color_key }}"
+          style="--bn-tier-color: var(--bn-tier-{{ tier_color_key }});"
           data-loyalty-target="tier"
         >
           {{ 'brandnooz.account.tier_label' | t }}: {{ tier_name }}
@@ -185,7 +229,9 @@
         {%- liquid
           assign status_label = 'brandnooz.account.status_bar_label' | t
           assign status_caption = 'brandnooz.account.status_bar_caption_max' | t
-          if next_tier_key != blank
+          if app_next_tier_name != blank
+            assign status_caption = 'brandnooz.account.status_bar_caption' | t: count: status_remaining, tier: app_next_tier_name
+          elsif next_tier_key != blank
             assign next_tier_name_key = 'brandnooz.account.tier_' | append: next_tier_key
             assign next_tier_name = next_tier_name_key | t
             assign status_caption = 'brandnooz.account.status_bar_caption' | t: count: status_remaining, tier: next_tier_name

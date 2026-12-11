@@ -20,57 +20,13 @@
         "padding_bottom": 28
       }
     },
-    "brandnooz_category_tiles_yVBRRL": {
-      "type": "brandnooz-category-tiles",
-      "blocks": {
-        "tile_image_bpeWPr": {
-          "type": "tile_image",
-          "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        },
-        "tile_image_68qR3k": {
-          "type": "tile_image",
-          "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        },
-        "tile_image_366ywq": {
-          "type": "tile_image",
-          "settings": {
-            "collection": "",
-            "image_alt": ""
-          }
-        }
-      },
-      "block_order": [
-        "tile_image_bpeWPr",
-        "tile_image_68qR3k",
-        "tile_image_366ywq"
-      ],
-      "name": "t:sections.category_tiles.name",
-      "settings": {
-        "show_section": true,
-        "color_scheme": "background-1",
-        "title": "",
-        "heading_size": "h1",
-        "menu": "untermen",
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "tile_ratio": "3 / 1",
-        "show_overlay": true,
-        "padding_top": 28,
-        "padding_bottom": 12
-      }
-    },
     "multirow_jejjbc": {
       "type": "multirow",
       "blocks": {
         "row_zFVYdz": {
           "type": "row",
           "settings": {
+            "image": "shopify://shop_images/3ei51bag8i4qgrogfaoz4xrzsskb.png",
             "caption": "Caption",
             "heading": "Row",
             "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
@@ -124,7 +80,6 @@
   },
   "order": [
     "main",
-    "brandnooz_category_tiles_yVBRRL",
     "multirow_jejjbc"
   ]
 }

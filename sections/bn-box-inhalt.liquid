@@ -1,0 +1,243 @@
+{%- comment -%}
+  bn-box-inhalt — „Was steckt in deiner Box?" Kategorie-Übersicht.
+
+  Eine Headline + eine Reihe aus Outline-Icons mit Label auf der einen Seite,
+  ein Produktbild auf der anderen. Bildposition (links/rechts) wird REIN über
+  CSS-Grid-Areas umgeschaltet — eine DOM-Struktur, keine Duplizierung.
+
+  Reuse (Regel 26): brandnooz-text (dynamisches Headline-Tag + Fett/Kursiv),
+  bn-icon (Outline-Icons, currentColor), bn-tokens.css (Breakpoint/Gaps).
+
+  Settings → CSS-Custom-Props am Wrapper (Regel 28): --bn-box-inhalt-bg,
+  --bn-icon-color, --bn-box-inhalt-text. Icons erben Farbe via currentColor.
+
+  Regel 27 (<500 Z.) · 28 (externes CSS) · 31-33 (i18n) · 37-40 (A11y: <ul>/<li>,
+  Icons dekorativ via bn-icon, aria-labelledby) · 43 (Konstanten als CSS-Vars).
+{%- endcomment -%}
+
+{{ 'bn-box-inhalt.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_id = 'bn-box-inhalt-heading-' | append: section.id
+  assign image_position = section.settings.image_position | default: 'right'
+
+  assign heading_weight = 'normal'
+  if section.settings.headline_bold
+    assign heading_weight = 'bold'
+  endif
+
+  assign img_alt = section.settings.image.alt | default: section.settings.headline
+
+  capture root_style
+    if section.settings.background_color != blank
+      echo '--bn-box-inhalt-bg:' | append: section.settings.background_color | append: ';'
+    endif
+    if section.settings.icon_color != blank
+      echo '--bn-icon-color:' | append: section.settings.icon_color | append: ';'
+    endif
+    if section.settings.text_color != blank
+      echo '--bn-box-inhalt-text:' | append: section.settings.text_color | append: ';'
+    endif
+  endcapture
+
+  assign category_count = 0
+  for block in section.blocks
+    if block.type == 'kategorie'
+      assign category_count = category_count | plus: 1
+    endif
+  endfor
+-%}
+
+<section
+  class="bn-box-inhalt bn-box-inhalt--image-{{ image_position }}"
+  {% if root_style != blank %}style="{{ root_style | strip }}"{% endif %}
+  aria-labelledby="{{ heading_id }}"
+>
+  <div class="bn-box-inhalt__inner">
+    <div class="bn-box-inhalt__content">
+      {%- if section.settings.headline != blank -%}
+        {% render 'brandnooz-text',
+          role: 'heading',
+          text: section.settings.headline,
+          tag: section.settings.headline_tag,
+          default_tag: 'h2',
+          class: 'bn-box-inhalt__heading',
+          id: heading_id,
+          weight: heading_weight,
+          italic: section.settings.headline_italic
+        %}
+      {%- else -%}
+        <h2 id="{{ heading_id }}" class="bn-box-inhalt__heading visually-hidden">
+          {{ 'brandnooz.box_inhalt.heading_fallback' | t }}
+        </h2>
+      {%- endif -%}
+
+      {%- if category_count > 0 -%}
+        {%- assign list_aria = 'brandnooz.box_inhalt.list_aria' | t -%}
+        <ul class="bn-box-inhalt__list" role="list" aria-label="{{ list_aria }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'kategorie' -%}
+              <li class="bn-box-inhalt__item" {{ block.shopify_attributes }}>
+                <span class="bn-box-inhalt__icon">
+                  {%- render 'bn-icon', icon: block.settings.icon, class: 'bn-box-inhalt__icon-svg' -%}
+                </span>
+                {%- if block.settings.label != blank -%}
+                  <span class="bn-box-inhalt__label">{{ block.settings.label | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="bn-box-inhalt__media">
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            loading: 'lazy',
+            widths: '400, 600, 800, 1200, 1600',
+            sizes: '(min-width: 750px) 50vw, 100vw',
+            alt: img_alt,
+            class: 'bn-box-inhalt__image'
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bn-box-inhalt.name",
+  "tag": "section",
+  "class": "section-bn-box-inhalt",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.bn-box-inhalt.settings.header_content.content"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "t:sections.bn-box-inhalt.settings.headline.label",
+      "default": "Was steckt typischerweise in deiner Classic Box?"
+    },
+    {
+      "type": "select",
+      "id": "headline_tag",
+      "label": "t:sections.bn-box-inhalt.settings.headline_tag.label",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "headline_bold",
+      "label": "t:sections.bn-box-inhalt.settings.headline_bold.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "headline_italic",
+      "label": "t:sections.bn-box-inhalt.settings.headline_italic.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-box-inhalt.settings.header_media.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.bn-box-inhalt.settings.image.label",
+      "info": "t:sections.bn-box-inhalt.settings.image.info"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.bn-box-inhalt.settings.image_position.label",
+      "default": "right",
+      "options": [
+        { "value": "left", "label": "t:sections.bn-box-inhalt.settings.image_position.options__1.label" },
+        { "value": "right", "label": "t:sections.bn-box-inhalt.settings.image_position.options__2.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-box-inhalt.settings.header_style.content"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.bn-box-inhalt.settings.background_color.label",
+      "info": "t:sections.bn-box-inhalt.settings.background_color.info"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:sections.bn-box-inhalt.settings.icon_color.label",
+      "info": "t:sections.bn-box-inhalt.settings.icon_color.info"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.bn-box-inhalt.settings.text_color.label",
+      "info": "t:sections.bn-box-inhalt.settings.text_color.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kategorie",
+      "name": "t:sections.bn-box-inhalt.blocks.kategorie.name",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.label",
+          "default": "snacks",
+          "options": [
+            { "value": "snacks", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__snacks.label" },
+            { "value": "getraenke", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__getraenke.label" },
+            { "value": "fruehstueck", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__fruehstueck.label" },
+            { "value": "kochen-backen", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__kochen_backen.label" },
+            { "value": "veggie-vegan", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__veggie_vegan.label" },
+            { "value": "drogerie", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__drogerie.label" },
+            { "value": "box", "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.icon.options__box.label" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.bn-box-inhalt.blocks.kategorie.settings.label.label",
+          "default": "Kategorie"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bn-box-inhalt.presets.name",
+      "blocks": [
+        { "type": "kategorie", "settings": { "icon": "snacks", "label": "Snacks & Süßes" } },
+        { "type": "kategorie", "settings": { "icon": "getraenke", "label": "Getränke" } },
+        { "type": "kategorie", "settings": { "icon": "fruehstueck", "label": "Frühstück" } },
+        { "type": "kategorie", "settings": { "icon": "kochen-backen", "label": "Kochen & Backen" } },
+        { "type": "kategorie", "settings": { "icon": "veggie-vegan", "label": "Veggie & Vegan" } },
+        { "type": "kategorie", "settings": { "icon": "drogerie", "label": "Drogerie & Non-Food" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

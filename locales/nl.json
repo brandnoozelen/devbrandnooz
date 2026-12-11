@@ -115,6 +115,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "Merk",
+      "reviews_count": "beoordelingen",
+      "bn_per_month": "/ maand",
+      "bn_recommended": "Populairst",
       "add_to_cart": "Aan winkelwagen toevoegen",
       "description": "Beschrijving",
       "on_sale": "Aanbieding",
@@ -486,6 +490,17 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Voer een geldig e-mailadres in.",
+      "error_generic": "Er is iets misgegaan. Probeer het later opnieuw.",
+      "error_config": "De nieuwsbriefaanmelding is nog niet geconfigureerd.",
+      "submitting": "Versturen…",
+      "honeypot_label": "Laat dit veld leeg"
+    },
+    "box_inhalt": {
+      "heading_fallback": "Wat zit er meestal in je box?",
+      "list_aria": "Productcategorieën"
+    },
     "adventskalender": {
       "cart_aria": "{{ title }} aan winkelwagen toevoegen",
       "tile_link_aria": "Pagina openen"
