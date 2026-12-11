@@ -1,23 +1,64 @@
 {{ 'brandnooz-hero-burst.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign portrait = section.settings.portrait
-  assign portrait_alt = section.settings.portrait_alt | default: section.settings.heading_lead
+  assign bg_image = section.settings.bg_image
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign heading_size = section.settings.heading_size | default: 0
+  assign overlay_opacity = section.settings.bg_overlay | default: 0 | divided_by: 100.0
+  assign desktop_layout = section.settings.desktop_layout | default: 'text_left_image_right'
 -%}
 
+{%- capture hero_style -%}
+  {%- if section.settings.bg_color != blank %}--hero-bg:{{ section.settings.bg_color }};{% endif -%}
+  {%- if section.settings.visual_scale != 100 %}--hero-visual-scale:{{ section.settings.visual_scale | divided_by: 100.0 }};{% endif -%}
+  {%- if section.settings.section_min_height > 0 %}--hero-min-height:{{ section.settings.section_min_height }}px;{% endif -%}
+  {%- if section.settings.cta_shape == 'rounded' %}--hero-cta-radius:14px;{% elsif section.settings.cta_shape == 'square' %}--hero-cta-radius:6px;{% endif -%}
+  {%- if section.settings.cta_bg_color != blank %}--hero-cta-bg:{{ section.settings.cta_bg_color }};{% endif -%}
+  {%- if section.settings.cta_text_color != blank %}--hero-cta-text:{{ section.settings.cta_text_color }};{% endif -%}
+  {%- if section.settings.cta_border %}--hero-cta-border:{{ section.settings.cta_border_width | default: 2 }}px solid {{ section.settings.cta_border_color | default: section.settings.cta_text_color | default: 'currentColor' }};{% endif -%}
+  {%- if section.settings.heading_color != blank %}--hero-heading:{{ section.settings.heading_color }};{% endif -%}
+  {%- if section.settings.heading_accent_color != blank %}--hero-heading-accent:{{ section.settings.heading_accent_color }};{% endif -%}
+  {%- if section.settings.heading_weight == 'bold' %}--hero-heading-weight:700;{% elsif section.settings.heading_weight == 'normal' %}--hero-heading-weight:400;{% endif -%}
+  {%- if heading_size > 0 %}--hero-heading-size:{{ heading_size }}px;{% endif -%}
+  {%- if section.settings.heading_offset_x != 0 %}--hero-heading-x:{{ section.settings.heading_offset_x }}px;{% endif -%}
+  {%- if section.settings.heading_offset_y != 0 %}--hero-heading-y:{{ section.settings.heading_offset_y }}px;{% endif -%}
+  {%- if overlay_opacity > 0 %}--hero-overlay:{{ overlay_opacity }};{% endif -%}
+  {%- if section.settings.text_color != blank %}--hero-text-color:{{ section.settings.text_color }};{% endif -%}
+{%- endcapture -%}
+{%- assign hero_style = hero_style | strip_newlines | strip -%}
+
 <section
-  class="brandnooz-hero-burst"
+  class="brandnooz-hero-burst{% if bg_image != blank %} brandnooz-hero-burst--has-bg-image{% endif %}{% if section.settings.text_align != 'default' %} brandnooz-hero-burst--align-{{ section.settings.text_align }}{% endif %}{% if desktop_layout == 'text_right_image_left' %} brandnooz-hero-burst--media-left{% endif %}{% if section.settings.visual_style == 'single_image' %} brandnooz-hero-burst--visual-single{% endif %}"
+  {% if hero_style != blank %}style="{{ hero_style }}"{% endif %}
   aria-labelledby="brandnooz-hero-burst-heading-{{ section.id }}"
 >
+  {%- if bg_image != blank -%}
+    <div class="brandnooz-hero-burst__bg" aria-hidden="true">
+      {{
+        bg_image
+        | image_url: width: 2400
+        | image_tag:
+            widths: '768, 1200, 1800, 2400',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: '',
+            class: 'brandnooz-hero-burst__bg-img'
+      }}
+    </div>
+  {%- endif -%}
+
+  {%- render 'brandnooz-hero-burst-trust', section: section -%}
+
   <div class="brandnooz-hero-burst__grid">
     <div class="brandnooz-hero-burst__text">
       {%- if section.settings.eyebrow != blank -%}
         <p class="brandnooz-hero-burst__eyebrow">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
 
-      <h1
+      <{{ heading_tag }}
         id="brandnooz-hero-burst-heading-{{ section.id }}"
-        class="brandnooz-hero-burst__heading"
+        class="brandnooz-hero-burst__heading{% if section.settings.heading_underline %} brandnooz-hero-burst__heading--underline{% endif %}{% if section.settings.heading_italic %} brandnooz-hero-burst__heading--italic{% endif %}"
       >
         {%- if section.settings.heading_lead != blank -%}
           {{ section.settings.heading_lead | escape }}<br />
@@ -30,10 +71,29 @@
             {{- section.settings.heading_accent | escape -}}
           </em>
         {%- endif -%}
-      </h1>
+      </{{ heading_tag }}>
 
       {%- if section.settings.subline != blank -%}
-        <p class="brandnooz-hero-burst__subline">{{ section.settings.subline | escape }}</p>
+        <div class="brandnooz-hero-burst__subline">{{ section.settings.subline }}</div>
+      {%- endif -%}
+
+      {%- assign has_features = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'feature' and block.settings.text != blank -%}
+          {%- assign has_features = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if has_features -%}
+        <ul class="brandnooz-hero-burst__features" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature' and block.settings.text != blank -%}
+              <li class="brandnooz-hero-burst__feature" {{ block.shopify_attributes }}>
+                <span class="brandnooz-hero-burst__feature-icon">{%- render 'icon-tick' -%}</span>
+                <span class="brandnooz-hero-burst__feature-text">{{ block.settings.text | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
       {%- endif -%}
 
       <div class="brandnooz-hero-burst__ctas">
@@ -70,53 +130,9 @@
       {%- endif -%}
     </div>
 
-    <div class="brandnooz-hero-burst__visual">
-      <div class="brandnooz-hero-burst__portrait">
-        {%- if portrait != blank -%}
-          {{
-            portrait
-            | image_url: width: 800
-            | image_tag:
-                widths: '280, 380, 560, 760',
-                sizes: '(min-width: 900px) 380px, 280px',
-                loading: 'eager',
-                fetchpriority: 'high',
-                alt: portrait_alt,
-                class: 'brandnooz-hero-burst__portrait-img'
-          }}
-        {%- else -%}
-          <span class="visually-hidden">{{ 'brandnooz.hero_burst.portrait_alt' | t }}</span>
-          <div class="brandnooz-hero-burst__portrait-placeholder" aria-hidden="true"></div>
-        {%- endif -%}
-      </div>
-
-      {%- if section.settings.show_bubble and section.settings.bubble_text != blank -%}
-        <span class="brandnooz-hero-burst__bubble" aria-hidden="true">
-          {{- section.settings.bubble_text | escape | newline_to_br -}}
-        </span>
-      {%- endif -%}
-
-      {%- if section.settings.show_oval and section.settings.oval_text != blank -%}
-        <span class="brandnooz-hero-burst__oval" aria-hidden="true">
-          {{- section.settings.oval_text | escape -}}
-        </span>
-      {%- endif -%}
-
-      {%- if section.settings.show_stack -%}
-        <div class="brandnooz-hero-burst__stack" aria-hidden="true">
-          {%- if section.settings.stack_symbol != blank -%}
-            <span class="brandnooz-hero-burst__stack-symbol">
-              {{- section.settings.stack_symbol | escape -}}
-            </span>
-          {%- endif -%}
-          {%- if section.settings.stack_caption != blank -%}
-            <span class="brandnooz-hero-burst__stack-caption">
-              {{- section.settings.stack_caption | escape | newline_to_br -}}
-            </span>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    </div>
+    {%- if section.settings.show_visual -%}
+      {%- render 'brandnooz-hero-burst-visual', section: section -%}
+    {%- endif -%}
   </div>
 </section>
 
@@ -126,6 +142,133 @@
   "class": "section-brandnooz-hero-burst",
   "tag": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Hintergrund"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Hintergrundbild (optional)",
+      "info": "Füllt die ganze Section und überlagert die Hintergrundfarbe."
+    },
+    {
+      "type": "range",
+      "id": "section_min_height",
+      "label": "Höhe (Hintergrundbild)",
+      "min": 0,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "Macht die Section – und damit das Hintergrundbild – höher. 0 = automatisch (passt sich dem Inhalt an)."
+    },
+    {
+      "type": "range",
+      "id": "bg_overlay",
+      "label": "Bild-Abdunklung",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "Für bessere Lesbarkeit über Hintergrundbildern."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Hintergrundfarbe",
+      "info": "Leer = Theme-Standard. Wird vom Marken-Farbschema überschrieben, falls gewählt."
+    },
+    { "type": "color", "id": "text_color", "label": "t:sections.brandnooz-hero-burst.settings.text_color.label", "info": "t:sections.brandnooz-hero-burst.settings.text_color.info" },
+    { "type": "header", "content": "t:sections.brandnooz-hero-burst.settings.header_layout.content" },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.label",
+      "default": "text_left_image_right",
+      "options": [
+        { "value": "text_left_image_right", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__1.label" },
+        { "value": "text_right_image_left", "label": "t:sections.brandnooz-hero-burst.settings.desktop_layout.options__2.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Überschrift-Stil"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Überschrift-Tag (SEO)",
+      "info": "H1 ist die Hauptüberschrift der Seite. Nur ändern, wenn eine andere Section bereits die H1 stellt.",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Überschrift-Größe",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = automatisch (skaliert mit der Bildschirmbreite)."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Überschrift-Farbe",
+      "info": "Leer = Theme-Standard."
+    },
+    { "type": "select", "id": "heading_weight", "label": "Überschrift — Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
+    { "type": "checkbox", "id": "heading_underline", "label": "Überschrift — unterstrichen", "default": false },
+    { "type": "checkbox", "id": "heading_italic", "label": "Überschrift — kursiv", "default": false },
+    {
+      "type": "color",
+      "id": "heading_accent_color",
+      "label": "Akzent-Farbe (kursiver Teil)",
+      "info": "Leer = Theme-Standard."
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text-Ausrichtung",
+      "options": [
+        { "value": "default", "label": "Standard (unverändert)" },
+        { "value": "left", "label": "Links" },
+        { "value": "center", "label": "Mitte" },
+        { "value": "right", "label": "Rechts" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_x",
+      "label": "Überschrift X-Verschiebung",
+      "min": -120,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_offset_y",
+      "label": "Überschrift Y-Verschiebung",
+      "min": -120,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
     {
       "type": "header",
       "content": "t:sections.brandnooz-hero-burst.settings.header_text.content"
@@ -156,10 +299,15 @@
       "default": "überraschen."
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "subline",
       "label": "t:sections.brandnooz-hero-burst.settings.subline.label",
-      "default": "Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause."
+      "info": "Formatierung möglich: fett, kursiv, Aufzählung, Links.",
+      "default": "<p>Unboxing war noch nie so lecker. Jeden Monat 8–12 neue Lieblinge aus über 500 Marken — direkt zu dir nach Hause.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tipp: Für eine Häkchen-Liste (wie „Über 30 € Warenwert“) unten Blöcke vom Typ „Feature (Häkchen)“ hinzufügen."
     },
     {
       "type": "header",
@@ -189,7 +337,96 @@
     },
     {
       "type": "header",
+      "content": "Button-Stil"
+    },
+    {
+      "type": "select",
+      "id": "cta_shape",
+      "label": "Form",
+      "default": "pill",
+      "options": [
+        { "value": "pill", "label": "Rund (Pille)" },
+        { "value": "rounded", "label": "Abgerundet" },
+        { "value": "square", "label": "Eckig" }
+      ],
+      "info": "Gilt für beide Buttons."
+    },
+    {
+      "type": "color",
+      "id": "cta_bg_color",
+      "label": "Flächenfarbe (Haupt-Button)",
+      "info": "Leer = Akzentfarbe des Themes."
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "Schriftfarbe (Haupt-Button)",
+      "info": "Leer = Standard."
+    },
+    {
+      "type": "checkbox",
+      "id": "cta_border",
+      "label": "Rahmen am Haupt-Button anzeigen",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "cta_border_width",
+      "label": "Rahmenstärke",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "cta_border_color",
+      "label": "Rahmenfarbe",
+      "info": "Leer = Schriftfarbe."
+    },
+    {
+      "type": "header",
       "content": "t:sections.brandnooz-hero-burst.settings.header_visual.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visual",
+      "default": true,
+      "label": "Visual-Bereich anzeigen",
+      "info": "Schaltet Bild + Sprechblase rechts komplett ab."
+    },
+    {
+      "type": "select",
+      "id": "visual_style",
+      "label": "Visual-Stil",
+      "default": "burst",
+      "options": [
+        { "value": "burst", "label": "Burst-Composite (Bild + Sprechblase)" },
+        { "value": "single_image", "label": "Einzelbild (füllt die Spalte)" }
+      ],
+      "info": "Einzelbild zeigt nur das ausgewählte Bild groß und spaltenfüllend – ideal für ein Lifestyle-Hero-Bild."
+    },
+    {
+      "type": "range",
+      "id": "visual_scale",
+      "label": "Bildgröße",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "Skaliert das Visual-Bild und die Feldhöhe. 100 % = Standard, größer = Bild größer."
+    },
+    {
+      "type": "select",
+      "id": "portrait_shape",
+      "label": "Form des Bildes",
+      "options": [
+        { "value": "star", "label": "Zackenstern (Burst)" },
+        { "value": "plain", "label": "Ohne Maske (Rechteck)" }
+      ],
+      "default": "star"
     },
     {
       "type": "image_picker",
@@ -214,38 +451,67 @@
       "label": "t:sections.brandnooz-hero-burst.settings.bubble_text.label",
       "default": "Probier\nwas\nneues!"
     },
+    { "type": "header", "content": "t:sections.brandnooz-hero-burst.settings.header_trust.content" },
+    { "type": "checkbox", "id": "trust_show", "label": "t:sections.brandnooz-hero-burst.settings.trust_show.label", "default": false },
     {
-      "type": "checkbox",
-      "id": "show_oval",
-      "default": true,
-      "label": "t:sections.brandnooz-hero-burst.settings.show_oval.label"
+      "type": "image_picker",
+      "id": "trust_image",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_image.label"
+    },
+    {
+      "type": "url",
+      "id": "trust_link",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_link.label"
     },
     {
       "type": "text",
-      "id": "oval_text",
-      "label": "t:sections.brandnooz-hero-burst.settings.oval_text.label",
-      "default": "Suprise Box"
+      "id": "trust_alt",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_alt.label",
+      "info": "t:sections.brandnooz-hero-burst.settings.trust_alt.info"
     },
     {
-      "type": "checkbox",
-      "id": "show_stack",
-      "default": true,
-      "label": "t:sections.brandnooz-hero-burst.settings.show_stack.label"
+      "type": "select",
+      "id": "trust_position_desktop",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_position_desktop.label",
+      "default": "top_right",
+      "options": [
+        { "value": "top_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_left" },
+        { "value": "top_center", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_center" },
+        { "value": "top_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_right" },
+        { "value": "bottom_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_left" },
+        { "value": "bottom_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_right" },
+        { "value": "hidden", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.hidden" }
+      ]
     },
     {
-      "type": "text",
-      "id": "stack_symbol",
-      "label": "t:sections.brandnooz-hero-burst.settings.stack_symbol.label",
-      "default": "?"
-    },
-    {
-      "type": "textarea",
-      "id": "stack_caption",
-      "label": "t:sections.brandnooz-hero-burst.settings.stack_caption.label",
-      "default": "8–12 Produkte\nim Wert von 25€+"
+      "type": "select",
+      "id": "trust_position_mobile",
+      "label": "t:sections.brandnooz-hero-burst.settings.trust_position_mobile.label",
+      "default": "top_right",
+      "options": [
+        { "value": "top_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_left" },
+        { "value": "top_center", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_center" },
+        { "value": "top_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.top_right" },
+        { "value": "bottom_left", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_left" },
+        { "value": "bottom_right", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.bottom_right" },
+        { "value": "hidden", "label": "t:sections.brandnooz-hero-burst.settings.trust_pos_options.hidden" }
+      ]
     }
   ],
   "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature (Häkchen)",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Über 30 € Warenwert"
+        }
+      ]
+    },
     {
       "type": "trust_item",
       "name": "t:sections.brandnooz-hero-burst.blocks.trust_item.name",

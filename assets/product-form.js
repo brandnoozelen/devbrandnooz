@@ -36,8 +36,12 @@ if (!customElements.get('product-form')) {
       }
     
       //Added to generate selling plan add to cart response
-      const sellingPlanId = window.getCurrentSellingPlanId();
-      formData.append("selling_plan", sellingPlanId);
+      // Guard: getCurrentSellingPlanId is only defined by selling-plans.js, which is not loaded
+      // on every section (e.g. featured-product). Without this guard the call throws before
+      // fetch(), so .finally() never runs and the submit spinner spins forever.
+      const sellingPlanId =
+        typeof window.getCurrentSellingPlanId === 'function' ? window.getCurrentSellingPlanId() : '';
+      formData.append('selling_plan', sellingPlanId);
       
       config.body = formData;
 

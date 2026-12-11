@@ -73,6 +73,7 @@
   position: relative;
   z-index: 1;
   padding: 2rem;
+  /* background wird inline per Section-Setting gesetzt (Farbe + Transparenz) */
   background: rgba(var(--color-background, 255 255 255), 0.78);
   border-radius: var(--card-corner-radius, 12px);
   max-width: 580px;
@@ -100,21 +101,23 @@
 
 .brandnooz-hero__heading {
   margin: 0 0 1rem;
-  font-size: 2rem;
+  font-size: var(--bn-text-size, 2rem);
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: var(--bn-text-weight, 700);
+  color: var(--bn-text-color, inherit);
 }
 
 @media (min-width: 768px) {
   .brandnooz-hero__heading {
-    font-size: 2.75rem;
+    font-size: var(--bn-text-size, 2.75rem);
   }
 }
 
 .brandnooz-hero__subline {
   margin: 0 0 1.5rem;
-  font-size: 1.05rem;
+  font-size: var(--bn-text-size, 1.05rem);
   line-height: 1.5;
+  color: var(--bn-text-color, inherit);
 }
 
 .brandnooz-hero__countdown {

@@ -115,6 +115,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "Merk",
+      "reviews_count": "beoordelingen",
+      "bn_per_month": "/ maand",
+      "bn_recommended": "Populairst",
       "add_to_cart": "Aan winkelwagen toevoegen",
       "description": "Beschrijving",
       "on_sale": "Aanbieding",
@@ -264,6 +268,11 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "nav_aria_label": "Subcategories",
+      "onboarding_title": "Category tiles",
+      "onboarding_text": "Choose a menu as the data source in the theme editor and upload an image per category."
+    },
     "header": {
       "announcement": "Aankondiging",
       "menu": "Menu",
@@ -481,6 +490,36 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Voer een geldig e-mailadres in.",
+      "error_generic": "Er is iets misgegaan. Probeer het later opnieuw.",
+      "error_config": "De nieuwsbriefaanmelding is nog niet geconfigureerd.",
+      "submitting": "Versturen…",
+      "honeypot_label": "Laat dit veld leeg"
+    },
+    "box_inhalt": {
+      "heading_fallback": "Wat zit er meestal in je box?",
+      "list_aria": "Productcategorieën"
+    },
+    "adventskalender": {
+      "cart_aria": "{{ title }} aan winkelwagen toevoegen",
+      "tile_link_aria": "Pagina openen"
+    },
+    "wordrotator": {
+      "pause_label": "Woordrotatie pauzeren",
+      "play_label": "Woordrotatie afspelen",
+      "list_label": "Roterende trefwoorden"
+    },
+    "faq": {
+      "heading_fallback": "Veelgestelde vragen"
+    },
+    "community": {
+      "heading_fallback": "Community",
+      "video_label": "Communityvideo"
+    },
+    "akkordeon": {
+      "heading_fallback": "Accordeon"
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
@@ -489,6 +528,13 @@
       "menu_toggle_aria_label": "",
       "menu_close_aria_label": "",
       "search_placeholder": "",
+      "search_open_aria": "Zoeken openen",
+      "search_close_aria": "Zoeken sluiten",
+      "wishlist_open_aria": "Verlanglijst openen",
+      "wishlist_close_aria": "Verlanglijst sluiten",
+      "wishlist_title": "Jouw verlanglijst",
+      "wishlist_empty": "Je verlanglijst is leeg.",
+      "wishlist_remove": "Verwijderen",
       "skip_to_content": "",
       "points_balance": "",
       "nav_aria_label": "",
@@ -564,6 +610,83 @@
     },
     "account": {
       "welcome_heading": "",
+      "nav_aktionen": "",
+      "points_feature_join": "",
+      "points_feature_collect": "",
+      "points_feature_redeem": "",
+      "points_info_heading": "",
+      "points_info_1": "",
+      "points_info_2": "",
+      "points_info_3": "",
+      "points_info_4": "",
+      "referral_heading": "",
+      "referral_lead": "",
+      "referral_card_title": "",
+      "referral_card_sub": "",
+      "referral_copy": "",
+      "referral_copied": "",
+      "referral_copy_error": "",
+      "referral_no_code": "",
+      "referral_explain_heading": "",
+      "referral_explain_text": "",
+      "prime_price": "",
+      "prime_heading": "",
+      "prime_benefit_1": "",
+      "prime_benefit_2": "",
+      "prime_benefit_3": "",
+      "prime_benefit_4": "",
+      "prime_benefit_5": "",
+      "prime_cta": "",
+      "tests_heading": "",
+      "tests_lead": "",
+      "tests_empty": "",
+      "tests_cta": "",
+      "share_heading": "",
+      "aktionen_current_heading": "",
+      "aktionen_current_empty": "",
+      "aktionen_follow": "",
+      "aktionen_past_heading": "",
+      "aktionen_past_empty": "",
+      "settings_display": "",
+      "settings_display_text": "",
+      "settings_infos": "",
+      "settings_infos_text": "",
+      "settings_profile": "",
+      "settings_profile_text": "",
+      "settings_profile_cta": "",
+      "page_login_heading": "",
+      "page_login_lead": "",
+      "nav_aria_label": "",
+      "nav_toggle": "",
+      "nav_overview": "",
+      "nav_points": "",
+      "nav_referral": "",
+      "nav_orders": "",
+      "nav_tests": "",
+      "nav_prime": "",
+      "nav_settings": "",
+      "tier_label": "",
+      "tier_starter": "",
+      "tier_bronze": "",
+      "tier_silber": "",
+      "tier_gold": "",
+      "noozie_unit": "",
+      "status_bar_label": "",
+      "status_bar_caption": "",
+      "status_bar_caption_max": "",
+      "freebox_bar_label": "",
+      "freebox_bar_caption": "",
+      "freebox_bar_caption_done": "",
+      "reviews_stat_label": "",
+      "points_empty_lead": "",
+      "points_empty_cta": "",
+      "activity_heading": "",
+      "activity_tab_points": "",
+      "activity_tab_comments": "",
+      "activity_tab_media": "",
+      "activity_empty_points": "",
+      "activity_empty_comments": "",
+      "activity_empty_media": "",
       "points_card_heading": "",
       "points_balance_label": "",
       "points_redeem_button": "",
@@ -646,6 +769,10 @@
       "select_plan_aria_label": "",
       "manage_in_account": "",
       "picker_legend": "",
+      "recommended_label": "",
+      "summary_value_html": "",
+      "summary_prefix": "",
+      "summary_fineprint": "",
       "purchase_option_label": "",
       "subscription_default_label": "",
       "delivery_interval_label": "",
@@ -674,9 +801,13 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
-      "cta_default": "",
-      "cta_aria": "",
-      "no_products": "",
+      "heading_fallback": "Onze producten",
+      "carousel_aria": "Productetalage",
+      "prev_aria": "Vorige producten",
+      "next_aria": "Meer producten",
+      "dots_aria": "Sliderpaginering",
+      "dot_aria": "Pagina {{ number }}",
+      "no_products": "Nog geen producten beschikbaar.",
       "card_link_aria": "",
       "mock_brand": "",
       "mock_nooz": "",
@@ -695,6 +826,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "Animatie pauzeren",
+      "play": "Animatie afspelen",
       "aria_label": ""
     },
     "press_logos": {
@@ -739,7 +872,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": "Bekijk klantbeoordelingen"
     },
     "newsletter_popup": {
       "heading": "",
@@ -796,6 +930,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "Onze boxen",
+      "dots_aria": "Box-selectie",
+      "dot_aria": "Ga naar box {{ number }}",
+      "cart_aria": "{{ title }} in winkelwagen",
+      "view_aria": "{{ title }} bekijken"
+    },
+    "box_slider": {
+      "heading_fallback": "Meer boxen",
+      "carousel_aria": "Box-carrousel",
+      "prev_aria": "Vorige boxen",
+      "next_aria": "Meer boxen",
+      "dots_aria": "Slider-paginering",
+      "dot_aria": "Pagina {{ number }}"
     }
   }
 }

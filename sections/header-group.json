@@ -11,37 +11,122 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
-    "announcement-bar": {
-      "type": "announcement-bar",
+    "brandnooz-marquee": {
+      "type": "brandnooz-marquee",
       "blocks": {
-        "announcement_EbyQV6": {
-          "type": "announcement",
+        "message_shipping": {
+          "type": "message",
           "settings": {
-            "text": "Welcome to our store",
-            "text_alignment": "center",
-            "color_scheme": "accent-1",
+            "icon": "truck",
+            "text": "Kostenloser Versand für Abonnenten",
+            "link": ""
+          }
+        },
+        "message_newsletter": {
+          "type": "message",
+          "settings": {
+            "icon": "gift",
+            "text": "20 % bei Newsletter-Anmeldung",
             "link": ""
           }
         }
       },
       "block_order": [
-        "announcement_EbyQV6"
+        "message_shipping",
+        "message_newsletter"
       ],
-      "settings": {}
+      "settings": {
+        "bg_color": "#f3c9ac",
+        "text_color": "",
+        "font_size": 24,
+        "bar_height": 44,
+        "primary_text": "NOOZ",
+        "secondary_text": "Probier was Neues",
+        "link": "",
+        "separator_type": "text",
+        "separator_text": "→",
+        "separator_icon": "arrow-right",
+        "repetitions": 6,
+        "scroll_speed": 120,
+        "direction": "left",
+        "pause_on_hover": true
+      }
     },
     "brandnooz-header": {
       "type": "brandnooz-header",
+      "blocks": {
+        "category_boxen": {
+          "type": "category",
+          "settings": {
+            "heading": "Boxen",
+            "link": "",
+            "sublinks": "main-menu"
+          }
+        },
+        "category_neuprodukte": {
+          "type": "category",
+          "settings": {
+            "heading": "Neuprodukte",
+            "link": "https://brandnooz-de.myshopify.com/collections/all",
+            "sublinks": ""
+          }
+        },
+        "category_produkttests": {
+          "type": "category",
+          "settings": {
+            "heading": "Produkttests",
+            "link": "shopify://pages/produkttest",
+            "sublinks": ""
+          }
+        },
+        "category_highlights": {
+          "type": "category",
+          "settings": {
+            "heading": "Highlights",
+            "link": "",
+            "sublinks": ""
+          }
+        },
+        "category_community": {
+          "type": "category",
+          "settings": {
+            "heading": "Community",
+            "link": "",
+            "sublinks": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_boxen",
+        "category_neuprodukte",
+        "category_produkttests",
+        "category_highlights",
+        "category_community"
+      ],
       "settings": {
-        "logo_width": 140,
+        "logo": "shopify://shop_images/Logo.png",
+        "logo_width": 90,
+        "enable_sticky": true,
+        "show_nav": true,
+        "mobile_breakpoint": 990,
+        "panel_width": "page",
+        "mega_heading_size": 16,
+        "mega_link_size": 15,
+        "mega_col_gap": 40,
+        "mega_row_gap": 8,
+        "mega_divider_width": 60,
         "menu": "main-menu",
+        "show_search": true,
         "show_account_link": true,
-        "show_cart_total": true,
+        "show_wishlist": true,
+        "show_cart": true,
+        "show_cart_total": false,
         "show_cart_count": true
       }
     }
   },
   "order": [
-    "announcement-bar",
+    "brandnooz-marquee",
     "brandnooz-header"
   ]
 }

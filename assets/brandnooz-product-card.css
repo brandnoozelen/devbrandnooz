@@ -11,11 +11,16 @@
 /* --- Container --- */
 
 .brandnooz-product-card {
+  --bn-button-size: 60px; /* Cart-Button-Durchmesser */
+  /* Lesbare On-Section-Textfarbe für die Meta (Titel/Preis/Offer/Warenwert).
+   * Default = Theme-Textfarbe (dunkel, lesbar auf hellem Section-BG).
+   * Überschreibbar je Section via Setting -> --card-text (box-card inline). */
+  --card-text: var(--brandnooz-color-ink);
   display: flex;
   flex-direction: column;
   gap: 0;
   background: transparent;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   font-family: var(--brandnooz-font-mono);
   font-weight: var(--brandnooz-font-mono-weight);
 }
@@ -23,10 +28,18 @@
 .brandnooz-product-card__art {
   position: relative;
   display: block;
-  border-radius: 28px;
-  background: #fff;
-  overflow: hidden;
   aspect-ratio: 4 / 5;
+}
+
+/* Visueller Karten-Körper (Hintergrund, Rundung). Liegt unter dem
+ * Cart-Button, der flach in der unteren rechten Ecke auf dem Bild sitzt. */
+.brandnooz-product-card__media {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  /* Vollflaechige Kachel: Showcase setzt --card-tile-bg; sonst weiss. */
+  background: var(--card-tile-bg, var(--bn-color-white));
+  overflow: hidden;
 }
 
 .brandnooz-product-card__media-link {
@@ -74,24 +87,24 @@
   font-size: 12px;
   letter-spacing: 0.02em;
   border-radius: 6px;
-  color: #fff;
+  color: var(--bn-color-white);
   background: var(--brandnooz-color-bg);
   width: max-content;
 }
 
 .brandnooz-product-card__badge--new {
-  background: #2F7B3F;
-  color: #fff;
+  background: var(--bn-color-primary);
+  color: var(--bn-color-white);
 }
 
 .brandnooz-product-card__badge--free-shipping {
-  background: #ECE2F4;
+  background: var(--bn-color-purple-light);
   color: var(--brandnooz-color-bg);
 }
 
 .brandnooz-product-card__badge--notice {
-  background: #D5E8F4;
-  color: #1F5C7F;
+  background: var(--bn-color-secondary-light);
+  color: var(--bn-color-secondary-dark);
 }
 
 .brandnooz-product-card__hinweis-icon {
@@ -129,7 +142,8 @@
   padding: 0;
   background: transparent;
   border: 0;
-  color: var(--brandnooz-color-bg);
+  /* Herz individuell einfaerbbar (Showcase: --card-heart), sonst Theme-Default. */
+  color: var(--card-heart, var(--brandnooz-color-bg));
   cursor: pointer;
   transition: transform 120ms ease;
 }
@@ -160,7 +174,7 @@
 
 .brandnooz-product-card__wishlist--active .brandnooz-product-card__wishlist-fill {
   opacity: 1;
-  color: #E0394C;
+  color: var(--bn-color-sale);
 }
 
 /* --- State-Badges (Sale / Sold-Out) — oben mittig im Bild --- */
@@ -191,7 +205,7 @@
 
 .brandnooz-product-card__state-badge--sold-out {
   background: var(--brandnooz-color-bg);
-  color: #fff;
+  color: var(--bn-color-white);
 }
 
 /* --- Floating Add-to-Cart-Button (in der unteren rechten Bild-Ecke, KoRo-Style) --- */
@@ -211,25 +225,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: var(--bn-button-size, 60px);
+  height: var(--bn-button-size, 60px);
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #2F7B3F;
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(30, 90, 77, 0.22);
+  /* Merchant-Wunsch: Add-to-Cart-Button überall in Lila, unabhängig vom
+   * Card-Color-Scheme. Der Produkt-Showcase darf die Farbe per Section-Setting
+   * gezielt überschreiben (--card-cart-bg / --card-cart-fg); andere Caller
+   * setzen diese Variablen nicht und bleiben damit lila. */
+  background: var(--card-cart-bg, var(--bn-color-purple));
+  color: var(--card-cart-fg, var(--bn-color-white));
+  box-shadow: 0 6px 18px rgba(93, 39, 158, 0.28);
   cursor: pointer;
   text-decoration: none;
-  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+  position: relative;
 }
 
-.brandnooz-product-card__add-button:hover {
-  background: var(--brandnooz-color-bg);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(30, 90, 77, 0.32);
-}
-
+/* Kein Hover-Farbwechsel (Merchant-Wunsch): der Button behält seine
+ * eingestellte Farbe. Nur Fokus-Outline für Tastatur-Bedienung. */
 .brandnooz-product-card__add-button:focus-visible {
   outline: 2px solid var(--brandnooz-color-accent);
   outline-offset: 3px;
@@ -238,13 +252,52 @@
 .brandnooz-product-card__add-button .icon-cart {
   width: 28px;
   height: 28px;
-  color: #fff;
+  color: var(--card-cart-fg, var(--bn-color-white));
 }
 
 .brandnooz-product-card__add-button--disabled {
-  background: rgba(30, 90, 77, 0.35);
+  background: rgba(93, 39, 158, 0.35);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* Loading-Zustand des AJAX-Add-Buttons (product-form.js setzt .loading) */
+.brandnooz-product-card__add-button.loading {
+  pointer-events: none;
+}
+
+.brandnooz-product-card__add-button.loading .brandnooz-product-card__add-icon {
+  visibility: hidden;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner.hidden {
+  display: none;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .spinner {
+  width: 100%;
+  height: 100%;
+  animation: bn-card-spin 0.7s linear infinite;
+}
+
+.brandnooz-product-card__add-button .loading-overlay__spinner .path {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+@keyframes bn-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* --- Meta (Card-Footer mit Title / Vendor / Price) --- */
@@ -261,17 +314,17 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   opacity: 0.7;
 }
 
 .brandnooz-product-card__title {
   margin: 0;
-  font-family: var(--brandnooz-font-display);
-  font-weight: var(--brandnooz-font-display-weight);
-  font-size: 16px;
+  font-family: var(--card-title-font, var(--brandnooz-font-display));
+  font-weight: var(--card-title-weight, var(--brandnooz-font-display-weight));
+  font-size: var(--card-title-size, 16px); /* skalierbar via Section-Setting */
   line-height: 1.2;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-title-color, var(--card-text));
 }
 
 .brandnooz-product-card__title-link {
@@ -289,7 +342,7 @@
 .brandnooz-product-card__price {
   margin: 4px 0 0;
   font-size: 15px;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -304,6 +357,37 @@
   opacity: 0.55;
 }
 
+/* --- Produkt-Showcase: „Marke | Gramm" + Grundpreis (€/kg) --- */
+
+.brandnooz-product-card__vendor-weight {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--card-text);
+  opacity: 0.7;
+}
+
+.brandnooz-product-card__unit-price {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--card-text);
+  opacity: 0.65;
+}
+
+/* --- Produkt-Showcase: quadratisches Bildformat (Default bleibt 4:5 hochkant) --- */
+
+.brandnooz-product-card--ratio-square .brandnooz-product-card__art {
+  aspect-ratio: 1 / 1;
+}
+
+/* --- LIMITIERT-Badge (Tag „limitiert") — Default-Farbe, per Setting überschreibbar --- */
+
+.brandnooz-product-card__badge--limited {
+  background: var(--bn-color-purple);
+  color: var(--bn-color-white);
+}
+
 /* --- Box-Spezifika: Value-Badge (Warenwert), Wordmark-Fallback, Subline --- */
 
 .brandnooz-product-card__value-badge {
@@ -314,8 +398,8 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #E0394C;
-  color: #fff;
+  background: var(--bn-color-sale);
+  color: var(--bn-color-white);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -401,7 +485,7 @@
   font-size: 12px;
   line-height: 1.4;
   opacity: 0.75;
-  color: var(--brandnooz-color-bg);
+  color: var(--card-text);
 }
 
 .brandnooz-product-card__price-suffix {
@@ -414,16 +498,18 @@
 /* --- Responsive --- */
 
 @media (max-width: 749px) {
-  .brandnooz-product-card__art {
+  .brandnooz-product-card {
+    --bn-button-size: 52px;
+  }
+  .brandnooz-product-card--scheme {
+    --bn-button-size: 38px;
+  }
+  .brandnooz-product-card__media {
     border-radius: 22px;
   }
   .brandnooz-product-card__add-wrap {
     bottom: 12px;
     right: 12px;
-  }
-  .brandnooz-product-card__add-button {
-    width: 52px;
-    height: 52px;
   }
   .brandnooz-product-card__add-button .icon-cart {
     width: 24px;
@@ -436,4 +522,295 @@
   .brandnooz-product-card__bio {
     top: 78px;
   }
+}
+
+/* ===========================================================================
+ * Box-Showcase Card-Varianten — Farbschema, Notch-Ausschnitt, Produktformat.
+ *
+ * Opt-in über Modifier-Klassen (vom brandnooz-box-card-Snippet gesetzt).
+ * Eine Karte ohne diese Modifier bleibt die unveränderte Standard-Karte.
+ * Aufgaben 2 (Farbschema), 3 (Notch), 4 (Format).
+ * ======================================================================== */
+
+/* --- Marken-Farbschemas (6er-Palette inkl. Schwarz) ---
+ * Rollen je Schema: Hintergrund (--card-bg/-bg-2), Bogen (--card-arch),
+ * On-Card-Text (--card-fg), Button (--card-button-bg/-fg), Rahmen (--card-border).
+ * Karten ohne Schema bleiben die weiße Standard-Karte. */
+.brandnooz-product-card--mint {
+  --card-bg: var(--bn-green-500);
+  --card-bg-2: var(--bn-green-400);
+  --card-arch: var(--bn-green-700);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-green-900);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-green-900);
+}
+
+.brandnooz-product-card--dunkelgruen {
+  --card-bg: var(--bn-green-900);
+  --card-bg-2: var(--bn-green-700);
+  --card-arch: var(--bn-green-500);
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-green-500);
+  --card-button-fg: var(--bn-green-900);
+  --card-border: var(--bn-green-500);
+}
+
+.brandnooz-product-card--flieder {
+  --card-bg: var(--bn-purple-300);
+  --card-bg-2: var(--bn-purple-300);
+  --card-arch: var(--bn-purple-400);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-purple-400);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-purple-400);
+}
+
+.brandnooz-product-card--violett {
+  --card-bg: var(--bn-purple-400);
+  --card-bg-2: var(--bn-purple-400);
+  --card-arch: var(--bn-purple-300);
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: var(--bn-purple-400);
+  --card-border: var(--bn-purple-300);
+}
+
+.brandnooz-product-card--weiss {
+  --card-bg: var(--bn-off-white);
+  --card-bg-2: var(--bn-color-white);
+  --card-arch: var(--bn-green-100);
+  --card-fg: var(--bn-green-900);
+  --card-button-bg: var(--bn-green-900);
+  --card-button-fg: var(--bn-color-white);
+  --card-border: var(--bn-green-900);
+}
+
+.brandnooz-product-card--schwarz {
+  --card-bg: #000000;
+  --card-bg-2: #1a1a1a;
+  --card-arch: #333333;
+  --card-fg: var(--bn-off-white);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: #000000;
+  --card-border: #333333;
+}
+
+/* --- Deprecated Alt-Schemas (Aliase) — halten gespeicherte settings_data am Leben,
+ * bis sie auf die neue Palette umgespeichert sind. Nicht mehr in den Selects. --- */
+.brandnooz-product-card--gruen {
+  --card-bg: var(--bn-green-700);
+  --card-bg-2: var(--bn-green-900);
+  --card-arch: var(--bn-green-500);
+  --card-fg: var(--bn-off-white);
+  --card-accent: var(--bn-color-accent);
+  --card-button-bg: var(--bn-off-white);
+  --card-button-fg: var(--bn-green-900);
+}
+
+.brandnooz-product-card--gruen-alt {
+  --card-bg: var(--bn-green-500);
+  --card-bg-2: var(--bn-green-600);
+  --card-arch: var(--bn-green-900);
+  --card-fg: var(--bn-color-white);
+  --card-accent: var(--bn-green-900);
+  --card-button-bg: var(--bn-green-900);
+  --card-button-fg: var(--bn-color-white);
+}
+
+.brandnooz-product-card--blau {
+  --card-bg: var(--bn-blue-600);
+  --card-bg-2: var(--bn-blue-700);
+  --card-arch: var(--bn-blue-300);
+  --card-fg: var(--bn-color-white);
+  --card-accent: var(--bn-color-secondary-light);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: var(--bn-blue-700);
+}
+
+.brandnooz-product-card--lila {
+  --card-bg: var(--bn-purple-400);
+  --card-bg-2: var(--bn-purple-300);
+  --card-arch: var(--bn-green-900);
+  --card-fg: var(--bn-color-white);
+  --card-accent: var(--bn-color-white);
+  --card-button-bg: var(--bn-color-white);
+  --card-button-fg: var(--bn-purple-400);
+}
+
+/* Karten-Körper: Verlauf + isolierter Stacking-Context für die Ebenen. */
+.brandnooz-product-card--scheme .brandnooz-product-card__media {
+  background: linear-gradient(160deg, var(--card-bg-2, var(--card-bg)) 0%, var(--card-bg) 58%);
+  isolation: isolate;
+}
+
+/* Bogen-/Dome-Form (durch overflow:hidden des Karten-Körpers beschnitten). */
+.brandnooz-product-card--scheme .brandnooz-product-card__media::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -26%;
+  transform: translateX(-50%);
+  width: 122%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--card-arch);
+  z-index: 0;
+}
+
+/* Produktbild „schwebt" über dem Bogen (contain statt vollflächig). */
+.brandnooz-product-card--scheme .brandnooz-product-card__media-link {
+  position: relative;
+  z-index: 1;
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__image {
+  object-fit: contain;
+  padding: 14% 14% 18%;
+}
+
+/* Wordmark-Fallback im Scheme-Modus ausblenden — der Karten-Titel steht bereits
+ * oben in der Karte; sonst überlagern sich „brand nooz" und der Titel. */
+.brandnooz-product-card--scheme .brandnooz-product-card__wordmark,
+.brandnooz-product-card--scheme .brandnooz-product-card__wordmark-glyph {
+  display: none;
+}
+
+/* Heart-Kontrast auf farbigem Grund — eigene Farbe, Fallback auf On-Card-Farbe. */
+.brandnooz-product-card--scheme .brandnooz-product-card__wishlist {
+  color: var(--card-heart, var(--card-fg, var(--brandnooz-color-bg)));
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__wishlist:focus-visible {
+  outline-color: var(--card-heart, var(--card-fg, var(--bn-color-white)));
+}
+
+/* Scheme-Button liegt flach in der unteren rechten Bild-Ecke (kein Notch mehr).
+ * Position erbt den Basis-Inset (.brandnooz-product-card__add-wrap: 16px / mobil 12px). */
+
+/* Scheme-Button: Icon 30px (Figma). Farbe via --card-button-fg (Section-Setting). */
+.brandnooz-product-card--scheme .brandnooz-product-card__add-button .icon-cart {
+  width: 30px;
+  height: 30px;
+  color: var(--card-button-fg, var(--bn-color-white));
+}
+
+/* Meta-Caption (unter der Karte): Rating, Angebot, Beschreibung, Preis/Warenwert. */
+.brandnooz-product-card__rating {
+  min-height: 18px;
+  margin-bottom: 2px;
+}
+
+.brandnooz-product-card__offer-headline {
+  margin: 6px 0 2px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--card-offer-color, var(--card-text));
+}
+
+.brandnooz-product-card__offer-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--card-text);
+  opacity: 0.9;
+}
+
+.brandnooz-product-card__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__price {
+  margin: 0;
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__price strong {
+  font-size: 16px; /* Figma 16px ExtraBold */
+}
+
+.brandnooz-product-card__warenwert {
+  font-size: 13px;
+  color: var(--card-text);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* --- Aufgabe 4: Produktformat (Default hoch 3:4, optional quadrat 1:1) --- */
+.brandnooz-product-card--scheme {
+  --bn-card-ratio: 408 / 418; /* Figma-Tile 408×418 (≈ quadratisch) */
+  --bn-button-size: 50px;
+}
+
+.brandnooz-product-card--quadrat {
+  --bn-card-ratio: 1 / 1;
+}
+
+.brandnooz-product-card--hoch {
+  --bn-card-ratio: 3 / 4;
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__art {
+  aspect-ratio: var(--bn-card-ratio);
+}
+
+/* Hinweis: Die frühere Notch-Maske (Card-Ausschnitt hinter dem Warenkorb-Button)
+ * wurde entfernt — der Button liegt jetzt flach auf dem Bild. */
+
+/* --- Aufgabe 2: Block-Badge (übersetzbarer Merchant-Text, Farbe je Schema) --- */
+.brandnooz-product-card__block-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--brandnooz-font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--bn-color-white);
+  background: var(--bn-color-primary);
+}
+
+.brandnooz-product-card__block-badge--gruen {
+  background: var(--bn-color-primary);
+}
+
+.brandnooz-product-card__block-badge--blau {
+  background: var(--bn-color-secondary);
+}
+
+.brandnooz-product-card__block-badge--lila {
+  background: var(--bn-color-purple);
+}
+
+/* Block-Badge im Scheme-Modus: unter den Titel, Sprechblasen-Look. */
+.brandnooz-product-card--scheme .brandnooz-product-card__block-badge {
+  top: auto;
+  bottom: 96px;
+  left: 22px;
+  z-index: 3;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.brandnooz-product-card--scheme .brandnooz-product-card__block-badge::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg);
 }

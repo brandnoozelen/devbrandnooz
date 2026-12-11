@@ -225,13 +225,27 @@
    Grid + Karten
    ============================================================ */
 
+/* Gaps ueber die Dawn-Spacing-Variablen setzen statt per `gap`-Shorthand.
+ * Grund: Dawn berechnet die Spaltenbreite mit
+ *   .grid__item { width: calc(25% - var(--grid-desktop-horizontal-spacing) * 3/4) }
+ * und nutzt dieselbe Variable als column-gap. Ein hardcodiertes `gap` (z.B. 28px)
+ * wird zwar als Abstand wirksam, fliesst aber NICHT in die Breitenformel ein
+ * (die zog nur die 20px aus den Theme-Settings ab). 4 Kacheln + 3x28px liefen so
+ * um 24px ueber 100% -> die 4. Kachel brach um -> "4 eingestellt, nur 3 sichtbar".
+ * Indem wir die Variablen selbst ueberschreiben, ziehen Breite UND Gap denselben
+ * Wert -> die Zeile passt an jedem Breakpoint exakt (auch 5/4/3/2 Spalten). */
 .brandnooz-collection-grid {
-  gap: 20px;
+  /* Gap aus dem Shared-Kachel-Standard (bn-tokens.css) → gleiche Gap-Rhythmik
+   * wie Adventskalender & Co. Dawn nutzt dieselbe Variable für Spaltenbreite
+   * UND column-gap, daher Breite+Gap immer denselben Token (siehe oben). */
+  --grid-mobile-horizontal-spacing: var(--bn-tile-grid-gap-mobile, 20px);
+  --grid-mobile-vertical-spacing: var(--bn-tile-grid-gap-mobile, 20px);
 }
 
 @media (min-width: 750px) {
   .brandnooz-collection-grid {
-    gap: 28px;
+    --grid-desktop-horizontal-spacing: var(--bn-tile-grid-gap, 28px);
+    --grid-desktop-vertical-spacing: var(--bn-tile-grid-gap, 28px);
   }
 }
 

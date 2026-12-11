@@ -432,28 +432,518 @@
     }
   },
   "sections": {
-    "brandnooz-marquee": {
-      "name": "",
-      "presets": {
-        "name": ""
+    "bn-product": {
+      "headers": {
+        "layout": "",
+        "title": "",
+        "badge": "",
+        "vendor": "",
+        "price": "",
+        "bullets": "",
+        "plans": "",
+        "buy": "",
+        "small_texts": "",
+        "reviews": "",
+        "general": ""
       },
       "settings": {
-        "text_primary": {
-          "label": ""
-        },
-        "text_secondary": {
-          "label": ""
-        },
-        "separator": {
-          "label": ""
-        },
-        "repeats": {
+        "bn_pdp_layout": {
           "label": "",
           "info": ""
         },
-        "aria_label": {
+        "bn_title_size": {
+          "label": ""
+        },
+        "bn_title_weight": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          },
+          "options__4": {
+            "label": ""
+          },
+          "options__5": {
+            "label": ""
+          }
+        },
+        "bn_title_color": {
+          "label": ""
+        },
+        "bn_badge_enabled": {
+          "label": ""
+        },
+        "bn_badge_tag": {
           "label": "",
           "info": ""
+        },
+        "bn_badge_text": {
+          "label": ""
+        },
+        "bn_badge_bg": {
+          "label": ""
+        },
+        "bn_badge_color": {
+          "label": ""
+        },
+        "bn_vendor_color": {
+          "label": ""
+        },
+        "bn_vendor_size": {
+          "label": ""
+        },
+        "bn_price_size": {
+          "label": ""
+        },
+        "bn_price_color": {
+          "label": ""
+        },
+        "bn_bullet_icon_color": {
+          "label": ""
+        },
+        "bn_bullet_text_size": {
+          "label": ""
+        },
+        "bn_plan_border_color": {
+          "label": ""
+        },
+        "bn_plan_radius": {
+          "label": ""
+        },
+        "bn_plan_selected_bg": {
+          "label": ""
+        },
+        "bn_plan_selected_color": {
+          "label": ""
+        },
+        "bn_plan_show_subtitle": {
+          "label": ""
+        },
+        "bn_buy_bg": {
+          "label": ""
+        },
+        "bn_buy_color": {
+          "label": ""
+        },
+        "bn_buy_radius": {
+          "label": ""
+        },
+        "bn_buy_size": {
+          "label": ""
+        },
+        "bn_paypal_enabled": {
+          "label": ""
+        },
+        "bn_paypal_text": {
+          "label": ""
+        },
+        "bn_availability_enabled": {
+          "label": ""
+        },
+        "bn_availability_text": {
+          "label": ""
+        },
+        "bn_availability_color": {
+          "label": ""
+        },
+        "bn_availability_icon": {
+          "label": ""
+        },
+        "bn_reviews_fallback": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "",
+          "info": ""
+        },
+        "bn_gallery_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_info_gap": {
+          "label": ""
+        },
+        "show_view_full_details": {
+          "label": "",
+          "info": ""
+        },
+        "enable_sticky_info": {
+          "label": "",
+          "info": ""
+        }
+      }
+    },
+    "bn-akkordeon": {
+      "name": "Brandnooz Accordeon",
+      "presets": {
+        "name": "Brandnooz Accordeon"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "heading_color": {
+          "label": "Kleur van de kop",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = globale / thema-standaard."
+        },
+        "header_layout": {
+          "content": "Lay-out & media"
+        },
+        "layout": {
+          "label": "Indeling",
+          "options__1": {
+            "label": "Afbeelding links"
+          },
+          "options__2": {
+            "label": "Afbeelding rechts"
+          }
+        },
+        "media_type": {
+          "label": "Afbeeldingsbron",
+          "options__1": {
+            "label": "Afbeelding"
+          },
+          "options__2": {
+            "label": "Product"
+          }
+        },
+        "image": {
+          "label": "Afbeelding",
+          "info": "Gebruikt wanneer bron = afbeelding."
+        },
+        "product": {
+          "label": "Product",
+          "info": "De uitgelichte afbeelding van het product wordt gebruikt wanneer bron = product."
+        },
+        "header_typography": {
+          "content": "Typografie"
+        },
+        "item_heading_size": {
+          "label": "Tekengrootte item-kop"
+        },
+        "body_size": {
+          "label": "Tekengrootte bodytekst"
+        },
+        "header_behavior": {
+          "content": "Gedrag"
+        },
+        "single_open": {
+          "label": "Houd slechts één item open",
+          "info": "Bij het openen van een item worden de andere gesloten."
+        },
+        "header_cta": {
+          "content": "Call-to-action"
+        },
+        "cta_show": {
+          "label": "CTA tonen"
+        },
+        "cta_text": {
+          "label": "CTA-tekst"
+        },
+        "cta_link": {
+          "label": "CTA-link"
+        },
+        "cta_style": {
+          "label": "CTA-stijl",
+          "options__1": {
+            "label": "Standaard (globale knop)"
+          },
+          "options__2": {
+            "label": "Primair"
+          },
+          "options__3": {
+            "label": "Secundair"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Accordeon-item",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__none": {
+                "label": "Geen icoon"
+              },
+              "options__chef": {
+                "label": "Koksmuts"
+              },
+              "options__plate": {
+                "label": "Bord"
+              },
+              "options__leaf": {
+                "label": "Blad"
+              },
+              "options__apple": {
+                "label": "Appel"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__check": {
+                "label": "Vinkje"
+              },
+              "options__heart": {
+                "label": "Hart"
+              },
+              "options__star": {
+                "label": "Ster"
+              },
+              "options__truck": {
+                "label": "Bezorgwagen"
+              },
+              "options__box": {
+                "label": "Doos"
+              },
+              "options__clock": {
+                "label": "Klok"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__recycle": {
+                "label": "Recycling"
+              },
+              "options__lock": {
+                "label": "Slot"
+              },
+              "options__support": {
+                "label": "Support"
+              },
+              "options__percent": {
+                "label": "Korting"
+              }
+            },
+            "item_heading": {
+              "label": "Item-kop"
+            },
+            "item_heading_bold": {
+              "label": "Kop vet"
+            },
+            "item_text": {
+              "label": "Tekst"
+            },
+            "open_by_default": {
+              "label": "Standaard geopend"
+            }
+          }
+        }
+      }
+    },
+    "category_tiles": {
+      "name": "Brandnooz Category tiles",
+      "settings": {
+        "show_section": "Show section",
+        "show_section_info": "Off = the category tiles are hidden on this template (no empty padding).",
+        "title": "Heading",
+        "menu": "Menu (data source)",
+        "menu_info": "Each link becomes a tile. Order and label come from the menu.",
+        "columns_desktop": "Columns (desktop)",
+        "columns_mobile": "Columns (mobile)",
+        "tile_ratio": "Tile ratio",
+        "tile_ratio_options__1": "Wide (3:1)",
+        "tile_ratio_options__2": "Standard (2:1)",
+        "tile_ratio_options__3": "Square (1:1)",
+        "show_overlay": "Readability gradient behind the label"
+      },
+      "blocks": {
+        "show_on_page": {
+          "name": "Show on page",
+          "paragraph": "Show this section only on the pages selected here. One block per page. No blocks = everywhere.",
+          "settings": {
+            "page": "Page"
+          }
+        },
+        "tile_image": {
+          "name": "Tile image",
+          "settings": {
+            "collection": "Linked collection",
+            "collection_info": "Matched against the menu link. On a match, this image is shown on the tile.",
+            "image": "Image",
+            "image_alt": "Image alt text (optional)"
+          }
+        }
+      }
+    },
+    "brandnooz-marquee": {
+      "name": "Brandnooz Marquee",
+      "presets": {
+        "name": "Brandnooz Marquee"
+      },
+      "settings": {
+        "header_appearance": {
+          "content": "Weergave"
+        },
+        "bg_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = merkaccent."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = merkstandaard."
+        },
+        "font_size": {
+          "label": "Tekengrootte"
+        },
+        "bar_height": {
+          "label": "Hoogte van de balk"
+        },
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "primary_text": {
+          "label": "Primaire tekst"
+        },
+        "secondary_text": {
+          "label": "Secundaire tekst"
+        },
+        "link": {
+          "label": "Link (hele balk)",
+          "info": "Optioneel. Omsluit de merktekst."
+        },
+        "header_separator": {
+          "content": "Scheidingsteken"
+        },
+        "separator_type": {
+          "label": "Type scheidingsteken",
+          "options__1": {
+            "label": "Tekst"
+          },
+          "options__2": {
+            "label": "Icoon"
+          }
+        },
+        "separator_text": {
+          "label": "Tekst scheidingsteken"
+        },
+        "separator_icon": {
+          "label": "Icoon scheidingsteken",
+          "options__arrow": {
+            "label": "Pijl"
+          },
+          "options__star": {
+            "label": "Ster"
+          },
+          "options__leaf": {
+            "label": "Blad"
+          },
+          "options__heart": {
+            "label": "Hart"
+          },
+          "options__gift": {
+            "label": "Cadeau"
+          },
+          "options__percent": {
+            "label": "Procent"
+          }
+        },
+        "header_motion": {
+          "content": "Beweging"
+        },
+        "repetitions": {
+          "label": "Herhalingen",
+          "info": "Hoe vaak de reeks herhaalt — meer = geen zichtbare ruimte."
+        },
+        "scroll_speed": {
+          "label": "Scrollsnelheid",
+          "info": "Seconden per cyclus. Hoger = langzamer."
+        },
+        "direction": {
+          "label": "Richting",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Pauzeren bij hover"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Bericht",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__none": {
+                "label": "Geen icoon"
+              },
+              "options__truck": {
+                "label": "Verzending"
+              },
+              "options__gift": {
+                "label": "Cadeau"
+              },
+              "options__percent": {
+                "label": "Korting"
+              },
+              "options__star": {
+                "label": "Ster"
+              },
+              "options__leaf": {
+                "label": "Blad"
+              },
+              "options__heart": {
+                "label": "Hart"
+              },
+              "options__check": {
+                "label": "Vinkje"
+              },
+              "options__shield": {
+                "label": "Schild"
+              },
+              "options__clock": {
+                "label": "Klok"
+              }
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },
@@ -841,6 +1331,52 @@
         },
         "stack_caption": {
           "label": ""
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = themastandaard."
+        },
+        "header_layout": {
+          "content": "Lay-out (desktop)"
+        },
+        "desktop_layout": {
+          "label": "Indeling (desktop)",
+          "options__1": {
+            "label": "Tekst links / afbeelding rechts"
+          },
+          "options__2": {
+            "label": "Tekst rechts / afbeelding links"
+          }
+        },
+        "header_trust": {
+          "content": "Trust-badge (beoordeling)"
+        },
+        "trust_show": {
+          "label": "Trust-badge tonen"
+        },
+        "trust_image": {
+          "label": "Badge-afbeelding"
+        },
+        "trust_link": {
+          "label": "Link naar beoordelingen"
+        },
+        "trust_alt": {
+          "label": "Alt-/linktekst",
+          "info": "Leeg = standaardvertaling."
+        },
+        "trust_position_desktop": {
+          "label": "Positie (desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Positie (mobiel)"
+        },
+        "trust_pos_options": {
+          "top_left": "Linksboven",
+          "top_center": "Bovenaan midden",
+          "top_right": "Rechtsboven",
+          "bottom_left": "Linksonder",
+          "bottom_right": "Rechtsonder",
+          "hidden": "Verborgen"
         }
       },
       "blocks": {
@@ -866,6 +1402,20 @@
         },
         "menu": {
           "label": ""
+        },
+        "actions_header": {
+          "content": "Acties (Zoeken · Account · Verlanglijst · Winkelwagen)"
+        },
+        "show_search": {
+          "label": "Zoeken tonen",
+          "info": "Voorspellend zoeken gebruikt de zoekinstelling van het thema."
+        },
+        "show_wishlist": {
+          "label": "Verlanglijst tonen",
+          "info": "Lokaal per browser opgeslagen (geen account nodig)."
+        },
+        "show_cart": {
+          "label": "Winkelwagen tonen"
         },
         "show_account_link": {
           "label": ""
@@ -1890,6 +2440,10 @@
     "main-collection-banner": {
       "name": "Collectiebanner",
       "settings": {
+        "show_banner": {
+          "label": "Show banner",
+          "info": "Off = the entire category banner (heading/eyebrow/image) is hidden."
+        },
         "paragraph": {
           "content": "Voeg een beschrijving of afbeelding toe door je collectie bij te werken. [Meer informatie](https://help.shopify.com/manual/products/collections/collection-layout)"
         },
@@ -2046,7 +2600,13 @@
       }
     },
     "main-page": {
-      "name": "Pagina"
+      "name": "Pagina",
+      "settings": {
+        "custom_heading": "Custom heading",
+        "custom_heading_info": "Overrides the page title. Empty = automatic page title.",
+        "show_heading": "Show heading",
+        "show_content": "Show page content"
+      }
     },
     "main-password-footer": {
       "name": "Wachtwoord voettekst"
@@ -2509,6 +3069,17 @@
         }
       },
       "settings": {
+        "media_background": {
+          "label": "Product image background",
+          "info": "Background colour behind the product image. White = light card-like frame. Empty/transparent = no background/radius."
+        },
+        "media_corner_radius": {
+          "label": "Product image corner radius"
+        },
+        "media_inner_padding": {
+          "label": "Product image inner padding",
+          "info": "Optional spacing between image and card edge (0 = image fills the area)."
+        },
         "header": {
           "content": "Media",
           "info": "Meer informatie over [mediatypen](https://help.shopify.com/manual/products/product-media)"
@@ -3620,7 +4191,31 @@
       }
     },
     "main-account": {
-      "name": "Account"
+      "name": "Account",
+      "settings": {
+        "hero_header": "Points hero",
+        "cta_text": {
+          "label": "CTA text",
+          "info": "Leave empty for default “Redeem points”."
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "show_status_bar": {
+          "label": "Show status points bar"
+        },
+        "show_freebox_bar": {
+          "label": "Show free box bar"
+        },
+        "activity_header": "Activity",
+        "show_activity": {
+          "label": "Show activity feed"
+        },
+        "activity_heading": {
+          "label": "Activity heading",
+          "info": "Leave empty for default “Recent activity”."
+        }
+      }
     },
     "main-activate-account": {
       "name": "Accountactivering"
@@ -3845,6 +4440,419 @@
       },
       "presets": {
         "name": "Meerdere rijen"
+      }
+    },
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = thema-/merkstandaard."
+        },
+        "header_layout": {
+          "content": "Lay-out"
+        },
+        "image_ratio": {
+          "label": "Beeldverhouding",
+          "options__1": {
+            "label": "Staand (3:4)"
+          },
+          "options__2": {
+            "label": "Vierkant (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Kaarten per rij (desktop)"
+        },
+        "show_number": {
+          "label": "Kaarten automatisch nummeren"
+        },
+        "header_cta": {
+          "content": "Call-to-action"
+        },
+        "cta_show": {
+          "label": "CTA tonen"
+        },
+        "cta_text": {
+          "label": "CTA-tekst"
+        },
+        "cta_link": {
+          "label": "CTA-link"
+        },
+        "cta_style": {
+          "label": "CTA-stijl",
+          "options__1": {
+            "label": "Standaard (globale knop)"
+          },
+          "options__2": {
+            "label": "Primair"
+          },
+          "options__3": {
+            "label": "Secundair"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Stap",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Uitklapbare tekst"
+            },
+            "open_by_default": {
+              "label": "Standaard geopend"
+            }
+          }
+        }
+      }
+    },
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Koptekst"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "subheading": {
+          "label": "Subkop"
+        },
+        "subheading_size": {
+          "label": "Tekengrootte subkop"
+        },
+        "header_link": {
+          "content": "Link „Alles bekijken”"
+        },
+        "link_show": {
+          "label": "Link tonen"
+        },
+        "link_text": {
+          "label": "Linktekst"
+        },
+        "link_url": {
+          "label": "Link-URL"
+        },
+        "header_layout": {
+          "content": "Lay-out"
+        },
+        "columns_desktop": {
+          "label": "Kolommen (desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Tekengrootte tegelkop"
+        },
+        "tile_subheading_size": {
+          "label": "Tekengrootte tegelsubkop"
+        },
+        "badge_size": {
+          "label": "Tekengrootte badge"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Achtergrondkleur"
+            },
+            "text_color": {
+              "label": "Tekstkleur"
+            },
+            "image": {
+              "label": "Afbeelding"
+            },
+            "tile_heading": {
+              "label": "Tegelkop"
+            },
+            "tile_subheading": {
+              "label": "Tegelsubkop"
+            },
+            "header_badge": {
+              "content": "Badge (prijs)"
+            },
+            "badge_show": {
+              "label": "Badge tonen"
+            },
+            "badge_label": {
+              "label": "Badge regel 1"
+            },
+            "badge_price": {
+              "label": "Prijs"
+            },
+            "badge_compare": {
+              "label": "Vergelijkingsregel"
+            },
+            "badge_color": {
+              "label": "Badgekleur"
+            },
+            "badge_text_color": {
+              "label": "Badge-tekstkleur"
+            },
+            "header_label": {
+              "content": "Hoeklabel"
+            },
+            "label_show": {
+              "label": "Hoeklabel tonen"
+            },
+            "label_text": {
+              "label": "Labeltekst"
+            },
+            "header_button": {
+              "content": "Knop"
+            },
+            "product": {
+              "label": "Gekoppelde box (product)"
+            },
+            "collection": {
+              "label": "Gekoppelde collectie",
+              "info": "Alternatief voor product: knop linkt naar de collectiepagina."
+            },
+            "button_action": {
+              "label": "Knopactie",
+              "info": "Standaard = link (veilig voor abonnementsboxen).",
+              "options__1": {
+                "label": "Link naar box"
+              },
+              "options__2": {
+                "label": "Toevoegen aan winkelwagen"
+              }
+            },
+            "button_link": {
+              "label": "Link (bij actie = link)"
+            },
+            "selling_plan_id": {
+              "label": "Verkoopplan-ID (abonnement)",
+              "info": "Optioneel. Nodig voor abonnementsboxen bij toevoegen aan winkelwagen."
+            }
+          }
+        }
+      }
+    },
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Koptekst"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "heading_tag": {
+          "label": "Kop-element"
+        },
+        "heading_size": {
+          "label": "Tekengrootte kop"
+        },
+        "heading_alignment": {
+          "label": "Uitlijning kop",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Midden"
+          },
+          "options__3": {
+            "label": "Rechts"
+          }
+        },
+        "header_source": {
+          "content": "Bron"
+        },
+        "source": {
+          "label": "Kaartbron",
+          "options__1": {
+            "label": "Handmatige blokken"
+          },
+          "options__2": {
+            "label": "Collectie"
+          }
+        },
+        "collection": {
+          "label": "Collectie",
+          "info": "Gebruikt wanneer bron = collectie."
+        },
+        "products_limit": {
+          "label": "Aantal kaarten"
+        },
+        "header_cards": {
+          "content": "Kaarten"
+        },
+        "card_media_bg": {
+          "label": "Standaard mediakleur"
+        },
+        "card_heading_size": {
+          "label": "Tekengrootte kaarttitel"
+        },
+        "card_text_size": {
+          "label": "Tekengrootte subtitel/link"
+        },
+        "link_text_default": {
+          "label": "Standaard linktekst"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Productkaart",
+          "settings": {
+            "product": {
+              "label": "Product / box"
+            },
+            "title_override": {
+              "label": "Titel-override"
+            },
+            "subtitle": {
+              "label": "Subtitel"
+            },
+            "media_bg": {
+              "label": "Mediakleur"
+            }
+          }
+        },
+        "custom": {
+          "name": "Vrije kaart",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "media_bg": {
+              "label": "Mediakleur"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "subtitle": {
+              "label": "Subtitel"
+            },
+            "link_text": {
+              "label": "Linktekst"
+            },
+            "link_url": {
+              "label": "Link-URL"
+            }
+          }
+        }
+      }
+    },
+    "bn-box-inhalt": {
+      "name": "Brandnooz box-inhoud",
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "headline": {
+          "label": "Kop"
+        },
+        "headline_tag": {
+          "label": "Kop-tag (SEO)"
+        },
+        "headline_bold": {
+          "label": "Kop vet"
+        },
+        "headline_italic": {
+          "label": "Kop cursief"
+        },
+        "header_media": {
+          "content": "Afbeelding"
+        },
+        "image": {
+          "label": "Afbeelding",
+          "info": "Zuivere productfoto zonder ingebrande tekst – tekst komt uit het thema."
+        },
+        "image_position": {
+          "label": "Afbeeldingspositie (desktop)",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "header_style": {
+          "content": "Kleuren"
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = transparant."
+        },
+        "icon_color": {
+          "label": "Icoonkleur",
+          "info": "Leeg = merkaccent."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = themastandaard."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Categorie",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__snacks": {
+                "label": "Snacks & zoet"
+              },
+              "options__getraenke": {
+                "label": "Dranken"
+              },
+              "options__fruehstueck": {
+                "label": "Ontbijt"
+              },
+              "options__kochen_backen": {
+                "label": "Koken & bakken"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie & vegan"
+              },
+              "options__drogerie": {
+                "label": "Drogisterij & non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Brandnooz box-inhoud"
       }
     }
   }

@@ -10,18 +10,34 @@
   Sale/Sold-Out-Badges sind separate Anzeigen unten ueber dem Add-Button.
 
   Erwartet: product im Liquid-Scope.
+
+  Optionale Showcase-Params (Default = bisheriges Verhalten, andere Caller unberuehrt):
+    new_days        — Auto-NEU-Fenster in Tagen (Default 30)
+    new_text        — NEU-Label-Text (Default Translation badge_new)
+    new_color       — NEU-Badge-Hintergrund (Hex, Default Schema-Gruen)
+    new_text_color  — NEU-Badge-Textfarbe (Hex)
+    limited_text    — LIMITIERT-Label (Tag „limitiert"); leer = LIMITIERT-Badge aus
+    limited_color / limited_text_color — LIMITIERT-Badge-Farben (Hex)
 {%- endcomment -%}
 
 {%- liquid
   assign product_tags_downcase = product.tags | join: '|' | downcase
   assign tag_list = product_tags_downcase | split: '|'
 
+  assign new_days = new_days | default: 30
+  assign limited_text = limited_text | default: ''
+
+  assign show_limited = false
+  if limited_text != blank and tag_list contains 'limitiert'
+    assign show_limited = true
+  endif
+
   assign show_new = false
   if tag_list contains 'neu'
     assign show_new = true
   else
     assign days_since_created = 'now' | date: '%s' | minus: product.created_at | date: '%s' | divided_by: 86400
-    if days_since_created > 0 and days_since_created < 30
+    if days_since_created > 0 and days_since_created < new_days
       assign show_new = true
     endif
   endif
@@ -46,11 +62,39 @@
   endif
 -%}
 
-{%- if show_new or show_free_shipping or notice_text != '' -%}
+{%- liquid
+  capture new_badge_style
+    if new_color != blank
+      echo 'background:' | append: new_color | append: ';'
+    endif
+    if new_text_color != blank
+      echo 'color:' | append: new_text_color | append: ';'
+    endif
+  endcapture
+  capture limited_badge_style
+    if limited_color != blank
+      echo 'background:' | append: limited_color | append: ';'
+    endif
+    if limited_text_color != blank
+      echo 'color:' | append: limited_text_color | append: ';'
+    endif
+  endcapture
+-%}
+
+{%- if show_limited or show_new or show_free_shipping or notice_text != '' -%}
   <ul class="brandnooz-product-card__badge-stack" aria-label="{{ 'brandnooz.product_card.link_aria' | t: title: product.title }}">
+    {%- if show_limited -%}
+      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--limited"{% if limited_badge_style != blank %} style="{{ limited_badge_style }}"{% endif %}>
+        {{- limited_text | escape -}}
+      </li>
+    {%- endif -%}
     {%- if show_new -%}
-      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--new">
-        {{- 'brandnooz.product_card.badge_new' | t -}}
+      <li class="brandnooz-product-card__badge brandnooz-product-card__badge--new"{% if new_badge_style != blank %} style="{{ new_badge_style }}"{% endif %}>
+        {%- if new_text != blank -%}
+          {{- new_text | escape -}}
+        {%- else -%}
+          {{- 'brandnooz.product_card.badge_new' | t -}}
+        {%- endif -%}
       </li>
     {%- endif -%}
     {%- if show_free_shipping -%}

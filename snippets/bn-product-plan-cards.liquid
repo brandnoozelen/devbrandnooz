@@ -1,0 +1,89 @@
+{%- comment -%}
+  Brandnooz PDP — Plan-Karten aus dem EINEN Varianten-Option (z. B. „Laufzeit":
+  1 Monat / 6 Monate / 12 Monate). Jede Option = invertierbare Karte mit Preis
+  (bei Abo-Produkten „… / Monat"), guenstigste = „Besonders beliebt".
+
+  Struktur spiegelt Dawns <variant-radios>, damit die Auswahl automatisch die
+  Variante (hidden id + Preis) via Dawn-JS setzt — kein neues globales JS.
+
+  Akzeptiert: product, section. Nur fuer Produkte mit genau EINEM echten Option.
+  Styling: assets/bn-product.css.
+{%- endcomment -%}
+{%- liquid
+  assign opt = product.options_with_values | first
+  assign product_form_id = 'product-form-' | append: section.id
+  assign has_plans = false
+  if product.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+  assign min_price = 2147483647
+  for v in product.variants
+    if v.price < min_price
+      assign min_price = v.price
+    endif
+  endfor
+-%}
+<variant-radios
+  id="variant-radios-{{ section.id }}"
+  class="no-js-hidden bn-product__plan-cards{% unless section.settings.bn_plan_show_subtitle %} bn-product--hide-plan-subtitle{% endunless %}"
+  data-section="{{ section.id }}"
+  data-url="{{ product.url }}"
+>
+  <fieldset class="bn-product__plan-fieldset">
+    <legend class="visually-hidden">{{ opt.name }}</legend>
+    {%- for value in opt.values -%}
+      {%- assign vmatch = product.variants | where: 'option1', value | first -%}
+      {%- assign card_id = section.id | append: '-1-' | append: forloop.index0 -%}
+      {%- assign is_reco = false -%}
+      {%- if vmatch and vmatch.price == min_price -%}
+        {%- assign is_reco = true -%}
+      {%- endif -%}
+      <input
+        type="radio"
+        id="{{ card_id }}"
+        name="{{ opt.name }}"
+        value="{{ value | escape }}"
+        form="{{ product_form_id }}"
+        class="bn-product__plan-radio{% unless vmatch.available %} disabled{% endunless %}"
+        {% if is_reco %}checked data-bn-reco{% endif %}
+      >
+      <label for="{{ card_id }}" class="bn-product__plan-card{% if is_reco %} is-recommended{% endif %}">
+        <span class="bn-product__plan-card-main">
+          <span class="bn-product__plan-card-title">{{ value }}</span>
+          {%- if is_reco -%}
+            <span class="bn-product__plan-card-flag">{{ 'products.product.bn_recommended' | t }}</span>
+          {%- endif -%}
+        </span>
+        <span class="bn-product__plan-card-price">
+          {{ vmatch.price | money }}{% if has_plans %} {{ 'products.product.bn_per_month' | t }}{% endif %}
+        </span>
+      </label>
+    {%- endfor -%}
+  </fieldset>
+  <script type="application/json">
+    {{ product.variants | json }}
+  </script>
+</variant-radios>
+<script>
+  (function () {
+    var id = 'variant-radios-{{ section.id }}';
+    function sync() {
+      var vr = document.getElementById(id);
+      if (!vr) return;
+      var reco = vr.querySelector('input[data-bn-reco]');
+      if (reco) reco.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Warten bis BEIDE Custom-Elements definiert/upgegradet sind — sonst ruft
+    // global.js removeErrorMessage() ein noch nicht upgegradetes <product-form> auf.
+    if (window.customElements && customElements.whenDefined) {
+      Promise.all([
+        customElements.whenDefined('variant-radios'),
+        customElements.whenDefined('product-form'),
+      ]).then(function () {
+        requestAnimationFrame(sync);
+      });
+    } else {
+      window.addEventListener('load', sync);
+    }
+  })();
+</script>

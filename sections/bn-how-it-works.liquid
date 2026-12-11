@@ -1,0 +1,316 @@
+{%- comment -%}
+  bn-how-it-works — „How it works" mit aufklappbaren Bild-Karten.
+
+  Headline-Zeile mit CTA oben rechts (Desktop) bzw. CTA unter den Karten (Mobil),
+  darunter Step-Karten als Grid (Desktop) bzw. Scroll-Snap-Slider (Mobil: 2 + Peek).
+  Jede Karte ist ein natives `<details>` (Bild-Overlay + Nummer/Titel + `+/−`,
+  Panel mit Zusatztext). Mehrere Karten gleichzeitig offen erlaubt.
+
+  Eine DOM-Struktur, per CSS-Grid-Areas umgeschichtet (CTA = ein Element, keine
+  Duplizierung). Reines Scroll-Snap → kein JS. Reuse: Dawn `.button`, `icon-arrow`.
+
+  Regel 22 (kein innerHTML) · 28 (externes CSS, settings-gebundene Custom-Props) ·
+  31-33 (i18n) · 37-40 (A11y: <details>, role=list, Fokus, aria-hidden Deko).
+{%- endcomment -%}
+
+{{ 'bn-how-it-works.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_id = 'bn-hiw-heading-' | append: section.id
+  assign columns = section.settings.columns_desktop | default: 3
+
+  assign ratio_value = '3 / 4'
+  if section.settings.image_ratio == 'square'
+    assign ratio_value = '1 / 1'
+  endif
+
+  assign is_slider = false
+  if section.blocks.size > columns
+    assign is_slider = true
+  endif
+
+  assign cards_class = 'bn-hiw__cards'
+  if is_slider
+    assign cards_class = cards_class | append: ' bn-hiw__cards--slider'
+  endif
+
+  assign cta_classes = 'button'
+  if section.settings.cta_style == 'secondary'
+    assign cta_classes = 'button button--secondary'
+  endif
+
+  assign has_cta = false
+  if section.settings.cta_show and section.settings.cta_text != blank and section.settings.cta_link != blank
+    assign has_cta = true
+  endif
+
+  capture root_style
+    if section.settings.background_color != blank
+      echo '--bn-hiw-bg:' | append: section.settings.background_color | append: ';'
+    endif
+    echo '--bn-hiw-heading-size:' | append: section.settings.heading_size | append: 'px;'
+    echo '--bn-hiw-ratio:' | append: ratio_value | append: ';'
+    echo '--bn-hiw-cols:' | append: columns | append: ';'
+  endcapture
+-%}
+
+<section class="bn-hiw" style="{{ root_style | strip }}" aria-labelledby="{{ heading_id }}">
+  <div class="bn-hiw__inner{% if has_cta %} bn-hiw__inner--has-cta{% endif %}">
+    {%- if section.settings.heading != blank -%}
+      {% render 'brandnooz-text',
+        role: 'heading',
+        text: section.settings.heading,
+        tag: section.settings.heading_tag,
+        default_tag: 'h2',
+        class: 'bn-hiw__heading',
+        id: heading_id,
+        size: section.settings.heading_size
+      %}
+    {%- else -%}
+      <h2 id="{{ heading_id }}" class="bn-hiw__heading visually-hidden">
+        {{ 'brandnooz.how_it_works.heading_fallback' | t }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="{{ cards_class }}" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- liquid
+              assign panel_id = 'bn-hiw-panel-' | append: section.id | append: '-' | append: block.id
+              assign summary_id = 'bn-hiw-summary-' | append: section.id | append: '-' | append: block.id
+              assign img_alt = block.settings.image.alt | default: block.settings.title
+            -%}
+            <details
+              class="bn-hiw__card"
+              role="listitem"
+              {% if block.settings.open_by_default %}open{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              <summary id="{{ summary_id }}" class="bn-hiw__summary">
+                <span class="bn-hiw__media">
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 800
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '275, 400, 550, 800',
+                        sizes: '(min-width: 750px) 25vw, 45vw',
+                        alt: img_alt,
+                        class: 'bn-hiw__image'
+                    }}
+                  {%- endif -%}
+                  <span class="bn-hiw__scrim" aria-hidden="true"></span>
+                </span>
+                <span class="bn-hiw__label">
+                  <span class="bn-hiw__label-text">
+                    {%- if section.settings.show_number -%}
+                      <span class="bn-hiw__num">{{ forloop.index }}</span>
+                    {%- endif -%}
+                    <span class="bn-hiw__title">{{ block.settings.title | escape }}</span>
+                  </span>
+                  <span class="bn-hiw__indicator" aria-hidden="true"></span>
+                </span>
+              </summary>
+              {%- if block.settings.text != blank -%}
+                <div class="bn-hiw__panel" id="{{ panel_id }}" role="region" aria-labelledby="{{ summary_id }}">
+                  {{ block.settings.text }}
+                </div>
+              {%- endif -%}
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if has_cta -%}
+      <a href="{{ section.settings.cta_link }}" class="bn-hiw__cta {{ cta_classes }}">
+        <span class="bn-hiw__cta-text">{{ section.settings.cta_text | escape }}</span>
+        {%- render 'icon-arrow' -%}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bn-how-it-works.name",
+  "tag": "section",
+  "class": "section-bn-how-it-works",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.bn-how-it-works.settings.header_content.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.bn-how-it-works.settings.heading.label",
+      "default": "How it works"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:sections.bn-how-it-works.settings.heading_tag.label",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:sections.bn-how-it-works.settings.heading_size.label",
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.bn-how-it-works.settings.background_color.label",
+      "info": "t:sections.bn-how-it-works.settings.background_color.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-how-it-works.settings.header_layout.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.bn-how-it-works.settings.image_ratio.label",
+      "default": "portrait",
+      "options": [
+        { "value": "portrait", "label": "t:sections.bn-how-it-works.settings.image_ratio.options__1.label" },
+        { "value": "square", "label": "t:sections.bn-how-it-works.settings.image_ratio.options__2.label" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.bn-how-it-works.settings.columns_desktop.label",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_number",
+      "label": "t:sections.bn-how-it-works.settings.show_number.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bn-how-it-works.settings.header_cta.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "cta_show",
+      "label": "t:sections.bn-how-it-works.settings.cta_show.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.bn-how-it-works.settings.cta_text.label",
+      "default": "TRY US TODAY"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.bn-how-it-works.settings.cta_link.label"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "t:sections.bn-how-it-works.settings.cta_style.label",
+      "default": "inherit",
+      "options": [
+        { "value": "inherit", "label": "t:sections.bn-how-it-works.settings.cta_style.options__1.label" },
+        { "value": "primary", "label": "t:sections.bn-how-it-works.settings.cta_style.options__2.label" },
+        { "value": "secondary", "label": "t:sections.bn-how-it-works.settings.cta_style.options__3.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.bn-how-it-works.blocks.step.name",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.bn-how-it-works.blocks.step.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.bn-how-it-works.blocks.step.settings.title.label",
+          "default": "Step title"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:sections.bn-how-it-works.blocks.step.settings.text.label",
+          "default": "Describe this step in one or two short sentences."
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "t:sections.bn-how-it-works.blocks.step.settings.open_by_default.label",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bn-how-it-works.presets.name",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Choose your meals",
+            "text": "From a weekly changing menu of restaurant-quality feasts.",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "We get cooking",
+            "text": "Our chefs do the hard work for you, cooking sauces, dressings and garnishes from scratch."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Delivered nationwide",
+            "text": "Everything arrives cold in a fully recyclable, insulated box."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Ready in minutes",
+            "text": "You simply finish and serve your meals, from pack to plate in minutes."
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

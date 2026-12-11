@@ -28,6 +28,194 @@
   assign effective_section_id = section_id | default: section.id | default: 'card'
   assign card_title_id = 'brandnooz-product-card-title-' | append: effective_section_id | append: '-' | append: card_product.id
 
+  comment
+    Optionale Card-Modifier (Box-Showcase): Farbschema, Format, Block-Badge.
+    Ohne diese Params bleibt das Standard-Karten-Layout (KoRo, weiss) unverändert.
+  endcomment
+  assign card_scheme = card_scheme | default: ''
+  assign card_format = card_format | default: ''
+  assign block_badge_text = block_badge_text | default: ''
+  assign block_badge_color = block_badge_color | default: 'gruen'
+  assign show_rating = show_rating | default: false
+
+  comment
+    Produkt-Showcase-Modus (Einzelprodukt-Karte wie im Live-Shop).
+    Alle Params default-aus → bestehende Box-/Collection-Caller unveraendert.
+      show_vendor_weight  — Zeile „Marke | Gramm" unter dem Titel
+      show_unit_price     — Grundpreis „xx € / kg" unter dem Preis
+      rating_source       — okendo | trusted_shops | none
+      card_ratio          — portrait (Default 4:5) | square (1:1)
+      card_cart_bg / _fg  — Warenkorb-Button-Farben (Section-weit)
+  endcomment
+  assign show_vendor_weight = show_vendor_weight | default: false
+  assign show_unit_price = show_unit_price | default: false
+  assign rating_source = rating_source | default: 'okendo'
+  assign okendo_subscriber_id = okendo_subscriber_id | default: ''
+  assign trusted_shops_id = trusted_shops_id | default: ''
+  assign card_ratio = card_ratio | default: ''
+  assign card_tile_bg = card_tile_bg | default: ''
+  assign card_cart_bg = card_cart_bg | default: ''
+  assign card_cart_fg = card_cart_fg | default: ''
+
+  # Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges.
+  assign badge_new_text = badge_new_text | default: ''
+  assign badge_new_color = badge_new_color | default: ''
+  assign badge_new_text_color = badge_new_text_color | default: ''
+  assign badge_new_days = badge_new_days | default: 30
+  assign badge_limited_text = badge_limited_text | default: ''
+  assign badge_limited_color = badge_limited_color | default: ''
+  assign badge_limited_text_color = badge_limited_text_color | default: ''
+
+  # Marke | Gramm: Variantengewicht bevorzugt, sonst Metafeld custom.weight.
+  assign card_variant = card_product.selected_or_first_available_variant
+  assign weight_display = ''
+  if card_variant.weight > 0
+    assign weight_display = card_variant.weight | weight_with_unit: card_variant.weight_unit
+  elsif card_product.metafields.custom.weight != blank
+    assign weight_display = card_product.metafields.custom.weight
+  endif
+
+  assign vendor_weight_line = ''
+  if card_product.vendor != blank and weight_display != blank
+    assign vendor_weight_line = card_product.vendor | append: ' | ' | append: weight_display
+  elsif card_product.vendor != blank
+    assign vendor_weight_line = card_product.vendor
+  elsif weight_display != blank
+    assign vendor_weight_line = weight_display
+  endif
+
+  assign unit_measure = card_variant.unit_price_measurement
+  assign has_unit_price = false
+  if show_unit_price and unit_measure != blank and unit_measure.reference_unit != blank
+    assign has_unit_price = true
+  endif
+
+  comment
+    Frei wählbare Karten-Farben (Section-Settings) überschreiben das Schema.
+    card_bg/card_fg/card_dome sind Hex-Werte aus color-Settings.
+  endcomment
+  assign card_bg = card_bg | default: ''
+  assign card_fg = card_fg | default: ''
+  assign card_dome = card_dome | default: ''
+
+  comment
+    Warenkorb-Button frei einfärbbar (Section A/B-Varianten). Ohne diese
+    Params fällt der Button auf card_fg/card_bg zurück (abwärtskompatibel).
+  endcomment
+  assign card_button_bg = card_button_bg | default: ''
+  assign card_button_fg = card_button_fg | default: ''
+
+  comment
+    Produktüberschrift + Wunschlisten-Herz separat einfärbbar. Ohne diese
+    Params fallen beide auf die allgemeine On-Card-Farbe card_fg zurück.
+  endcomment
+  assign card_title_color = card_title_color | default: ''
+  assign card_heart = card_heart | default: ''
+
+  comment
+    Meta-Text unter der Karte (Preis/Subline/Warenwert) + Angebots-Headline
+    separat einfärbbar. Ohne diese Params greift die lesbare Default-Textfarbe
+    (--card-text = Theme-Textfarbe) aus brandnooz-product-card.css.
+  endcomment
+  assign card_text_color = card_text_color | default: ''
+  assign card_offer_color = card_offer_color | default: ''
+
+  comment
+    Titel-Überschrift: Tag H1–H6 frei wählbar, 'none' = ausblenden.
+    card_title_size (px) skaliert die Schrift.
+  endcomment
+  assign card_title_tag = card_title_tag | default: 'h3'
+  assign card_title_size = card_title_size | default: ''
+
+  assign is_scheme = false
+  if card_scheme != blank or card_bg != blank
+    assign is_scheme = true
+  endif
+
+  assign show_card_title = true
+  if card_title_tag == 'none'
+    assign show_card_title = false
+  endif
+
+  comment
+    Angebots-Headline an-/abschaltbar (Section-Setting). Default true, damit
+    Sections ohne diesen Param (Box-Showcase) unverändert weiter anzeigen.
+  endcomment
+  unless show_offer_headline == false
+    assign show_offer_headline = true
+  endunless
+
+  comment
+    Offer-Headline: Produkt-Metafeld savings_label hat Vorrang, sonst der
+    durchgereichte Section-Default (offer_headline).
+  endcomment
+  assign offer_headline = card_product.metafields.brandnooz.savings_label.value | default: offer_headline
+
+  assign card_modifiers = ''
+  if is_scheme
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--scheme'
+  endif
+  if card_scheme != blank
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--' | append: card_scheme
+  endif
+  if card_format == 'quadrat'
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--quadrat'
+  elsif card_format == 'hoch'
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--hoch'
+  endif
+  if card_ratio == 'square'
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--ratio-square'
+  endif
+
+  # Inline-Style für frei gewählte Farben + Titel-Größe (überschreibt Schema-Tokens).
+  capture card_inline_style
+    if card_bg != blank
+      echo '--card-bg:' | append: card_bg | append: ';--card-bg-2:' | append: card_bg | append: ';--card-button-fg:' | append: card_bg | append: ';'
+    endif
+    if card_fg != blank
+      echo '--card-fg:' | append: card_fg | append: ';--card-button-bg:' | append: card_fg | append: ';'
+    endif
+    if card_button_bg != blank
+      echo '--card-button-bg:' | append: card_button_bg | append: ';'
+    endif
+    if card_button_fg != blank
+      echo '--card-button-fg:' | append: card_button_fg | append: ';'
+    endif
+    if card_tile_bg != blank
+      echo '--card-tile-bg:' | append: card_tile_bg | append: ';'
+    endif
+    if card_cart_bg != blank
+      echo '--card-cart-bg:' | append: card_cart_bg | append: ';'
+    endif
+    if card_cart_fg != blank
+      echo '--card-cart-fg:' | append: card_cart_fg | append: ';'
+    endif
+    if card_title_color != blank
+      echo '--card-title-color:' | append: card_title_color | append: ';'
+    endif
+    if card_heart != blank
+      echo '--card-heart:' | append: card_heart | append: ';'
+    endif
+    if card_text_color != blank
+      echo '--card-text:' | append: card_text_color | append: ';'
+    endif
+    if card_offer_color != blank
+      echo '--card-offer-color:' | append: card_offer_color | append: ';'
+    endif
+    if card_dome != blank
+      echo '--card-arch:' | append: card_dome | append: ';'
+    endif
+    if card_title_size != blank
+      echo '--card-title-size:' | append: card_title_size | append: 'px;'
+    endif
+    if card_title_font == 'body'
+      echo '--card-title-font:var(--font-body-family);'
+    endif
+    if card_title_bold == false
+      echo '--card-title-weight:400;'
+    endif
+  endcapture
+
   assign target_value_metafield = card_product.metafields.brandnooz.target_value_of_goods
   assign contents_count = card_product.metafields.brandnooz.box_contents_count.value
   assign subline = card_product.metafields.brandnooz.box_subline | default: card_product.metafields.brandnooz.short_description
@@ -66,14 +254,37 @@
 -%}
 
 <article
-  class="brandnooz-product-card"
+  class="brandnooz-product-card{{ card_modifiers }}"
   data-product-id="{{ card_product.id }}"
-  aria-labelledby="{{ card_title_id }}"
+  {% if show_card_title %}aria-labelledby="{{ card_title_id }}"{% else %}aria-label="{{ card_product.title | escape }}"{% endif %}
+  {% if card_inline_style != blank %}style="{{ card_inline_style | strip }}"{% endif %}
 >
   <div class="brandnooz-product-card__art">
-    {%- render 'brandnooz-product-badges', product: card_product -%}
+    {%- comment -%}
+      __media trägt Hintergrund/Maske (Notch). Der Cart-Button liegt als
+      Geschwister daneben, damit ihn die Maske NICHT mit ausstanzt.
+    {%- endcomment -%}
+    <div class="brandnooz-product-card__media">
+    {%- if block_badge_text != blank -%}
+      <span class="brandnooz-product-card__block-badge brandnooz-product-card__block-badge--{{ block_badge_color }}">
+        {{- block_badge_text | escape -}}
+      </span>
+    {%- endif -%}
 
-    {%- render 'brandnooz-wishlist-button', product: card_product -%}
+    {%- render 'brandnooz-product-badges',
+        product: card_product,
+        new_days: badge_new_days,
+        new_text: badge_new_text,
+        new_color: badge_new_color,
+        new_text_color: badge_new_text_color,
+        limited_text: badge_limited_text,
+        limited_color: badge_limited_color,
+        limited_text_color: badge_limited_text_color
+    -%}
+
+    {%- unless show_wishlist == false -%}
+      {%- render 'brandnooz-wishlist-button', product: card_product -%}
+    {%- endunless -%}
 
     <a
       href="{{ card_product.url }}"
@@ -125,43 +336,115 @@
         {%- endif -%}
       </div>
     {%- endif -%}
-
-    <div class="brandnooz-product-card__add-wrap">
-      {%- render 'brandnooz-card-add-button', product: card_product -%}
     </div>
+
+    {%- comment -%} Shared-Button positioniert sich selbst (`.bn-cart`) unten in `.__art`. {%- endcomment -%}
+    {%- render 'brandnooz-card-add-button', product: card_product, cart_bg: card_cart_bg, cart_fg: card_cart_fg -%}
   </div>
 
   <div class="brandnooz-product-card__meta">
-    {%- if show_vendor and card_product.vendor != blank -%}
-      <p class="brandnooz-product-card__vendor">{{ card_product.vendor | escape }}</p>
-    {%- endif -%}
+    {%- if is_scheme -%}
+      {%- comment -%} Vorlagen-Layout: Titel, Rating, Angebots-Headline, Beschreibung, Preis + Warenwert. {%- endcomment -%}
+      {%- if show_card_title -%}
+        <{{ card_title_tag }} id="{{ card_title_id }}" class="brandnooz-product-card__title">
+          <a href="{{ card_product.url }}" class="brandnooz-product-card__title-link">
+            {{- card_product.title | escape -}}
+          </a>
+        </{{ card_title_tag }}>
+      {%- endif -%}
 
-    <h3 id="{{ card_title_id }}" class="brandnooz-product-card__title">
-      <a href="{{ card_product.url }}" class="brandnooz-product-card__title-link">
-        {{- card_product.title | escape -}}
-      </a>
-    </h3>
+      {%- if show_rating -%}
+        <div
+          class="brandnooz-product-card__rating"
+          data-oke-star-rating
+          data-oke-reviews-product-id="shopify-{{ card_product.id }}"
+        ></div>
+      {%- endif -%}
 
-    {%- if subline != blank -%}
-      <p class="brandnooz-product-card__subline">{{ subline | escape }}</p>
-    {%- elsif show_contents_count and contents_count != blank and contents_count > 0 -%}
-      <p class="brandnooz-product-card__subline">
-        {{- 'brandnooz.box.contents_count' | t: count: contents_count -}}
+      {%- if show_offer_headline and offer_headline != blank -%}
+        <p class="brandnooz-product-card__offer-headline">{{ offer_headline | escape }}</p>
+      {%- endif -%}
+
+      {%- if subline != blank -%}
+        <p class="brandnooz-product-card__offer-text">{{ subline | escape | newline_to_br }}</p>
+      {%- endif -%}
+
+      <div class="brandnooz-product-card__price-row">
+        <p class="brandnooz-product-card__price">
+          {%- if show_from_price -%}
+            {{ 'brandnooz.product_card.from_price_html' | t: price: card_product.price_min | money }}
+          {%- else -%}
+            <strong>{{ card_product.price | money }}</strong>
+          {%- endif -%}
+          {%- if is_subscription -%}
+            <small class="brandnooz-product-card__price-suffix">{{ 'brandnooz.box_showcase.per_month' | t }}</small>
+          {%- endif -%}
+        </p>
+        {%- if target_value_amount > 0 -%}
+          <span class="brandnooz-product-card__warenwert">
+            {{- 'brandnooz.box.target_value_label' | t }}: {{ target_value_metafield -}}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      {%- if show_rating -%}
+        {%- render 'brandnooz-card-rating',
+            product: card_product,
+            rating_source: rating_source,
+            okendo_subscriber_id: okendo_subscriber_id,
+            trusted_shops_id: trusted_shops_id
+        -%}
+      {%- endif -%}
+
+      {%- if show_vendor and card_product.vendor != blank and show_vendor_weight == false -%}
+        <p class="brandnooz-product-card__vendor">{{ card_product.vendor | escape }}</p>
+      {%- endif -%}
+
+      <h3 id="{{ card_title_id }}" class="brandnooz-product-card__title">
+        <a href="{{ card_product.url }}" class="brandnooz-product-card__title-link">
+          {{- card_product.title | escape -}}
+        </a>
+      </h3>
+
+      {%- if show_vendor_weight -%}
+        {%- if vendor_weight_line != blank -%}
+          <p class="brandnooz-product-card__vendor-weight">{{ vendor_weight_line | escape }}</p>
+        {%- endif -%}
+      {%- elsif subline != blank -%}
+        <p class="brandnooz-product-card__subline">{{ subline | escape }}</p>
+      {%- elsif show_contents_count and contents_count != blank and contents_count > 0 -%}
+        <p class="brandnooz-product-card__subline">
+          {{- 'brandnooz.box.contents_count' | t: count: contents_count -}}
+        </p>
+      {%- endif -%}
+
+      <p class="brandnooz-product-card__price">
+        {%- if show_from_price -%}
+          {{ 'brandnooz.product_card.from_price_html' | t: price: card_product.price_min | money }}
+        {%- else -%}
+          <strong>{{ card_product.price | money }}</strong>
+        {%- endif -%}
+        {%- if is_subscription -%}
+          <small class="brandnooz-product-card__price-suffix">{{ 'brandnooz.box_showcase.per_month' | t }}</small>
+        {%- endif -%}
+        {%- if is_on_sale -%}
+          <s class="brandnooz-product-card__compare-at">{{ card_product.compare_at_price | money }}</s>
+        {%- endif -%}
       </p>
-    {%- endif -%}
 
-    <p class="brandnooz-product-card__price">
-      {%- if show_from_price -%}
-        {{ 'brandnooz.product_card.from_price_html' | t: price: card_product.price_min | money }}
-      {%- else -%}
-        <strong>{{ card_product.price | money }}</strong>
+      {%- if has_unit_price -%}
+        <small class="brandnooz-product-card__unit-price">
+          <span>{{ card_variant.unit_price | money }}</span>
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+          <span>
+            {%- if unit_measure.reference_value != 1 -%}
+              {{- unit_measure.reference_value }}&nbsp;
+            {%- endif -%}
+            {{- unit_measure.reference_unit -}}
+          </span>
+        </small>
       {%- endif -%}
-      {%- if is_subscription -%}
-        <small class="brandnooz-product-card__price-suffix">{{ 'brandnooz.box_showcase.per_month' | t }}</small>
-      {%- endif -%}
-      {%- if is_on_sale -%}
-        <s class="brandnooz-product-card__compare-at">{{ card_product.compare_at_price | money }}</s>
-      {%- endif -%}
-    </p>
+    {%- endif -%}
   </div>
 </article>

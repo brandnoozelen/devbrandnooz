@@ -216,17 +216,25 @@
           {%- else -%}
             <div class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
+              {%- assign search_schemes = 'mint,dunkelgruen' | split: ',' -%}
               <ul class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop" role="list">
                 {%- for item in search.results -%}
                   {%- assign lazy_load = false -%}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
+                  {%- assign search_scheme_index = forloop.index0 | modulo: search_schemes.size -%}
+                  {%- assign search_scheme = search_schemes[search_scheme_index] | strip -%}
                   <li class="grid__item">
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
                         {% render 'brandnooz-box-card',
                           box: item,
+                          card_scheme: search_scheme,
+                          card_button_bg: section.settings.card_button,
+                          card_button_fg: section.settings.card_button_icon,
+                          card_format: 'hoch',
+                          show_rating: true,
                           section_id: section.id,
                           section: section
                         %}
@@ -326,9 +334,29 @@
     {
       "type": "checkbox",
       "id": "show_rating",
-      "default": false,
+      "default": true,
       "label": "t:sections.main-search.settings.show_rating.label",
       "info": "t:sections.main-search.settings.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "Warenkorb-Button (alle Karten)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Gilt einheitlich für alle Produkt-Karten in den Suchergebnissen."
+    },
+    {
+      "type": "color",
+      "id": "card_button",
+      "label": "Button-Hintergrund",
+      "default": "#25b590"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon",
+      "label": "Button-Icon",
+      "default": "#01322c"
     },
     {
       "type": "header",

@@ -1,0 +1,73 @@
+{%- comment -%}
+  Rendert einen einzelnen Ankündigungsleisten-Block (Icon + gestylter Text,
+  optional als Link). Hält die Logik aus der Section heraus (Regel 8/10).
+
+  Parameter:
+    block (Object) — der Section-Block (Typ: announcement | icon_text | free_shipping)
+{%- endcomment -%}
+
+{%- liquid
+  assign s = block.settings
+
+  # Icon-Markup bestimmen
+  assign icon_markup = ''
+  if block.type == 'icon_text'
+    if s.icon_type == 'preset'
+      capture icon_markup
+        render 'brandnooz-bar-icon', icon: s.icon
+      endcapture
+    elsif s.icon_type == 'custom' and s.custom_icon != blank
+      capture icon_markup
+        echo s.custom_icon | image_url: width: 112 | image_tag: width: 28, height: 28, loading: 'lazy', class: 'brandnooz-bar__icon-img', alt: ''
+      endcapture
+    endif
+  elsif block.type == 'free_shipping'
+    capture icon_markup
+      render 'brandnooz-bar-icon', icon: s.icon
+    endcapture
+  endif
+
+  # Inline-Textstil aus den Block-Einstellungen
+  capture block_style
+    if s.font_size > 0
+      echo 'font-size:' | append: s.font_size | append: 'px;'
+    endif
+    if s.text_color != blank
+      echo 'color:' | append: s.text_color | append: ';'
+    endif
+    if s.bold
+      echo 'font-weight:700;'
+    endif
+    if s.italic
+      echo 'font-style:italic;'
+    endif
+    if s.underline
+      echo 'text-decoration:underline;'
+    endif
+    if s.alignment != blank and s.alignment != 'auto'
+      echo 'text-align:' | append: s.alignment | append: ';'
+    endif
+  endcapture
+  assign block_style = block_style | strip
+-%}
+
+{%- capture block_inner -%}
+  {%- if icon_markup != blank -%}
+    <span class="brandnooz-bar__icon">{{ icon_markup }}</span>
+  {%- endif -%}
+  <span class="brandnooz-bar__text">
+    {%- if block.type == 'icon_text' -%}
+      {{ s.text }}
+    {%- else -%}
+      {{ s.text | escape }}
+    {%- endif -%}
+  </span>
+{%- endcapture -%}
+
+<div class="brandnooz-bar__block brandnooz-bar__block--{{ block.type }}" {{ block.shopify_attributes }}>
+  {%- if s.link != blank -%}
+    <a href="{{ s.link }}" class="brandnooz-bar__link"{% if block_style != blank %} style="{{ block_style }}"{% endif %}>{{ block_inner }}</a>
+  {%- else -%}
+    <span class="brandnooz-bar__content"{% if block_style != blank %} style="{{ block_style }}"{% endif %}>{{ block_inner }}</span>
+  {%- endif -%}
+</div>

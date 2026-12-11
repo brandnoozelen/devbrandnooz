@@ -50,10 +50,19 @@
   {%- assign has_masthead = true -%}
 {%- endif -%}
 
+{%- capture footer_type_style -%}
+  {%- if section.settings.heading_color != blank %}--footer-heading-color:{{ section.settings.heading_color }};{% endif -%}
+  {%- if section.settings.heading_size > 0 %}--footer-heading-size:{{ section.settings.heading_size }}px;{% endif -%}
+  {%- if section.settings.heading_weight == 'bold' %}--footer-heading-weight:700;{% elsif section.settings.heading_weight == 'normal' %}--footer-heading-weight:400;{% endif -%}
+  {%- if section.settings.tagline_color != blank %}--footer-tagline-color:{{ section.settings.tagline_color }};{% endif -%}
+  {%- if section.settings.tagline_size > 0 %}--footer-tagline-size:{{ section.settings.tagline_size }}px;{% endif -%}
+{%- endcapture -%}
+{%- capture bn_scheme_class -%}{% render 'brandnooz-scheme-class', scheme: section.settings.bn_scheme, bordered: section.settings.bn_scheme_bordered %}{%- endcapture -%}
 <footer
-  class="brandnooz-footer color-{{ section.settings.color_scheme }}"
+  class="brandnooz-footer color-{{ section.settings.color_scheme }} {{ bn_scheme_class | strip }}"
   role="contentinfo"
   aria-labelledby="brandnooz-footer-heading-{{ section.id }}"
+  {% if footer_type_style != blank %}style="{{ footer_type_style | strip }}"{% endif %}
 >
   <h2 id="brandnooz-footer-heading-{{ section.id }}" class="visually-hidden">
     {{ 'brandnooz.footer.heading_visually_hidden' | t }}
@@ -282,38 +291,38 @@
                 {%- if block.settings.instagram_url != blank -%}
                   <li><a
                     href="{{ block.settings.instagram_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Instagram' }}"
                     rel="noopener"
                     target="_blank"
-                  >Instagram</a></li>
-                {%- endif -%}
-                {%- if block.settings.facebook_url != blank -%}
-                  <li><a
-                    href="{{ block.settings.facebook_url }}"
-                    class="brandnooz-footer__social-link"
-                    aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Facebook' }}"
-                    rel="noopener"
-                    target="_blank"
-                  >Facebook</a></li>
+                  >{%- render 'icon-instagram' -%}</a></li>
                 {%- endif -%}
                 {%- if block.settings.youtube_url != blank -%}
                   <li><a
                     href="{{ block.settings.youtube_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'YouTube' }}"
                     rel="noopener"
                     target="_blank"
-                  >YouTube</a></li>
+                  >{%- render 'icon-youtube' -%}</a></li>
+                {%- endif -%}
+                {%- if block.settings.facebook_url != blank -%}
+                  <li><a
+                    href="{{ block.settings.facebook_url }}"
+                    class="brandnooz-footer__social-icon"
+                    aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'Facebook' }}"
+                    rel="noopener"
+                    target="_blank"
+                  >{%- render 'icon-facebook' -%}</a></li>
                 {%- endif -%}
                 {%- if block.settings.tiktok_url != blank -%}
                   <li><a
                     href="{{ block.settings.tiktok_url }}"
-                    class="brandnooz-footer__social-link"
+                    class="brandnooz-footer__social-icon"
                     aria-label="{{ 'brandnooz.footer.social_aria_label' | t: platform: 'TikTok' }}"
                     rel="noopener"
                     target="_blank"
-                  >TikTok</a></li>
+                  >{%- render 'icon-tiktok' -%}</a></li>
                 {%- endif -%}
               </ul>
           {%- endcase -%}
@@ -323,14 +332,12 @@
 
     <div class="brandnooz-footer__legal">
       <p class="brandnooz-footer__copyright">
-        {{- 'brandnooz.footer.copyright_year' | t: year: 'now' | date: '%Y' -}}
+        {%- if section.settings.copyright_text != blank -%}
+          {{- section.settings.copyright_text | escape -}}
+        {%- else -%}
+          {{- 'brandnooz.footer.copyright_year' | t: year: 'now' | date: '%Y' -}}
+        {%- endif -%}
       </p>
-      <ul class="brandnooz-footer__legal-list" role="list">
-        <li><a href="{{ shop.url }}/policies/legal-notice" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_imprint' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/privacy-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_privacy' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/terms-of-service" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_terms' | t }}</a></li>
-        <li><a href="{{ shop.url }}/policies/refund-policy" class="brandnooz-footer__legal-link">{{ 'brandnooz.footer.legal_revocation' | t }}</a></li>
-      </ul>
     </div>
   </div>
 </footer>
@@ -367,6 +374,13 @@
       "label": "t:sections.brandnooz-footer.settings.tagline.label",
       "default": "Probier was Neues. Jeden Monat."
     },
+    { "type": "header", "content": "Tagline — Typografie" },
+    { "type": "color", "id": "tagline_color", "label": "Farbe", "info": "Leer = Theme-Akzent." },
+    { "type": "range", "id": "tagline_size", "label": "Schriftgröße", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "header", "content": "Spalten-Überschriften — Typografie" },
+    { "type": "color", "id": "heading_color", "label": "Farbe", "info": "Leer = Theme-Akzent." },
+    { "type": "range", "id": "heading_size", "label": "Schriftgröße", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 0, "info": "0 = automatisch." },
+    { "type": "select", "id": "heading_weight", "label": "Schriftstärke", "default": "inherit", "options": [ { "value": "inherit", "label": "Standard" }, { "value": "normal", "label": "Normal" }, { "value": "bold", "label": "Fett" } ] },
     {
       "type": "checkbox",
       "id": "show_masthead_pills",
@@ -376,8 +390,22 @@
     },
     {
       "type": "header",
+      "content": "Fußzeile (Copyright)"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright-/Impressum-Zeile",
+      "info": "Leer = automatische Kurzzeile mit Jahr.",
+      "default": "© brandnooz Media GmbH, Holstentwiete 15, D-22763 Hamburg, info@brandnooz.de, Sitz in Hamburg – Amtsgericht Hamburg, HRB 109289, vertreten durch Daniele Fontaniello"
+    },
+    {
+      "type": "header",
       "content": "t:sections.brandnooz-footer.settings.header_style.content"
     },
+    { "type": "select", "id": "bn_scheme", "label": "Marken-Farbschema", "default": "inherit", "options": [
+      { "value": "inherit", "label": "Standard (global)" }, { "value": "mint", "label": "Mint" }, { "value": "dunkelgruen", "label": "Dunkelgrün" }, { "value": "flieder", "label": "Flieder" }, { "value": "violett", "label": "Violett" }, { "value": "weiss", "label": "Weiß" }, { "value": "schwarz", "label": "Schwarz" } ] },
+    { "type": "checkbox", "id": "bn_scheme_bordered", "label": "Rahmen anzeigen", "default": false },
     {
       "type": "color_scheme",
       "id": "color_scheme",

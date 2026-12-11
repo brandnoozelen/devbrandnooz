@@ -4,6 +4,20 @@
  */
 
 .brandnooz-mega-menu {
+  /* Schließ-Verzögerung des Hover-Panels (von brandnooz-mega-menu.js gelesen). */
+  --bn-megamenu-close-delay: 150ms;
+
+  /* Layout-/Darstellungs-Tokens (Regel 43 — keine Magic Numbers).
+   * Die Werte werden am Root per style="--bn-mega-…" ueberschrieben (Section-
+   * Settings), hier stehen nur die Defaults = aktuelle Optik. */
+  --bn-mega-panel-pad-block: 2rem;
+  --bn-mega-panel-pad-inline: 1.5rem;
+  --bn-mega-heading-size: 16px;
+  --bn-mega-link-size: 15px;
+  --bn-mega-col-gap: 40px;
+  --bn-mega-row-gap: 8px;
+  --bn-mega-divider-width: 60%;
+
   display: block;
   position: relative;
 }
@@ -117,14 +131,25 @@
   padding: 0.5rem 0 1rem 1rem;
 }
 
-.brandnooz-mega-menu__panel-image {
-  margin-bottom: 1rem;
+/* Mehrspaltiges Panel: mobil untereinander (Akkordeon), Desktop nebeneinander. */
+.brandnooz-mega-menu__panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.brandnooz-mega-menu__panel-image img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--card-corner-radius, 8px);
+.brandnooz-mega-menu__col-heading {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-size: var(--bn-mega-heading-size);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.brandnooz-mega-menu__col-heading:hover,
+a.brandnooz-mega-menu__col-heading:focus {
+  text-decoration: underline;
 }
 
 .brandnooz-mega-menu__sublist {
@@ -136,6 +161,7 @@
 .brandnooz-mega-menu__sublink {
   display: block;
   padding: 0.5rem 0;
+  font-size: var(--bn-mega-link-size);
   color: inherit;
   text-decoration: none;
 }
@@ -169,34 +195,143 @@
     display: none;
   }
 
+  /* Nav-Zeile auf Inhaltsbreite zentriert (wie Screenshot); das Panel darunter
+   * spannt dagegen über die volle Breite von .brandnooz-mega-menu. */
   .brandnooz-mega-menu__list {
     display: flex;
+    justify-content: center;
     gap: 1.5rem;
+    max-width: var(--page-width, 1400px);
+    margin-inline: auto;
+    padding-inline: var(--bn-mega-panel-pad-inline);
   }
 
   .brandnooz-mega-menu__item {
     border: 0;
-    position: relative;
+    /* NICHT position:relative — das Panel ankert an .brandnooz-mega-menu
+     * (volle Sektionsbreite), damit es vollflächig wird. */
+    position: static;
   }
 
+  /* Vollflächiges Panel: linke bis rechte Kante von .brandnooz-mega-menu,
+   * top:100% = direkt unter der Nav-Zeile. Kein 100vw → kein H-Overflow. */
   .brandnooz-mega-menu__panel {
     position: absolute;
     top: 100%;
     left: 0;
-    min-width: 240px;
+    right: 0;
     max-height: none;
     background-color: rgb(var(--color-background, 255 255 255));
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    padding: 1rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    padding: 0;
     transform: translateY(-4px);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease;
     pointer-events: none;
+    z-index: 60;
   }
 
   .brandnooz-mega-menu__panel.is-open {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
+  }
+
+  /* Innencontainer: Single-Row-Grid — Spaltenzahl = --bn-mega-cols (aus Liquid).
+   * minmax(0, 1fr) verhindert Ueberlauf; kein Umbruch in eine zweite Zeile.
+   * Default page-width & zentriert; --fullbleed = randlos. */
+  .brandnooz-mega-menu__panel-inner {
+    display: grid;
+    grid-template-columns: repeat(var(--bn-mega-cols, 4), minmax(0, 1fr));
+    column-gap: var(--bn-mega-col-gap);
+    row-gap: 0;
+    max-width: var(--page-width, 1400px);
+    margin-inline: auto;
+    padding: var(--bn-mega-panel-pad-block) var(--bn-mega-panel-pad-inline);
+  }
+
+  .brandnooz-mega-menu--fullbleed .brandnooz-mega-menu__panel-inner {
+    max-width: none;
+  }
+
+  .brandnooz-mega-menu__col {
+    min-width: 0;
+  }
+
+  /* Divider gekuerzt + konfigurierbar (linksbuendig, nicht volle Spaltenbreite). */
+  .brandnooz-mega-menu__col-heading {
+    position: relative;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .brandnooz-mega-menu__col-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--bn-mega-divider-width);
+    height: 1px;
+    background-color: rgba(var(--color-foreground, 0 0 0), 0.15);
+  }
+
+  /* Desktop-Linkabstand konfigurierbar; lange Texte umbrechen in der Spalte. */
+  .brandnooz-mega-menu__sublist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bn-mega-row-gap);
+  }
+
+  .brandnooz-mega-menu__sublink {
+    padding: 0;
+  }
+}
+
+/* ---------- Mega-Nav eingebettet in die Header-Kopfzeile ----------
+ * Die Nav liegt in der mittleren Grid-Spalte des Headers (Logo | Nav | Aktionen).
+ * Mobil ist sie aus — dort uebernimmt der bestehende Header-Burger. */
+.brandnooz-header__mega {
+  display: none;
+}
+
+@media (min-width: 990px) {
+  /* Positions-Anker fuer die vollflaechigen Panels = volle Header-Breite. */
+  .brandnooz-header {
+    position: relative;
+  }
+
+  .brandnooz-header__mega {
+    display: block;
+    min-width: 0;
+  }
+
+  /* Das Custom-Element soll NICHT selbst der Anker sein — sonst spannt das Panel
+   * nur ueber die mittlere Spalte statt ueber die volle Header-Breite. */
+  .brandnooz-header__mega .brandnooz-mega-menu {
+    position: static;
+  }
+
+  /* Trigger-Zeile fuellt die Spalte, Items zentriert (Screenshot-Look). */
+  .brandnooz-header__mega .brandnooz-mega-menu__list {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Panel ankert am .brandnooz-header → volle Breite, direkt unter der Kopfzeile. */
+  .brandnooz-header__mega .brandnooz-mega-menu__panel {
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* Regel 37/E6: keine Öffnungs-/Schließ-Animation bei reduzierter Bewegung. */
+@media (prefers-reduced-motion: reduce) {
+  .brandnooz-mega-menu__toggle-bar,
+  .brandnooz-mega-menu__drawer,
+  .brandnooz-mega-menu__panel,
+  .brandnooz-mega-menu__chevron {
+    transition: none;
   }
 }

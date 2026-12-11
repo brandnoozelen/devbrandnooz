@@ -117,6 +117,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
+      "reviews_count": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "Pridať do košíka",
       "description": "Popis",
       "on_sale": "Zľava",
@@ -282,6 +286,11 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "nav_aria_label": "Subcategories",
+      "onboarding_title": "Category tiles",
+      "onboarding_text": "Choose a menu as the data source in the theme editor and upload an image per category."
+    },
     "header": {
       "announcement": "Oznámenie",
       "menu": "Ponuka",
@@ -501,6 +510,36 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "",
+      "error_generic": "",
+      "error_config": "",
+      "submitting": "",
+      "honeypot_label": ""
+    },
+    "box_inhalt": {
+      "heading_fallback": "",
+      "list_aria": ""
+    },
+    "adventskalender": {
+      "cart_aria": "",
+      "tile_link_aria": ""
+    },
+    "wordrotator": {
+      "pause_label": "",
+      "play_label": "",
+      "list_label": ""
+    },
+    "faq": {
+      "heading_fallback": ""
+    },
+    "community": {
+      "heading_fallback": "",
+      "video_label": ""
+    },
+    "akkordeon": {
+      "heading_fallback": ""
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
@@ -509,6 +548,13 @@
       "menu_toggle_aria_label": "",
       "menu_close_aria_label": "",
       "search_placeholder": "",
+      "search_open_aria": "",
+      "search_close_aria": "",
+      "wishlist_open_aria": "",
+      "wishlist_close_aria": "",
+      "wishlist_title": "",
+      "wishlist_empty": "",
+      "wishlist_remove": "",
       "skip_to_content": "",
       "points_balance": "",
       "nav_aria_label": "",
@@ -584,6 +630,83 @@
     },
     "account": {
       "welcome_heading": "",
+      "nav_aktionen": "",
+      "points_feature_join": "",
+      "points_feature_collect": "",
+      "points_feature_redeem": "",
+      "points_info_heading": "",
+      "points_info_1": "",
+      "points_info_2": "",
+      "points_info_3": "",
+      "points_info_4": "",
+      "referral_heading": "",
+      "referral_lead": "",
+      "referral_card_title": "",
+      "referral_card_sub": "",
+      "referral_copy": "",
+      "referral_copied": "",
+      "referral_copy_error": "",
+      "referral_no_code": "",
+      "referral_explain_heading": "",
+      "referral_explain_text": "",
+      "prime_price": "",
+      "prime_heading": "",
+      "prime_benefit_1": "",
+      "prime_benefit_2": "",
+      "prime_benefit_3": "",
+      "prime_benefit_4": "",
+      "prime_benefit_5": "",
+      "prime_cta": "",
+      "tests_heading": "",
+      "tests_lead": "",
+      "tests_empty": "",
+      "tests_cta": "",
+      "share_heading": "",
+      "aktionen_current_heading": "",
+      "aktionen_current_empty": "",
+      "aktionen_follow": "",
+      "aktionen_past_heading": "",
+      "aktionen_past_empty": "",
+      "settings_display": "",
+      "settings_display_text": "",
+      "settings_infos": "",
+      "settings_infos_text": "",
+      "settings_profile": "",
+      "settings_profile_text": "",
+      "settings_profile_cta": "",
+      "page_login_heading": "",
+      "page_login_lead": "",
+      "nav_aria_label": "",
+      "nav_toggle": "",
+      "nav_overview": "",
+      "nav_points": "",
+      "nav_referral": "",
+      "nav_orders": "",
+      "nav_tests": "",
+      "nav_prime": "",
+      "nav_settings": "",
+      "tier_label": "",
+      "tier_starter": "",
+      "tier_bronze": "",
+      "tier_silber": "",
+      "tier_gold": "",
+      "noozie_unit": "",
+      "status_bar_label": "",
+      "status_bar_caption": "",
+      "status_bar_caption_max": "",
+      "freebox_bar_label": "",
+      "freebox_bar_caption": "",
+      "freebox_bar_caption_done": "",
+      "reviews_stat_label": "",
+      "points_empty_lead": "",
+      "points_empty_cta": "",
+      "activity_heading": "",
+      "activity_tab_points": "",
+      "activity_tab_comments": "",
+      "activity_tab_media": "",
+      "activity_empty_points": "",
+      "activity_empty_comments": "",
+      "activity_empty_media": "",
       "points_card_heading": "",
       "points_balance_label": "",
       "points_redeem_button": "",
@@ -666,6 +789,10 @@
       "select_plan_aria_label": "",
       "manage_in_account": "",
       "picker_legend": "",
+      "recommended_label": "",
+      "summary_value_html": "",
+      "summary_prefix": "",
+      "summary_fineprint": "",
       "purchase_option_label": "",
       "subscription_default_label": "",
       "delivery_interval_label": "",
@@ -694,8 +821,12 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
-      "cta_default": "",
-      "cta_aria": "",
+      "heading_fallback": "",
+      "carousel_aria": "",
+      "prev_aria": "",
+      "next_aria": "",
+      "dots_aria": "",
+      "dot_aria": "",
       "no_products": "",
       "card_link_aria": "",
       "mock_brand": "",
@@ -715,6 +846,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "",
+      "play": "",
       "aria_label": ""
     },
     "press_logos": {
@@ -759,7 +892,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": ""
     },
     "newsletter_popup": {
       "heading": "",
@@ -816,6 +950,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "",
+      "dots_aria": "",
+      "dot_aria": "",
+      "cart_aria": "",
+      "view_aria": ""
+    },
+    "box_slider": {
+      "heading_fallback": "",
+      "carousel_aria": "",
+      "prev_aria": "",
+      "next_aria": "",
+      "dots_aria": "",
+      "dot_aria": ""
     }
   }
 }

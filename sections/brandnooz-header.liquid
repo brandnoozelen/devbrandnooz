@@ -1,13 +1,63 @@
 {{ 'brandnooz-header.css' | asset_url | stylesheet_tag }}
 
+{%- comment -%}
+  Sticky muss auf dem Section-Wrapper liegen, nicht nur auf <header>: dessen
+  Container ist nur header-hoch, dadurch hat position:sticky am <header> keinen
+  Scroll-Spielraum und klebt nie. Per Toggle steuerbar.
+{%- endcomment -%}
+{%- if section.settings.enable_sticky -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign logo = section.settings.logo
   assign logo_width = section.settings.logo_width | default: 140
+  assign show_search = section.settings.show_search
   assign show_account = section.settings.show_account_link
+  assign show_wishlist = section.settings.show_wishlist
+  assign show_cart = section.settings.show_cart
   assign show_cart_count = section.settings.show_cart_count
   assign show_cart_total = section.settings.show_cart_total
+
+  # Mega-Nav aktiv, sobald mind. ein 'category'-Block gepflegt ist. Dann ersetzt
+  # die Mega-Navigation in der Header-Zeile die flache Inline-Nav.
+  assign has_mega = false
+  for block in section.blocks
+    if block.type == 'category'
+      assign has_mega = true
+      break
+    endif
+  endfor
+
+  # Mobiler Burger + Drawer (aus dem 'menu'-Linklist) bleibt aktiv, wenn eine
+  # Navigation gewuenscht ist — die Mega-Nav ist Desktop-only (in der Kopfzeile).
+  assign show_mobile_burger = false
+  if menu != blank and menu.links.size > 0
+    if has_mega or section.settings.show_nav
+      assign show_mobile_burger = true
+    endif
+  endif
 -%}
+
+{%- if show_search -%}
+  {{ 'component-search.css' | asset_url | stylesheet_tag }}
+  {%- if settings.predictive_search_enabled -%}
+    {{ 'component-predictive-search.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if show_wishlist -%}
+  <script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
+{%- endif -%}
 
 <header class="brandnooz-header" role="banner">
   <div class="brandnooz-header__inner">
@@ -28,7 +78,21 @@
       {%- endif -%}
     </a>
 
-    {%- if menu != blank and menu.links.size > 0 -%}
+    {%- if has_mega -%}
+      <div class="brandnooz-header__mega">
+        {%- render 'brandnooz-mega-nav',
+          blocks: section.blocks,
+          nav_id: section.id,
+          mobile_breakpoint: section.settings.mobile_breakpoint,
+          panel_width: section.settings.panel_width,
+          heading_size: section.settings.mega_heading_size,
+          link_size: section.settings.mega_link_size,
+          col_gap: section.settings.mega_col_gap,
+          row_gap: section.settings.mega_row_gap,
+          divider_width: section.settings.mega_divider_width
+        -%}
+      </div>
+    {%- elsif section.settings.show_nav and menu != blank and menu.links.size > 0 -%}
       <nav
         class="brandnooz-header__nav"
         aria-label="{{ 'brandnooz.header.nav_aria_label' | t }}"
@@ -50,31 +114,70 @@
     {%- endif -%}
 
     <div class="brandnooz-header__actions">
+      {%- if show_search -%}
+        {% render 'brandnooz-search-modal' %}
+      {%- endif -%}
+
       {%- if show_account -%}
+        {%- liquid
+          # Eingeloggt -> neues Dashboard (/pages/mein-konto), sonst Login (Portal).
+          # Hintergrund: New Customer Accounts rendert /account nicht im Theme.
+          assign loc_root = routes.root_url
+          if loc_root == '/'
+            assign loc_root = ''
+          endif
+          if customer
+            assign account_label = 'brandnooz.header.account_logged_in' | t: name: customer.first_name
+            assign account_href = loc_root | append: '/pages/mein-konto'
+          else
+            assign account_label = 'brandnooz.header.account_login' | t
+            assign account_href = routes.account_url
+          endif
+          assign account_label = account_label | strip
+        -%}
         <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="brandnooz-header__account-link"
+          href="{{ account_href }}"
+          class="brandnooz-header__action brandnooz-header__account-link"
+          aria-label="{{ account_label }}"
+          title="{{ account_label }}"
         >
-          {%- if customer -%}
-            {{ 'brandnooz.header.account_logged_in' | t: name: customer.first_name }}
-          {%- else -%}
-            {{ 'brandnooz.header.account_login' | t }}
-          {%- endif -%}
+          <svg
+            class="brandnooz-header__account-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20.5a7 7 0 0 1 14 0" />
+          </svg>
+          <span class="visually-hidden">{{ account_label }}</span>
         </a>
       {%- endif -%}
 
+      {%- if show_wishlist -%}
+        {% render 'brandnooz-wishlist-drawer' %}
+      {%- endif -%}
+
+      {%- if show_cart -%}
       <a
         href="{{ routes.cart_url }}"
-        class="brandnooz-header__cart"
+        class="brandnooz-header__action brandnooz-header__cart"
         id="cart-icon-bubble"
         aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
       >
         <svg
-          class="brandnooz-header__cart-icon"
+          class="brandnooz-header__action-icon brandnooz-header__cart-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
           focusable="false"
         >
@@ -98,8 +201,9 @@
           </span>
         {%- endif -%}
       </a>
+      {%- endif -%}
 
-      {%- if menu != blank and menu.links.size > 0 -%}
+      {%- if show_mobile_burger -%}
         <details class="brandnooz-header__mobile">
           <summary
             class="brandnooz-header__burger"
@@ -124,7 +228,7 @@
             {%- endfor -%}
             {%- if show_account -%}
               <a
-                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                href="{{ account_href | default: routes.account_url }}"
                 class="brandnooz-header__mobile-link"
               >
                 {%- if customer -%}
@@ -145,7 +249,7 @@
 {
   "name": "t:sections.brandnooz-header.name",
   "tag": "section",
-  "class": "section-brandnooz-header",
+  "class": "section-brandnooz-header section-header",
   "settings": [
     {
       "type": "image_picker",
@@ -164,16 +268,132 @@
       "label": "t:sections.brandnooz-header.settings.logo_width.label"
     },
     {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Menueleiste beim Scrollen fixieren (sticky)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "Inline-Navigation & Mobile-Menue anzeigen",
+      "default": true,
+      "info": "Fallback-Nav aus dem 'menu'-Linklist. Wird ignoriert, sobald Mega-Kategorie-Bloecke gepflegt sind (dann rendert die Mega-Nav in der Kopfzeile)."
+    },
+    {
+      "type": "header",
+      "content": "Mega-Navigation (Kopfzeile)"
+    },
+    {
+      "type": "range",
+      "id": "mobile_breakpoint",
+      "label": "Mobile-Breakpoint (px)",
+      "min": 480,
+      "max": 1200,
+      "step": 10,
+      "default": 990,
+      "info": "Unter dieser Breite greift der mobile Burger-Drawer."
+    },
+    {
+      "type": "select",
+      "id": "panel_width",
+      "label": "Mega-Panel-Breite (Desktop)",
+      "options": [
+        { "value": "page", "label": "Inhaltsbreite (page-width)" },
+        { "value": "full", "label": "Randlos (full-bleed)" }
+      ],
+      "default": "page",
+      "info": "Breite des Innencontainers im vollflaechigen Mega-Panel."
+    },
+    {
+      "type": "header",
+      "content": "Mega-Menue Darstellung"
+    },
+    {
+      "type": "range",
+      "id": "mega_heading_size",
+      "label": "Schriftgroesse Spaltenueberschriften (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_link_size",
+      "label": "Schriftgroesse Links (px)",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_col_gap",
+      "label": "Spaltenabstand (px)",
+      "min": 8,
+      "max": 96,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_row_gap",
+      "label": "Zeilenabstand Links (px)",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_divider_width",
+      "label": "Divider-Laenge unter Ueberschriften (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%"
+    },
+    {
       "type": "link_list",
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.brandnooz-header.settings.menu.label"
     },
     {
+      "type": "header",
+      "content": "t:sections.brandnooz-header.settings.actions_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_search.label",
+      "info": "t:sections.brandnooz-header.settings.show_search.info"
+    },
+    {
       "type": "checkbox",
       "id": "show_account_link",
       "default": true,
       "label": "t:sections.brandnooz-header.settings.show_account_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_wishlist.label",
+      "info": "t:sections.brandnooz-header.settings.show_wishlist.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "default": true,
+      "label": "t:sections.brandnooz-header.settings.show_cart.label"
     },
     {
       "type": "checkbox",
@@ -186,6 +406,32 @@
       "id": "show_cart_count",
       "default": true,
       "label": "t:sections.brandnooz-header.settings.show_cart_count.label"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Mega-Kategorie",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Top-Level-Label",
+          "default": "Kategorie"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Top-Level-Link (optional, falls keine Sub-Links)"
+        },
+        {
+          "type": "link_list",
+          "id": "sublinks",
+          "label": "Sub-Links (Linklist)",
+          "info": "Aktiviert Mega-Panel. Wenn leer, ist nur der Top-Level-Link aktiv."
+        }
+      ]
     }
   ]
 }

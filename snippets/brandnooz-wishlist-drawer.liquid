@@ -1,0 +1,66 @@
+{%- comment -%}
+  Wunschlisten-Drawer im Header. Trigger (Herz + Zähler) + Panel.
+
+  Inhalt wird client-seitig aus localStorage gefüllt (brandnooz-wishlist.js).
+  Kein Backend (Cross-Device-Sync kommt mit Sprint 12). Öffnen/Schließen,
+  Focus-Trap, ESC und Overlay-Klick steuert brandnooz-wishlist.js.
+
+  Erwartet keine Parameter.
+{%- endcomment -%}
+
+{%- liquid
+  assign label_open = 'brandnooz.header.wishlist_open_aria' | t
+  assign label_close = 'brandnooz.header.wishlist_close_aria' | t
+  assign label_title = 'brandnooz.header.wishlist_title' | t
+  assign label_empty = 'brandnooz.header.wishlist_empty' | t
+  assign label_remove = 'brandnooz.header.wishlist_remove' | t
+-%}
+
+<div class="brandnooz-wishlist" data-wishlist-root>
+  <button
+    type="button"
+    class="brandnooz-header__action brandnooz-wishlist__toggle"
+    data-wishlist-toggle
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-label="{{ label_open }}"
+  >
+    <svg
+      class="brandnooz-header__action-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.4 1.1 4 2.5C12.6 5.1 14 4 16 4c3.5 0 6.5 3.5 5 7.5C19 16.65 12 21 12 21z" />
+    </svg>
+    <span class="brandnooz-header__badge" data-wishlist-count hidden>0</span>
+  </button>
+
+  <div class="brandnooz-wishlist__overlay" data-wishlist-overlay hidden></div>
+
+  <aside
+    class="brandnooz-wishlist__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ label_title }}"
+    tabindex="-1"
+    data-wishlist-panel
+    data-label-remove="{{ label_remove }}"
+    hidden
+  >
+    <div class="brandnooz-wishlist__head">
+      <h2 class="brandnooz-wishlist__title">{{ label_title }}</h2>
+      <button type="button" class="brandnooz-wishlist__close" data-wishlist-close aria-label="{{ label_close }}">
+        {% render 'icon-close' %}
+      </button>
+    </div>
+
+    <ul class="brandnooz-wishlist__list" data-wishlist-list role="list"></ul>
+    <p class="brandnooz-wishlist__empty" data-wishlist-empty>{{ label_empty }}</p>
+  </aside>
+</div>

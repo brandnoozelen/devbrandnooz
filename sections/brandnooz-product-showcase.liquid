@@ -1,0 +1,383 @@
+{% comment %}
+  brandnooz-product-showcase — Produkt-Showcase-Slider (Einzelprodukte).
+
+  Schema-name = „Product Showcase". Section-/Asset-/BEM-Namen auf
+  brandnooz-product-showcase vereinheitlicht (Setting-IDs stabil → Instanzwerte
+  bleiben erhalten).
+
+  Karte = universelles Snippet brandnooz-box-card (weisser KoRo-Look) im
+  Showcase-Modus: Sterne, Marke|Gramm, Grundpreis, Auto-NEU/LIMITIERT, Herz,
+  AJAX-Warenkorb. Slider mit Peek (mobil angeschnitten) + Pfeilen + Dots.
+
+  Deckt Regel 22 (kein innerHTML), 24 (https/async fuer TS), 26 (Reuse),
+  28 (externes CSS/JS), 31-33 (i18n), 34-36/39 (AJAX-Add via product-form),
+  37-40 (Carousel-Rollen, Buttons, Fokus, reduced-motion), E3 (lazy/srcset).
+{% endcomment %}
+
+{{ 'brandnooz-product-showcase.css' | asset_url | stylesheet_tag }}
+{{ 'brandnooz-product-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-wishlist.js' | asset_url }}" type="module" defer="defer"></script>
+<script src="{{ 'brandnooz-product-showcase.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign s = section.settings
+  assign heading_id = 'brandnooz-product-showcase-heading-' | append: section.id
+
+  # Quelle: Collection oder manuelle Produkt-Blocks.
+  assign products = ''
+  if s.source == 'products'
+    assign products = section.blocks
+  else
+    assign source_collection = collections[s.collection]
+    assign products = source_collection.products
+  endif
+
+  assign rating_on = true
+  if s.rating_source == 'none'
+    assign rating_on = false
+  endif
+
+  # Typografie-Helfer: Checkbox-Trio (B/I/U) → CSS-Werte.
+  assign heading_tag = s.heading_tag | default: 'h2'
+
+  capture sc_style
+    echo '--bn-sc-heading-size:' | append: s.heading_size | append: 'px;'
+    if s.heading_bold
+      echo '--bn-sc-heading-weight:700;'
+    else
+      echo '--bn-sc-heading-weight:400;'
+    endif
+    if s.heading_italic
+      echo '--bn-sc-heading-style:italic;'
+    endif
+    if s.heading_underline
+      echo '--bn-sc-heading-decoration:underline;'
+    endif
+    echo '--bn-sc-sub-size:' | append: s.subheading_size | append: 'px;'
+    if s.subheading_bold
+      echo '--bn-sc-sub-weight:700;'
+    endif
+    if s.subheading_italic
+      echo '--bn-sc-sub-style:italic;'
+    endif
+    if s.subheading_underline
+      echo '--bn-sc-sub-decoration:underline;'
+    endif
+
+    echo '--bn-sc-title-size:' | append: s.title_size | append: 'px;'
+    if s.title_bold
+      echo '--bn-sc-title-weight:700;'
+    else
+      echo '--bn-sc-title-weight:400;'
+    endif
+    if s.title_italic
+      echo '--bn-sc-title-style:italic;'
+    endif
+    if s.title_underline
+      echo '--bn-sc-title-decoration:underline;'
+    endif
+
+    echo '--bn-sc-meta-size:' | append: s.meta_size | append: 'px;'
+    if s.meta_bold
+      echo '--bn-sc-meta-weight:700;'
+    endif
+    if s.meta_italic
+      echo '--bn-sc-meta-style:italic;'
+    endif
+    if s.meta_underline
+      echo '--bn-sc-meta-decoration:underline;'
+    endif
+
+    echo '--bn-sc-price-size:' | append: s.price_size | append: 'px;'
+    if s.price_bold
+      echo '--bn-sc-price-weight:700;'
+    else
+      echo '--bn-sc-price-weight:400;'
+    endif
+    if s.price_italic
+      echo '--bn-sc-price-style:italic;'
+    endif
+    if s.price_underline
+      echo '--bn-sc-price-decoration:underline;'
+    endif
+
+    echo '--bn-sc-compare-size:' | append: s.compare_size | append: 'px;'
+    if s.compare_italic
+      echo '--bn-sc-compare-style:italic;'
+    endif
+    if s.compare_underline
+      echo '--bn-sc-compare-decoration:underline;'
+    endif
+
+    echo '--bn-sc-unit-size:' | append: s.unit_size | append: 'px;'
+    if s.unit_bold
+      echo '--bn-sc-unit-weight:700;'
+    endif
+    if s.unit_italic
+      echo '--bn-sc-unit-style:italic;'
+    endif
+    if s.unit_underline
+      echo '--bn-sc-unit-decoration:underline;'
+    endif
+
+    # Eine Farbe je Textrolle unter der Kachel (leer = Theme-Textfarbe).
+    if s.title_color != blank
+      echo '--bn-sc-title-color:' | append: s.title_color | append: ';'
+    endif
+    if s.meta_color != blank
+      echo '--bn-sc-meta-color:' | append: s.meta_color | append: ';'
+    endif
+    if s.price_color != blank
+      echo '--bn-sc-price-color:' | append: s.price_color | append: ';'
+    endif
+    if s.compare_color != blank
+      echo '--bn-sc-compare-color:' | append: s.compare_color | append: ';'
+    endif
+    if s.unit_color != blank
+      echo '--bn-sc-unit-color:' | append: s.unit_color | append: ';'
+    endif
+
+    if s.section_bg != blank
+      echo '--section-bg:' | append: s.section_bg | append: ';'
+    endif
+  endcapture
+-%}
+
+<section
+  class="brandnooz-product-showcase brandnooz-product-showcase--showcase color-{{ s.color_scheme }}"
+  aria-labelledby="{{ heading_id }}"
+  style="{{ sc_style | strip }}"
+>
+  <div class="page-width">
+    {%- if s.heading != blank or s.subheading != blank -%}
+      <header class="brandnooz-product-showcase__header">
+        {%- if s.heading != blank -%}
+          <{{ heading_tag }} id="{{ heading_id }}" class="brandnooz-product-showcase__heading brandnooz-product-showcase__heading--showcase">
+            {{- s.heading | escape -}}
+          </{{ heading_tag }}>
+        {%- else -%}
+          <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.heading_fallback' | t }}</h2>
+        {%- endif -%}
+        {%- if s.subheading != blank -%}
+          <p class="brandnooz-product-showcase__subheading brandnooz-product-showcase__subheading--showcase">{{ s.subheading | escape }}</p>
+        {%- endif -%}
+      </header>
+    {%- else -%}
+      <h2 id="{{ heading_id }}" class="visually-hidden">{{ 'brandnooz.box_showcase.heading_fallback' | t }}</h2>
+    {%- endif -%}
+
+    {%- if products != blank and products.size > 0 -%}
+      <div class="brandnooz-product-showcase__viewport">
+        {%- if s.show_arrows -%}
+          <button
+            type="button"
+            class="brandnooz-product-showcase__nav brandnooz-product-showcase__nav--prev"
+            data-bn-sc-prev
+            aria-label="{{ 'brandnooz.box_showcase.prev_aria' | t }}"
+          >
+            {%- render 'icon-caret' -%}
+          </button>
+        {%- endif -%}
+
+        <ul
+          class="brandnooz-product-showcase__grid brandnooz-product-showcase__grid--slider"
+          role="list"
+          data-bn-sc-track
+          aria-roledescription="carousel"
+          aria-label="{{ 'brandnooz.box_showcase.carousel_aria' | t }}"
+        >
+          {%- for item in products limit: s.products_limit -%}
+            {%- liquid
+              if s.source == 'products'
+                assign card_product = item.settings.product
+                assign card_attrs = item.shopify_attributes
+              else
+                assign card_product = item
+                assign card_attrs = ''
+              endif
+            -%}
+            {%- if card_product != blank -%}
+              <li class="brandnooz-product-showcase__item" {{ card_attrs }}>
+                {%- render 'brandnooz-box-card',
+                    box: card_product,
+                    show_wishlist: s.wishlist_show,
+                    show_rating: rating_on,
+                    rating_source: s.rating_source,
+                    okendo_subscriber_id: s.okendo_subscriber_id,
+                    trusted_shops_id: s.trusted_shops_id,
+                    show_vendor_weight: true,
+                    show_unit_price: true,
+                    card_ratio: s.image_ratio,
+                    card_tile_bg: s.tile_bg,
+                    card_heart: s.heart_color,
+                    card_cart_bg: s.cart_btn_color,
+                    card_cart_fg: s.cart_btn_icon_color,
+                    badge_new_text: s.badge_new_text,
+                    badge_new_color: s.badge_new_color,
+                    badge_new_text_color: s.badge_new_text_color,
+                    badge_new_days: s.badge_new_days,
+                    badge_limited_text: s.badge_limited_text,
+                    badge_limited_color: s.badge_limited_color,
+                    badge_limited_text_color: s.badge_limited_text_color,
+                    section_id: section.id
+                -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if s.show_arrows -%}
+          <button
+            type="button"
+            class="brandnooz-product-showcase__nav brandnooz-product-showcase__nav--next"
+            data-bn-sc-next
+            aria-label="{{ 'brandnooz.box_showcase.next_aria' | t }}"
+          >
+            {%- render 'icon-caret' -%}
+          </button>
+        {%- endif -%}
+      </div>
+
+      {%- if s.show_dots -%}
+        <div
+          class="brandnooz-product-showcase__dots"
+          role="tablist"
+          aria-label="{{ 'brandnooz.box_showcase.dots_aria' | t }}"
+          data-bn-sc-dots
+          data-dot-label="{{ 'brandnooz.box_showcase.dot_aria' | t: number: '__N__' }}"
+        ></div>
+      {%- endif -%}
+
+    {%- else -%}
+      <p class="brandnooz-product-showcase__empty">{{ 'brandnooz.box_showcase.no_products' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Entdecke unsere Produkte" },
+    {
+      "type": "select", "id": "heading_tag", "label": "Überschrift — Element/Ebene", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" }
+      ]
+    },
+    { "type": "range", "id": "heading_size", "label": "Überschrift — Größe", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 34 },
+    { "type": "checkbox", "id": "heading_bold", "label": "Überschrift — fett", "default": true },
+    { "type": "checkbox", "id": "heading_italic", "label": "Überschrift — kursiv", "default": false },
+    { "type": "checkbox", "id": "heading_underline", "label": "Überschrift — unterstrichen", "default": false },
+    { "type": "text", "id": "subheading", "label": "Unterzeile", "default": "Über 2.000 Produkte aus Food & Drinks – ständig Neues!" },
+    { "type": "range", "id": "subheading_size", "label": "Unterzeile — Größe", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 15 },
+    { "type": "checkbox", "id": "subheading_bold", "label": "Unterzeile — fett", "default": false },
+    { "type": "checkbox", "id": "subheading_italic", "label": "Unterzeile — kursiv", "default": false },
+    { "type": "checkbox", "id": "subheading_underline", "label": "Unterzeile — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Datenquelle" },
+    {
+      "type": "select", "id": "source", "label": "Produkte aus", "default": "collection",
+      "options": [
+        { "value": "collection", "label": "Collection" },
+        { "value": "products", "label": "Manuelle Auswahl (Blocks)" }
+      ]
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_limit", "label": "Anzahl Produkte (Collection)", "min": 4, "max": 20, "step": 1, "default": 8 },
+    { "type": "paragraph", "content": "Manuelle Auswahl: unten Produkt-Blocks hinzufügen und Quelle auf „Manuelle Auswahl\" stellen." },
+
+    { "type": "header", "content": "Karten-Darstellung" },
+    {
+      "type": "select", "id": "image_ratio", "label": "Bildformat", "default": "portrait",
+      "options": [
+        { "value": "portrait", "label": "Hochkant (4:5)" },
+        { "value": "square", "label": "Quadratisch (1:1)" }
+      ]
+    },
+    { "type": "checkbox", "id": "wishlist_show", "label": "Wunschlisten-Herz anzeigen", "default": true },
+    {
+      "type": "select", "id": "rating_source", "label": "Bewertungs-Quelle", "default": "okendo",
+      "options": [
+        { "value": "okendo", "label": "Okendo" },
+        { "value": "trusted_shops", "label": "Trusted Shops" },
+        { "value": "none", "label": "Keine" }
+      ]
+    },
+    { "type": "text", "id": "okendo_subscriber_id", "label": "Okendo Subscriber-ID", "info": "Aus dem Okendo-Account. Leer = Okendo-Sterne aus." },
+    { "type": "text", "id": "trusted_shops_id", "label": "Trusted-Shops-ID", "info": "Aus dem Trusted-Shops-Account. Leer = TS-Sterne aus." },
+    { "type": "color", "id": "cart_btn_color", "label": "Warenkorb-Button — Hintergrund", "default": "#1f8a5b" },
+    { "type": "color", "id": "cart_btn_icon_color", "label": "Warenkorb-Button — Icon", "default": "#ffffff" },
+    { "type": "color", "id": "tile_bg", "label": "Kachel-Hintergrund (vollflächig)", "default": "#ffffff" },
+    { "type": "color", "id": "heart_color", "label": "Wunschlisten-Herz — Farbe", "info": "Leer = Standard." },
+
+    { "type": "header", "content": "Badges (NEU / LIMITIERT)" },
+    { "type": "text", "id": "badge_new_text", "label": "NEU — Text", "default": "NEU" },
+    { "type": "color", "id": "badge_new_color", "label": "NEU — Hintergrund", "default": "#5d279e" },
+    { "type": "color", "id": "badge_new_text_color", "label": "NEU — Textfarbe", "default": "#ffffff" },
+    { "type": "range", "id": "badge_new_days", "label": "Auto-NEU-Fenster", "min": 1, "max": 90, "step": 1, "unit": "Tg", "default": 30 },
+    { "type": "text", "id": "badge_limited_text", "label": "LIMITIERT — Text (Tag „limitiert\")", "default": "LIMITIERT" },
+    { "type": "color", "id": "badge_limited_color", "label": "LIMITIERT — Hintergrund", "default": "#01322c" },
+    { "type": "color", "id": "badge_limited_text_color", "label": "LIMITIERT — Textfarbe", "default": "#ffffff" },
+
+    { "type": "header", "content": "Karten-Typografie: Titel" },
+    { "type": "color", "id": "title_color", "label": "Titel — Farbe", "info": "Leer = Theme-Textfarbe." },
+    { "type": "range", "id": "title_size", "label": "Titel — Größe", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
+    { "type": "checkbox", "id": "title_bold", "label": "Titel — fett", "default": true },
+    { "type": "checkbox", "id": "title_italic", "label": "Titel — kursiv", "default": false },
+    { "type": "checkbox", "id": "title_underline", "label": "Titel — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Karten-Typografie: Marke | Gramm" },
+    { "type": "color", "id": "meta_color", "label": "Marke/Gramm — Farbe", "info": "Leer = Theme-Textfarbe." },
+    { "type": "range", "id": "meta_size", "label": "Marke/Gramm — Größe", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "checkbox", "id": "meta_bold", "label": "Marke/Gramm — fett", "default": false },
+    { "type": "checkbox", "id": "meta_italic", "label": "Marke/Gramm — kursiv", "default": false },
+    { "type": "checkbox", "id": "meta_underline", "label": "Marke/Gramm — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Karten-Typografie: Preis" },
+    { "type": "color", "id": "price_color", "label": "Preis — Farbe", "info": "Leer = Theme-Textfarbe." },
+    { "type": "range", "id": "price_size", "label": "Preis — Größe", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
+    { "type": "checkbox", "id": "price_bold", "label": "Preis — fett", "default": true },
+    { "type": "checkbox", "id": "price_italic", "label": "Preis — kursiv", "default": false },
+    { "type": "checkbox", "id": "price_underline", "label": "Preis — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Karten-Typografie: Streichpreis" },
+    { "type": "color", "id": "compare_color", "label": "Streichpreis — Farbe", "info": "Leer = Theme-Textfarbe." },
+    { "type": "range", "id": "compare_size", "label": "Streichpreis — Größe", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "checkbox", "id": "compare_italic", "label": "Streichpreis — kursiv", "default": false },
+    { "type": "checkbox", "id": "compare_underline", "label": "Streichpreis — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Karten-Typografie: Grundpreis (€/kg)" },
+    { "type": "color", "id": "unit_color", "label": "Grundpreis — Farbe", "info": "Leer = Theme-Textfarbe." },
+    { "type": "range", "id": "unit_size", "label": "Grundpreis — Größe", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "unit_bold", "label": "Grundpreis — fett", "default": false },
+    { "type": "checkbox", "id": "unit_italic", "label": "Grundpreis — kursiv", "default": false },
+    { "type": "checkbox", "id": "unit_underline", "label": "Grundpreis — unterstrichen", "default": false },
+
+    { "type": "header", "content": "Slider" },
+    { "type": "checkbox", "id": "show_arrows", "label": "Pfeile anzeigen (Desktop)", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "Punkte anzeigen", "default": true },
+
+    { "type": "header", "content": "Hintergrund" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema (Dawn)", "default": "background-1" },
+    { "type": "color", "id": "section_bg", "label": "Hintergrund der Section", "default": "#f6f6ec" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produkt",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Produkt" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "Product Showcase" }
+  ]
+}
+{% endschema %}

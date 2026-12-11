@@ -116,6 +116,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "Marca",
+      "reviews_count": "recensioni",
+      "bn_per_month": "/ mese",
+      "bn_recommended": "Più popolare",
       "add_to_cart": "Aggiungi al carrello",
       "description": "Descrizione",
       "on_sale": "In offerta",
@@ -273,6 +277,11 @@
     }
   },
   "sections": {
+    "category_tiles": {
+      "nav_aria_label": "Subcategories",
+      "onboarding_title": "Category tiles",
+      "onboarding_text": "Choose a menu as the data source in the theme editor and upload an image per category."
+    },
     "header": {
       "announcement": "Annuncio",
       "menu": "Menu",
@@ -491,6 +500,36 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "Inserisci un indirizzo email valido.",
+      "error_generic": "Si è verificato un errore. Riprova più tardi.",
+      "error_config": "L'iscrizione alla newsletter non è ancora configurata.",
+      "submitting": "Invio in corso…",
+      "honeypot_label": "Lascia vuoto questo campo"
+    },
+    "box_inhalt": {
+      "heading_fallback": "Cosa contiene di solito la tua box?",
+      "list_aria": "Categorie di prodotti"
+    },
+    "adventskalender": {
+      "cart_aria": "Aggiungi {{ title }} al carrello",
+      "tile_link_aria": "Apri la pagina"
+    },
+    "wordrotator": {
+      "pause_label": "Metti in pausa la rotazione delle parole",
+      "play_label": "Avvia la rotazione delle parole",
+      "list_label": "Parole chiave a rotazione"
+    },
+    "faq": {
+      "heading_fallback": "Domande frequenti"
+    },
+    "community": {
+      "heading_fallback": "Community",
+      "video_label": "Video della community"
+    },
+    "akkordeon": {
+      "heading_fallback": "Fisarmonica"
+    },
     "header": {
       "account_login": "",
       "account_logged_in": "",
@@ -499,6 +538,13 @@
       "menu_toggle_aria_label": "",
       "menu_close_aria_label": "",
       "search_placeholder": "",
+      "search_open_aria": "Apri la ricerca",
+      "search_close_aria": "Chiudi la ricerca",
+      "wishlist_open_aria": "Apri la lista dei desideri",
+      "wishlist_close_aria": "Chiudi la lista dei desideri",
+      "wishlist_title": "La tua lista dei desideri",
+      "wishlist_empty": "La tua lista dei desideri è vuota.",
+      "wishlist_remove": "Rimuovi",
       "skip_to_content": "",
       "points_balance": "",
       "nav_aria_label": "",
@@ -574,6 +620,83 @@
     },
     "account": {
       "welcome_heading": "",
+      "nav_aktionen": "",
+      "points_feature_join": "",
+      "points_feature_collect": "",
+      "points_feature_redeem": "",
+      "points_info_heading": "",
+      "points_info_1": "",
+      "points_info_2": "",
+      "points_info_3": "",
+      "points_info_4": "",
+      "referral_heading": "",
+      "referral_lead": "",
+      "referral_card_title": "",
+      "referral_card_sub": "",
+      "referral_copy": "",
+      "referral_copied": "",
+      "referral_copy_error": "",
+      "referral_no_code": "",
+      "referral_explain_heading": "",
+      "referral_explain_text": "",
+      "prime_price": "",
+      "prime_heading": "",
+      "prime_benefit_1": "",
+      "prime_benefit_2": "",
+      "prime_benefit_3": "",
+      "prime_benefit_4": "",
+      "prime_benefit_5": "",
+      "prime_cta": "",
+      "tests_heading": "",
+      "tests_lead": "",
+      "tests_empty": "",
+      "tests_cta": "",
+      "share_heading": "",
+      "aktionen_current_heading": "",
+      "aktionen_current_empty": "",
+      "aktionen_follow": "",
+      "aktionen_past_heading": "",
+      "aktionen_past_empty": "",
+      "settings_display": "",
+      "settings_display_text": "",
+      "settings_infos": "",
+      "settings_infos_text": "",
+      "settings_profile": "",
+      "settings_profile_text": "",
+      "settings_profile_cta": "",
+      "page_login_heading": "",
+      "page_login_lead": "",
+      "nav_aria_label": "",
+      "nav_toggle": "",
+      "nav_overview": "",
+      "nav_points": "",
+      "nav_referral": "",
+      "nav_orders": "",
+      "nav_tests": "",
+      "nav_prime": "",
+      "nav_settings": "",
+      "tier_label": "",
+      "tier_starter": "",
+      "tier_bronze": "",
+      "tier_silber": "",
+      "tier_gold": "",
+      "noozie_unit": "",
+      "status_bar_label": "",
+      "status_bar_caption": "",
+      "status_bar_caption_max": "",
+      "freebox_bar_label": "",
+      "freebox_bar_caption": "",
+      "freebox_bar_caption_done": "",
+      "reviews_stat_label": "",
+      "points_empty_lead": "",
+      "points_empty_cta": "",
+      "activity_heading": "",
+      "activity_tab_points": "",
+      "activity_tab_comments": "",
+      "activity_tab_media": "",
+      "activity_empty_points": "",
+      "activity_empty_comments": "",
+      "activity_empty_media": "",
       "points_card_heading": "",
       "points_balance_label": "",
       "points_redeem_button": "",
@@ -656,6 +779,10 @@
       "select_plan_aria_label": "",
       "manage_in_account": "",
       "picker_legend": "",
+      "recommended_label": "",
+      "summary_value_html": "",
+      "summary_prefix": "",
+      "summary_fineprint": "",
       "purchase_option_label": "",
       "subscription_default_label": "",
       "delivery_interval_label": "",
@@ -684,9 +811,13 @@
       "vendor_logo_aria": ""
     },
     "box_showcase": {
-      "cta_default": "",
-      "cta_aria": "",
-      "no_products": "",
+      "heading_fallback": "I nostri prodotti",
+      "carousel_aria": "Vetrina prodotti",
+      "prev_aria": "Prodotti precedenti",
+      "next_aria": "Altri prodotti",
+      "dots_aria": "Impaginazione slider",
+      "dot_aria": "Pagina {{ number }}",
+      "no_products": "Nessun prodotto ancora disponibile.",
       "card_link_aria": "",
       "mock_brand": "",
       "mock_nooz": "",
@@ -705,6 +836,8 @@
       "portrait_alt": ""
     },
     "marquee": {
+      "pause": "Metti in pausa l'animazione",
+      "play": "Avvia l'animazione",
       "aria_label": ""
     },
     "press_logos": {
@@ -749,7 +882,8 @@
       "dot_aria_label": "",
       "pause_aria_label": "",
       "play_aria_label": "",
-      "countdown_prefix": ""
+      "countdown_prefix": "",
+      "trust_default_alt": "Leggi le recensioni dei clienti"
     },
     "newsletter_popup": {
       "heading": "",
@@ -806,6 +940,21 @@
       "active_filters_label": "",
       "result_count": "",
       "no_results": ""
+    },
+    "boxen": {
+      "heading_fallback": "Le nostre box",
+      "dots_aria": "Selezione box",
+      "dot_aria": "Vai alla box {{ number }}",
+      "cart_aria": "Aggiungi {{ title }} al carrello",
+      "view_aria": "Vedi {{ title }}"
+    },
+    "box_slider": {
+      "heading_fallback": "Altre box",
+      "carousel_aria": "Carosello di box",
+      "prev_aria": "Box precedenti",
+      "next_aria": "Altre box",
+      "dots_aria": "Paginazione del carosello",
+      "dot_aria": "Pagina {{ number }}"
     }
   }
 }

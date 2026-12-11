@@ -1,21 +1,37 @@
 /* Brandnooz Account Orders + Order-Detail (S7-T02)
    Token-Quelle: theme.liquid root — --brandnooz-color-bg (Forest), --brandnooz-color-cream,
-   --brandnooz-color-accent (Lime), --brandnooz-color-surface (deeper Forest), --brandnooz-color-ink */
+   --brandnooz-color-accent (Lime), --brandnooz-color-surface (deeper Forest), --brandnooz-color-ink
 
-.brandnooz-orders {
+   Hinweis (Survey-App, 08.10.2026): theme.liquid setzt --brandnooz-color-bg auf die
+   Hintergrundfarbe (weiß) – hier lokal wieder Forest, sonst weiße Schrift auf Hellgrün.
+   Jeder Selektor existiert zusätzlich als '.customer …'-Variante (Dawn-Basisregeln). */
+
+.brandnooz-orders,
+.customer .brandnooz-orders,
+.brandnooz-order-detail,
+.customer .brandnooz-order-detail {
+  --brandnooz-color-bg: var(--bn-color-primary-dark, #1e5a4d);
+}
+
+.brandnooz-orders,
+.customer .brandnooz-orders {
   background: var(--brandnooz-color-cream, #f4f7dc);
   padding: 3.2rem 0 4.8rem;
 }
 
 .brandnooz-orders__inner,
-.brandnooz-order-detail__inner {
+.customer .brandnooz-orders__inner,
+.brandnooz-order-detail__inner,
+.customer .brandnooz-order-detail__inner {
   max-width: 110rem;
   margin: 0 auto;
   padding: 0 1.6rem;
 }
 
 .brandnooz-orders__header,
-.brandnooz-order-detail__header {
+.customer .brandnooz-orders__header,
+.brandnooz-order-detail__header,
+.customer .brandnooz-order-detail__header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -25,7 +41,9 @@
 }
 
 .brandnooz-orders__heading,
-.brandnooz-order-detail__heading {
+.customer .brandnooz-orders__heading,
+.brandnooz-order-detail__heading,
+.customer .brandnooz-order-detail__heading {
   margin: 0;
   font-family: var(--brandnooz-font-display, inherit);
   font-style: var(--brandnooz-font-display-style, normal);
@@ -36,7 +54,9 @@
 }
 
 .brandnooz-orders__subhead,
-.brandnooz-order-detail__subhead {
+.customer .brandnooz-orders__subhead,
+.brandnooz-order-detail__subhead,
+.customer .brandnooz-order-detail__subhead {
   display: block;
   margin: 0.4rem 0 0;
   font-family: var(--brandnooz-font-mono, inherit);
@@ -47,7 +67,9 @@
 }
 
 .brandnooz-orders__back,
-.brandnooz-order-detail__back {
+.customer .brandnooz-orders__back,
+.brandnooz-order-detail__back,
+.customer .brandnooz-order-detail__back {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -62,10 +84,13 @@
 }
 
 .brandnooz-orders__back:hover,
-.brandnooz-order-detail__back:hover { color: var(--brandnooz-color-surface, #0f4c40); }
+.customer .brandnooz-orders__back:hover,
+.brandnooz-order-detail__back:hover,
+.customer .brandnooz-order-detail__back:hover { color: var(--brandnooz-color-surface, #0f4c40); }
 
 /* Order-Card Grid */
-.brandnooz-orders__list {
+.brandnooz-orders__list,
+.customer .brandnooz-orders__list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -75,10 +100,12 @@
 }
 
 @media screen and (min-width: 990px) {
-  .brandnooz-orders__list { grid-template-columns: repeat(2, 1fr); }
+  .brandnooz-orders__list,
+  .customer .brandnooz-orders__list { grid-template-columns: repeat(2, 1fr); }
 }
 
-.brandnooz-order-card {
+.brandnooz-order-card,
+.customer .brandnooz-order-card {
   background: #ffffff;
   border-radius: 1.6rem;
   padding: 2rem;
@@ -89,14 +116,16 @@
   min-width: 0;
 }
 
-.brandnooz-order-card__header {
+.brandnooz-order-card__header,
+.customer .brandnooz-order-card__header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.8rem 1.4rem;
 }
 
-.brandnooz-order-card__number {
+.brandnooz-order-card__number,
+.customer .brandnooz-order-card__number {
   margin: 0;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
@@ -104,7 +133,8 @@
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-card__date {
+.brandnooz-order-card__date,
+.customer .brandnooz-order-card__date {
   font-family: var(--brandnooz-font-mono, inherit);
   font-size: 1.2rem;
   letter-spacing: 0.08em;
@@ -112,13 +142,15 @@
   color: rgba(30, 90, 77, 0.65);
 }
 
-.brandnooz-order-card__badges {
+.brandnooz-order-card__badges,
+.customer .brandnooz-order-card__badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-.brandnooz-order-badge {
+.brandnooz-order-badge,
+.customer .brandnooz-order-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -131,28 +163,34 @@
   font-weight: 600;
 }
 
-.brandnooz-order-badge--paid {
+.brandnooz-order-badge--paid,
+.customer .brandnooz-order-badge--paid {
   background: var(--brandnooz-color-accent, #d7f23b);
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-badge--pending {
+.brandnooz-order-badge--pending,
+.customer .brandnooz-order-badge--pending {
   background: rgba(30, 90, 77, 0.12);
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-badge--fulfilled {
+.brandnooz-order-badge--fulfilled,
+.customer .brandnooz-order-badge--fulfilled {
   background: var(--brandnooz-color-bg, #1e5a4d);
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 
 .brandnooz-order-badge--cancelled,
-.brandnooz-order-badge--refunded {
+.customer .brandnooz-order-badge--cancelled,
+.brandnooz-order-badge--refunded,
+.customer .brandnooz-order-badge--refunded {
   background: rgba(214, 64, 53, 0.12);
   color: #a33d2f;
 }
 
-.brandnooz-order-card__meta {
+.brandnooz-order-card__meta,
+.customer .brandnooz-order-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -162,7 +200,8 @@
   border-top: 1px solid rgba(30, 90, 77, 0.08);
 }
 
-.brandnooz-order-card__meta-label {
+.brandnooz-order-card__meta-label,
+.customer .brandnooz-order-card__meta-label {
   font-family: var(--brandnooz-font-mono, inherit);
   font-size: 1.2rem;
   letter-spacing: 0.08em;
@@ -170,20 +209,28 @@
   color: rgba(30, 90, 77, 0.7);
 }
 
-.brandnooz-order-card__total {
+.brandnooz-order-card__note,
+.customer .brandnooz-order-card__note {
+  flex-basis: 100%;
+}
+
+.brandnooz-order-card__total,
+.customer .brandnooz-order-card__total {
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
   font-size: 1.8rem;
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-card__items-preview {
+.brandnooz-order-card__items-preview,
+.customer .brandnooz-order-card__items-preview {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.brandnooz-order-card__thumb {
+.brandnooz-order-card__thumb,
+.customer .brandnooz-order-card__thumb {
   width: 4.8rem;
   height: 4.8rem;
   border-radius: 0.8rem;
@@ -194,14 +241,16 @@
   justify-content: center;
 }
 
-.brandnooz-order-card__thumb img {
+.brandnooz-order-card__thumb img,
+.customer .brandnooz-order-card__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.brandnooz-order-card__thumb--more {
+.brandnooz-order-card__thumb--more,
+.customer .brandnooz-order-card__thumb--more {
   background: rgba(30, 90, 77, 0.08);
   color: var(--brandnooz-color-bg, #1e5a4d);
   font-family: var(--brandnooz-font-mono, inherit);
@@ -209,7 +258,8 @@
   font-weight: 700;
 }
 
-.brandnooz-order-card__actions {
+.brandnooz-order-card__actions,
+.customer .brandnooz-order-card__actions {
   display: flex;
   gap: 0.8rem;
   flex-wrap: wrap;
@@ -217,7 +267,8 @@
   margin-top: auto;
 }
 
-.brandnooz-order-card__view {
+.brandnooz-order-card__view,
+.customer .brandnooz-order-card__view {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -231,9 +282,11 @@
   padding-bottom: 0.2rem;
 }
 
-.brandnooz-order-card__view:hover { color: var(--brandnooz-color-surface, #0f4c40); }
+.brandnooz-order-card__view:hover,
+.customer .brandnooz-order-card__view:hover { color: var(--brandnooz-color-surface, #0f4c40); }
 
-.brandnooz-reorder {
+.brandnooz-reorder,
+.customer .brandnooz-reorder {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -253,19 +306,23 @@
 }
 
 .brandnooz-reorder:hover,
-.brandnooz-reorder:focus {
+.customer .brandnooz-reorder:hover,
+.brandnooz-reorder:focus,
+.customer .brandnooz-reorder:focus {
   transform: translateY(-1px);
   background: var(--brandnooz-color-bg, #1e5a4d);
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 
-.brandnooz-reorder:disabled {
+.brandnooz-reorder:disabled,
+.customer .brandnooz-reorder:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
 }
 
-.brandnooz-reorder__error {
+.brandnooz-reorder__error,
+.customer .brandnooz-reorder__error {
   display: none;
   flex-basis: 100%;
   margin: 0.6rem 0 0;
@@ -273,10 +330,12 @@
   color: #a33d2f;
 }
 
-.brandnooz-reorder__error.is-visible { display: block; }
+.brandnooz-reorder__error.is-visible,
+.customer .brandnooz-reorder__error.is-visible { display: block; }
 
 /* Empty state */
-.brandnooz-orders__empty {
+.brandnooz-orders__empty,
+.customer .brandnooz-orders__empty {
   background: #ffffff;
   border-radius: 1.6rem;
   padding: 4.8rem 2.4rem;
@@ -284,7 +343,8 @@
   border: 1px solid rgba(30, 90, 77, 0.08);
 }
 
-.brandnooz-orders__empty-icon {
+.brandnooz-orders__empty-icon,
+.customer .brandnooz-orders__empty-icon {
   display: inline-flex;
   width: 7rem;
   height: 7rem;
@@ -296,9 +356,11 @@
   margin: 0 0 2rem;
 }
 
-.brandnooz-orders__empty-icon svg { width: 3.4rem; height: 3.4rem; }
+.brandnooz-orders__empty-icon svg,
+.customer .brandnooz-orders__empty-icon svg { width: 3.4rem; height: 3.4rem; }
 
-.brandnooz-orders__empty-heading {
+.brandnooz-orders__empty-heading,
+.customer .brandnooz-orders__empty-heading {
   margin: 0 0 0.8rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
@@ -306,14 +368,16 @@
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-orders__empty-lead {
+.brandnooz-orders__empty-lead,
+.customer .brandnooz-orders__empty-lead {
   margin: 0 auto 2rem;
   max-width: 48rem;
   color: rgba(30, 90, 77, 0.78);
   font-size: 1.5rem;
 }
 
-.brandnooz-orders__empty-cta {
+.brandnooz-orders__empty-cta,
+.customer .brandnooz-orders__empty-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -329,19 +393,22 @@
   text-decoration: none;
 }
 
-.brandnooz-orders__empty-cta:hover {
+.brandnooz-orders__empty-cta:hover,
+.customer .brandnooz-orders__empty-cta:hover {
   background: var(--brandnooz-color-bg, #1e5a4d);
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 
 /* Pagination */
-.brandnooz-orders__pagination {
+.brandnooz-orders__pagination,
+.customer .brandnooz-orders__pagination {
   margin-top: 2.4rem;
   display: flex;
   justify-content: center;
 }
 
-.brandnooz-orders__pagination ul {
+.brandnooz-orders__pagination ul,
+.customer .brandnooz-orders__pagination ul {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -354,7 +421,9 @@
 }
 
 .brandnooz-orders__pagination a,
-.brandnooz-orders__pagination span {
+.customer .brandnooz-orders__pagination a,
+.brandnooz-orders__pagination span,
+.customer .brandnooz-orders__pagination span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -368,34 +437,40 @@
   text-decoration: none;
 }
 
-.brandnooz-orders__pagination a:hover { background: var(--brandnooz-color-cream, #f4f7dc); }
-.brandnooz-orders__pagination [aria-current="page"] {
+.brandnooz-orders__pagination a:hover,
+.customer .brandnooz-orders__pagination a:hover { background: var(--brandnooz-color-cream, #f4f7dc); }
+.brandnooz-orders__pagination [aria-current="page"],
+.customer .brandnooz-orders__pagination [aria-current="page"] {
   background: var(--brandnooz-color-bg, #1e5a4d);
   color: var(--brandnooz-color-accent, #d7f23b);
   font-weight: 700;
 }
 
 /* ===== Order Detail Page ===== */
-.brandnooz-order-detail {
+.brandnooz-order-detail,
+.customer .brandnooz-order-detail {
   background: var(--brandnooz-color-cream, #f4f7dc);
   padding: 3.2rem 0 6.4rem;
 }
 
-.brandnooz-order-detail__layout {
+.brandnooz-order-detail__layout,
+.customer .brandnooz-order-detail__layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.4rem;
 }
 
 @media screen and (min-width: 990px) {
-  .brandnooz-order-detail__layout {
+  .brandnooz-order-detail__layout,
+  .customer .brandnooz-order-detail__layout {
     grid-template-columns: minmax(0, 1fr) 36rem;
     gap: 3.2rem;
     align-items: start;
   }
 }
 
-.brandnooz-order-detail__card {
+.brandnooz-order-detail__card,
+.customer .brandnooz-order-detail__card {
   background: #ffffff;
   border-radius: 1.6rem;
   padding: 2rem;
@@ -403,10 +478,12 @@
 }
 
 @media screen and (min-width: 750px) {
-  .brandnooz-order-detail__card { padding: 2.8rem; }
+  .brandnooz-order-detail__card,
+  .customer .brandnooz-order-detail__card { padding: 2.8rem; }
 }
 
-.brandnooz-order-detail__section-heading {
+.brandnooz-order-detail__section-heading,
+.customer .brandnooz-order-detail__section-heading {
   margin: 0 0 1.6rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
@@ -414,7 +491,8 @@
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-line {
+.brandnooz-order-line,
+.customer .brandnooz-order-line {
   display: grid;
   grid-template-columns: 7.2rem 1fr;
   gap: 1.2rem 1.6rem;
@@ -423,13 +501,16 @@
   align-items: start;
 }
 
-.brandnooz-order-line:first-child { border-top: 0; padding-top: 0; }
+.brandnooz-order-line:first-child,
+.customer .brandnooz-order-line:first-child { border-top: 0; padding-top: 0; }
 
 @media screen and (min-width: 750px) {
-  .brandnooz-order-line { grid-template-columns: 9.6rem 1fr auto; align-items: center; }
+  .brandnooz-order-line,
+  .customer .brandnooz-order-line { grid-template-columns: 9.6rem 1fr auto; align-items: center; }
 }
 
-.brandnooz-order-line__image {
+.brandnooz-order-line__image,
+.customer .brandnooz-order-line__image {
   width: 7.2rem;
   height: 7.2rem;
   border-radius: 1rem;
@@ -439,19 +520,23 @@
 }
 
 @media screen and (min-width: 750px) {
-  .brandnooz-order-line__image { width: 9.6rem; height: 9.6rem; grid-row: auto; }
+  .brandnooz-order-line__image,
+  .customer .brandnooz-order-line__image { width: 9.6rem; height: 9.6rem; grid-row: auto; }
 }
 
-.brandnooz-order-line__image img {
+.brandnooz-order-line__image img,
+.customer .brandnooz-order-line__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.brandnooz-order-line__details { min-width: 0; }
+.brandnooz-order-line__details,
+.customer .brandnooz-order-line__details { min-width: 0; }
 
-.brandnooz-order-line__title {
+.brandnooz-order-line__title,
+.customer .brandnooz-order-line__title {
   display: block;
   margin: 0 0 0.4rem;
   font-family: var(--brandnooz-font-display, inherit);
@@ -461,15 +546,18 @@
   text-decoration: none;
 }
 
-.brandnooz-order-line__title:hover { color: var(--brandnooz-color-surface, #0f4c40); }
+.brandnooz-order-line__title:hover,
+.customer .brandnooz-order-line__title:hover { color: var(--brandnooz-color-surface, #0f4c40); }
 
-.brandnooz-order-line__meta {
+.brandnooz-order-line__meta,
+.customer .brandnooz-order-line__meta {
   margin: 0.2rem 0;
   font-size: 1.3rem;
   color: rgba(30, 90, 77, 0.78);
 }
 
-.brandnooz-order-line__price {
+.brandnooz-order-line__price,
+.customer .brandnooz-order-line__price {
   font-family: var(--brandnooz-font-mono, inherit);
   font-weight: 700;
   font-size: 1.4rem;
@@ -477,7 +565,8 @@
   text-align: right;
 }
 
-.brandnooz-order-line__discount {
+.brandnooz-order-line__discount,
+.customer .brandnooz-order-line__discount {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -486,7 +575,8 @@
   color: var(--brandnooz-color-surface, #0f4c40);
 }
 
-.brandnooz-order-line__tracking {
+.brandnooz-order-line__tracking,
+.customer .brandnooz-order-line__tracking {
   margin-top: 0.6rem;
   padding: 0.8rem 1rem;
   background: rgba(215, 242, 59, 0.18);
@@ -495,14 +585,16 @@
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-line__tracking a {
+.brandnooz-order-line__tracking a,
+.customer .brandnooz-order-line__tracking a {
   color: var(--brandnooz-color-bg, #1e5a4d);
   font-weight: 700;
   text-decoration: underline;
 }
 
 /* Order Summary Card */
-.brandnooz-order-summary {
+.brandnooz-order-summary,
+.customer .brandnooz-order-summary {
   background: var(--brandnooz-color-bg, #1e5a4d);
   color: var(--brandnooz-color-ink, #f4f7dc);
   border-radius: 1.6rem;
@@ -510,10 +602,12 @@
 }
 
 @media screen and (min-width: 990px) {
-  .brandnooz-order-summary { position: sticky; top: 2rem; }
+  .brandnooz-order-summary,
+  .customer .brandnooz-order-summary { position: sticky; top: 2rem; }
 }
 
-.brandnooz-order-summary__heading {
+.brandnooz-order-summary__heading,
+.customer .brandnooz-order-summary__heading {
   margin: 0 0 1.6rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
@@ -521,7 +615,8 @@
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 
-.brandnooz-order-summary__row {
+.brandnooz-order-summary__row,
+.customer .brandnooz-order-summary__row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -531,13 +626,15 @@
   font-size: 1.3rem;
 }
 
-.brandnooz-order-summary__row--total {
+.brandnooz-order-summary__row--total,
+.customer .brandnooz-order-summary__row--total {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(244, 247, 220, 0.2);
 }
 
-.brandnooz-order-summary__row--total .brandnooz-order-summary__label {
+.brandnooz-order-summary__row--total .brandnooz-order-summary__label,
+.customer .brandnooz-order-summary__row--total .brandnooz-order-summary__label {
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
   font-size: 1.6rem;
@@ -546,23 +643,27 @@
   letter-spacing: 0;
 }
 
-.brandnooz-order-summary__row--total .brandnooz-order-summary__value {
+.brandnooz-order-summary__row--total .brandnooz-order-summary__value,
+.customer .brandnooz-order-summary__row--total .brandnooz-order-summary__value {
   font-size: 2rem;
   font-weight: 700;
   color: var(--brandnooz-color-accent, #d7f23b);
 }
 
-.brandnooz-order-summary__label {
+.brandnooz-order-summary__label,
+.customer .brandnooz-order-summary__label {
   color: rgba(244, 247, 220, 0.85);
   letter-spacing: 0.04em;
 }
 
-.brandnooz-order-summary__value {
+.brandnooz-order-summary__value,
+.customer .brandnooz-order-summary__value {
   color: var(--brandnooz-color-ink, #f4f7dc);
   font-weight: 700;
 }
 
-.brandnooz-order-summary__reorder {
+.brandnooz-order-summary__reorder,
+.customer .brandnooz-order-summary__reorder {
   display: block;
   width: 100%;
   margin: 2rem 0 0;
@@ -581,19 +682,24 @@
   transition: transform 160ms ease-out;
 }
 
-.brandnooz-order-summary__reorder:hover { transform: translateY(-1px); }
-.brandnooz-order-summary__reorder:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.brandnooz-order-summary__reorder:hover,
+.customer .brandnooz-order-summary__reorder:hover { transform: translateY(-1px); }
+.brandnooz-order-summary__reorder:disabled,
+.customer .brandnooz-order-summary__reorder:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-.brandnooz-order-summary__reorder-error {
+.brandnooz-order-summary__reorder-error,
+.customer .brandnooz-order-summary__reorder-error {
   display: none;
   margin: 0.8rem 0 0;
   font-size: 1.2rem;
   color: #ffb39d;
 }
 
-.brandnooz-order-summary__reorder-error.is-visible { display: block; }
+.brandnooz-order-summary__reorder-error.is-visible,
+.customer .brandnooz-order-summary__reorder-error.is-visible { display: block; }
 
-.brandnooz-order-detail__addresses {
+.brandnooz-order-detail__addresses,
+.customer .brandnooz-order-detail__addresses {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.6rem;
@@ -601,10 +707,12 @@
 }
 
 @media screen and (min-width: 750px) {
-  .brandnooz-order-detail__addresses { grid-template-columns: 1fr 1fr; }
+  .brandnooz-order-detail__addresses,
+  .customer .brandnooz-order-detail__addresses { grid-template-columns: 1fr 1fr; }
 }
 
-.brandnooz-order-detail__address-card {
+.brandnooz-order-detail__address-card,
+.customer .brandnooz-order-detail__address-card {
   background: #ffffff;
   border-radius: 1.2rem;
   padding: 1.6rem;
@@ -613,12 +721,15 @@
   color: var(--brandnooz-color-bg, #1e5a4d);
 }
 
-.brandnooz-order-detail__address-card h3 {
+.brandnooz-order-detail__address-card h3,
+.customer .brandnooz-order-detail__address-card h3 {
   margin: 0 0 0.8rem;
   font-family: var(--brandnooz-font-display, inherit);
   font-weight: 700;
   font-size: 1.4rem;
 }
 
-.brandnooz-order-detail__address-card p { margin: 0.2rem 0; }
-.brandnooz-order-detail__address-card strong { font-weight: 700; }
+.brandnooz-order-detail__address-card p,
+.customer .brandnooz-order-detail__address-card p { margin: 0.2rem 0; }
+.brandnooz-order-detail__address-card strong,
+.customer .brandnooz-order-detail__address-card strong { font-weight: 700; }

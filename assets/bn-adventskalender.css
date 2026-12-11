@@ -1,0 +1,99 @@
+/* ---------------------------------------------------------------------------
+ * bn-adventskalender.css — Brandnooz Adventskalender.
+ *
+ * BEM-Prefix `.bn-advent`. Referenz-Section des Hochkant-Kachel-Standards:
+ * das Grid-/Slider-Layout + die Kachel-Proportion kommen aus dem Shared-Layer
+ * assets/bn-tile.css (.bn-tile-grid / .bn-tile / .bn-tile--portrait) und den
+ * Tokens in bn-tokens.css (--bn-tile-*, Regel 26/43). Diese Datei enthält nur
+ * noch das AK-spezifische Design: Section-Rahmen, Kopf, Caption, Bild-Link.
+ * Warenkorb-Button aus dem globalen Shared-Snippet (brandnooz-cart-button).
+ * ------------------------------------------------------------------------- */
+
+.bn-advent {
+  padding: 48px 20px;
+  background: var(--bn-advent-bg, transparent);
+}
+
+.bn-advent__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* --- Section-Kopf: Überschrift + Text --- */
+.bn-advent__header {
+  margin: 0 0 24px;
+}
+
+.bn-advent__heading {
+  margin: 0;
+}
+
+.bn-advent__subheading {
+  margin: 8px 0 0;
+}
+
+.bn-advent__header--align-left { text-align: left; }
+.bn-advent__header--align-center { text-align: center; }
+.bn-advent__header--align-right { text-align: right; }
+
+/* --- Kachel: Bild oben (Shared-Portrait) + Caption darunter --- */
+.bn-advent__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bn-advent__media {
+  position: relative;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.bn-advent__media-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.bn-advent__media-link:focus-visible {
+  outline: 3px solid var(--brandnooz-color-accent, #25b590);
+  outline-offset: -3px;
+}
+
+.bn-advent__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bn-advent__image--placeholder {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Warenkorb-Button: globaler Shared-Button (brandnooz-cart-button.css),
+   positioniert sich selbst unten in `.bn-advent__media`. */
+
+/* --- Caption unter dem Bild (Tag/Größe/Farbe via brandnooz-text) --- */
+.bn-advent__caption-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bn-advent__caption {
+  margin: 0;
+  font-size: var(--bn-text-size, 22px);
+  line-height: 1.2;
+  color: var(--bn-text-color, inherit);
+}
+
+.bn-advent__caption-sub {
+  margin: 0;
+  font-size: var(--bn-text-size, 15px);
+  line-height: 1.35;
+  color: var(--bn-text-color, inherit);
+}
+
+.bn-advent--align-left .bn-advent__caption-group { text-align: left; }
+.bn-advent--align-center .bn-advent__caption-group { text-align: center; }
+.bn-advent--align-right .bn-advent__caption-group { text-align: right; }

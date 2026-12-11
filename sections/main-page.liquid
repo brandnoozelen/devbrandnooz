@@ -14,14 +14,33 @@
   }
 {%- endstyle -%}
 
-<div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  <h1 class="main-page-title page-title h0">
-    {{ page.title | escape }}
-  </h1>
-  <div class="rte">
-    {{ page.content }}
+{%- liquid
+  assign show_heading = section.settings.show_heading
+  assign show_content = section.settings.show_content
+  assign has_content = false
+  if page.content != blank
+    assign has_content = true
+  endif
+-%}
+
+{%- if show_heading or show_content -%}
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if show_heading -%}
+      <h1 class="main-page-title page-title h0">
+        {%- if section.settings.custom_heading != blank -%}
+          {{ section.settings.custom_heading }}
+        {%- else -%}
+          {{ page.title | escape }}
+        {%- endif -%}
+      </h1>
+    {%- endif -%}
+    {%- if show_content and has_content -%}
+      <div class="rte">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
   </div>
-</div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -29,6 +48,24 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "t:sections.main-page.settings.show_heading",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "custom_heading",
+      "label": "t:sections.main-page.settings.custom_heading",
+      "info": "t:sections.main-page.settings.custom_heading_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content",
+      "label": "t:sections.main-page.settings.show_content",
+      "default": true
+    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"

@@ -1,0 +1,27 @@
+{% comment %}
+  account-dashboard — Shell fuer das Classic-Account-Template (main-account).
+  Laedt Assets, rendert Top-Nav + Uebersicht (account-overview).
+  Unter New Customer Accounts uebernimmt sections/main-page-account.liquid.
+
+  Parameter: cta_text, cta_link, show_status_bar, show_freebox_bar,
+             show_activity, activity_heading, preview
+{% endcomment %}
+
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'component-brandnooz-account-orders.css' | asset_url | stylesheet_tag }}
+{{ 'component-brandnooz-account-dashboard.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'brandnooz-reorder.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'brandnooz-account-points.js' | asset_url }}" type="module"></script>
+
+<div class="bn-account">
+  {% render 'account-sidebar' %}
+  {% render 'account-overview',
+    cta_text: cta_text,
+    cta_link: cta_link,
+    show_status_bar: show_status_bar,
+    show_freebox_bar: show_freebox_bar,
+    show_activity: show_activity,
+    activity_heading: activity_heading,
+    preview: preview
+  %}
+</div>

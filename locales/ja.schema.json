@@ -432,28 +432,518 @@
     }
   },
   "sections": {
+    "bn-product": {
+      "headers": {
+        "layout": "",
+        "title": "",
+        "badge": "",
+        "vendor": "",
+        "price": "",
+        "bullets": "",
+        "plans": "",
+        "buy": "",
+        "small_texts": "",
+        "reviews": "",
+        "general": ""
+      },
+      "settings": {
+        "bn_pdp_layout": {
+          "label": "",
+          "info": ""
+        },
+        "bn_title_size": {
+          "label": ""
+        },
+        "bn_title_weight": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          },
+          "options__4": {
+            "label": ""
+          },
+          "options__5": {
+            "label": ""
+          }
+        },
+        "bn_title_color": {
+          "label": ""
+        },
+        "bn_badge_enabled": {
+          "label": ""
+        },
+        "bn_badge_tag": {
+          "label": "",
+          "info": ""
+        },
+        "bn_badge_text": {
+          "label": ""
+        },
+        "bn_badge_bg": {
+          "label": ""
+        },
+        "bn_badge_color": {
+          "label": ""
+        },
+        "bn_vendor_color": {
+          "label": ""
+        },
+        "bn_vendor_size": {
+          "label": ""
+        },
+        "bn_price_size": {
+          "label": ""
+        },
+        "bn_price_color": {
+          "label": ""
+        },
+        "bn_bullet_icon_color": {
+          "label": ""
+        },
+        "bn_bullet_text_size": {
+          "label": ""
+        },
+        "bn_plan_border_color": {
+          "label": ""
+        },
+        "bn_plan_radius": {
+          "label": ""
+        },
+        "bn_plan_selected_bg": {
+          "label": ""
+        },
+        "bn_plan_selected_color": {
+          "label": ""
+        },
+        "bn_plan_show_subtitle": {
+          "label": ""
+        },
+        "bn_buy_bg": {
+          "label": ""
+        },
+        "bn_buy_color": {
+          "label": ""
+        },
+        "bn_buy_radius": {
+          "label": ""
+        },
+        "bn_buy_size": {
+          "label": ""
+        },
+        "bn_paypal_enabled": {
+          "label": ""
+        },
+        "bn_paypal_text": {
+          "label": ""
+        },
+        "bn_availability_enabled": {
+          "label": ""
+        },
+        "bn_availability_text": {
+          "label": ""
+        },
+        "bn_availability_color": {
+          "label": ""
+        },
+        "bn_availability_icon": {
+          "label": ""
+        },
+        "bn_reviews_fallback": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "",
+          "info": ""
+        },
+        "bn_gallery_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_info_gap": {
+          "label": ""
+        },
+        "show_view_full_details": {
+          "label": "",
+          "info": ""
+        },
+        "enable_sticky_info": {
+          "label": "",
+          "info": ""
+        }
+      }
+    },
+    "bn-akkordeon": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "heading_color": {
+          "label": "",
+          "info": ""
+        },
+        "text_color": {
+          "label": "",
+          "info": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "layout": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "media_type": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "image": {
+          "label": "",
+          "info": ""
+        },
+        "product": {
+          "label": "",
+          "info": ""
+        },
+        "header_typography": {
+          "content": ""
+        },
+        "item_heading_size": {
+          "label": ""
+        },
+        "body_size": {
+          "label": ""
+        },
+        "header_behavior": {
+          "content": ""
+        },
+        "single_open": {
+          "label": "",
+          "info": ""
+        },
+        "header_cta": {
+          "content": ""
+        },
+        "cta_show": {
+          "label": ""
+        },
+        "cta_text": {
+          "label": ""
+        },
+        "cta_link": {
+          "label": ""
+        },
+        "cta_style": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__none": {
+                "label": ""
+              },
+              "options__chef": {
+                "label": ""
+              },
+              "options__plate": {
+                "label": ""
+              },
+              "options__leaf": {
+                "label": ""
+              },
+              "options__apple": {
+                "label": ""
+              },
+              "options__shield": {
+                "label": ""
+              },
+              "options__check": {
+                "label": ""
+              },
+              "options__heart": {
+                "label": ""
+              },
+              "options__star": {
+                "label": ""
+              },
+              "options__truck": {
+                "label": ""
+              },
+              "options__box": {
+                "label": ""
+              },
+              "options__clock": {
+                "label": ""
+              },
+              "options__gift": {
+                "label": ""
+              },
+              "options__recycle": {
+                "label": ""
+              },
+              "options__lock": {
+                "label": ""
+              },
+              "options__support": {
+                "label": ""
+              },
+              "options__percent": {
+                "label": ""
+              }
+            },
+            "item_heading": {
+              "label": ""
+            },
+            "item_heading_bold": {
+              "label": ""
+            },
+            "item_text": {
+              "label": ""
+            },
+            "open_by_default": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
+    "category_tiles": {
+      "name": "Brandnooz Category tiles",
+      "settings": {
+        "show_section": "Show section",
+        "show_section_info": "Off = the category tiles are hidden on this template (no empty padding).",
+        "title": "Heading",
+        "menu": "Menu (data source)",
+        "menu_info": "Each link becomes a tile. Order and label come from the menu.",
+        "columns_desktop": "Columns (desktop)",
+        "columns_mobile": "Columns (mobile)",
+        "tile_ratio": "Tile ratio",
+        "tile_ratio_options__1": "Wide (3:1)",
+        "tile_ratio_options__2": "Standard (2:1)",
+        "tile_ratio_options__3": "Square (1:1)",
+        "show_overlay": "Readability gradient behind the label"
+      },
+      "blocks": {
+        "show_on_page": {
+          "name": "Show on page",
+          "paragraph": "Show this section only on the pages selected here. One block per page. No blocks = everywhere.",
+          "settings": {
+            "page": "Page"
+          }
+        },
+        "tile_image": {
+          "name": "Tile image",
+          "settings": {
+            "collection": "Linked collection",
+            "collection_info": "Matched against the menu link. On a match, this image is shown on the tile.",
+            "image": "Image",
+            "image_alt": "Image alt text (optional)"
+          }
+        }
+      }
+    },
     "brandnooz-marquee": {
       "name": "",
       "presets": {
         "name": ""
       },
       "settings": {
-        "text_primary": {
-          "label": ""
+        "header_appearance": {
+          "content": ""
         },
-        "text_secondary": {
-          "label": ""
-        },
-        "separator": {
-          "label": ""
-        },
-        "repeats": {
+        "bg_color": {
           "label": "",
           "info": ""
         },
-        "aria_label": {
+        "text_color": {
           "label": "",
           "info": ""
+        },
+        "font_size": {
+          "label": ""
+        },
+        "bar_height": {
+          "label": ""
+        },
+        "header_content": {
+          "content": ""
+        },
+        "primary_text": {
+          "label": ""
+        },
+        "secondary_text": {
+          "label": ""
+        },
+        "link": {
+          "label": "",
+          "info": ""
+        },
+        "header_separator": {
+          "content": ""
+        },
+        "separator_type": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "separator_text": {
+          "label": ""
+        },
+        "separator_icon": {
+          "label": "",
+          "options__arrow": {
+            "label": ""
+          },
+          "options__star": {
+            "label": ""
+          },
+          "options__leaf": {
+            "label": ""
+          },
+          "options__heart": {
+            "label": ""
+          },
+          "options__gift": {
+            "label": ""
+          },
+          "options__percent": {
+            "label": ""
+          }
+        },
+        "header_motion": {
+          "content": ""
+        },
+        "repetitions": {
+          "label": "",
+          "info": ""
+        },
+        "scroll_speed": {
+          "label": "",
+          "info": ""
+        },
+        "direction": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "pause_on_hover": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__none": {
+                "label": ""
+              },
+              "options__truck": {
+                "label": ""
+              },
+              "options__gift": {
+                "label": ""
+              },
+              "options__percent": {
+                "label": ""
+              },
+              "options__star": {
+                "label": ""
+              },
+              "options__leaf": {
+                "label": ""
+              },
+              "options__heart": {
+                "label": ""
+              },
+              "options__check": {
+                "label": ""
+              },
+              "options__shield": {
+                "label": ""
+              },
+              "options__clock": {
+                "label": ""
+              }
+            },
+            "text": {
+              "label": ""
+            },
+            "link": {
+              "label": ""
+            }
+          }
         }
       }
     },
@@ -841,6 +1331,52 @@
         },
         "stack_caption": {
           "label": ""
+        },
+        "text_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "desktop_layout": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "header_trust": {
+          "content": ""
+        },
+        "trust_show": {
+          "label": ""
+        },
+        "trust_image": {
+          "label": ""
+        },
+        "trust_link": {
+          "label": ""
+        },
+        "trust_alt": {
+          "label": "",
+          "info": ""
+        },
+        "trust_position_desktop": {
+          "label": ""
+        },
+        "trust_position_mobile": {
+          "label": ""
+        },
+        "trust_pos_options": {
+          "top_left": "",
+          "top_center": "",
+          "top_right": "",
+          "bottom_left": "",
+          "bottom_right": "",
+          "hidden": ""
         }
       },
       "blocks": {
@@ -865,6 +1401,20 @@
           "label": ""
         },
         "menu": {
+          "label": ""
+        },
+        "actions_header": {
+          "content": ""
+        },
+        "show_search": {
+          "label": "",
+          "info": ""
+        },
+        "show_wishlist": {
+          "label": "",
+          "info": ""
+        },
+        "show_cart": {
           "label": ""
         },
         "show_account_link": {
@@ -1890,6 +2440,10 @@
     "main-collection-banner": {
       "name": "コレクションバナー",
       "settings": {
+        "show_banner": {
+          "label": "Show banner",
+          "info": "Off = the entire category banner (heading/eyebrow/image) is hidden."
+        },
         "paragraph": {
           "content": "コレクションを編集して説明文や画像を追加します。[詳しくはこちら](https://help.shopify.com/manual/products/collections/collection-layout)"
         },
@@ -2046,7 +2600,13 @@
       }
     },
     "main-page": {
-      "name": "ページ"
+      "name": "ページ",
+      "settings": {
+        "custom_heading": "Custom heading",
+        "custom_heading_info": "Overrides the page title. Empty = automatic page title.",
+        "show_heading": "Show heading",
+        "show_content": "Show page content"
+      }
     },
     "main-password-footer": {
       "name": "パスワードフッター"
@@ -2509,6 +3069,17 @@
         }
       },
       "settings": {
+        "media_background": {
+          "label": "Product image background",
+          "info": "Background colour behind the product image. White = light card-like frame. Empty/transparent = no background/radius."
+        },
+        "media_corner_radius": {
+          "label": "Product image corner radius"
+        },
+        "media_inner_padding": {
+          "label": "Product image inner padding",
+          "info": "Optional spacing between image and card edge (0 = image fills the area)."
+        },
         "header": {
           "content": "メディア",
           "info": "[メディアタイプ](https://help.shopify.com/manual/products/product-media) について詳しくはこちら。"
@@ -3620,7 +4191,31 @@
       }
     },
     "main-account": {
-      "name": "アカウント"
+      "name": "アカウント",
+      "settings": {
+        "hero_header": "Points hero",
+        "cta_text": {
+          "label": "CTA text",
+          "info": "Leave empty for default “Redeem points”."
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "show_status_bar": {
+          "label": "Show status points bar"
+        },
+        "show_freebox_bar": {
+          "label": "Show free box bar"
+        },
+        "activity_header": "Activity",
+        "show_activity": {
+          "label": "Show activity feed"
+        },
+        "activity_heading": {
+          "label": "Activity heading",
+          "info": "Leave empty for default “Recent activity”."
+        }
+      }
     },
     "main-activate-account": {
       "name": "アカウントの有効化"
@@ -3845,6 +4440,419 @@
       },
       "presets": {
         "name": "複数列"
+      }
+    },
+    "bn-how-it-works": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "image_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "columns_desktop": {
+          "label": ""
+        },
+        "show_number": {
+          "label": ""
+        },
+        "header_cta": {
+          "content": ""
+        },
+        "cta_show": {
+          "label": ""
+        },
+        "cta_text": {
+          "label": ""
+        },
+        "cta_link": {
+          "label": ""
+        },
+        "cta_style": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "",
+          "settings": {
+            "image": {
+              "label": ""
+            },
+            "title": {
+              "label": ""
+            },
+            "text": {
+              "label": ""
+            },
+            "open_by_default": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
+    "bn-boxen": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "subheading": {
+          "label": ""
+        },
+        "subheading_size": {
+          "label": ""
+        },
+        "header_link": {
+          "content": ""
+        },
+        "link_show": {
+          "label": ""
+        },
+        "link_text": {
+          "label": ""
+        },
+        "link_url": {
+          "label": ""
+        },
+        "header_layout": {
+          "content": ""
+        },
+        "columns_desktop": {
+          "label": ""
+        },
+        "tile_heading_size": {
+          "label": ""
+        },
+        "tile_subheading_size": {
+          "label": ""
+        },
+        "badge_size": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "",
+          "settings": {
+            "background_color": {
+              "label": ""
+            },
+            "text_color": {
+              "label": ""
+            },
+            "image": {
+              "label": ""
+            },
+            "tile_heading": {
+              "label": ""
+            },
+            "tile_subheading": {
+              "label": ""
+            },
+            "header_badge": {
+              "content": ""
+            },
+            "badge_show": {
+              "label": ""
+            },
+            "badge_label": {
+              "label": ""
+            },
+            "badge_price": {
+              "label": ""
+            },
+            "badge_compare": {
+              "label": ""
+            },
+            "badge_color": {
+              "label": ""
+            },
+            "badge_text_color": {
+              "label": ""
+            },
+            "header_label": {
+              "content": ""
+            },
+            "label_show": {
+              "label": ""
+            },
+            "label_text": {
+              "label": ""
+            },
+            "header_button": {
+              "content": ""
+            },
+            "product": {
+              "label": ""
+            },
+            "collection": {
+              "label": "",
+              "info": ""
+            },
+            "button_action": {
+              "label": "",
+              "info": "",
+              "options__1": {
+                "label": ""
+              },
+              "options__2": {
+                "label": ""
+              }
+            },
+            "button_link": {
+              "label": ""
+            },
+            "selling_plan_id": {
+              "label": "",
+              "info": ""
+            }
+          }
+        }
+      }
+    },
+    "bn-box-slider": {
+      "name": "",
+      "presets": {
+        "name": ""
+      },
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "heading": {
+          "label": ""
+        },
+        "heading_tag": {
+          "label": ""
+        },
+        "heading_size": {
+          "label": ""
+        },
+        "heading_alignment": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "header_source": {
+          "content": ""
+        },
+        "source": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "collection": {
+          "label": "",
+          "info": ""
+        },
+        "products_limit": {
+          "label": ""
+        },
+        "header_cards": {
+          "content": ""
+        },
+        "card_media_bg": {
+          "label": ""
+        },
+        "card_heading_size": {
+          "label": ""
+        },
+        "card_text_size": {
+          "label": ""
+        },
+        "link_text_default": {
+          "label": ""
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "",
+          "settings": {
+            "product": {
+              "label": ""
+            },
+            "title_override": {
+              "label": ""
+            },
+            "subtitle": {
+              "label": ""
+            },
+            "media_bg": {
+              "label": ""
+            }
+          }
+        },
+        "custom": {
+          "name": "",
+          "settings": {
+            "image": {
+              "label": ""
+            },
+            "media_bg": {
+              "label": ""
+            },
+            "title": {
+              "label": ""
+            },
+            "subtitle": {
+              "label": ""
+            },
+            "link_text": {
+              "label": ""
+            },
+            "link_url": {
+              "label": ""
+            }
+          }
+        }
+      }
+    },
+    "bn-box-inhalt": {
+      "name": "",
+      "settings": {
+        "header_content": {
+          "content": ""
+        },
+        "headline": {
+          "label": ""
+        },
+        "headline_tag": {
+          "label": ""
+        },
+        "headline_bold": {
+          "label": ""
+        },
+        "headline_italic": {
+          "label": ""
+        },
+        "header_media": {
+          "content": ""
+        },
+        "image": {
+          "label": "",
+          "info": ""
+        },
+        "image_position": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          }
+        },
+        "header_style": {
+          "content": ""
+        },
+        "background_color": {
+          "label": "",
+          "info": ""
+        },
+        "icon_color": {
+          "label": "",
+          "info": ""
+        },
+        "text_color": {
+          "label": "",
+          "info": ""
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "",
+          "settings": {
+            "icon": {
+              "label": "",
+              "options__snacks": {
+                "label": ""
+              },
+              "options__getraenke": {
+                "label": ""
+              },
+              "options__fruehstueck": {
+                "label": ""
+              },
+              "options__kochen_backen": {
+                "label": ""
+              },
+              "options__veggie_vegan": {
+                "label": ""
+              },
+              "options__drogerie": {
+                "label": ""
+              },
+              "options__box": {
+                "label": ""
+              }
+            },
+            "label": {
+              "label": ""
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": ""
       }
     }
   }

@@ -1,0 +1,56 @@
+{% comment %}
+  account-progress-bar — barrierefreier Fortschrittsbalken (Regel 39).
+
+  Parameter:
+    label          (String, Pflicht)  — sichtbare Beschriftung, bereits uebersetzt
+    current        (Number)           — aktueller Wert
+    target         (Number)           — Zielwert (> 0)
+    caption        (String, optional) — Rechtstext + aria-valuetext, bereits uebersetzt
+    variant        (String, optional) — 'secondary' fuer alternative Akzentfarbe
+    loyalty_target (String, optional) — data-loyalty-target fuer JS/SDK-Override
+    bar_id         (String, optional) — eindeutige ID-Basis
+
+  Breite serverseitig gefuellt (No-JS-fest) ueber CSS-Custom-Property
+  --bn-progress; brandnooz-account-points.js animiert/aktualisiert sie.
+
+  Datenquelle ist der Aufrufer — keine Hardcodes hier.
+{% endcomment %}
+
+{%- liquid
+  assign pb_current = current | default: 0 | at_least: 0
+  assign pb_target = target | default: 0
+  assign pb_percent = 0
+  if pb_target > 0
+    assign pb_percent = pb_current | times: 100.0 | divided_by: pb_target | round
+    assign pb_percent = pb_percent | at_least: 0 | at_most: 100
+  endif
+  assign pb_id = bar_id | default: 'bn-progress'
+-%}
+
+<div
+  class="bn-progress{% if variant == 'secondary' %} bn-progress--secondary{% endif %}"
+  {% if loyalty_target != blank %}data-loyalty-target="{{ loyalty_target }}"{% endif %}
+>
+  <div class="bn-progress__head">
+    <span class="bn-progress__label" id="{{ pb_id }}-label">{{ label }}</span>
+    {%- if caption != blank -%}
+      <span class="bn-progress__value" data-bn-progress-caption>{{ caption }}</span>
+    {%- endif -%}
+  </div>
+
+  <div
+    class="bn-progress__track"
+    role="progressbar"
+    aria-labelledby="{{ pb_id }}-label"
+    aria-valuemin="0"
+    aria-valuemax="{{ pb_target }}"
+    aria-valuenow="{{ pb_current }}"
+    {% if caption != blank %}aria-valuetext="{{ caption | strip_html }}"{% endif %}
+    aria-live="polite"
+    data-bn-progress
+    data-bn-current="{{ pb_current }}"
+    data-bn-target="{{ pb_target }}"
+  >
+    <span class="bn-progress__fill" style="--bn-progress: {{ pb_percent }}%;"></span>
+  </div>
+</div>

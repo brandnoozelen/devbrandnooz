@@ -1,0 +1,54 @@
+{%- comment -%}
+  bn-box-slider-card — eine Karte des Box-Sliders (quellenagnostisch). Als Partial
+  ausgelagert (Regel 27). Die Section normalisiert Collection-/Block-Daten und
+  übergibt fertige Werte.
+
+  Parameter:
+    image      (Image|blank) — Box-Bild (optional → reine Farbfläche)
+    media_bg   (Hex|blank)   — Farbfläche der Medienfläche
+    title      (String)
+    subtitle   (String|blank)
+    url        (String|blank)
+    link_text  (String)      — z. B. „Mehr erfahren"
+    shopify_attributes (String|blank)
+{%- endcomment -%}
+{%- liquid
+  assign card_img_alt = image.alt | default: title
+  capture card_style
+    if media_bg != blank
+      echo '--bn-bs-media-bg:' | append: media_bg | append: ';'
+    endif
+  endcapture
+-%}
+<li class="bn-box-slider__card" role="listitem" {{ shopify_attributes }}>
+  <a class="bn-box-slider__card-link" href="{{ url | default: '#' }}" style="{{ card_style | strip }}">
+    <span class="bn-box-slider__media">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 640
+          | image_tag:
+            loading: 'lazy',
+            widths: '220, 320, 440, 640',
+            sizes: '(min-width: 990px) 18vw, (min-width: 750px) 30vw, 80vw',
+            alt: card_img_alt,
+            class: 'bn-box-slider__img'
+        }}
+      {%- endif -%}
+    </span>
+    <span class="bn-box-slider__body">
+      {%- if title != blank -%}
+        <span class="bn-box-slider__title">{{ title | escape }}</span>
+      {%- endif -%}
+      {%- if subtitle != blank -%}
+        <span class="bn-box-slider__subtitle">{{ subtitle | escape }}</span>
+      {%- endif -%}
+      {%- if link_text != blank -%}
+        <span class="bn-box-slider__more">
+          <span class="bn-box-slider__more-text">{{ link_text | escape }}</span>
+          <span class="bn-box-slider__more-icon" aria-hidden="true">{%- render 'icon-caret' -%}</span>
+        </span>
+      {%- endif -%}
+    </span>
+  </a>
+</li>

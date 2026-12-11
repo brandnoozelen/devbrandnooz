@@ -4,6 +4,15 @@
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
 {{ 'component-brandnooz-cart-page.css' | asset_url | stylesheet_tag }}
 
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.summary_bg_color != blank %} --brandnooz-color-bg: {{ section.settings.summary_bg_color }};{% endif -%}
+    {%- if section.settings.summary_accent_color != blank %} --brandnooz-color-accent: {{ section.settings.summary_accent_color }};{% endif -%}
+    {%- if section.settings.summary_text_color != blank %} --brandnooz-color-ink: {{ section.settings.summary_text_color }};{% endif -%}
+    {%- if section.settings.summary_heading_size > 0 %} --bn-cart-summary-heading-size: {{ section.settings.summary_heading_size }}px;{% endif -%}
+  }
+{%- endstyle -%}
+
 <script src="{{ 'brandnooz-cart-page.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
@@ -220,6 +229,39 @@
       "id": "trust_free_shipping_amount",
       "label": "Versandkostenfrei-Hinweis (als Text, z. B. 49,00 EUR)",
       "default": "49,00 EUR"
+    },
+    {
+      "type": "header",
+      "content": "Farben & Schrift"
+    },
+    {
+      "type": "color",
+      "id": "summary_bg_color",
+      "label": "Zusammenfassung-Hintergrund",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "color",
+      "id": "summary_accent_color",
+      "label": "Akzentfarbe (Preise, Button, Icons)",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "color",
+      "id": "summary_text_color",
+      "label": "Text-Farbe",
+      "info": "Leer = globale Markenfarbe verwenden."
+    },
+    {
+      "type": "range",
+      "id": "summary_heading_size",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Ueberschrift-Schriftgroesse",
+      "info": "0 = automatisch (responsiv).",
+      "default": 0
     }
   ]
 }

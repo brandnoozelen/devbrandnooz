@@ -78,6 +78,10 @@
   --color-button-text: var(--color-base-outline-button-labels);
   --color-button: var(--color-background);
   --alpha-button-background: 1;
+  /* Globaler Button-Farb-Override (settings) gilt nur fuer primaere Buttons;
+     Outline-Buttons behalten ihr Schema-Aussehen. */
+  --bn-button-bg: var(--color-button);
+  --bn-button-text: var(--color-button-text);
 }
 
 .color-background-2 .button--secondary,
@@ -97,6 +101,8 @@
   --color-button-text: var(--color-base-outline-button-labels);
   --alpha-button-background: 0;
   --alpha-button-border: 0.2;
+  --bn-button-bg: var(--color-button);
+  --bn-button-text: var(--color-button-text);
 }
 
 .color-background-2 .button--tertiary,
@@ -1358,11 +1364,11 @@ button.shopify-payment-button__button--unbranded {
   font: inherit;
   font-size: 1.5rem;
   text-decoration: none;
-  color: rgb(var(--color-button-text));
+  color: rgb(var(--bn-button-text, var(--color-button-text)));
   transition: box-shadow var(--duration-short) ease;
   -webkit-appearance: none;
   appearance: none;
-  background-color: rgba(var(--color-button), var(--alpha-button-background));
+  background-color: rgba(var(--bn-button-bg, var(--color-button)), var(--alpha-button-background));
 }
 
 .button:before,
@@ -1394,8 +1400,8 @@ button.shopify-payment-button__button--unbranded {
   left: var(--buttons-border-width);
   z-index: 1;
   border-radius: var(--buttons-radius);
-  box-shadow: 0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--color-button-text), var(--border-opacity)),
-    0 0 0 var(--buttons-border-width) rgba(var(--color-button), var(--alpha-button-background));
+  box-shadow: 0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--bn-button-text, var(--color-button-text)), var(--border-opacity)),
+    0 0 0 var(--buttons-border-width) rgba(var(--bn-button-bg, var(--color-button)), var(--alpha-button-background));
   transition: box-shadow var(--duration-short) ease;
 }
 
@@ -1404,8 +1410,8 @@ button.shopify-payment-button__button--unbranded {
 .customer button:hover::after,
 .shopify-payment-button__button--unbranded:hover::after {
   --border-offset: 1.3px;
-  box-shadow: 0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--color-button-text), var(--border-opacity)),
-    0 0 0 calc(var(--buttons-border-width) + 1px) rgba(var(--color-button), var(--alpha-button-background));
+  box-shadow: 0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--bn-button-text, var(--color-button-text)), var(--border-opacity)),
+    0 0 0 calc(var(--buttons-border-width) + 1px) rgba(var(--bn-button-bg, var(--color-button)), var(--alpha-button-background));
 }
 
 .button--secondary:after {
@@ -1501,7 +1507,7 @@ button.shopify-payment-button__button--unbranded {
 }
 
 .button.loading > .loading-overlay__spinner .path {
-  stroke: rgb(var(--color-button-text));
+  stroke: rgb(var(--bn-button-text, var(--color-button-text)));
 }
 
 /* Button - social share */

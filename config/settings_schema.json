@@ -251,6 +251,172 @@
     ]
   },
   {
+    "name": "Typografie — brandnooz (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globale Vorgaben für Überschriften und Fließtext in den brandnooz-Sections. Jede Section kann diese Werte einzeln überschreiben; leer = es greift dieser globale Wert (bzw. der Section-Standard, wenn auch hier leer)."
+      },
+      {
+        "type": "header",
+        "content": "Überschriften (global)"
+      },
+      {
+        "type": "color",
+        "id": "bn_heading_color",
+        "label": "Farbe"
+      },
+      {
+        "type": "range",
+        "id": "bn_heading_size",
+        "label": "Schriftgröße",
+        "min": 0,
+        "max": 96,
+        "step": 1,
+        "unit": "px",
+        "default": 0,
+        "info": "0 = Section-Standard."
+      },
+      {
+        "type": "select",
+        "id": "bn_heading_weight",
+        "label": "Schriftstärke",
+        "options": [
+          { "value": "inherit", "label": "Standard" },
+          { "value": "normal", "label": "Normal" },
+          { "value": "bold", "label": "Fett" }
+        ],
+        "default": "inherit"
+      },
+      {
+        "type": "header",
+        "content": "Fließtext (global)"
+      },
+      {
+        "type": "color",
+        "id": "bn_body_color",
+        "label": "Farbe"
+      },
+      {
+        "type": "range",
+        "id": "bn_body_size",
+        "label": "Schriftgröße",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 0,
+        "info": "0 = Section-Standard."
+      },
+      {
+        "type": "select",
+        "id": "bn_body_weight",
+        "label": "Schriftstärke",
+        "options": [
+          { "value": "inherit", "label": "Standard" },
+          { "value": "normal", "label": "Normal" },
+          { "value": "bold", "label": "Fett" }
+        ],
+        "default": "inherit"
+      }
+    ]
+  },
+  {
+    "name": "Warenkorb-Button — brandnooz (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globaler Standard für alle Warenkorb-Buttons (Boxen, Adventskalender, Produktkarten, Showcase). Jede Section kann Farbe, Größe usw. einzeln überschreiben; leer/Standard = es greift dieser globale Wert."
+      },
+      {
+        "type": "color",
+        "id": "bn_cart_bg",
+        "label": "Hintergrundfarbe",
+        "default": "#5d279e"
+      },
+      {
+        "type": "color",
+        "id": "bn_cart_icon_color",
+        "label": "Icon-/Textfarbe",
+        "default": "#ffffff"
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_size",
+        "label": "Größe",
+        "default": "md",
+        "options": [
+          { "value": "sm", "label": "Klein" },
+          { "value": "md", "label": "Mittel" },
+          { "value": "lg", "label": "Groß" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_shape",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          { "value": "round", "label": "Rund" },
+          { "value": "square", "label": "Eckig" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_display",
+        "label": "Anzeige",
+        "default": "icon",
+        "options": [
+          { "value": "icon", "label": "Nur Icon" },
+          { "value": "text", "label": "Nur Text" },
+          { "value": "icon_text", "label": "Icon + Text" }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "bn_cart_text",
+        "label": "Button-Text",
+        "default": "In den Warenkorb",
+        "info": "Wird bei „Nur Text“ und „Icon + Text“ angezeigt."
+      },
+      {
+        "type": "select",
+        "id": "bn_cart_align",
+        "label": "Ausrichtung",
+        "default": "right",
+        "options": [
+          { "value": "left", "label": "Links" },
+          { "value": "center", "label": "Mittig" },
+          { "value": "right", "label": "Rechts" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Marken-Farbschema (global)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Globales Standard-Farbschema für Sections, die auf „Standard (global)\" stehen. Jede Section kann ein eigenes Schema wählen oder „Aus\"."
+      },
+      {
+        "type": "select",
+        "id": "bn_default_scheme",
+        "label": "Standard-Schema",
+        "options": [
+          { "value": "inherit", "label": "Aus (Section behält eigenes Aussehen)" },
+          { "value": "mint", "label": "Mint" },
+          { "value": "dunkelgruen", "label": "Dunkelgrün" },
+          { "value": "flieder", "label": "Flieder" },
+          { "value": "violett", "label": "Violett" },
+          { "value": "weiss", "label": "Weiß" },
+          { "value": "schwarz", "label": "Schwarz" }
+        ],
+        "default": "inherit"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.layout.name",
     "settings": [
       {
@@ -383,6 +549,24 @@
         "unit": "px",
         "label": "t:settings_schema.global.settings.blur.label",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Farben (global überschreiben)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Gilt für alle primären Buttons. Leer lassen = Farbe kommt aus dem jeweiligen Farbschema der Section. Outline-/Sekundär-Buttons bleiben unberührt."
+      },
+      {
+        "type": "color",
+        "id": "buttons_bg_color",
+        "label": "Flächenfarbe"
+      },
+      {
+        "type": "color",
+        "id": "buttons_text_color",
+        "label": "Schriftfarbe"
       }
     ]
   },
@@ -1705,6 +1889,45 @@
         "id": "gift_wrap_show_in_page",
         "default": true,
         "label": "Auf Cart-Seite anzeigen"
+      }
+    ]
+  },
+  {
+    "name": "brandnooz Farben",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Markenfarben. Leer lassen = Default aus bn-tokens.css (Grün primär, Blau sekundär, Lila Akzent). Diese Werte überschreiben die Theme-weiten brandnooz-Tokens."
+      },
+      {
+        "type": "color",
+        "id": "bn_color_primary_dark",
+        "label": "Primär dunkel (Grün)",
+        "default": "#01322c"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_accent",
+        "label": "Akzent / Mint (Cart-Button, Sterne)",
+        "default": "#27b491"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_secondary",
+        "label": "Sekundär (Blau)",
+        "default": "#2286e6"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_secondary_light",
+        "label": "Sekundär hell (Hellblau)",
+        "default": "#84d2e6"
+      },
+      {
+        "type": "color",
+        "id": "bn_color_purple",
+        "label": "Akzent Lila (Badges)",
+        "default": "#c46ee8"
       }
     ]
   },

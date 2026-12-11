@@ -2,14 +2,28 @@
   Wishlist-Heart-Button oben rechts auf der Produkt-Karte (BR-08).
   Persistenz via localStorage (kein Backend). Hydration durch brandnooz-wishlist.js.
 
+  Snapshot-Daten (handle/title/url/image/price) werden mitgespeichert, damit der
+  Header-Drawer die Produkte ohne Server-Fetch rendern kann.
+
   Erwartet: product im Liquid-Scope.
 {%- endcomment -%}
 
+{%- liquid
+  assign wishlist_image = ''
+  if product.featured_image != blank
+    assign wishlist_image = product.featured_image | image_url: width: 200
+  endif
+-%}
 <button
   type="button"
   class="brandnooz-product-card__wishlist"
   data-brandnooz-wishlist
   data-product-id="{{ product.id }}"
+  data-handle="{{ product.handle }}"
+  data-title="{{ product.title | escape }}"
+  data-url="{{ product.url }}"
+  data-image="{{ wishlist_image }}"
+  data-price="{{ product.price | money }}"
   data-label-add="{{ 'brandnooz.product_card.wishlist_add_aria' | t: title: product.title | escape }}"
   data-label-remove="{{ 'brandnooz.product_card.wishlist_remove_aria' | t: title: product.title | escape }}"
   aria-label="{{ 'brandnooz.product_card.wishlist_add_aria' | t: title: product.title }}"

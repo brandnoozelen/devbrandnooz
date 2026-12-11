@@ -432,28 +432,518 @@
     }
   },
   "sections": {
-    "brandnooz-marquee": {
-      "name": "",
-      "presets": {
-        "name": ""
+    "bn-product": {
+      "headers": {
+        "layout": "",
+        "title": "",
+        "badge": "",
+        "vendor": "",
+        "price": "",
+        "bullets": "",
+        "plans": "",
+        "buy": "",
+        "small_texts": "",
+        "reviews": "",
+        "general": ""
       },
       "settings": {
-        "text_primary": {
-          "label": ""
-        },
-        "text_secondary": {
-          "label": ""
-        },
-        "separator": {
-          "label": ""
-        },
-        "repeats": {
+        "bn_pdp_layout": {
           "label": "",
           "info": ""
         },
-        "aria_label": {
+        "bn_title_size": {
+          "label": ""
+        },
+        "bn_title_weight": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          },
+          "options__4": {
+            "label": ""
+          },
+          "options__5": {
+            "label": ""
+          }
+        },
+        "bn_title_color": {
+          "label": ""
+        },
+        "bn_badge_enabled": {
+          "label": ""
+        },
+        "bn_badge_tag": {
           "label": "",
           "info": ""
+        },
+        "bn_badge_text": {
+          "label": ""
+        },
+        "bn_badge_bg": {
+          "label": ""
+        },
+        "bn_badge_color": {
+          "label": ""
+        },
+        "bn_vendor_color": {
+          "label": ""
+        },
+        "bn_vendor_size": {
+          "label": ""
+        },
+        "bn_price_size": {
+          "label": ""
+        },
+        "bn_price_color": {
+          "label": ""
+        },
+        "bn_bullet_icon_color": {
+          "label": ""
+        },
+        "bn_bullet_text_size": {
+          "label": ""
+        },
+        "bn_plan_border_color": {
+          "label": ""
+        },
+        "bn_plan_radius": {
+          "label": ""
+        },
+        "bn_plan_selected_bg": {
+          "label": ""
+        },
+        "bn_plan_selected_color": {
+          "label": ""
+        },
+        "bn_plan_show_subtitle": {
+          "label": ""
+        },
+        "bn_buy_bg": {
+          "label": ""
+        },
+        "bn_buy_color": {
+          "label": ""
+        },
+        "bn_buy_radius": {
+          "label": ""
+        },
+        "bn_buy_size": {
+          "label": ""
+        },
+        "bn_paypal_enabled": {
+          "label": ""
+        },
+        "bn_paypal_text": {
+          "label": ""
+        },
+        "bn_availability_enabled": {
+          "label": ""
+        },
+        "bn_availability_text": {
+          "label": ""
+        },
+        "bn_availability_color": {
+          "label": ""
+        },
+        "bn_availability_icon": {
+          "label": ""
+        },
+        "bn_reviews_fallback": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "",
+          "info": ""
+        },
+        "bn_gallery_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_info_gap": {
+          "label": ""
+        },
+        "show_view_full_details": {
+          "label": "",
+          "info": ""
+        },
+        "enable_sticky_info": {
+          "label": "",
+          "info": ""
+        }
+      }
+    },
+    "bn-akkordeon": {
+      "name": "Brandnooz Fisarmonica",
+      "presets": {
+        "name": "Brandnooz Fisarmonica"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "heading_color": {
+          "label": "Colore del titolo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "background_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = valore globale / del tema."
+        },
+        "header_layout": {
+          "content": "Layout e media"
+        },
+        "layout": {
+          "label": "Disposizione",
+          "options__1": {
+            "label": "Immagine a sinistra"
+          },
+          "options__2": {
+            "label": "Immagine a destra"
+          }
+        },
+        "media_type": {
+          "label": "Sorgente immagine",
+          "options__1": {
+            "label": "Immagine"
+          },
+          "options__2": {
+            "label": "Prodotto"
+          }
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Usata quando la sorgente = immagine."
+        },
+        "product": {
+          "label": "Prodotto",
+          "info": "Quando la sorgente = prodotto viene usata l'immagine in evidenza del prodotto."
+        },
+        "header_typography": {
+          "content": "Tipografia"
+        },
+        "item_heading_size": {
+          "label": "Dimensione del titolo voce"
+        },
+        "body_size": {
+          "label": "Dimensione del testo"
+        },
+        "header_behavior": {
+          "content": "Comportamento"
+        },
+        "single_open": {
+          "label": "Mantieni aperta una sola voce",
+          "info": "Aprendo una voce le altre si chiudono."
+        },
+        "header_cta": {
+          "content": "Invito all'azione"
+        },
+        "cta_show": {
+          "label": "Mostra CTA"
+        },
+        "cta_text": {
+          "label": "Testo del CTA"
+        },
+        "cta_link": {
+          "label": "Link del CTA"
+        },
+        "cta_style": {
+          "label": "Stile del CTA",
+          "options__1": {
+            "label": "Predefinito (pulsante globale)"
+          },
+          "options__2": {
+            "label": "Primario"
+          },
+          "options__3": {
+            "label": "Secondario"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Voce della fisarmonica",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__none": {
+                "label": "Nessuna icona"
+              },
+              "options__chef": {
+                "label": "Cappello da chef"
+              },
+              "options__plate": {
+                "label": "Piatto"
+              },
+              "options__leaf": {
+                "label": "Foglia"
+              },
+              "options__apple": {
+                "label": "Mela"
+              },
+              "options__shield": {
+                "label": "Scudo"
+              },
+              "options__check": {
+                "label": "Segno di spunta"
+              },
+              "options__heart": {
+                "label": "Cuore"
+              },
+              "options__star": {
+                "label": "Stella"
+              },
+              "options__truck": {
+                "label": "Furgone delle consegne"
+              },
+              "options__box": {
+                "label": "Scatola"
+              },
+              "options__clock": {
+                "label": "Orologio"
+              },
+              "options__gift": {
+                "label": "Regalo"
+              },
+              "options__recycle": {
+                "label": "Riciclo"
+              },
+              "options__lock": {
+                "label": "Lucchetto"
+              },
+              "options__support": {
+                "label": "Assistenza"
+              },
+              "options__percent": {
+                "label": "Sconto"
+              }
+            },
+            "item_heading": {
+              "label": "Titolo della voce"
+            },
+            "item_heading_bold": {
+              "label": "Titolo in grassetto"
+            },
+            "item_text": {
+              "label": "Testo"
+            },
+            "open_by_default": {
+              "label": "Aperto per impostazione predefinita"
+            }
+          }
+        }
+      }
+    },
+    "category_tiles": {
+      "name": "Brandnooz Category tiles",
+      "settings": {
+        "show_section": "Show section",
+        "show_section_info": "Off = the category tiles are hidden on this template (no empty padding).",
+        "title": "Heading",
+        "menu": "Menu (data source)",
+        "menu_info": "Each link becomes a tile. Order and label come from the menu.",
+        "columns_desktop": "Columns (desktop)",
+        "columns_mobile": "Columns (mobile)",
+        "tile_ratio": "Tile ratio",
+        "tile_ratio_options__1": "Wide (3:1)",
+        "tile_ratio_options__2": "Standard (2:1)",
+        "tile_ratio_options__3": "Square (1:1)",
+        "show_overlay": "Readability gradient behind the label"
+      },
+      "blocks": {
+        "show_on_page": {
+          "name": "Show on page",
+          "paragraph": "Show this section only on the pages selected here. One block per page. No blocks = everywhere.",
+          "settings": {
+            "page": "Page"
+          }
+        },
+        "tile_image": {
+          "name": "Tile image",
+          "settings": {
+            "collection": "Linked collection",
+            "collection_info": "Matched against the menu link. On a match, this image is shown on the tile.",
+            "image": "Image",
+            "image_alt": "Image alt text (optional)"
+          }
+        }
+      }
+    },
+    "brandnooz-marquee": {
+      "name": "Brandnooz Marquee",
+      "presets": {
+        "name": "Brandnooz Marquee"
+      },
+      "settings": {
+        "header_appearance": {
+          "content": "Aspetto"
+        },
+        "bg_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = accento del brand."
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore del brand."
+        },
+        "font_size": {
+          "label": "Dimensione del testo"
+        },
+        "bar_height": {
+          "label": "Altezza della barra"
+        },
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "primary_text": {
+          "label": "Testo principale"
+        },
+        "secondary_text": {
+          "label": "Testo secondario"
+        },
+        "link": {
+          "label": "Link (intera barra)",
+          "info": "Facoltativo. Avvolge il testo del brand."
+        },
+        "header_separator": {
+          "content": "Separatore"
+        },
+        "separator_type": {
+          "label": "Tipo di separatore",
+          "options__1": {
+            "label": "Testo"
+          },
+          "options__2": {
+            "label": "Icona"
+          }
+        },
+        "separator_text": {
+          "label": "Testo del separatore"
+        },
+        "separator_icon": {
+          "label": "Icona del separatore",
+          "options__arrow": {
+            "label": "Freccia"
+          },
+          "options__star": {
+            "label": "Stella"
+          },
+          "options__leaf": {
+            "label": "Foglia"
+          },
+          "options__heart": {
+            "label": "Cuore"
+          },
+          "options__gift": {
+            "label": "Regalo"
+          },
+          "options__percent": {
+            "label": "Percentuale"
+          }
+        },
+        "header_motion": {
+          "content": "Movimento"
+        },
+        "repetitions": {
+          "label": "Ripetizioni",
+          "info": "Quante volte la sequenza si ripete — di più = nessuno spazio visibile."
+        },
+        "scroll_speed": {
+          "label": "Velocità di scorrimento",
+          "info": "Secondi per ciclo. Più alto = più lento."
+        },
+        "direction": {
+          "label": "Direzione",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "pause_on_hover": {
+          "label": "Metti in pausa al passaggio del mouse"
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Messaggio",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__none": {
+                "label": "Nessuna icona"
+              },
+              "options__truck": {
+                "label": "Spedizione"
+              },
+              "options__gift": {
+                "label": "Regalo"
+              },
+              "options__percent": {
+                "label": "Sconto"
+              },
+              "options__star": {
+                "label": "Stella"
+              },
+              "options__leaf": {
+                "label": "Foglia"
+              },
+              "options__heart": {
+                "label": "Cuore"
+              },
+              "options__check": {
+                "label": "Segno di spunta"
+              },
+              "options__shield": {
+                "label": "Scudo"
+              },
+              "options__clock": {
+                "label": "Orologio"
+              }
+            },
+            "text": {
+              "label": "Testo"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     },
@@ -841,6 +1331,52 @@
         },
         "stack_caption": {
           "label": ""
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = valore del tema."
+        },
+        "header_layout": {
+          "content": "Layout (desktop)"
+        },
+        "desktop_layout": {
+          "label": "Disposizione (desktop)",
+          "options__1": {
+            "label": "Testo a sinistra / immagine a destra"
+          },
+          "options__2": {
+            "label": "Testo a destra / immagine a sinistra"
+          }
+        },
+        "header_trust": {
+          "content": "Badge di fiducia (valutazione)"
+        },
+        "trust_show": {
+          "label": "Mostra il badge"
+        },
+        "trust_image": {
+          "label": "Immagine del badge"
+        },
+        "trust_link": {
+          "label": "Link alle recensioni"
+        },
+        "trust_alt": {
+          "label": "Testo alternativo / del link",
+          "info": "Vuoto = traduzione predefinita."
+        },
+        "trust_position_desktop": {
+          "label": "Posizione (desktop)"
+        },
+        "trust_position_mobile": {
+          "label": "Posizione (mobile)"
+        },
+        "trust_pos_options": {
+          "top_left": "In alto a sinistra",
+          "top_center": "In alto al centro",
+          "top_right": "In alto a destra",
+          "bottom_left": "In basso a sinistra",
+          "bottom_right": "In basso a destra",
+          "hidden": "Nascosto"
         }
       },
       "blocks": {
@@ -866,6 +1402,20 @@
         },
         "menu": {
           "label": ""
+        },
+        "actions_header": {
+          "content": "Azioni (Ricerca · Account · Desideri · Carrello)"
+        },
+        "show_search": {
+          "label": "Mostra ricerca",
+          "info": "La ricerca predittiva usa l'impostazione di ricerca del tema."
+        },
+        "show_wishlist": {
+          "label": "Mostra lista dei desideri",
+          "info": "Salvato localmente per browser (senza account)."
+        },
+        "show_cart": {
+          "label": "Mostra carrello"
         },
         "show_account_link": {
           "label": ""
@@ -1890,6 +2440,10 @@
     "main-collection-banner": {
       "name": "Banner collezione",
       "settings": {
+        "show_banner": {
+          "label": "Show banner",
+          "info": "Off = the entire category banner (heading/eyebrow/image) is hidden."
+        },
         "paragraph": {
           "content": "Aggiungi una descrizione o un'immagine modificando la collezione. [Maggiori informazioni](https://help.shopify.com/manual/products/collections/collection-layout)"
         },
@@ -2046,7 +2600,13 @@
       }
     },
     "main-page": {
-      "name": "Pagina"
+      "name": "Pagina",
+      "settings": {
+        "custom_heading": "Custom heading",
+        "custom_heading_info": "Overrides the page title. Empty = automatic page title.",
+        "show_heading": "Show heading",
+        "show_content": "Show page content"
+      }
     },
     "main-password-footer": {
       "name": "Footer della password"
@@ -2509,6 +3069,17 @@
         }
       },
       "settings": {
+        "media_background": {
+          "label": "Product image background",
+          "info": "Background colour behind the product image. White = light card-like frame. Empty/transparent = no background/radius."
+        },
+        "media_corner_radius": {
+          "label": "Product image corner radius"
+        },
+        "media_inner_padding": {
+          "label": "Product image inner padding",
+          "info": "Optional spacing between image and card edge (0 = image fills the area)."
+        },
         "header": {
           "content": "Contenuti multimediali",
           "info": "Maggiori informazioni sui [tipi di contenuti multimediali](https://help.shopify.com/manual/products/product-media)."
@@ -3620,7 +4191,31 @@
       }
     },
     "main-account": {
-      "name": "Account"
+      "name": "Account",
+      "settings": {
+        "hero_header": "Points hero",
+        "cta_text": {
+          "label": "CTA text",
+          "info": "Leave empty for default “Redeem points”."
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "show_status_bar": {
+          "label": "Show status points bar"
+        },
+        "show_freebox_bar": {
+          "label": "Show free box bar"
+        },
+        "activity_header": "Activity",
+        "show_activity": {
+          "label": "Show activity feed"
+        },
+        "activity_heading": {
+          "label": "Activity heading",
+          "info": "Leave empty for default “Recent activity”."
+        }
+      }
     },
     "main-activate-account": {
       "name": "Attivazione account"
@@ -3845,6 +4440,419 @@
       },
       "presets": {
         "name": "Riga multipla"
+      }
+    },
+    "bn-how-it-works": {
+      "name": "Brandnooz How it works",
+      "presets": {
+        "name": "Brandnooz How it works"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "background_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = valore del tema/brand."
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "image_ratio": {
+          "label": "Proporzioni immagine",
+          "options__1": {
+            "label": "Verticale (3:4)"
+          },
+          "options__2": {
+            "label": "Quadrata (1:1)"
+          }
+        },
+        "columns_desktop": {
+          "label": "Schede per riga (desktop)"
+        },
+        "show_number": {
+          "label": "Numera le schede automaticamente"
+        },
+        "header_cta": {
+          "content": "Invito all'azione"
+        },
+        "cta_show": {
+          "label": "Mostra CTA"
+        },
+        "cta_text": {
+          "label": "Testo del CTA"
+        },
+        "cta_link": {
+          "label": "Link del CTA"
+        },
+        "cta_style": {
+          "label": "Stile del CTA",
+          "options__1": {
+            "label": "Predefinito (pulsante globale)"
+          },
+          "options__2": {
+            "label": "Primario"
+          },
+          "options__3": {
+            "label": "Secondario"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Passaggio",
+          "settings": {
+            "image": {
+              "label": "Immagine"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo espandibile"
+            },
+            "open_by_default": {
+              "label": "Aperto per impostazione predefinita"
+            }
+          }
+        }
+      }
+    },
+    "bn-boxen": {
+      "name": "Brandnooz Boxen",
+      "presets": {
+        "name": "Brandnooz Boxen"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Intestazione"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "subheading": {
+          "label": "Sottotitolo"
+        },
+        "subheading_size": {
+          "label": "Dimensione del sottotitolo"
+        },
+        "header_link": {
+          "content": "Link «Vedi tutto»"
+        },
+        "link_show": {
+          "label": "Mostra link"
+        },
+        "link_text": {
+          "label": "Testo del link"
+        },
+        "link_url": {
+          "label": "URL del link"
+        },
+        "header_layout": {
+          "content": "Layout"
+        },
+        "columns_desktop": {
+          "label": "Colonne (desktop)"
+        },
+        "tile_heading_size": {
+          "label": "Dimensione del titolo della scheda"
+        },
+        "tile_subheading_size": {
+          "label": "Dimensione del sottotitolo della scheda"
+        },
+        "badge_size": {
+          "label": "Dimensione del testo del badge"
+        }
+      },
+      "blocks": {
+        "box": {
+          "name": "Box",
+          "settings": {
+            "background_color": {
+              "label": "Colore di sfondo"
+            },
+            "text_color": {
+              "label": "Colore del testo"
+            },
+            "image": {
+              "label": "Immagine"
+            },
+            "tile_heading": {
+              "label": "Titolo della scheda"
+            },
+            "tile_subheading": {
+              "label": "Sottotitolo della scheda"
+            },
+            "header_badge": {
+              "content": "Badge (prezzo)"
+            },
+            "badge_show": {
+              "label": "Mostra badge"
+            },
+            "badge_label": {
+              "label": "Badge riga 1"
+            },
+            "badge_price": {
+              "label": "Prezzo"
+            },
+            "badge_compare": {
+              "label": "Riga di confronto"
+            },
+            "badge_color": {
+              "label": "Colore del badge"
+            },
+            "badge_text_color": {
+              "label": "Colore del testo del badge"
+            },
+            "header_label": {
+              "content": "Etichetta d'angolo"
+            },
+            "label_show": {
+              "label": "Mostra etichetta"
+            },
+            "label_text": {
+              "label": "Testo dell'etichetta"
+            },
+            "header_button": {
+              "content": "Pulsante"
+            },
+            "product": {
+              "label": "Box collegata (prodotto)"
+            },
+            "collection": {
+              "label": "Collezione collegata",
+              "info": "Alternativa al prodotto: il pulsante rimanda alla pagina della collezione."
+            },
+            "button_action": {
+              "label": "Azione del pulsante",
+              "info": "Predefinito = link (sicuro per le box in abbonamento).",
+              "options__1": {
+                "label": "Link alla box"
+              },
+              "options__2": {
+                "label": "Aggiungi al carrello"
+              }
+            },
+            "button_link": {
+              "label": "Link (se azione = link)"
+            },
+            "selling_plan_id": {
+              "label": "ID piano di vendita (abbonamento)",
+              "info": "Facoltativo. Necessario per le box in abbonamento con aggiunta al carrello."
+            }
+          }
+        }
+      }
+    },
+    "bn-box-slider": {
+      "name": "Brandnooz Box Slider",
+      "presets": {
+        "name": "Brandnooz Box Slider"
+      },
+      "settings": {
+        "header_content": {
+          "content": "Intestazione"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "heading_tag": {
+          "label": "Elemento del titolo"
+        },
+        "heading_size": {
+          "label": "Dimensione del titolo"
+        },
+        "heading_alignment": {
+          "label": "Allineamento del titolo",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          },
+          "options__3": {
+            "label": "Destra"
+          }
+        },
+        "header_source": {
+          "content": "Origine"
+        },
+        "source": {
+          "label": "Origine delle schede",
+          "options__1": {
+            "label": "Blocchi manuali"
+          },
+          "options__2": {
+            "label": "Collezione"
+          }
+        },
+        "collection": {
+          "label": "Collezione",
+          "info": "Usata quando l'origine = collezione."
+        },
+        "products_limit": {
+          "label": "Numero di schede"
+        },
+        "header_cards": {
+          "content": "Schede"
+        },
+        "card_media_bg": {
+          "label": "Colore media predefinito"
+        },
+        "card_heading_size": {
+          "label": "Dimensione del titolo della scheda"
+        },
+        "card_text_size": {
+          "label": "Dimensione del sottotitolo/link"
+        },
+        "link_text_default": {
+          "label": "Testo del link predefinito"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": "Scheda prodotto",
+          "settings": {
+            "product": {
+              "label": "Prodotto / box"
+            },
+            "title_override": {
+              "label": "Sostituzione del titolo"
+            },
+            "subtitle": {
+              "label": "Sottotitolo"
+            },
+            "media_bg": {
+              "label": "Colore media"
+            }
+          }
+        },
+        "custom": {
+          "name": "Scheda libera",
+          "settings": {
+            "image": {
+              "label": "Immagine"
+            },
+            "media_bg": {
+              "label": "Colore media"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "subtitle": {
+              "label": "Sottotitolo"
+            },
+            "link_text": {
+              "label": "Testo del link"
+            },
+            "link_url": {
+              "label": "URL del link"
+            }
+          }
+        }
+      }
+    },
+    "bn-box-inhalt": {
+      "name": "Contenuto della box Brandnooz",
+      "settings": {
+        "header_content": {
+          "content": "Contenuto"
+        },
+        "headline": {
+          "label": "Titolo"
+        },
+        "headline_tag": {
+          "label": "Tag del titolo (SEO)"
+        },
+        "headline_bold": {
+          "label": "Titolo in grassetto"
+        },
+        "headline_italic": {
+          "label": "Titolo in corsivo"
+        },
+        "header_media": {
+          "content": "Immagine"
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Foto prodotto senza testo incorporato: il testo arriva dal tema."
+        },
+        "image_position": {
+          "label": "Posizione dell’immagine (desktop)",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "header_style": {
+          "content": "Colori"
+        },
+        "background_color": {
+          "label": "Colore di sfondo",
+          "info": "Vuoto = trasparente."
+        },
+        "icon_color": {
+          "label": "Colore delle icone",
+          "info": "Vuoto = accento del brand."
+        },
+        "text_color": {
+          "label": "Colore del testo",
+          "info": "Vuoto = predefinito del tema."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Categoria",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__snacks": {
+                "label": "Snack e dolci"
+              },
+              "options__getraenke": {
+                "label": "Bevande"
+              },
+              "options__fruehstueck": {
+                "label": "Colazione"
+              },
+              "options__kochen_backen": {
+                "label": "Cucina e pasticceria"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie e vegano"
+              },
+              "options__drogerie": {
+                "label": "Cura casa e non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Etichetta"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Contenuto della box Brandnooz"
       }
     }
   }

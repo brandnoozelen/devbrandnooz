@@ -1,0 +1,127 @@
+/*
+ * brandnooz-category-tiles — Kategorie-Kacheln als Unter-Navigation.
+ * Pastell/Pink-Look kommt aus dem hochgeladenen Foto (KoRo-Lesson),
+ * nicht aus CSS. Fallback ohne Bild: Brand-Farbflaeche.
+ */
+
+.brandnooz-category-tiles__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brandnooz-category-tiles__title {
+  margin: 0;
+  color: var(--ct-title-color, inherit);
+}
+
+.brandnooz-category-tiles__nav {
+  width: 100%;
+}
+
+.brandnooz-category-tiles__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--bct-cols-mobile, 2), minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media screen and (min-width: 750px) {
+  .brandnooz-category-tiles__grid {
+    grid-template-columns: repeat(var(--bct-cols, 5), minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.brandnooz-category-tiles__item {
+  margin: 0;
+}
+
+.brandnooz-category-tiles__tile {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--bct-ratio, 3 / 1);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--brandnooz-color-surface, #0f4c40);
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brandnooz-category-tiles__tile:hover,
+.brandnooz-category-tiles__tile:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.brandnooz-category-tiles__tile:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+}
+
+.brandnooz-category-tiles__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.4s ease;
+}
+
+.brandnooz-category-tiles__tile:hover .brandnooz-category-tiles__img {
+  transform: scale(1.04);
+}
+
+.brandnooz-category-tiles__label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Optionaler Lesbarkeits-Verlauf unter dem Label */
+.brandnooz-category-tiles--overlay .brandnooz-category-tiles__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 55%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.brandnooz-category-tiles--overlay .brandnooz-category-tiles__label {
+  z-index: 1;
+}
+
+/* Fallback ohne Bild: Brand-Flaeche + helles Label */
+.brandnooz-category-tiles__tile--noimage {
+  background: var(--brandnooz-color-surface, #0f4c40);
+}
+
+.brandnooz-category-tiles__tile--noimage .brandnooz-category-tiles__label {
+  color: var(--brandnooz-color-cream, #f4f7dc);
+}
+
+/* Editor-Onboarding (nur im Design-Mode sichtbar) */
+.brandnooz-category-tiles__onboarding {
+  border: 1px dashed rgba(var(--color-foreground), 0.4);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.brandnooz-category-tiles__onboarding-title {
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}

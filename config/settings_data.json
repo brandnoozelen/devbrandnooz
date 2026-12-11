@@ -10,92 +10,35 @@
 {
   "current": {
     "logo_width": 140,
-    "colors_solid_button_labels": "#1E5A4D",
-    "colors_accent_1": "#D7F23B",
+    "colors_solid_button_labels": "#1e5a4d",
+    "colors_accent_1": "#1e5a4d",
     "gradient_accent_1": "",
-    "colors_accent_2": "#0F4C40",
+    "colors_accent_2": "#10997E",
     "gradient_accent_2": "",
-    "colors_text": "#F4F7DC",
-    "colors_outline_button_labels": "#F4F7DC",
-    "colors_background_1": "#1E5A4D",
-    "gradient_background_1": "",
-    "colors_background_2": "#F4F7DC",
+    "colors_text": "#000000",
+    "colors_outline_button_labels": "#000000",
+    "colors_background_1": "#ffffff",
+    "gradient_background_1": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 30.216%, rgba(255, 255, 255, 1) 46%)",
+    "colors_background_2": "#f4f7dc",
     "gradient_background_2": "",
-    "color_schemes": {
-      "background-1": {
-        "settings": {
-          "background": "#1E5A4D",
-          "background_gradient": "",
-          "text": "#F4F7DC",
-          "button": "#D7F23B",
-          "button_label": "#1E5A4D",
-          "secondary_button": "#1E5A4D",
-          "secondary_button_label": "#F4F7DC",
-          "shadow": "#000000"
-        }
-      },
-      "background-2": {
-        "settings": {
-          "background": "#F4F7DC",
-          "background_gradient": "",
-          "text": "#1E5A4D",
-          "button": "#1E5A4D",
-          "button_label": "#F4F7DC",
-          "secondary_button": "#F4F7DC",
-          "secondary_button_label": "#1E5A4D",
-          "shadow": "#000000"
-        }
-      },
-      "accent-1": {
-        "settings": {
-          "background": "#D7F23B",
-          "background_gradient": "",
-          "text": "#1E5A4D",
-          "button": "#1E5A4D",
-          "button_label": "#D7F23B",
-          "secondary_button": "#D7F23B",
-          "secondary_button_label": "#1E5A4D",
-          "shadow": "#000000"
-        }
-      },
-      "accent-2": {
-        "settings": {
-          "background": "#0F4C40",
-          "background_gradient": "",
-          "text": "#F4F7DC",
-          "button": "#D7F23B",
-          "button_label": "#0F4C40",
-          "secondary_button": "#0F4C40",
-          "secondary_button_label": "#F4F7DC",
-          "shadow": "#000000"
-        }
-      },
-      "inverse": {
-        "settings": {
-          "background": "#F4F7DC",
-          "background_gradient": "",
-          "text": "#1E5A4D",
-          "button": "#1E5A4D",
-          "button_label": "#F4F7DC",
-          "secondary_button": "#F4F7DC",
-          "secondary_button_label": "#1E5A4D",
-          "shadow": "#000000"
-        }
-      }
-    },
     "type_header_font": "archivo_n7",
     "heading_scale": 100,
     "type_body_font": "archivo_n5",
     "body_scale": 100,
     "brand_display_font": "archivo_n9",
     "brand_mono_font": "assistant_n4",
+    "bn_heading_color": "#000000",
+    "bn_heading_weight": "normal",
+    "bn_cart_size": "md",
+    "bn_cart_shape": "round",
+    "bn_cart_display": "icon",
     "page_width": 1400,
     "spacing_sections": 60,
     "spacing_grid_horizontal": 20,
     "spacing_grid_vertical": 20,
-    "buttons_border_thickness": 1,
-    "buttons_border_opacity": 100,
-    "buttons_radius": 8,
+    "buttons_border_thickness": 0,
+    "buttons_border_opacity": 45,
+    "buttons_radius": 0,
     "buttons_shadow_opacity": 0,
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 4,
@@ -179,8 +122,8 @@
     "sale_badge_color_scheme": "accent-2",
     "sold_out_badge_color_scheme": "inverse",
     "accent_icons": "text",
-    "brand_headline": "© 2023 / Shopify, Inc.",
-    "brand_description": "<p>©2023/ Shopify, Inc.</p>",
+    "brand_headline": "© 2026 / brandnooz Medie GmbH",
+    "brand_description": "<p>© 2026 / brandnooz Medie GmbH</p>",
     "brand_image_width": 100,
     "social_facebook_link": "",
     "social_instagram_link": "",
@@ -192,13 +135,18 @@
     "social_tumblr_link": "",
     "social_vimeo_link": "",
     "predictive_search_enabled": true,
-    "predictive_search_show_vendor": false,
-    "predictive_search_show_price": false,
+    "predictive_search_show_vendor": true,
+    "predictive_search_show_price": true,
     "currency_code_enabled": false,
     "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
     "cart_drawer_collection": "hydrogen",
+    "enable_gtm": true,
+    "gtm_container_id": "GTM-5Z23BNX",
+    "ga4_measurement_id": "G-563VZ99GD1",
+    "enable_meta_pixel": true,
+    "meta_pixel_id": "651583071585380",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -210,6 +158,125 @@
         "type": "main-password-footer",
         "settings": {
           "color_scheme": "background-1"
+        }
+      },
+      "brandnooz-newsletter-popup": {
+        "type": "brandnooz-newsletter-popup",
+        "settings": {
+          "enabled": true,
+          "trigger_type": "both",
+          "trigger_delay_seconds": 30,
+          "cookie_duration_days": 30,
+          "heading": "",
+          "body_text": "",
+          "heading_tag": "inherit",
+          "heading_color": "",
+          "heading_size": 0,
+          "heading_weight": "inherit",
+          "heading_underline": false,
+          "heading_italic": false,
+          "body_color": "",
+          "body_size": 0,
+          "body_weight": "inherit",
+          "body_underline": false,
+          "body_italic": false,
+          "bn_scheme": "inherit",
+          "bn_scheme_bordered": false,
+          "klaviyo_form_action": "",
+          "klaviyo_list_id": "",
+          "skip_paths": "/cart,/checkout,/account,/password,/challenge"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "14766144177268547509": {
+        "type": "shopify://apps/matomo-connect/blocks/matomoTagEmbed/de938476-8bfc-4471-b0c5-617373ab19fc",
+        "disabled": false,
+        "settings": {}
+      },
+      "1532591517525154580": {
+        "type": "shopify://apps/matomo-connect/blocks/v1/de938476-8bfc-4471-b0c5-617373ab19fc",
+        "disabled": false,
+        "settings": {}
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "341186785192672687": {
+        "type": "shopify://apps/seal-subscriptions/blocks/subscription-script-append/13b25004-a140-4ab7-b5fe-29918f759699",
+        "disabled": false,
+        "settings": {}
+      },
+      "733389323033596483": {
+        "type": "shopify://apps/okendo/blocks/theme-settings/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+        "disabled": false,
+        "settings": {
+          "show_preview_data": true
+        }
+      }
+    },
+    "color_schemes": {
+      "background-1": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "#FFFFFF",
+          "text": "#000000",
+          "button": "#1e5a4d",
+          "button_label": "#1e5a4d",
+          "secondary_button": "#1e5a4d",
+          "secondary_button_label": "#1e5a4d",
+          "shadow": "#000000"
+        }
+      },
+      "background-2": {
+        "settings": {
+          "background": "#f4f7dc",
+          "background_gradient": "#FFFFFF",
+          "text": "#1e5a4d",
+          "button": "#1e5a4d",
+          "button_label": "#f4f7dc",
+          "secondary_button": "#f4f7dc",
+          "secondary_button_label": "#1e5a4d",
+          "shadow": "#000000"
+        }
+      },
+      "accent-1": {
+        "settings": {
+          "background": "#d7f23b",
+          "background_gradient": "#FFFFFF",
+          "text": "#1e5a4d",
+          "button": "#1e5a4d",
+          "button_label": "#d7f23b",
+          "secondary_button": "#d7f23b",
+          "secondary_button_label": "#1e5a4d",
+          "shadow": "#000000"
+        }
+      },
+      "accent-2": {
+        "settings": {
+          "background": "#0f4c40",
+          "background_gradient": "#FFFFFF",
+          "text": "#f4f7dc",
+          "button": "#d7f23b",
+          "button_label": "#0f4c40",
+          "secondary_button": "#0f4c40",
+          "secondary_button_label": "#f4f7dc",
+          "shadow": "#000000"
+        }
+      },
+      "inverse": {
+        "settings": {
+          "background": "#f4f7dc",
+          "background_gradient": "#FFFFFF",
+          "text": "#1e5a4d",
+          "button": "#1e5a4d",
+          "button_label": "#f4f7dc",
+          "secondary_button": "#f4f7dc",
+          "secondary_button_label": "#1e5a4d",
+          "shadow": "#000000"
         }
       }
     }

@@ -1,0 +1,151 @@
+/* bn-newsletter — Brandnooz Newsletter-Anmeldung (Klaviyo).
+ * BEM-Prefix .bn-newsletter, Farben/Maße via CSS-Custom-Properties.
+ * Mobile-First: gestapelt (Form zuerst, Bild darunter), ab 750px 2-spaltig.
+ */
+
+.bn-newsletter {
+  display: block;
+  background: var(--bn-newsletter-bg, rgb(var(--color-background, 246 212 216)));
+  color: var(--bn-newsletter-text, rgb(var(--color-foreground, 26 26 26)));
+}
+
+.bn-newsletter__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: var(--page-width, 1200px);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 750px) {
+  .bn-newsletter__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 4vw;
+  }
+}
+
+.bn-newsletter__content {
+  order: 1;
+  min-width: 0;
+}
+
+.bn-newsletter__media {
+  order: 2;
+}
+
+.bn-newsletter__heading {
+  margin: 0 0 1rem;
+  font-size: var(--bn-text-size, 2.5rem);
+  line-height: 1.1;
+}
+
+.bn-newsletter__subheading {
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.bn-newsletter__subheading > :first-child { margin-top: 0; }
+.bn-newsletter__subheading > :last-child { margin-bottom: 0; }
+
+.bn-newsletter__field {
+  margin-bottom: 0.75rem;
+}
+
+.bn-newsletter__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.bn-newsletter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bn-newsletter__input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: rgb(var(--color-foreground, 26 26 26));
+  background: rgb(var(--color-background, 255 255 255));
+  border: 1px solid rgba(var(--color-foreground, 0 0 0), 0.25);
+  border-radius: var(--inputs-radius, 6px);
+}
+
+.bn-newsletter__input:focus-visible {
+  outline: 2px solid var(--bn-newsletter-btn-bg, rgb(var(--color-foreground, 0 0 0)));
+  outline-offset: 2px;
+}
+
+.bn-newsletter__button {
+  flex: 0 0 auto;
+  padding: 0.85rem 1.75rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--bn-newsletter-btn-text, rgb(var(--color-solid-button-labels, 255 255 255)));
+  background: var(--bn-newsletter-btn-bg, rgb(var(--color-foreground, 26 26 26)));
+  border: 1px solid transparent;
+  border-radius: var(--buttons-radius, 6px);
+  transition: opacity 0.15s ease;
+}
+
+.bn-newsletter__button:hover { opacity: 0.9; }
+
+.bn-newsletter__button:focus-visible {
+  outline: 2px solid var(--bn-newsletter-text, rgb(var(--color-foreground, 0 0 0)));
+  outline-offset: 2px;
+}
+
+.bn-newsletter__button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-newsletter__button { transition: none; }
+}
+
+/* Honeypot — visuell + fuer AT verborgen, aber von Bots befuellbar */
+.bn-newsletter__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.bn-newsletter__consent {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.bn-newsletter__consent > :first-child { margin-top: 0; }
+.bn-newsletter__consent > :last-child { margin-bottom: 0; }
+.bn-newsletter__consent a { color: inherit; }
+
+.bn-newsletter__feedback {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.bn-newsletter__feedback.is-error { color: rgb(var(--color-error, 200 30 30)); }
+.bn-newsletter__feedback.is-success { color: inherit; }
+
+.bn-newsletter__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-corner-radius, 12px);
+}
