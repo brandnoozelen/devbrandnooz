@@ -64,11 +64,15 @@ jobs:
           const fs = require('fs');
           const path = require('path');
           const dir = 'locales';
-          const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && !f.endsWith('.schema.json'));
+          // Regel 32 / CLAUDE.md: gepflegt werden 6 Locales, Referenz ist de.default.json.
+          const MAINTAINED = ['de.default.json', 'en.json', 'fr.json', 'es.json', 'it.json', 'nl.json'];
+          const files = MAINTAINED.filter(f => fs.existsSync(path.join(dir, f)));
           if (files.length === 0) {
             console.log('Kein locale-File gefunden — uebersprungen.');
             process.exit(0);
           }
+          // Pluralformen (zero/one/two/few/many/other) unterscheiden sich je Sprache legitim.
+          const PLURAL = /\.(zero|one|two|few|many|other)$/;
           const flatten = (obj, prefix = '') => {
             const out = {};
             for (const [k, v] of Object.entries(obj)) {
@@ -76,14 +80,16 @@ jobs:
               if (v && typeof v === 'object' && !Array.isArray(v)) {
                 Object.assign(out, flatten(v, key));
               } else {
-                out[key] = true;
+                out[key.replace(PLURAL, '')] = true;
               }
             }
             return out;
           };
+          // Shopify setzt beim Speichern im Admin einen /* ... */-Kopfkommentar vor die Datei.
+          const stripHeader = (text) => text.replace(/^\uFEFF?\s*\/\*[\s\S]*?\*\/\s*/, '');
           const sets = files.map(f => ({
             name: f,
-            keys: new Set(Object.keys(flatten(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))))
+            keys: new Set(Object.keys(flatten(JSON.parse(stripHeader(fs.readFileSync(path.join(dir, f), 'utf8'))))))
           }));
           const reference = sets[0];
           let failed = false;
