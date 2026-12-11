@@ -11,11 +11,7 @@
 {%- endcomment -%}
 {%- liquid
   assign box_product = block.settings.product
-  assign box_collection = block.settings.collection
   assign box_url = block.settings.button_link
-  if box_url == blank and box_collection != blank
-    assign box_url = box_collection.url
-  endif
   if box_url == blank and box_product != blank
     assign box_url = box_product.url
   endif

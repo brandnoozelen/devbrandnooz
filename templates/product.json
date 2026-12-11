@@ -9,6 +9,29 @@
  */
 {
   "sections": {
+    "179155710011e8dd0c": {
+      "type": "apps",
+      "blocks": {
+        "survey_app_produktbewertung_yehCET": {
+          "type": "shopify://apps/survey-app/blocks/produktbewertung/01a11a81-d52b-74b4-84c1-020a474a698f",
+          "settings": {
+            "product": "{{product}}",
+            "heading": "Bewertung unserer Noozies",
+            "count_many": "aus {n} Produkttests",
+            "count_one": "aus 1 Produkttest",
+            "show_dimensions": false,
+            "star_color": "#40aa88",
+            "text_color": "#1b4a40"
+          }
+        }
+      },
+      "block_order": [
+        "survey_app_produktbewertung_yehCET"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -73,7 +96,44 @@
         "share"
       ],
       "settings": {
+        "bn_pdp_layout": true,
+        "bn_title_size": 38,
+        "bn_title_weight": "800",
+        "bn_title_color": "#1d1d1f",
+        "bn_badge_enabled": true,
+        "bn_badge_tag": "neu",
+        "bn_badge_text": "NEU",
+        "bn_badge_bg": "#6b5ce7",
+        "bn_badge_color": "#ffffff",
+        "bn_vendor_color": "#1d1d1f",
+        "bn_vendor_size": 14,
+        "bn_price_size": 24,
+        "bn_price_color": "#1d1d1f",
+        "bn_bullet_icon_color": "#1a7f4b",
+        "bn_bullet_text_size": 15,
+        "bn_plan_border_color": "#d4d4d4",
+        "bn_plan_radius": 0,
+        "bn_plan_selected_bg": "#1d1d1f",
+        "bn_plan_selected_color": "#ffffff",
+        "bn_plan_show_subtitle": true,
+        "bn_buy_bg": "#163d2b",
+        "bn_buy_color": "#ffffff",
+        "bn_buy_radius": 0,
+        "bn_buy_size": 15,
+        "bn_paypal_enabled": false,
+        "bn_paypal_text": "Bezahle nach 30 Tagen.",
+        "bn_availability_enabled": true,
+        "bn_availability_text": "Sofort verfügbar, Lieferzeit: 1-3 Werktage",
+        "bn_availability_color": "#1a7f4b",
+        "bn_availability_icon": true,
+        "bn_reviews_fallback": "okendo",
+        "bn_okendo_subscriber_id": "",
+        "bn_gallery_ratio": "1.2fr 1fr",
+        "bn_info_gap": 18,
         "enable_sticky_info": true,
+        "media_background": "#ffffff",
+        "media_corner_radius": 12,
+        "media_inner_padding": 0,
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -104,6 +164,7 @@
   },
   "order": [
     "main",
+    "179155710011e8dd0c",
     "related-products"
   ]
 }

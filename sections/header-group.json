@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
@@ -45,62 +54,29 @@
     },
     "brandnooz-header": {
       "type": "brandnooz-header",
-      "settings": {
-        "logo": "shopify://shop_images/Logo.png",
-        "logo_width": 80,
-        "enable_sticky": true,
-        "menu": "main-menu",
-        "show_search": true,
-        "show_account_link": true,
-        "show_wishlist": true,
-        "show_cart": true,
-        "show_cart_total": false,
-        "show_cart_count": true,
-        "mobile_breakpoint": 990,
-        "panel_width": "page"
-      },
       "blocks": {
         "category_boxen": {
           "type": "category",
           "settings": {
             "heading": "Boxen",
             "link": "",
-            "sublinks": "main-menu",
-            "column_image": "shopify://shop_images/3ei51bag8i4qgrogfaoz4xrzsskb.png",
-            "column_image_alt": "",
-            "promo_heading": "Classic Box",
-            "promo_subheading": "Unsere beliebteste Box",
-            "promo_link": "https://brandnooz-de.myshopify.com/pages/boxen-bestellen",
-            "promo_button_label": "",
-            "show_promo_mobile": false
+            "sublinks": "main-menu"
           }
         },
         "category_neuprodukte": {
           "type": "category",
           "settings": {
             "heading": "Neuprodukte",
-            "link": "",
-            "sublinks": "",
-            "column_image_alt": "",
-            "promo_heading": "",
-            "promo_subheading": "",
-            "promo_link": "",
-            "promo_button_label": "",
-            "show_promo_mobile": false
+            "link": "https://brandnooz-de.myshopify.com/collections/all",
+            "sublinks": ""
           }
         },
         "category_produkttests": {
           "type": "category",
           "settings": {
             "heading": "Produkttests",
-            "link": "",
-            "sublinks": "",
-            "column_image_alt": "",
-            "promo_heading": "",
-            "promo_subheading": "",
-            "promo_link": "",
-            "promo_button_label": "",
-            "show_promo_mobile": false
+            "link": "shopify://pages/produkttest",
+            "sublinks": ""
           }
         },
         "category_highlights": {
@@ -108,13 +84,7 @@
           "settings": {
             "heading": "Highlights",
             "link": "",
-            "sublinks": "",
-            "column_image_alt": "",
-            "promo_heading": "",
-            "promo_subheading": "",
-            "promo_link": "",
-            "promo_button_label": "",
-            "show_promo_mobile": false
+            "sublinks": ""
           }
         },
         "category_community": {
@@ -122,13 +92,7 @@
           "settings": {
             "heading": "Community",
             "link": "",
-            "sublinks": "",
-            "column_image_alt": "",
-            "promo_heading": "",
-            "promo_subheading": "",
-            "promo_link": "",
-            "promo_button_label": "",
-            "show_promo_mobile": false
+            "sublinks": ""
           }
         }
       },
@@ -138,7 +102,27 @@
         "category_produkttests",
         "category_highlights",
         "category_community"
-      ]
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/Logo.png",
+        "logo_width": 90,
+        "enable_sticky": true,
+        "show_nav": true,
+        "mobile_breakpoint": 990,
+        "panel_width": "page",
+        "mega_heading_size": 16,
+        "mega_link_size": 15,
+        "mega_col_gap": 40,
+        "mega_row_gap": 8,
+        "mega_divider_width": 60,
+        "menu": "main-menu",
+        "show_search": true,
+        "show_account_link": true,
+        "show_wishlist": true,
+        "show_cart": true,
+        "show_cart_total": false,
+        "show_cart_count": true
+      }
     }
   },
   "order": [

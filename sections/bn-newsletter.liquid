@@ -1,0 +1,194 @@
+{% comment %}
+  bn-newsletter — Brandnooz Newsletter-Anmeldung (Klaviyo Client Subscription).
+
+  Zweispaltig: links Headline + Subtext + E-Mail-Formular + Consent-Text mit
+  Datenschutz-Link, rechts Produktbild. Vollflaechige Hintergrundfarbe.
+
+  Anbindung: Klaviyo "Create Client Subscription"-Endpoint (client-seitig),
+  POST https://a.klaviyo.com/client/subscriptions?company_id=<public_key>.
+  Es wird ausschliesslich der OEFFENTLICHE Site-/Company-ID-Key verwendet
+  (Regel 22-25 Security) — NIE der private API-Key.
+
+  Double-Opt-in & 5%-Rabatt laufen in Klaviyo (Listen-Opt-in-Setting +
+  Welcome-Flow), nicht im Theme.
+
+  Regel 22: kein innerHTML — alles via Liquid/textContent.
+  Regel 28: externes CSS (bn-newsletter.css), Inline nur CSS-Custom-Properties.
+  Regel 29/30: externes ES-Modul, Custom-Element <bn-newsletter>.
+  Regel 31-33: keine hardcoded Strings — User-Strings via t-Filter / Settings.
+  Regel 34-40: Validierung, Lade-State, .catch(), aria-live, Honeypot, A11y.
+{% endcomment %}
+
+{{ 'bn-newsletter.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bn-newsletter.js' | asset_url }}" type="module" defer></script>
+
+{%- liquid
+  assign form_id = 'bn-newsletter-' | append: section.id
+  assign input_id = form_id | append: '-email'
+  assign feedback_id = form_id | append: '-feedback'
+  assign honeypot_id = form_id | append: '-company'
+  assign success_message = section.settings.success_message | default: 'Fast geschafft! Bitte bestätige deine Anmeldung über den Link in unserer E-Mail.'
+
+  capture root_style
+    if section.settings.background_color != blank
+      echo '--bn-newsletter-bg:' | append: section.settings.background_color | append: ';'
+    endif
+    if section.settings.text_color != blank
+      echo '--bn-newsletter-text:' | append: section.settings.text_color | append: ';'
+    endif
+    if section.settings.button_bg != blank
+      echo '--bn-newsletter-btn-bg:' | append: section.settings.button_bg | append: ';'
+    endif
+    if section.settings.button_text_color != blank
+      echo '--bn-newsletter-btn-text:' | append: section.settings.button_text_color | append: ';'
+    endif
+  endcapture
+-%}
+
+<bn-newsletter
+  class="bn-newsletter"
+  data-section-id="{{ section.id }}"
+  data-company-id="{{ section.settings.klaviyo_public_key | escape }}"
+  data-list-id="{{ section.settings.klaviyo_list_id | escape }}"
+  data-revision="{{ section.settings.klaviyo_revision | default: '2025-07-15' | escape }}"
+  data-custom-source="{{ section.settings.custom_source | default: 'Newsletter Section' | escape }}"
+  data-msg-invalid="{{ 'brandnooz.newsletter.invalid_email' | t | escape }}"
+  data-msg-error="{{ 'brandnooz.newsletter.error_generic' | t | escape }}"
+  data-msg-config="{{ 'brandnooz.newsletter.error_config' | t | escape }}"
+  data-msg-submitting="{{ 'brandnooz.newsletter.submitting' | t | escape }}"
+  data-msg-success="{{ success_message | escape }}"
+  {% if root_style != blank %}style="{{ root_style | strip }}"{% endif %}
+>
+  <div class="bn-newsletter__inner">
+    <div class="bn-newsletter__content">
+      {%- if section.settings.heading != blank -%}
+        {% render 'brandnooz-text',
+            role: 'heading',
+            text: section.settings.heading,
+            tag: section.settings.heading_tag,
+            default_tag: 'h2',
+            class: 'bn-newsletter__heading',
+            size: section.settings.heading_size %}
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <div class="bn-newsletter__subheading rte">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+
+      <form class="bn-newsletter__form" id="{{ form_id }}" data-bn-newsletter-form novalidate>
+        <div class="bn-newsletter__field">
+          {%- if section.settings.input_label != blank -%}
+            <label class="bn-newsletter__label" for="{{ input_id }}">
+              {{- section.settings.input_label | escape -}}
+            </label>
+          {%- endif -%}
+          <div class="bn-newsletter__row">
+            <input
+              type="email"
+              class="bn-newsletter__input"
+              id="{{ input_id }}"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              placeholder="{{ section.settings.input_placeholder | escape }}"
+              aria-describedby="{{ feedback_id }}"
+              data-bn-newsletter-input
+            >
+            <button
+              type="submit"
+              class="bn-newsletter__button"
+              data-bn-newsletter-submit
+            >
+              {{- section.settings.button_text | default: 'Anmelden' | escape -}}
+            </button>
+          </div>
+
+          {%- comment -%} Honeypot — fuer Menschen unsichtbar, Bots fuellen es (Regel 34). {%- endcomment -%}
+          <div class="bn-newsletter__hp" aria-hidden="true">
+            <label for="{{ honeypot_id }}">{{ 'brandnooz.newsletter.honeypot_label' | t }}</label>
+            <input
+              type="text"
+              id="{{ honeypot_id }}"
+              name="company"
+              tabindex="-1"
+              autocomplete="off"
+              data-bn-newsletter-honeypot
+            >
+          </div>
+        </div>
+
+        {%- if section.settings.consent_text != blank -%}
+          <div class="bn-newsletter__consent rte">{{ section.settings.consent_text }}</div>
+        {%- endif -%}
+
+        <p
+          class="bn-newsletter__feedback"
+          id="{{ feedback_id }}"
+          role="status"
+          aria-live="polite"
+          data-bn-newsletter-feedback
+        ></p>
+      </form>
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="bn-newsletter__media">
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+              loading: 'lazy',
+              widths: '480, 720, 1000, 1200',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'bn-newsletter__image',
+              alt: section.settings.image.alt
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+</bn-newsletter>
+
+{% schema %}
+{
+  "name": "Brandnooz Newsletter",
+  "class": "section-bn-newsletter",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Mach Deine Inbox Tasty" },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift-Ebene", "default": "h2", "options": [
+      { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }, { "value": "h3", "label": "H3" },
+      { "value": "h4", "label": "H4" }, { "value": "h5", "label": "H5" }, { "value": "h6", "label": "H6" } ] },
+    { "type": "range", "id": "heading_size", "label": "Überschrift-Größe", "min": 24, "max": 56, "step": 2, "unit": "px", "default": 40 },
+    { "type": "richtext", "id": "subheading", "label": "Beschreibungstext", "default": "<p>Mit unserem Newsletter bist Du ab sofort immer up to date. Melde Dich jetzt an und sicher Dir 5 % Rabatt auf Deine nächste Bestellung!</p>" },
+    { "type": "image_picker", "id": "image", "label": "Produktbild (rechts)" },
+
+    { "type": "header", "content": "Formular" },
+    { "type": "text", "id": "input_label", "label": "Label E-Mail-Feld", "default": "E-Mail-Adresse" },
+    { "type": "text", "id": "input_placeholder", "label": "Platzhalter E-Mail-Feld", "default": "E-Mail-Adresse eingeben…" },
+    { "type": "text", "id": "button_text", "label": "Button-Text", "default": "Anmelden" },
+    { "type": "richtext", "id": "consent_text", "label": "Einwilligungstext (mit Datenschutz-Link)", "default": "<p>Hiermit stimmst Du dem Erhalt von werblichen E-Mails wie oben beschrieben zu. Du kannst deine Einwilligung jederzeit widerrufen, z. B. über den Abmeldelink in der jeweiligen E-Mail.</p>" },
+    { "type": "text", "id": "success_message", "label": "Erfolgsmeldung nach Anmeldung", "default": "Fast geschafft! Bitte bestätige deine Anmeldung über den Link in unserer E-Mail." },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrundfarbe (vollflächig)", "default": "#f6d4d8" },
+    { "type": "color", "id": "text_color", "label": "Schriftfarbe", "default": "#1a1a1a" },
+    { "type": "color", "id": "button_bg", "label": "Button-Hintergrund", "default": "#1a1a1a" },
+    { "type": "color", "id": "button_text_color", "label": "Button-Schriftfarbe", "default": "#ffffff" },
+
+    { "type": "header", "content": "Klaviyo-Anbindung" },
+    { "type": "paragraph", "content": "Nur den ÖFFENTLICHEN Site-/Company-ID-Key verwenden (6-stellig). Niemals den privaten API-Key!" },
+    { "type": "text", "id": "klaviyo_public_key", "label": "Public API Key (Company/Site-ID)" },
+    { "type": "text", "id": "klaviyo_list_id", "label": "Klaviyo List-ID" },
+    { "type": "text", "id": "klaviyo_revision", "label": "API-Revision (Klaviyo-Docs)", "default": "2025-07-15", "info": "Aktuelles Datum aus den Klaviyo-API-Docs eintragen." },
+    { "type": "text", "id": "custom_source", "label": "Custom Source (Quelle in Klaviyo)", "default": "Newsletter Section" }
+  ],
+  "presets": [
+    { "name": "Brandnooz Newsletter" }
+  ],
+  "enabled_on": {
+    "templates": ["index", "page"]
+  }
+}
+{% endschema %}

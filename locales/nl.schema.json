@@ -432,6 +432,169 @@
     }
   },
   "sections": {
+    "bn-product": {
+      "headers": {
+        "layout": "",
+        "title": "",
+        "badge": "",
+        "vendor": "",
+        "price": "",
+        "bullets": "",
+        "plans": "",
+        "buy": "",
+        "small_texts": "",
+        "reviews": "",
+        "general": ""
+      },
+      "settings": {
+        "bn_pdp_layout": {
+          "label": "",
+          "info": ""
+        },
+        "bn_title_size": {
+          "label": ""
+        },
+        "bn_title_weight": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          },
+          "options__4": {
+            "label": ""
+          },
+          "options__5": {
+            "label": ""
+          }
+        },
+        "bn_title_color": {
+          "label": ""
+        },
+        "bn_badge_enabled": {
+          "label": ""
+        },
+        "bn_badge_tag": {
+          "label": "",
+          "info": ""
+        },
+        "bn_badge_text": {
+          "label": ""
+        },
+        "bn_badge_bg": {
+          "label": ""
+        },
+        "bn_badge_color": {
+          "label": ""
+        },
+        "bn_vendor_color": {
+          "label": ""
+        },
+        "bn_vendor_size": {
+          "label": ""
+        },
+        "bn_price_size": {
+          "label": ""
+        },
+        "bn_price_color": {
+          "label": ""
+        },
+        "bn_bullet_icon_color": {
+          "label": ""
+        },
+        "bn_bullet_text_size": {
+          "label": ""
+        },
+        "bn_plan_border_color": {
+          "label": ""
+        },
+        "bn_plan_radius": {
+          "label": ""
+        },
+        "bn_plan_selected_bg": {
+          "label": ""
+        },
+        "bn_plan_selected_color": {
+          "label": ""
+        },
+        "bn_plan_show_subtitle": {
+          "label": ""
+        },
+        "bn_buy_bg": {
+          "label": ""
+        },
+        "bn_buy_color": {
+          "label": ""
+        },
+        "bn_buy_radius": {
+          "label": ""
+        },
+        "bn_buy_size": {
+          "label": ""
+        },
+        "bn_paypal_enabled": {
+          "label": ""
+        },
+        "bn_paypal_text": {
+          "label": ""
+        },
+        "bn_availability_enabled": {
+          "label": ""
+        },
+        "bn_availability_text": {
+          "label": ""
+        },
+        "bn_availability_color": {
+          "label": ""
+        },
+        "bn_availability_icon": {
+          "label": ""
+        },
+        "bn_reviews_fallback": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_okendo_subscriber_id": {
+          "label": "",
+          "info": ""
+        },
+        "bn_gallery_ratio": {
+          "label": "",
+          "options__1": {
+            "label": ""
+          },
+          "options__2": {
+            "label": ""
+          },
+          "options__3": {
+            "label": ""
+          }
+        },
+        "bn_info_gap": {
+          "label": ""
+        },
+        "show_view_full_details": {
+          "label": "",
+          "info": ""
+        },
+        "enable_sticky_info": {
+          "label": "",
+          "info": ""
+        }
+      }
+    },
     "bn-akkordeon": {
       "name": "Brandnooz Accordeon",
       "presets": {
@@ -1152,6 +1315,21 @@
           "label": ""
         },
         "bubble_text": {
+          "label": ""
+        },
+        "show_oval": {
+          "label": ""
+        },
+        "oval_text": {
+          "label": ""
+        },
+        "show_stack": {
+          "label": ""
+        },
+        "stack_symbol": {
+          "label": ""
+        },
+        "stack_caption": {
           "label": ""
         },
         "text_color": {
@@ -4587,6 +4765,94 @@
             }
           }
         }
+      }
+    },
+    "bn-box-inhalt": {
+      "name": "Brandnooz box-inhoud",
+      "settings": {
+        "header_content": {
+          "content": "Inhoud"
+        },
+        "headline": {
+          "label": "Kop"
+        },
+        "headline_tag": {
+          "label": "Kop-tag (SEO)"
+        },
+        "headline_bold": {
+          "label": "Kop vet"
+        },
+        "headline_italic": {
+          "label": "Kop cursief"
+        },
+        "header_media": {
+          "content": "Afbeelding"
+        },
+        "image": {
+          "label": "Afbeelding",
+          "info": "Zuivere productfoto zonder ingebrande tekst – tekst komt uit het thema."
+        },
+        "image_position": {
+          "label": "Afbeeldingspositie (desktop)",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "header_style": {
+          "content": "Kleuren"
+        },
+        "background_color": {
+          "label": "Achtergrondkleur",
+          "info": "Leeg = transparant."
+        },
+        "icon_color": {
+          "label": "Icoonkleur",
+          "info": "Leeg = merkaccent."
+        },
+        "text_color": {
+          "label": "Tekstkleur",
+          "info": "Leeg = themastandaard."
+        }
+      },
+      "blocks": {
+        "kategorie": {
+          "name": "Categorie",
+          "settings": {
+            "icon": {
+              "label": "Icoon",
+              "options__snacks": {
+                "label": "Snacks & zoet"
+              },
+              "options__getraenke": {
+                "label": "Dranken"
+              },
+              "options__fruehstueck": {
+                "label": "Ontbijt"
+              },
+              "options__kochen_backen": {
+                "label": "Koken & bakken"
+              },
+              "options__veggie_vegan": {
+                "label": "Veggie & vegan"
+              },
+              "options__drogerie": {
+                "label": "Drogisterij & non-food"
+              },
+              "options__box": {
+                "label": "Box"
+              }
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Brandnooz box-inhoud"
       }
     }
   }

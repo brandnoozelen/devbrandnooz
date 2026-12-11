@@ -16,6 +16,11 @@
 
 {%- liquid
   assign feed_mf = customer.metafields.brandnooz.activity_feed
+  # Noozie-Punkte-App (NP-023): Verlauf aus dem Ledger ($app.activity), sobald vorhanden
+  assign app_feed = customer.metafields['app--441827753985'].activity
+  if app_feed
+    assign feed_mf = app_feed
+  endif
   assign entries = nil
   if feed_mf
     assign entries = feed_mf.value

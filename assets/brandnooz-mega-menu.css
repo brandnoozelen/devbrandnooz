@@ -7,14 +7,16 @@
   /* Schließ-Verzögerung des Hover-Panels (von brandnooz-mega-menu.js gelesen). */
   --bn-megamenu-close-delay: 150ms;
 
-  /* Grid-Tokens für das vollflächige Panel (Regel 43 — keine Magic Numbers). */
-  --bn-mega-promo-col: 260px;
-  --bn-mega-col-min: 180px;
-  --bn-mega-gap: 2.5rem;
+  /* Layout-/Darstellungs-Tokens (Regel 43 — keine Magic Numbers).
+   * Die Werte werden am Root per style="--bn-mega-…" ueberschrieben (Section-
+   * Settings), hier stehen nur die Defaults = aktuelle Optik. */
   --bn-mega-panel-pad-block: 2rem;
   --bn-mega-panel-pad-inline: 1.5rem;
-  --bn-mega-promo-ratio: 3 / 4;
-  --bn-mega-promo-radius: var(--card-corner-radius, 12px);
+  --bn-mega-heading-size: 16px;
+  --bn-mega-link-size: 15px;
+  --bn-mega-col-gap: 40px;
+  --bn-mega-row-gap: 8px;
+  --bn-mega-divider-width: 60%;
 
   display: block;
   position: relative;
@@ -140,82 +142,13 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 700;
+  font-size: var(--bn-mega-heading-size);
   color: inherit;
   text-decoration: none;
 }
 
 a.brandnooz-mega-menu__col-heading:hover,
 a.brandnooz-mega-menu__col-heading:focus {
-  text-decoration: underline;
-}
-
-/* Promo-Card (erste Spalte). Bild als Hintergrund via object-fit cover,
- * Heading/Sub/CTA als HTML-Overlay — kein Text ins Bild gebacken. */
-.brandnooz-mega-menu__promo {
-  display: block;
-  margin-bottom: 1rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-.brandnooz-mega-menu__promo--mobile-hidden {
-  display: none;
-}
-
-.brandnooz-mega-menu__promo-media {
-  position: relative;
-  display: block;
-  aspect-ratio: var(--bn-mega-promo-ratio);
-  overflow: hidden;
-  border-radius: var(--bn-mega-promo-radius);
-}
-
-.brandnooz-mega-menu__promo-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.brandnooz-mega-menu__promo-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  padding: 1rem;
-  /* Lesbarkeits-Scrim (kein Text im Bild, nur CSS-Verlauf). */
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
-  color: rgb(255 255 255);
-}
-
-.brandnooz-mega-menu__promo-heading {
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 1.2;
-}
-
-.brandnooz-mega-menu__promo-sub {
-  font-size: 0.85rem;
-  line-height: 1.3;
-  opacity: 0.9;
-}
-
-.brandnooz-mega-menu__promo-cta {
-  align-self: flex-start;
-  margin-top: 0.5rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--buttons-radius, 999px);
-  background-color: rgb(var(--color-button, 0 0 0));
-  color: rgb(var(--color-button-text, 255 255 255));
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.brandnooz-mega-menu__promo:hover .brandnooz-mega-menu__promo-cta,
-.brandnooz-mega-menu__promo:focus-visible .brandnooz-mega-menu__promo-cta {
   text-decoration: underline;
 }
 
@@ -228,6 +161,7 @@ a.brandnooz-mega-menu__col-heading:focus {
 .brandnooz-mega-menu__sublink {
   display: block;
   padding: 0.5rem 0;
+  font-size: var(--bn-mega-link-size);
   color: inherit;
   text-decoration: none;
 }
@@ -303,41 +237,53 @@ a.brandnooz-mega-menu__col-heading:focus {
     pointer-events: auto;
   }
 
-  /* Innencontainer: Grid. Default page-width & zentriert; --fullbleed = randlos. */
+  /* Innencontainer: Single-Row-Grid — Spaltenzahl = --bn-mega-cols (aus Liquid).
+   * minmax(0, 1fr) verhindert Ueberlauf; kein Umbruch in eine zweite Zeile.
+   * Default page-width & zentriert; --fullbleed = randlos. */
   .brandnooz-mega-menu__panel-inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--bn-mega-col-min), 1fr));
-    gap: var(--bn-mega-gap);
+    grid-template-columns: repeat(var(--bn-mega-cols, 4), minmax(0, 1fr));
+    column-gap: var(--bn-mega-col-gap);
+    row-gap: 0;
     max-width: var(--page-width, 1400px);
     margin-inline: auto;
     padding: var(--bn-mega-panel-pad-block) var(--bn-mega-panel-pad-inline);
-  }
-
-  /* Mit Promo-Bild: feste erste Spalte + auto-fit-Link-Spalten. */
-  .brandnooz-mega-menu__panel-inner--with-promo {
-    grid-template-columns: var(--bn-mega-promo-col) repeat(auto-fit, minmax(var(--bn-mega-col-min), 1fr));
   }
 
   .brandnooz-mega-menu--fullbleed .brandnooz-mega-menu__panel-inner {
     max-width: none;
   }
 
-  /* Promo im Panel immer sichtbar (Desktop), Mobil-Toggle greift nur < Breakpoint. */
-  .brandnooz-mega-menu__promo,
-  .brandnooz-mega-menu__promo--mobile-hidden {
-    display: block;
-    margin-bottom: 0;
-  }
-
   .brandnooz-mega-menu__col {
     min-width: 0;
   }
 
+  /* Divider gekuerzt + konfigurierbar (linksbuendig, nicht volle Spaltenbreite). */
   .brandnooz-mega-menu__col-heading {
+    position: relative;
     padding-bottom: 0.5rem;
     margin-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(var(--color-foreground, 0 0 0), 0.15);
-    white-space: nowrap;
+  }
+
+  .brandnooz-mega-menu__col-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--bn-mega-divider-width);
+    height: 1px;
+    background-color: rgba(var(--color-foreground, 0 0 0), 0.15);
+  }
+
+  /* Desktop-Linkabstand konfigurierbar; lange Texte umbrechen in der Spalte. */
+  .brandnooz-mega-menu__sublist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bn-mega-row-gap);
+  }
+
+  .brandnooz-mega-menu__sublink {
+    padding: 0;
   }
 }
 

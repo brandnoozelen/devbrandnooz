@@ -115,6 +115,10 @@
   },
   "products": {
     "product": {
+      "brand_label": "",
+      "reviews_count": "",
+      "bn_per_month": "",
+      "bn_recommended": "",
       "add_to_cart": "Lägg i varukorgen",
       "description": "Beskrivning",
       "on_sale": "Rea",
@@ -486,6 +490,17 @@
     }
   },
   "brandnooz": {
+    "newsletter": {
+      "invalid_email": "",
+      "error_generic": "",
+      "error_config": "",
+      "submitting": "",
+      "honeypot_label": ""
+    },
+    "box_inhalt": {
+      "heading_fallback": "",
+      "list_aria": ""
+    },
     "adventskalender": {
       "cart_aria": "",
       "tile_link_aria": ""

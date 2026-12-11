@@ -1,0 +1,122 @@
+/* ---------------------------------------------------------------------------
+ * bn-box-inhalt.css — „Was steckt in deiner Box?" Kategorie-Übersicht.
+ *
+ * BEM-Prefix `.bn-box-inhalt`. EINE DOM-Struktur; Bildposition (links/rechts)
+ * wird rein über CSS-Grid-Areas umgeschaltet (Modifier --image-left/--image-right).
+ * Mobil: gestapelt (Content oben, Bild unten). Desktop: zwei Spalten.
+ *
+ * Settings kommen als CSS-Custom-Props vom Section-Wrapper (Regel 28):
+ * --bn-box-inhalt-bg, --bn-icon-color, --bn-box-inhalt-text. Konstanten
+ * (Spaltenzahl, Gaps, Icon-Größe) als benannte Custom-Props (Regel 43).
+ * ------------------------------------------------------------------------- */
+
+.bn-box-inhalt {
+  /* Konstanten (Regel 43). Breakpoint/Gap aus dem Shared-Standard (bn-tokens). */
+  --bn-bi-bp: var(--bn-tile-bp, 750px);
+  --bn-bi-gap-desktop: 48px;
+  --bn-bi-row-gap: 28px;
+  --bn-bi-icon-cols-desktop: 6;
+  --bn-bi-icon-cols-mobile: 3;
+  --bn-bi-icon-gap: 16px;
+  --bn-bi-icon-size: 40px;
+  --bn-bi-radius: var(--bn-tile-portrait-radius, 14px);
+
+  padding: 48px 20px;
+  background: var(--bn-box-inhalt-bg, transparent);
+  color: var(--bn-box-inhalt-text, inherit);
+}
+
+.bn-box-inhalt__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--bn-bi-row-gap);
+  grid-template-columns: 1fr;
+  /* Mobil: Content oben, Bild darunter. */
+  grid-template-areas:
+    "content"
+    "media";
+}
+
+.bn-box-inhalt__content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+
+.bn-box-inhalt__media {
+  grid-area: media;
+}
+
+.bn-box-inhalt__heading {
+  margin: 0;
+  font-family: var(--brandnooz-font-display, var(--font-heading-family));
+  line-height: 1.15;
+}
+
+/* --- Icon-Reihe: Grid, mobil 3 Spalten, umbrechend --- */
+.bn-box-inhalt__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--bn-bi-icon-cols-mobile), 1fr);
+  gap: var(--bn-bi-icon-gap);
+}
+
+.bn-box-inhalt__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+/* Icon erbt Farbe via currentColor aus --bn-icon-color. */
+.bn-box-inhalt__icon {
+  display: inline-flex;
+  color: var(--bn-icon-color, var(--brandnooz-color-accent, var(--bn-green-500)));
+}
+
+.bn-box-inhalt__icon .bn-icon {
+  display: block;
+  width: var(--bn-bi-icon-size);
+  height: var(--bn-bi-icon-size);
+}
+
+.bn-box-inhalt__label {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.bn-box-inhalt__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--bn-bi-radius);
+}
+
+/* --- Desktop: zwei Spalten, Bildposition per Grid-Areas --- */
+@media screen and (min-width: 750px) {
+  .bn-box-inhalt__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--bn-bi-gap-desktop);
+    align-items: center;
+  }
+
+  .bn-box-inhalt--image-right .bn-box-inhalt__inner {
+    grid-template-areas: "content media";
+  }
+
+  .bn-box-inhalt--image-left .bn-box-inhalt__inner {
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-areas: "media content";
+  }
+
+  .bn-box-inhalt__list {
+    grid-template-columns: repeat(var(--bn-bi-icon-cols-desktop), minmax(0, 1fr));
+  }
+}
