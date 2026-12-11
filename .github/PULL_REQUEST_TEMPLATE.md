@@ -1,6 +1,7 @@
 # Pull Request
 
 ## Ticket
+- PPM-Ticket: <!-- z. B. BR-37 --> · Rechner: <!-- A (Theme & Go-Live) oder B (Abo-App), dazu Label setzen -->
 - Sprint / Ticket-ID: <!-- z. B. S4-T01 -->
 - Sprint-Ziel (Tab `3_Sprints`): <!-- aus dem Sprint-Plan -->
 - Akzeptanzkriterien aus dem Sprint-Plan erfüllt: [ ]

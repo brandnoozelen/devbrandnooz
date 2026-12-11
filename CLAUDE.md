@@ -38,4 +38,8 @@ Bei Konflikt gelten die Original-Regeln 1–47 vor den Ergänzungen E1–E10.
   (z. B. „deckt Regel 31, 37, 40, E3 ab").
 - Vor „fertig": Schnell-Checkliste am Ende von
   [ENTWICKLERREGELN_LeanTheme.md](ENTWICKLERREGELN_LeanTheme.md#L257) durchgehen.
-- Push-Policy & Theme-Workflow-Gotchas siehe Auto-Memory (MEMORY.md).
+- Push-Policy, Live-Push-Ablauf, Fallstricke und Projektstand: [docs/team/CLAUDE-KONTEXT.md](docs/team/CLAUDE-KONTEXT.md)
+  (gemeinsames Gedächtnis beider Rechner; neue Erkenntnisse per PR dort ergänzen).
+- Zwei Rechner arbeiten parallel: Spuren, Einzelbesitz-Dateien und „nur Rechner A pusht live“ siehe
+  [docs/team/ARBEITSTEILUNG.md](docs/team/ARBEITSTEILUNG.md). Setup: [docs/team/ZWEITER-RECHNER-SETUP.md](docs/team/ZWEITER-RECHNER-SETUP.md).
+- Aufgaben stehen im PPM-Tool, Space BR. Branch-Namen mit PPM-Nummer, z. B. `feature/br-37-…`.
