@@ -8,6 +8,8 @@ node_modules/
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
 .shopify/
 .claude/
 
@@ -18,3 +20,7 @@ node_modules/
 *.xlsx
 *.ppt
 *.pptx
+
+# Separate Subscription-App inkl. Referenz-Kopien (wawisys) — nicht Teil des
+# Theme-Repos, liegt nur lokal.
+bnz subscription app/
