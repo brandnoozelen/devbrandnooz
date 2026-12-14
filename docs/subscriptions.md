@@ -1,111 +1,64 @@
-# Abos & Selling Plans (S8-T01)
+# Abos & Selling Plans
 
-Setup-Anleitung fuer **Seal Subscriptions** + Selling-Plan-Konfiguration + Theme-Integration des Selling-Plans-Pickers.
+Wie das Theme Abos darstellt und wo die Abo-Logik liegt.
 
-> Seal Subscriptions schreibt Selling Plans ueber die normale **Shopify Selling-Plans-API**. Das Theme rendert damit den Shopify-Standard — kein Seal-spezifischer Liquid-Code noetig.
+Stand: 14.12.2026 (BR-51 / GH4). Seal Subscriptions ist als Abo-Lösung verworfen. Abos laufen
+ab dem Stichtag 21.03.2027 über die **eigene Abo-App** (Repo `brandnoozelen/brandnooz-sub-app`,
+Shopify-App `shopify-abo`). Bis dahin laufen Bestandsabos weiter über die Altplattform.
 
-## 1. Konzept-Ueberblick
+> Die Abo-App legt Selling Plans über die normale **Shopify Selling-Plans-API** an. Das Theme
+> rendert nur den Shopify-Standard (`product.selling_plan_groups`) und enthält keinen
+> App-spezifischen Code. Der Picker funktioniert deshalb mit jeder App, die diese API nutzt.
+
+## 1. Aufbau
 
 ```
 Shopify Selling Plans (API)
         ▲
-        │ verwaltet
+        │ legt an und pflegt
         │
-Seal Subscriptions (App)
+Abo-App shopify-abo (Repo brandnooz-sub-app)
         │
         ▼
 brandnooz-Theme rendert:
-  - snippets/selling-plans.liquid           (Picker auf PDP)
+  - snippets/selling-plans.liquid                    (Picker)
   - snippets/brandnooz-subscription-benefits.liquid  (Vorteile-Block)
-  - assets/selling-plans.js                 (Custom-Element <product-subscriptions>)
-  - assets/brandnooz-selling-plans.css      (Brand-Refresh-Styles)
+  - assets/selling-plans.js                          (Custom-Element <product-subscriptions>)
+  - assets/brandnooz-selling-plans.css               (Styles)
 ```
 
-Selling-Plan-Auswahl wird im hidden `<input name="selling_plan">` gespeichert und vom Cart-Add automatisch mit gesendet.
+Die Auswahl landet im versteckten `<input name="selling_plan">` und wird beim Hinzufügen zum
+Warenkorb automatisch mitgeschickt.
 
-## 2. Seal Subscriptions installieren (Dev-Shop)
+Verdrahtet ist der Picker an zwei Stellen:
 
-1. Im **Shopify-Admin** des Dev-Shops `devbrandnooz-bbcqxywm.myshopify.com` einloggen.
-2. Apps → **Apps und Sales-Channels verwalten** → **Apps anpassen** → **Apps oeffentlich auffindbar machen**.
-3. App-Store oeffnen, **Seal Subscriptions** suchen, installieren.
-4. Plan auswaehlen (Free-Plan fuer Tests reicht).
-5. Onboarding durchklicken (Customer-Portal-Domain bestaetigen, Mail-Sender, etc.).
+- `sections/main-product.liquid` (Standard-Produktseite): `{% render 'selling-plans' %}`
+- `snippets/bn-product-plans.liquid` (brandnooz-Produktseite): `{% render 'selling-plans', product: product %}`
 
-> **Token rotieren**: Falls beim Install ein neuer Admin-API-Token fuer Seal erzeugt wird, **nicht ins Repo committen**. Zugriff laeuft ueber die App-Installation.
+Ob die Abo-App für die Produktseite zusätzlich einen eigenen Theme-App-Block mitbringt oder nur
+diesen Picker nutzt, ist noch offen. Ungetestet laut `docs/CLAUDE-KONTEXT.md` im Repo der Abo-App.
+Änderungen an diesem Berührungspunkt stimmt Rechner B mit Rechner A ab
+([team/ARBEITSTEILUNG.md](team/ARBEITSTEILUNG.md), Abschnitt 5).
 
-## 3. Selling-Plan-Groups anlegen (Akzeptanzkriterium 2)
+## 2. Snippet `selling-plans.liquid`
 
-Drei Groups, die das Sprintplan-AK erfuellen (monatlich / jaehrlich / vorausbezahlt):
-
-### 3.1 Monatlich
-
-| Feld | Wert |
-| --- | --- |
-| Name | `Monatlich liefern` |
-| Selling-Plan-Option | `Liefere alle 1 Monat` |
-| Billing-Frequenz | Jeden 1 Monat |
-| Discount | 5 % auf Subscription-Price |
-| Payment-Trigger | Bei jedem Versand |
-| Cutoff | Keine |
-
-### 3.2 Jaehrlich
-
-| Feld | Wert |
-| --- | --- |
-| Name | `Jahres-Abo` |
-| Selling-Plan-Optionen | `Liefere alle 12 Monate` |
-| Billing-Frequenz | Jaehrlich (Pre-Paid einmalige Zahlung fuer 12 Boxen) |
-| Discount | 10 % |
-| Payment-Trigger | Pre-paid |
-
-### 3.3 Vorausbezahltes Bundle
-
-| Feld | Wert |
-| --- | --- |
-| Name | `3er-Bundle vorausbezahlt` |
-| Selling-Plan-Option | `3 Boxen, alle 1 Monat` |
-| Billing-Frequenz | Pre-paid (1 Zahlung fuer 3 Lieferungen) |
-| Discount | 8 % |
-| Payment-Trigger | Pre-paid |
-| Cycle-Limit | 3 |
-
-> Cool-Box-Vorauskauf (3er/4er-Bundle mit Pin-Point-Einloesung) ist ein eigenes Ticket — **S8-T07**. Hier nur die Standard-Prepaid-Mechanik.
-
-## 4. Selling-Plan an Test-Produkt assignen
-
-1. Im Dev-Shop einen Test-Produkt-Eintrag erstellen oder einen bestehenden waehlen (z. B. „Test Classic Box").
-2. Im **Seal-Dashboard** unter **Products** das Produkt zu allen 3 Selling-Plan-Groups hinzufuegen.
-3. Seal published die Selling-Plan-Allocations an die Shopify-API. **Sichtbar im Storefront** nach ~30 s.
-
-## 5. Theme-Integration verifizieren
-
-Das Theme rendert den Picker automatisch ueber das in `sections/main-product.liquid:116` verdrahtete Snippet:
-
-```liquid
-{% render 'selling-plans' %}
-```
-
-### Aufbau Snippet
-
-`snippets/selling-plans.liquid`:
-- Render-Bedingung: `product.selling_plan_groups.size > 0`
-- 1 Radio fuer „Einmalkauf"
+- Rendert nur, wenn `product.selling_plan_groups.size > 0`
+- 1 Radio für „Einmalkauf"
 - 1 Radio pro Selling-Plan-Group
-- 1 Select pro Group (falls > 1 Selling Plan in der Group)
-- Benefits-Block via `{% render 'brandnooz-subscription-benefits' %}`
+- 1 Select pro Group, falls die Group mehr als einen Plan hat
+- Vorteile-Block via `{% render 'brandnooz-subscription-benefits' %}`
 
-### JS-Verhalten
+## 3. JS-Verhalten (`assets/selling-plans.js`)
 
-`assets/selling-plans.js`:
 - Custom-Element `<product-subscriptions>`
-- Radio-Change → schreibt `selling_plan`-Id ins hidden input
-- Select-Change → schreibt Plan-Id + aktiviert zugehoeriges Radio
-- Dispatch von `selling-plan-change` Event (fuer spaetere Listener)
-- Bridge `window.getCurrentSellingPlanId()` fuer `assets/product-form.js`
+- Radio-Change schreibt die `selling_plan`-Id ins versteckte Feld
+- Select-Change schreibt die Plan-Id und aktiviert das zugehörige Radio
+- Löst das Event `selling-plan-change` aus
+- Bridge `window.getCurrentSellingPlanId()` für `assets/product-form.js`
 
-### Locales
+## 4. Locales
 
-Alle UI-Strings unter `brandnooz.subscription.*` (DE+EN gepflegt, andere Sprachen als Skelett):
+Alle UI-Strings liegen unter `brandnooz.subscription.*`:
 
 | Key | DE | EN |
 | --- | --- | --- |
@@ -118,50 +71,47 @@ Alle UI-Strings unter `brandnooz.subscription.*` (DE+EN gepflegt, andere Sprache
 | `benefit_flexible` | Jederzeit pausieren oder beenden | Pause or cancel anytime |
 | `benefit_save_html` | Bis zu `{{ percent }}%` sparen | Save up to `{{ percent }}%` |
 
-## 6. Test-Plan (Akzeptanzkriterium 3: Test-Abo laeuft)
+Locale-Dateien ändert nur Rechner A ([team/ARBEITSTEILUNG.md](team/ARBEITSTEILUNG.md), 3.2).
 
-Manueller QA-Lauf auf `devbrandnooz-bbcqxywm.myshopify.com` (oder Live-Theme via `?_=mo`).
+## 5. Prüfen
 
-### Case 1 — Einmalkauf
-1. PDP des Test-Produkts oeffnen.
-2. **Picker sichtbar** mit „Einmalkauf" vorausgewaehlt.
-3. „In den Warenkorb" → Cart-Drawer zeigt **kein** Selling-Plan-Label.
-4. Checkout → Bestellung wird als Standard-Order erzeugt.
-5. ✅ Pass.
+Sobald die Abo-App Selling Plans an ein Testprodukt gehängt hat:
 
-### Case 2 — Monatsabo
-1. PDP oeffnen → Radio „Monatlich liefern" auswaehlen.
-2. Rabatt (5 %) wird als Save-Badge angezeigt.
-3. „In den Warenkorb" → Cart zeigt „Liefere alle 1 Monat" unter dem Artikel.
-4. Checkout durchklicken (Seal-Test-Karte verwenden).
-5. Nach Checkout: Im Seal-Dashboard erscheint ein neues Abo mit Status „Active".
-6. ✅ Pass.
+1. **Einmalkauf:** Picker sichtbar, „Einmalkauf" vorausgewählt. Im Warenkorb erscheint kein
+   Selling-Plan-Label.
+2. **Abo:** Plan wählen, Rabatt erscheint als Save-Badge. Im Warenkorb steht der Plan-Name unter
+   dem Artikel. Nach dem Checkout legt die Abo-App den Vertrag an.
+3. **Randfälle:** Produkt ohne Selling Plans zeigt keinen Picker. Eine Group mit nur einem Plan
+   hat kein Select. Eine Group ohne Rabatt hat kein Save-Badge.
 
-### Case 3 — Prepaid-Bundle
-1. PDP oeffnen → Radio „3er-Bundle vorausbezahlt" auswaehlen.
-2. Rabatt (8 %) als Save-Badge.
-3. Cart zeigt „3 Boxen, alle 1 Monat".
-4. Checkout: einmalige Zahlung fuer 3 Boxen.
-5. Im Seal-Dashboard: Abo mit `cycles_remaining: 3`.
-6. ✅ Pass.
+## 6. Seal-Reste im Live-Theme (Aufgabe für Rechner A)
 
-### Edge-Cases
-- Produkt ohne Selling Plans: Picker rendert **nicht** (Snippet checkt `selling_plan_groups.size > 0`).
-- Group mit nur 1 Plan: Kein Select, nur Radio.
-- Group ohne Discount: Kein Save-Badge.
+Seal ist im Theme-Code nicht mehr referenziert, mit zwei Ausnahmen. Beide bleiben, solange die
+Seal-App im Shop installiert ist:
 
-## 7. Bekannte Limits / naechste Tickets
+| Wo | Was | Wann entfernen |
+| --- | --- | --- |
+| `config/settings_data.json` | App-Embed `seal-subscriptions/blocks/subscription-script-append`, aktiv | Wird beim Deinstallieren der App bzw. Abschalten des Embeds im Editor entfernt, dann Live → Git |
+| `assets/bn-product.css` | Blendet das Seal-Widget (`.sealsubs-*`) auf der Produktseite aus | Erst nach Deinstallation von Seal, sonst erscheint das Widget doppelt |
 
-| Limit | Ticket |
+Vor der Deinstallation klären, ob Seal im Live-Shop Selling Plans angelegt hat: Diese
+verschwinden mit der App, und betroffene Produkte verlieren dann ihre Abo-Option. Ebenfalls offen:
+Seal-Vertrag/Kosten kündigen (BR-51).
+
+## 7. Zuständige Tickets (PPM, Space BR)
+
+| Thema | Ticket |
 | --- | --- |
-| `product-form.js` nutzt noch `window.getCurrentSellingPlanId()` Bridge | S8-T02 (Custom-Element direkt) |
-| Cool-Box-Vorauskauf mit Pin-Point-Datum noch nicht abgebildet | S8-T07 |
-| PAN-Migration Adyen → Seal (8.193 Bestandsabos) | S8-T03 / S8-T04 |
-| Prime-Membership (Geburtstagsbox, Early Delivery) | S8-T05 / S8-T06 |
-| Customer-Portal-Theme-Integration | S7-T03/T04/T05 (Loyalty-Chain blockt) |
+| Grundgerüst der Abo-App | BR-50 (AB4) |
+| Kundenportal + Admin | BR-61 (AB5) |
+| Abrechnungslauf am 21. | BR-65 (AB6) |
+| Migration der Bestandsabos | BR-69 (AB7), BR-71–73 (AB8–AB10) |
+| Cool-Box / Welpenschutz | BR-77 |
+| Stichtag 21.03.2027 | BR-80 / BR-81 |
 
 ## 8. Wartung
 
-- Neue Selling-Plan-Group? → Im Seal-Dashboard anlegen, an Produkt assignen. Kein Theme-Push noetig.
-- Save-Badge-Schwelle aendern? → CSS-Token `--brandnooz-color-accent` in `theme.liquid` regelt Lime-Hintergrund.
-- Neue Locale-Keys? → `brandnooz.subscription.*` in `de.default.json` + `en.json` pflegen, leere `""` in den anderen 25 Storefront-Locales (Audit `node scripts/locales-audit.cjs`).
+- Neue Selling-Plan-Group? Wird in der Abo-App angelegt. Kein Theme-Push nötig.
+- Farbe des Save-Badges? CSS-Token `--brandnooz-color-accent` in `theme.liquid` (Rechner A).
+- Neue Locale-Keys? `brandnooz.subscription.*` in allen 6 gepflegten Locales, übrige Locales mit
+  `""` (Audit `node scripts/locales-audit.cjs`). Nur Rechner A.
