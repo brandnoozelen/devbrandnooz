@@ -6,17 +6,17 @@
  * metafields-bulk-create.csv per Shopify Admin GraphQL API an. Idempotent —
  * existierende Definitionen (userErrors.code = "TAKEN") werden uebersprungen.
  *
- * Setup-Schritte fuer den User:
- *   1. Shopify-Admin -> Settings -> Apps and sales channels -> Develop apps
- *      -> Allow custom app development -> Create an app.
- *   2. Name: "Brandnooz Metafield Setup". Configure Admin API access scopes:
- *      read_products, write_products, read_customers, write_customers,
- *      read_orders, write_orders.
- *   3. Install app -> reveal API access token (beginnt mit shpat_).
- *   4. Token in ~/.config/brandnooz/tokens.env eintragen:
- *        SHOPIFY_ADMIN_TOKEN=shpat_xxxxxxxxxxxxxxxx
- *        SHOPIFY_STORE_DOMAIN=devbrandnooz-bbcqxywm.myshopify.com
- *   5. node scripts/create-metafield-definitions.mjs
+ * Ziel-Store: brandnooz-de (Live, Shopify Plus). Der Schluessel kommt aus
+ * ~/.config/brandnooz/tokens.env:
+ *   SHOPIFY_ADMIN_TOKEN_PLUS=shpat_...       (App brandnooz-admin-cli)
+ *   SHOPIFY_STORE_DOMAIN_PLUS=brandnooz-de.myshopify.com
+ * Benoetigte Rechte: read/write_products, read/write_customers, read/write_orders.
+ *
+ * Aufruf: node scripts/create-metafield-definitions.mjs [--yes]
+ * Vor dem Anlegen fragt das Skript den Store-Handle zur Bestaetigung ab.
+ *
+ * Der fruehere Dev-Store devbrandnooz-bbcqxywm ist eingefroren; sein Schluessel
+ * (SHOPIFY_ADMIN_TOKEN) wurde am 15.12.2026 widerrufen (BR-16).
  */
 
 import fs from 'node:fs';
@@ -24,7 +24,8 @@ import path from 'node:path';
 import os from 'node:os';
 import readline from 'node:readline';
 
-const DEFAULT_DOMAIN = 'devbrandnooz-bbcqxywm.myshopify.com';
+const DEFAULT_DOMAIN = 'brandnooz-de.myshopify.com';
+const FROZEN_DEV_DOMAIN = 'devbrandnooz-bbcqxywm.myshopify.com';
 const API_VERSION = '2024-10';
 const CSV_PATH = 'docs/migration/samples/metafields-bulk-create.csv';
 
@@ -48,13 +49,13 @@ function loadEnv() {
 
 loadEnv();
 
-const TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
-const DOMAIN = process.env.SHOPIFY_STORE_DOMAIN || DEFAULT_DOMAIN;
+const TOKEN = process.env.SHOPIFY_ADMIN_TOKEN_PLUS;
+const DOMAIN = process.env.SHOPIFY_STORE_DOMAIN_PLUS || DEFAULT_DOMAIN;
 
 if (!TOKEN) {
-  console.error('FEHLER: SHOPIFY_ADMIN_TOKEN nicht gesetzt.');
-  console.error('Token von der Custom App holen und in ~/.config/brandnooz/tokens.env eintragen:');
-  console.error('  SHOPIFY_ADMIN_TOKEN=shpat_xxxxxxxxxxxxxxxx');
+  console.error('FEHLER: SHOPIFY_ADMIN_TOKEN_PLUS nicht gesetzt.');
+  console.error('Schluessel der App brandnooz-admin-cli in ~/.config/brandnooz/tokens.env eintragen:');
+  console.error('  SHOPIFY_ADMIN_TOKEN_PLUS=shpat_xxxxxxxxxxxxxxxx');
   process.exit(1);
 }
 
@@ -192,7 +193,6 @@ async function createDefinition(row) {
 
 const ARGS = process.argv.slice(2);
 const SKIP_CONFIRM = ARGS.includes('--yes') || ARGS.includes('-y');
-const ALLOW_FROZEN_DEV = ARGS.includes('--allow-frozen-dev');
 
 function storeHandle(domain) {
   return domain.replace(/\.myshopify\.com$/, '');
@@ -206,11 +206,10 @@ async function confirmTarget() {
   console.log('Es werden Metafield-Definitionen in DIESEM Store angelegt.');
   console.log('────────────────────────────────────────────');
 
-  // DEFAULT_DOMAIN = Dev-Store, seit 2026-05-26 eingefroren -> hart blocken.
-  if (DOMAIN === DEFAULT_DOMAIN && !ALLOW_FROZEN_DEV) {
+  // Der Dev-Store ist seit 2026-05-26 eingefroren, sein Schluessel widerrufen -> hart blocken.
+  if (DOMAIN === FROZEN_DEV_DOMAIN) {
     console.error(`ABBRUCH: ${DOMAIN} ist der eingefrorene Dev-Store.`);
-    console.error('Fuer den echten Store: SHOPIFY_STORE_DOMAIN=brandnooz-de.myshopify.com setzen.');
-    console.error('Falls wirklich der Dev-Store gemeint ist: --allow-frozen-dev anhaengen.');
+    console.error(`Ziel ist ${DEFAULT_DOMAIN} (SHOPIFY_STORE_DOMAIN_PLUS).`);
     process.exit(1);
   }
 

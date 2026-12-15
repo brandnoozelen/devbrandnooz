@@ -2,10 +2,15 @@
 /*
  * scripts/seed-test-box.mjs
  *
- * Legt 5 Snack-Filler-Produkte + 1 Box-Produkt im Dev-Store an, befuellt
- * die Box mit brandnooz.*-Metafields zum Verifizieren des Box-PDP-Looks.
+ * Legt 5 Snack-Filler-Produkte + 1 Box-Produkt in einem Entwicklungs-Store an
+ * und befuellt die Box mit brandnooz.*-Metafields zum Verifizieren des
+ * Box-PDP-Looks.
  *
- * Voraussetzung: SHOPIFY_ADMIN_TOKEN in ~/.config/brandnooz/tokens.env.
+ * Nur fuer Entwicklungs-Stores. Es gibt keinen Standard-Store mehr: Ziel und
+ * Schluessel muessen ausdruecklich gesetzt werden, z. B.
+ *   SHOPIFY_STORE_DOMAIN=<dev-store>.myshopify.com SHOPIFY_ADMIN_TOKEN=shpat_... \
+ *     node scripts/seed-test-box.mjs
+ * Der Live-Store brandnooz-de und der eingefrorene Dev-Store werden abgelehnt.
  * Idempotent NICHT — bei wiederholtem Aufruf werden weitere Produkte erstellt.
  */
 
@@ -13,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const DEFAULT_DOMAIN = 'devbrandnooz-bbcqxywm.myshopify.com';
+const BLOCKED_DOMAINS = ['brandnooz-de.myshopify.com', 'devbrandnooz-bbcqxywm.myshopify.com'];
 const API_VERSION = '2024-10';
 
 function loadEnv() {
@@ -30,9 +35,13 @@ function loadEnv() {
 }
 loadEnv();
 const TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
-const DOMAIN = process.env.SHOPIFY_STORE_DOMAIN || DEFAULT_DOMAIN;
-if (!TOKEN) {
-  console.error('FEHLER: SHOPIFY_ADMIN_TOKEN nicht gesetzt.');
+const DOMAIN = process.env.SHOPIFY_STORE_DOMAIN;
+if (!TOKEN || !DOMAIN) {
+  console.error('FEHLER: SHOPIFY_STORE_DOMAIN und SHOPIFY_ADMIN_TOKEN fuer einen Entwicklungs-Store setzen.');
+  process.exit(1);
+}
+if (BLOCKED_DOMAINS.includes(DOMAIN)) {
+  console.error(`ABBRUCH: ${DOMAIN} ist kein Entwicklungs-Store. Testprodukte nur in Dev-Stores anlegen.`);
   process.exit(1);
 }
 
