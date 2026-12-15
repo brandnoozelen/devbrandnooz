@@ -48,7 +48,7 @@ Das Altshop-Repo ist **read-only**: nie pushen.
 
 | Was | Wohin | Wofür |
 | --- | --- | --- |
-| `tokens.env` | `~/.config/brandnooz/tokens.env` | Shopify-Admin-API (`SHOPIFY_ADMIN_TOKEN_PLUS` = Live-Store brandnooz-de), GitHub-Token |
+| `tokens.env` | `~/.config/brandnooz/tokens.env` | Shopify-Admin-API (`SHOPIFY_ADMIN_TOKEN_PLUS` = Live-Store brandnooz-de, Stand 15.12.2026). GitHub läuft über `gh auth login`, nicht über Tokens |
 | `.env`, `.env.server` der Abo-App | Projektordner `bnz subscription app/` | lokale DB, Shopify-App, Server-Daten |
 | `referenz/` der Abo-App | Projektordner `bnz subscription app/referenz/` | wawisys-Code als Kopiervorlage (nur lesen) |
 | SSH-Schlüssel `abo_hetzner`, `abo_deploy` | `~/.ssh/` | nur wenn dieser Rechner den Abo-Server betreut |

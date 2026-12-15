@@ -1,6 +1,6 @@
 # Gemeinsamer Claude-Kontext (Theme-Repo)
 
-Stand: 11.12.2026 · Pflege: per PR, sobald ein Rechner etwas lernt, das der andere wissen muss.
+Stand: 15.12.2026 · Pflege: per PR, sobald ein Rechner etwas lernt, das der andere wissen muss.
 
 Dieses Dokument ersetzt das lokale Auto-Gedächtnis von Claude Code, das nicht zwischen Rechnern
 geteilt wird. Verbindliche Regeln stehen in [CLAUDE.md](../../CLAUDE.md) und
@@ -39,8 +39,11 @@ Live-Daten 11.12.: 5.985 Produkte (5.391 aktiv, davon 5.155 im Onlineshop veröf
   eingefroren und wird nicht mehr genutzt ([docs/branching.md](../branching.md) beschreibt noch
   den alten Ablauf mit Shopify-GitHub-Integration; der gilt nicht mehr).
 - Admin-API-Token: `~/.config/brandnooz/tokens.env`, Variable **`SHOPIFY_ADMIN_TOKEN_PLUS`**
-  (= brandnooz-de). `SHOPIFY_ADMIN_TOKEN` ohne Zusatz gehört zum eingefrorenen Dev-Store.
-  Dem Token fehlen Scopes für urlRedirects, locales, markets und shipping.
+  (= brandnooz-de, App `brandnooz-admin-cli`). Seit 15.12.2026 (BR-16) erneuert und mit 28 Rechten,
+  inkl. Weiterleitungen, Versand, Markets, Sprachen und Veröffentlichen. Neue Rechte: Scopes in der
+  App-Konfiguration ergänzen, per `shopify app deploy` ausrollen, danach neu autorisieren.
+  Der Schlüssel des eingefrorenen Dev-Stores (`SHOPIFY_ADMIN_TOKEN`) wird nicht mehr genutzt.
+- GitHub: nur über den `gh`-Login (`gh auth status`), keine eigenen Tokens in `tokens.env`.
 - `onlineStoreUrl` ist bei passwortgeschütztem Shop immer `null` – **kein** Maß für Sichtbarkeit.
   Richtig: `productsCount(query:"status:active AND published_status:published")`.
 - Figma: fileKey `rxNm3bpFWduVHsBjABGhUS` (Box-Cards Node 1:60, Farben Node 1:3501).
