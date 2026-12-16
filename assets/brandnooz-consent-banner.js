@@ -5,6 +5,8 @@
  *   { decided_at: ISO-Date, consent: { analytics, marketing, personalize, ... } }
  *
  * Setzt Google Consent Mode v2 Signale via gtag('consent', 'update', {...}).
+ * Meldet die Wahl außerdem an Shopify (Customer Privacy API), damit Shopify-
+ * Statistik, App-Pixel und das Tracking im Checkout dieselbe Einwilligung kennen.
  * brandnooz-consent-init.liquid (im <head>) hat die Defaults und ggf. den
  * gespeicherten Stand schon vor diesem Script geladen.
  *
@@ -15,6 +17,7 @@
  */
 
 const STORAGE_KEY = 'brandnooz-consent';
+const SHOPIFY_CONSENT_FEATURE = { name: 'consent-tracking-api', version: '0.1' };
 
 // Mapping unsere Kategorien -> Google Consent Mode v2 Keys
 const CONSENT_MAP = {
@@ -47,6 +50,7 @@ class BrandnoozConsentBanner extends HTMLElement {
     const stored = this.loadStored();
     if (stored) {
       this.applyToInputs(stored.consent);
+      this.updateShopifyPrivacy(stored.consent, { onlyIfUnset: true });
       this.showReopenButton();
     } else {
       this.show();
@@ -92,6 +96,7 @@ class BrandnoozConsentBanner extends HTMLElement {
     const gtagSignals = this.toGtagSignals(consent);
     this.persist(consent, gtagSignals);
     this.updateGtag(gtagSignals);
+    this.updateShopifyPrivacy(consent);
     this.publishUpdate(consent, gtagSignals);
     this.hide();
     this.showReopenButton();
@@ -120,6 +125,35 @@ class BrandnoozConsentBanner extends HTMLElement {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', signals);
     }
+  }
+
+  updateShopifyPrivacy(consent, { onlyIfUnset = false } = {}) {
+    const shopify = window.Shopify;
+    if (!shopify || typeof shopify.loadFeatures !== 'function') return;
+    const choice = {
+      analytics: !!consent.analytics,
+      marketing: !!consent.marketing,
+      preferences: !!consent.personalize,
+      sale_of_data: !!consent.marketing,
+    };
+    shopify.loadFeatures([SHOPIFY_CONSENT_FEATURE], (error) => {
+      if (error) {
+        console.error('brandnooz-consent: Shopify Customer Privacy API nicht geladen', error);
+        return;
+      }
+      const privacy = window.Shopify.customerPrivacy;
+      if (!privacy || typeof privacy.setTrackingConsent !== 'function') return;
+      // Gespeicherte Wahl nur nachreichen, wenn Shopify noch keine kennt (kein Request pro Seitenaufruf).
+      if (onlyIfUnset && typeof privacy.currentVisitorConsent === 'function') {
+        const current = privacy.currentVisitorConsent() || {};
+        if (current.analytics) return;
+      }
+      privacy.setTrackingConsent(choice, (result) => {
+        if (result && result.error) {
+          console.error('brandnooz-consent: Einwilligung an Shopify fehlgeschlagen', result.error);
+        }
+      });
+    });
   }
 
   persist(consent, gtagSignals) {
