@@ -214,13 +214,13 @@
   background: var(--brandnooz-color-ink, #01322c);
   opacity: 0.22;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease, padding 0.15s ease;
 }
 
 .bn-box-slider__dot.is-active {
   opacity: 1;
   background: var(--brandnooz-color-accent, #1d886c);
-  transform: scale(1.2);
+  padding: 6.5px; /* BR-54: nur der sichtbare Punkt waechst, die 24px-Klickflaeche bleibt (scale() vergroesserte sie und ueberdeckte Nachbarn) */
 }
 
 .bn-box-slider__dot:focus-visible {
