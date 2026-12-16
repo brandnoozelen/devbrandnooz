@@ -1676,6 +1676,25 @@
     ]
   },
   {
+    "name": "t:settings_schema.bn_sales.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "bn_single_products_purchasable",
+        "label": "t:settings_schema.bn_sales.settings.bn_single_products_purchasable.label",
+        "info": "t:settings_schema.bn_sales.settings.bn_single_products_purchasable.info",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "bn_purchasable_vendors",
+        "label": "t:settings_schema.bn_sales.settings.bn_purchasable_vendors.label",
+        "info": "t:settings_schema.bn_sales.settings.bn_purchasable_vendors.info",
+        "default": "brandnooz, TEST"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.bn_seo.name",
     "settings": [
       {

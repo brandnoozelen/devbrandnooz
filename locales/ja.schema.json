@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Sales — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Single products purchasable",
+          "info": "Off: only products from the vendors listed below (e.g. the boxes) can be added to the cart. All other products stay visible with a disabled cart button (\"Coming soon\"). Turn on once single products go on sale."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Always purchasable vendors",
+          "info": "Comma-separated, case-insensitive, e.g. brandnooz, TEST. Only applies while \"Single products purchasable\" is off."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {

@@ -87,6 +87,10 @@
     {%- endif -%}
   </div>
 
+  {%- if box_product != blank -%}
+    {%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: box_product -%}{%- endcapture -%}
+    {%- if bn_buyable != 'true' -%}{%- assign do_add = false -%}{%- endif -%}
+  {%- endif -%}
   {%- liquid
     assign boxen_aria = view_aria
     if do_add

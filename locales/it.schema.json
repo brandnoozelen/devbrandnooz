@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Vendita — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Prodotti singoli acquistabili",
+          "info": "Disattivato: solo i prodotti dei produttori indicati sotto (ad es. le box) possono essere aggiunti al carrello. Gli altri restano visibili con il pulsante carrello disattivato («Presto disponibile»). Attivare quando i prodotti singoli sono in vendita."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Produttori sempre acquistabili",
+          "info": "Separati da virgole, senza distinzione tra maiuscole e minuscole, ad es. brandnooz, TEST. Vale solo se «Prodotti singoli acquistabili» è disattivato."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {

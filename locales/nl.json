@@ -490,6 +490,9 @@
     }
   },
   "brandnooz": {
+    "product": {
+      "not_purchasable": "Binnenkort verkrijgbaar in onze shop"
+    },
     "newsletter": {
       "invalid_email": "Voer een geldig e-mailadres in.",
       "error_generic": "Er is iets misgegaan. Probeer het later opnieuw.",

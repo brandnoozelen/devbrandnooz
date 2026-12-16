@@ -948,7 +948,12 @@ class VariantSelects extends HTMLElement {
         if (inventoryDestination) inventoryDestination.classList.toggle('visibility-hidden', inventorySource.innerText === '');
 
         const addButtonUpdated = html.getElementById(`ProductSubmitButton-${sectionId}`);
-        this.toggleAddButton(addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true, window.variantStrings.soldOut);
+        // BR-29: Text aus dem Server-Rendering übernehmen (z. B. „Bald im Shop erhältlich“ statt „Ausverkauft“)
+        const addButtonUpdatedText = addButtonUpdated?.querySelector('span')?.textContent.trim();
+        this.toggleAddButton(
+          addButtonUpdated ? addButtonUpdated.hasAttribute('disabled') : true,
+          addButtonUpdatedText || window.variantStrings.soldOut,
+        );
 
         publish(PUB_SUB_EVENTS.variantChange, {data: {
           sectionId,

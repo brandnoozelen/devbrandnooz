@@ -500,6 +500,9 @@
     }
   },
   "brandnooz": {
+    "product": {
+      "not_purchasable": "Bientôt disponible dans notre boutique"
+    },
     "newsletter": {
       "invalid_email": "Veuillez saisir une adresse e-mail valide.",
       "error_generic": "Une erreur s'est produite. Veuillez réessayer plus tard.",

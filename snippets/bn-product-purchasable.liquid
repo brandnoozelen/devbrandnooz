@@ -1,0 +1,29 @@
+{%- comment -%}
+  bn-product-purchasable — gibt "true" oder "false" aus: Darf dieses Produkt in den Warenkorb?
+  Single Source für alle Warenkorb-Buttons (Regel 26). Aufruf per capture:
+
+    {%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: product -%}{%- endcapture -%}
+    {%- if bn_buyable == 'true' -%} …
+
+  Regel (Theme-Einstellungen → Verkauf — brandnooz):
+    - settings.bn_single_products_purchasable = true → alles kaufbar
+    - sonst nur Produkte, deren Hersteller in settings.bn_purchasable_vendors steht
+      (kommagetrennt, Groß-/Kleinschreibung egal), z. B. die Boxen „brandnooz“.
+  Hintergrund: Einzelprodukte werden erst nach dem Relaunch verkauft (BR-94, BR-29).
+{%- endcomment -%}
+{%- liquid
+  assign bn_result = 'true'
+  unless settings.bn_single_products_purchasable
+    assign bn_result = 'false'
+    assign bn_vendor = product.vendor | downcase | strip
+    assign bn_allowed = settings.bn_purchasable_vendors | downcase | split: ','
+    for bn_entry in bn_allowed
+      assign bn_entry_clean = bn_entry | strip
+      if bn_entry_clean != blank and bn_entry_clean == bn_vendor
+        assign bn_result = 'true'
+        break
+      endif
+    endfor
+  endunless
+  echo bn_result
+-%}

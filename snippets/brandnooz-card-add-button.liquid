@@ -23,6 +23,13 @@
   if product.available and product.has_only_default_variant
     assign can_direct_add = true
   endif
+-%}
+{%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: product -%}{%- endcapture -%}
+{%- liquid
+  if bn_buyable != 'true'
+    assign can_direct_add = false
+    assign is_sold_out = true
+  endif
 
   if can_direct_add
     assign add_aria = 'brandnooz.product_card.add_to_cart_aria' | t: title: product.title

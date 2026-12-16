@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Vente — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Produits individuels achetables",
+          "info": "Désactivé : seuls les produits des fabricants indiqués ci-dessous (p. ex. les box) peuvent être ajoutés au panier. Les autres restent visibles, bouton panier désactivé (« Bientôt disponible »). À activer dès que les produits individuels sont en vente."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Fabricants toujours achetables",
+          "info": "Séparés par des virgules, sans tenir compte de la casse, p. ex. brandnooz, TEST. S’applique uniquement si « Produits individuels achetables » est désactivé."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {
