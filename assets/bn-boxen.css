@@ -242,12 +242,12 @@
   background: var(--brandnooz-color-ink, #01322c);
   opacity: 0.25;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease, padding 0.15s ease;
 }
 
 .bn-boxen__dot.is-active {
   opacity: 1;
-  transform: scale(1.25);
+  padding: 6.5px; /* BR-54: nur der sichtbare Punkt waechst, die 24px-Klickflaeche bleibt (scale() vergroesserte sie und ueberdeckte Nachbarn) */
 }
 
 .bn-boxen__dot:focus-visible {

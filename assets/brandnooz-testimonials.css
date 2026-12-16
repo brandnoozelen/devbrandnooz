@@ -205,12 +205,12 @@
   border-radius: 999px;
   background: rgba(244, 247, 220, 0.28);
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.18s ease;
+  transition: background 0.18s ease, padding 0.18s ease;
 }
 
 .brandnooz-testimonials__dot.is-active {
   background: var(--brandnooz-color-accent);
-  transform: scale(1.25);
+  padding: 7px; /* BR-54: nur der sichtbare Punkt waechst, die 24px-Klickflaeche bleibt (scale() vergroesserte sie und ueberdeckte Nachbarn) */
 }
 
 .brandnooz-testimonials__dot:focus-visible {
