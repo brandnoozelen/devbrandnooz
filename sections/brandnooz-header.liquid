@@ -19,6 +19,11 @@
   assign menu = linklists[section.settings.menu]
   assign logo = section.settings.logo
   assign logo_width = section.settings.logo_width | default: 140
+  # BR-54: Bild-URL in 3-facher Breite, damit image_tag ein srcset fuer Retina-Displays (2x/3x) erzeugt.
+  assign logo_width_2x = logo_width | times: 2
+  assign logo_width_3x = logo_width | times: 3
+  assign logo_widths = logo_width | append: ', ' | append: logo_width_2x | append: ', ' | append: logo_width_3x
+  assign logo_sizes = logo_width | append: 'px'
   assign show_search = section.settings.show_search
   assign show_account = section.settings.show_account_link
   assign show_wishlist = section.settings.show_wishlist
@@ -69,8 +74,8 @@
       {%- if logo != blank -%}
         {{
           logo
-          | image_url: width: logo_width
-          | image_tag: widths: '100, 200, 400', height: logo.height, width: logo.width, alt: shop.name, class: 'brandnooz-header__logo-img'
+          | image_url: width: logo_width_3x
+          | image_tag: widths: logo_widths, sizes: logo_sizes, height: logo.height, width: logo.width, alt: shop.name, class: 'brandnooz-header__logo-img'
         }}
       {%- else -%}
         <span class="brandnooz-header__logo-wordmark-brand">{{ 'brandnooz.header.wordmark_brand' | t }}</span>

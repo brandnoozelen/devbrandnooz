@@ -198,14 +198,17 @@
 .bn-box-slider__dots {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 0; /* BR-54: Abstand ergibt sich aus der 24px-Klickfläche */
   margin-top: 20px;
 }
 
 .bn-box-slider__dot {
-  width: 9px;
-  height: 9px;
-  padding: 0;
+  /* BR-54 (WCAG 2.5.8): 24px Klickfläche, sichtbarer Punkt bleibt 9px (Hintergrund nur im Inhaltsbereich). */
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 7.5px;
+  background-clip: content-box;
   border: 0;
   border-radius: 50%;
   background: var(--brandnooz-color-ink, #01322c);

@@ -59,7 +59,6 @@
         var dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'brandnooz-product-showcase__dot';
-        dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-label', template.replace('__N__', String(i + 1)));
         dot.addEventListener(
           'click',

@@ -96,7 +96,7 @@
       </ul>
 
       {%- if section.blocks.size > 1 -%}
-        <div class="bn-boxen__dots" role="tablist" aria-label="{{ 'brandnooz.boxen.dots_aria' | t }}" data-bn-boxen-dots>
+        <div class="bn-boxen__dots" role="group" aria-label="{{ 'brandnooz.boxen.dots_aria' | t }}" data-bn-boxen-dots>
           {%- for block in section.blocks -%}
             <button
               type="button"
