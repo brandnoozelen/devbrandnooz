@@ -165,13 +165,12 @@
           </div>
 
           {%- if quote_blocks.size > 1 -%}
-            <div class="brandnooz-testimonials__dots" role="tablist" aria-label="{{ 'brandnooz.testimonials.dots_aria' | t }}">
+            <div class="brandnooz-testimonials__dots" role="group" aria-label="{{ 'brandnooz.testimonials.dots_aria' | t }}">
               {%- for block in quote_blocks -%}
                 <button
                   type="button"
                   class="brandnooz-testimonials__dot{% if forloop.first %} is-active{% endif %}"
-                  role="tab"
-                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  {% if forloop.first %}aria-current="true"{% endif %}
                   aria-label="{{ 'brandnooz.testimonials.dot_aria' | t: index: forloop.index, total: quote_blocks.size }}"
                   data-quote-dot
                   data-quote-target="{{ forloop.index0 }}"

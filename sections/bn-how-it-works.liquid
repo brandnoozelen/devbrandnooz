@@ -10,7 +10,7 @@
   Duplizierung). Reines Scroll-Snap → kein JS. Reuse: Dawn `.button`, `icon-arrow`.
 
   Regel 22 (kein innerHTML) · 28 (externes CSS, settings-gebundene Custom-Props) ·
-  31-33 (i18n) · 37-40 (A11y: <details>, role=list, Fokus, aria-hidden Deko).
+  31-33 (i18n) · 37-40 (A11y: <details> ohne Listen-Rolle (BR-54: role=listitem ist auf <details> unzulässig), Fokus, aria-hidden Deko).
 {%- endcomment -%}
 
 {{ 'bn-how-it-works.css' | asset_url | stylesheet_tag }}
@@ -73,7 +73,7 @@
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
-      <div class="{{ cards_class }}" role="list">
+      <div class="{{ cards_class }}">
         {%- for block in section.blocks -%}
           {%- if block.type == 'step' -%}
             {%- liquid
@@ -83,7 +83,6 @@
             -%}
             <details
               class="bn-hiw__card"
-              role="listitem"
               {% if block.settings.open_by_default %}open{% endif %}
               {{ block.shopify_attributes }}
             >

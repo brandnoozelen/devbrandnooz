@@ -30,7 +30,11 @@
     dots.forEach(function (dot, i) {
       var isActive = i === index;
       dot.classList.toggle(ACTIVE_CLASS, isActive);
-      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
   }
 

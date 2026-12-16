@@ -189,15 +189,18 @@
 
 .brandnooz-testimonials__dots {
   display: flex;
-  gap: 8px;
+  gap: 0; /* BR-54: Abstand ergibt sich aus der 24px-Klickfläche */
   justify-content: center;
   padding-top: 4px;
 }
 
 .brandnooz-testimonials__dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
+  /* BR-54 (WCAG 2.5.8): 24px Klickfläche, sichtbarer Punkt bleibt 8px (Hintergrund nur im Inhaltsbereich). */
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  background-clip: content-box;
   border: 0;
   border-radius: 999px;
   background: rgba(244, 247, 220, 0.28);
