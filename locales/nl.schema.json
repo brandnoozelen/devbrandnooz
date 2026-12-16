@@ -9,6 +9,15 @@
  */
 {
   "settings_schema": {
+    "bn_seo": {
+      "name": "SEO — brandnooz",
+      "settings": {
+        "bn_blog_noindex": {
+          "label": "Blog en artikelen uitsluiten van zoekmachines (noindex)",
+          "info": "Voegt de robots-metatag ‘noindex, follow’ toe aan blog- en artikelpagina’s. Aan laten tot de relaunch, uitzetten bij de go-live."
+        }
+      }
+    },
     "colors": {
       "name": "Kleuren",
       "settings": {

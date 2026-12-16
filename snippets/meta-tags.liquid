@@ -13,6 +13,13 @@
   endif
 %}
 
+{%- comment -%} BR-25: Blog bis zum Relaunch aus dem Index halten (Schalter: Theme-Einstellungen → SEO — brandnooz) {%- endcomment -%}
+{%- if settings.bn_blog_noindex -%}
+  {%- if request.page_type == 'blog' or request.page_type == 'article' -%}
+    <meta name="robots" content="noindex, follow">
+  {%- endif -%}
+{%- endif -%}
+
 <meta property="og:site_name" content="{{ shop.name }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">

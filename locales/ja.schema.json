@@ -9,6 +9,15 @@
  */
 {
   "settings_schema": {
+    "bn_seo": {
+      "name": "SEO — brandnooz",
+      "settings": {
+        "bn_blog_noindex": {
+          "label": "Exclude blog and articles from search engines (noindex)",
+          "info": "Adds the robots meta tag \"noindex, follow\" to blog and article pages. Keep on until the relaunch, turn off at go-live."
+        }
+      }
+    },
     "colors": {
       "name": "色",
       "settings": {

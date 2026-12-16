@@ -9,6 +9,15 @@
  */
 {
   "settings_schema": {
+    "bn_seo": {
+      "name": "SEO — brandnooz",
+      "settings": {
+        "bn_blog_noindex": {
+          "label": "Excluir el blog y los artículos de los buscadores (noindex)",
+          "info": "Añade la etiqueta meta robots «noindex, follow» a las páginas del blog y de los artículos. Mantener activado hasta el relanzamiento y desactivar en la puesta en marcha."
+        }
+      }
+    },
     "colors": {
       "name": "Colores",
       "settings": {

@@ -9,6 +9,15 @@
  */
 {
   "settings_schema": {
+    "bn_seo": {
+      "name": "SEO — brandnooz",
+      "settings": {
+        "bn_blog_noindex": {
+          "label": "Blog und Artikel nicht indexieren (noindex)",
+          "info": "Setzt auf Blog- und Artikelseiten das Meta-Tag robots „noindex, follow“. Bis zum Relaunch aktiv lassen, zum Go-Live abschalten."
+        }
+      }
+    },
     "colors": {
       "name": "Farben",
       "settings": {
