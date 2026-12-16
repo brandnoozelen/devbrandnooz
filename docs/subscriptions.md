@@ -2,7 +2,7 @@
 
 Wie das Theme Abos darstellt und wo die Abo-Logik liegt.
 
-Stand: 14.12.2026 (BR-51 / GH4). Seal Subscriptions ist als Abo-Lösung verworfen. Abos laufen
+Stand: 16.12.2026 (BR-51 / GH4). Seal Subscriptions ist als Abo-Lösung verworfen. Abos laufen
 ab dem Stichtag 21.03.2027 über die **eigene Abo-App** (Repo `brandnoozelen/brandnooz-sub-app`,
 Shopify-App `shopify-abo`). Bis dahin laufen Bestandsabos weiter über die Altplattform.
 
@@ -84,19 +84,13 @@ Sobald die Abo-App Selling Plans an ein Testprodukt gehängt hat:
 3. **Randfälle:** Produkt ohne Selling Plans zeigt keinen Picker. Eine Group mit nur einem Plan
    hat kein Select. Eine Group ohne Rabatt hat kein Save-Badge.
 
-## 6. Seal-Reste im Live-Theme (Aufgabe für Rechner A)
+## 6. Seal-Reste (erledigt)
 
-Seal ist im Theme-Code nicht mehr referenziert, mit zwei Ausnahmen. Beide bleiben, solange die
-Seal-App im Shop installiert ist:
-
-| Wo | Was | Wann entfernen |
-| --- | --- | --- |
-| `config/settings_data.json` | App-Embed `seal-subscriptions/blocks/subscription-script-append`, aktiv | Wird beim Deinstallieren der App bzw. Abschalten des Embeds im Editor entfernt, dann Live → Git |
-| `assets/bn-product.css` | Blendet das Seal-Widget (`.sealsubs-*`) auf der Produktseite aus | Erst nach Deinstallation von Seal, sonst erscheint das Widget doppelt |
-
-Vor der Deinstallation klären, ob Seal im Live-Shop Selling Plans angelegt hat: Diese
-verschwinden mit der App, und betroffene Produkte verlieren dann ihre Abo-Option. Ebenfalls offen:
-Seal-Vertrag/Kosten kündigen (BR-51).
+Seal wurde am 15.12.2026 im Shop deinstalliert. Danach sind die letzten Reste aus dem Theme
+entfernt worden (BR-51): der App-Embed `seal-subscriptions/blocks/subscription-script-append` in
+`config/settings_data.json` und das Ausblenden des Seal-Widgets (`.sealsubs-*`) in
+`assets/bn-product.css`. Die Abo-Auswahl auf der Produktseite kommt nur noch aus
+`snippets/selling-plans.liquid` (Shopify-Standard) mit den Plänen der Abo-App.
 
 ## 7. Zuständige Tickets (PPM, Space BR)
 
