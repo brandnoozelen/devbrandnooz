@@ -1676,6 +1676,18 @@
     ]
   },
   {
+    "name": "t:settings_schema.bn_seo.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "bn_blog_noindex",
+        "label": "t:settings_schema.bn_seo.settings.bn_blog_noindex.label",
+        "info": "t:settings_schema.bn_seo.settings.bn_blog_noindex.info",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.social-media.name",
     "settings": [
       {
