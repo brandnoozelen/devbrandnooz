@@ -2,6 +2,13 @@
 
 Dieses Dokument legt den verbindlichen Git-Workflow für das `devbrandnooz`-Repo fest. Grundlage sind die Entwicklungsregeln 45–47 (siehe `Entwicklungsregeln.pdf`) und das Relaunch-Konzept v0.1.
 
+> **Stand 2026-12-16:** Regel 45/46 ist bis nach dem Go-Live bewusst ausgesetzt, siehe [ADR-008](decisions/ADR-008-abweichung-regel-45-46.md). `client/brandnooz` wird nicht mehr benutzt.
+>
+> **Aktueller Ablauf (ersetzt die Abschnitte 1, 2 und 6 dort, wo sie abweichen):**
+> - Branch-Namen tragen die PPM-Nummer: `feature/br-<nr>-<kurz>` (Shop, Space BR). Für die Abo-App gilt deren eigenes Repo (Space BSAS).
+> - Live-Theme ist brandnooz-de, Theme #140343935051. Nur Rechner A pusht live, immer mit `--only` (siehe [`team/CLAUDE-KONTEXT.md`](team/CLAUDE-KONTEXT.md) und [`team/ARBEITSTEILUNG.md`](team/ARBEITSTEILUNG.md)). Der frühere Dev-Store `devbrandnooz-bbcqxywm` und dessen GitHub-Sync sind eingefroren.
+> - Branch-Protection für `main` ist **nicht aktiv** (Stand 2026-12-16). [`branch-protection.md`](branch-protection.md) ist ein Vorschlag.
+
 > **Hinweis (2026-05-09):** Die Strategie wurde nach dem Theme-Reset auf Standard-Dawn vereinfacht. Vorher gab es einen separaten `client/brandnooz`-Branch als „Customizing-Layer". Da das Theme jetzt direkt auf Brandnooz zugeschnitten gebaut wird (kein wiederverwendbarer Theme-Core), ist `main` der einzige produktive Branch.
 
 ## 1. Branch-Typen
