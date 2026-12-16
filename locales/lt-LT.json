@@ -510,6 +510,9 @@
     }
   },
   "brandnooz": {
+    "product": {
+      "not_purchasable": "Coming soon to our shop"
+    },
     "newsletter": {
       "invalid_email": "",
       "error_generic": "",

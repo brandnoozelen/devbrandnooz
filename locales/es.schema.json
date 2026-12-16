@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Venta — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Productos individuales comprables",
+          "info": "Desactivado: solo los productos de los fabricantes indicados abajo (p. ej. las cajas) se pueden añadir al carrito. Los demás siguen visibles con el botón del carrito desactivado («Próximamente»). Actívalo cuando se vendan productos individuales."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Fabricantes siempre comprables",
+          "info": "Separados por comas, sin distinguir mayúsculas, p. ej. brandnooz, TEST. Solo se aplica mientras «Productos individuales comprables» esté desactivado."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {

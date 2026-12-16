@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Verkoop — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Losse producten koopbaar",
+          "info": "Uit: alleen producten van de hieronder genoemde fabrikanten (bijv. de boxen) kunnen in de winkelwagen. Alle andere producten blijven zichtbaar met een uitgeschakelde winkelwagenknop (‘Binnenkort verkrijgbaar’). Inschakelen zodra losse producten worden verkocht."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Altijd koopbare fabrikanten",
+          "info": "Kommagescheiden, hoofdletterongevoelig, bijv. brandnooz, TEST. Geldt alleen zolang ‘Losse producten koopbaar’ uit staat."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {

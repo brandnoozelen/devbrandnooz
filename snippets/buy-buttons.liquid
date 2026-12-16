@@ -23,6 +23,10 @@
         assign show_dynamic_checkout = true
       endif
     -%}
+    {%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: product -%}{%- endcapture -%}
+    {%- if bn_buyable != 'true' -%}
+      {%- assign show_dynamic_checkout = false -%}
+    {%- endif -%}
 
     <product-form class="product-form" data-hide-errors="{{ gift_card_recipient_feature_active }}">
       <div class="product-form__error-message-wrapper" role="alert" hidden>
@@ -74,12 +78,14 @@
             type="submit"
             name="add"
             class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-            {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
+            {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout or bn_buyable != 'true' %}
               disabled
             {% endif %}
           >
             <span>
-              {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+              {%- if bn_buyable != 'true' -%}
+                {{ 'brandnooz.product.not_purchasable' | t }}
+              {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}

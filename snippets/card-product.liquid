@@ -199,7 +199,8 @@
             {% render 'price', product: card_product, price_class: '' %}
           </div>
         </div>
-        {%- if show_quick_add -%}
+        {%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: card_product -%}{%- endcapture -%}
+        {%- if show_quick_add and bn_buyable == 'true' -%}
           <div class="quick-add no-js-hidden">
             {%- liquid
               assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id

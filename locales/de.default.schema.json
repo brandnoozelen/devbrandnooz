@@ -9,6 +9,19 @@
  */
 {
   "settings_schema": {
+    "bn_sales": {
+      "name": "Verkauf — brandnooz",
+      "settings": {
+        "bn_single_products_purchasable": {
+          "label": "Einzelprodukte kaufbar",
+          "info": "Aus: Nur Produkte der unten genannten Hersteller (z. B. die Boxen) lassen sich in den Warenkorb legen. Alle anderen Produkte bleiben sichtbar, der Warenkorb-Button ist deaktiviert („Bald im Shop erhältlich“). Einschalten, sobald Einzelprodukte verkauft werden."
+        },
+        "bn_purchasable_vendors": {
+          "label": "Immer kaufbare Hersteller",
+          "info": "Kommagetrennt, Groß-/Kleinschreibung egal, z. B. brandnooz, TEST. Gilt nur, solange „Einzelprodukte kaufbar“ aus ist."
+        }
+      }
+    },
     "bn_seo": {
       "name": "SEO — brandnooz",
       "settings": {

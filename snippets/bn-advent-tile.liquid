@@ -83,6 +83,10 @@
       </a>
     {%- endif -%}
 
+    {%- if tile_product != blank -%}
+      {%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: tile_product -%}{%- endcapture -%}
+      {%- if bn_buyable != 'true' -%}{%- assign do_add = false -%}{%- endif -%}
+    {%- endif -%}
     {%- liquid
       assign advent_aria = link_aria
       if do_add

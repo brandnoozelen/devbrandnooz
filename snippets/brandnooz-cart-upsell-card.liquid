@@ -18,6 +18,7 @@
     assign has_options = true
   endif
 -%}
+{%- capture bn_buyable -%}{%- render 'bn-product-purchasable', product: upsell_product -%}{%- endcapture -%}
 
 <div class="cart-drawer__upsell-card">
   <a href="{{ upsell_product.url }}" class="cart-drawer__upsell-link" tabindex="-1" aria-hidden="true">
@@ -65,7 +66,7 @@
             name="add"
             class="button button--tertiary cart-drawer__upsell-add"
             aria-label="{{ 'brandnooz.cart.upsell_add_aria' | t: title: upsell_product.title | escape }}"
-            {% unless default_variant.available %}disabled{% endunless %}
+            {% unless default_variant.available and bn_buyable == 'true' %}disabled{% endunless %}
           >
             <span class="cart-drawer__upsell-add-label">
               {%- if default_variant.available -%}
