@@ -1,6 +1,6 @@
 # ADR-001: Cool-Box-Vorauskauf-Mechanik
 
-**Status:** Vorschlag (2026-05-11) — wartet auf Workshop-Entscheidung
+**Status:** Überholt (2026-12-14) — Seal verworfen, Abos über die eigene Abo-App (siehe Status-Tabelle)
 **Kontext-Ticket:** S1-T02
 **Zuständig:** Kashyap (laut Konzept-Doku Kap. 10.4)
 
@@ -9,6 +9,7 @@
 | Datum | Status | Änderung |
 | --- | --- | --- |
 | 2026-05-11 | Proposed | Erste Iteration nach Alt-System-Audit |
+| 2026-12-14 | Superseded | Seal ist verworfen. Abos und Cool Box laufen über die eigene Abo-App (Repo `brandnooz-sub-app`, Cool Box = BR-77). Option B ist damit hinfällig, siehe [`../subscriptions.md`](../subscriptions.md). |
 
 ## Context
 

@@ -428,17 +428,6 @@
   height: 18px;
 }
 
-/* ----------------------------------------------------------------------------
-   Seal-App-Widget ausblenden — die Laufzeit-Karten uebernehmen die Auswahl.
-   Das Abo wird weiterhin angewandt: Seals verstecktes selling_plan-Feld bleibt
-   im Formular (display:none entfernt es nicht aus dem Submit/Bridge).
-   ---------------------------------------------------------------------------- */
-.bn-product__info .sealsubs-target-element,
-.bn-product__info .sealsubs-container,
-.bn-product__info .sealsubs-full {
-  display: none !important;
-}
-
 /* Doppelte Okendo-Sterne-Zusammenfassung aus dem @app-Block (unten) ausblenden —
    die Zusammenfassung steht oben im Reviews-Slot; das volle Reviews-Widget bleibt. */
 .bn-product__info ~ * [data-oke-star-rating] {

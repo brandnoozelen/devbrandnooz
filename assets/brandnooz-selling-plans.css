@@ -1,7 +1,7 @@
 /* Brandnooz Selling-Plans-Picker (S8-T01).
  *
- * Brand-Refresh-konformer Picker fuer Shopify-Selling-Plans (Seal Subscriptions
- * schreibt in dieselbe Shopify-API). Wird ueber das Custom-Element
+ * Brand-Refresh-konformer Picker fuer Shopify-Selling-Plans (angelegt von der
+ * eigenen Abo-App, siehe docs/subscriptions.md). Wird ueber das Custom-Element
  * <product-subscriptions> aktiviert. Nutzt brandnooz-Tokens aus theme.liquid.
  *
  * Screenshot-Look "Wähle deine Laufzeit": gerahmte Zeilen, ausgewaehlte/
