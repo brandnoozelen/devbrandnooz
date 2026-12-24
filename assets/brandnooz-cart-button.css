@@ -64,6 +64,17 @@
 .bn-cart__btn--sm { --bn-cart-dim: 48px; --bn-cart-icon: 24px; }
 .bn-cart__btn--md { --bn-cart-dim: 56px; --bn-cart-icon: 28px; }
 .bn-cart__btn--lg { --bn-cart-dim: 64px; --bn-cart-icon: 32px; }
+/* BR-109 (Test Shopseite): kompakte Kreise. Die Tippfläche bleibt mindestens
+ * 44 × 44 px (WCAG 2.5.5 / Apple HIG) über ein unsichtbares Pseudo-Element. */
+.bn-cart__btn--compact { --bn-cart-dim: 44px; --bn-cart-icon: 22px; }
+.bn-cart__btn--xs { --bn-cart-dim: 34px; --bn-cart-icon: 18px; }
+.bn-cart__btn--xs::after {
+  --bn-cart-touch: 44px;
+  content: "";
+  position: absolute;
+  inset: calc((var(--bn-cart-dim) - var(--bn-cart-touch)) / 2);
+  border-radius: inherit;
+}
 
 /* --- Form (nur Icon = Kreis/Quadrat) --- */
 .bn-cart__btn--round { border-radius: 50%; }

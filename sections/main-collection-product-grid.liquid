@@ -163,6 +163,13 @@
                     assign v_dome = section.settings.card_b_dome
                   endif
                 -%}
+                {%- liquid
+                  # BR-109: 'global' = keine Überschreibung, es gilt settings.bn_cart_size
+                  assign card_cart_size = section.settings.card_cart_size
+                  if card_cart_size == 'global'
+                    assign card_cart_size = ''
+                  endif
+                -%}
                 <li class="grid__item brandnooz-collection-grid__item">
                   {% render 'brandnooz-box-card',
                     box: product,
@@ -175,6 +182,8 @@
                     card_text_color: section.settings.card_text_color,
                     card_offer_color: section.settings.card_offer_color,
                     card_format: section.settings.card_format,
+                    card_image_style: section.settings.card_image_style,
+                    card_cart_size: card_cart_size,
                     card_title_tag: section.settings.card_title_tag,
                     card_title_size: resolved_title_size,
                     card_title_font: section.settings.card_title_font,
@@ -306,6 +315,9 @@
       "info": "Pro Produkt via Metafeld brandnooz.savings_label überschreibbar. Leer = aus.",
       "default": "Eine Box gratis!"
     },
+    { "type": "select", "id": "card_image_style", "label": "Bilddarstellung", "default": "scheme",
+      "info": "BR-109 Test: Freisteller auf Weiß ohne Bogen. Die Farbvarianten A/B gelten dann nur noch für Titel und Herz.",
+      "options": [{ "value": "scheme", "label": "Farbfläche mit Bogen" }, { "value": "cutout", "label": "Freisteller auf Weiß (Test)" }] },
     {
       "type": "header",
       "content": "Karten-Hintergrund (Farbvarianten A/B)"
@@ -378,6 +390,9 @@
       "label": "Button-Icon",
       "default": "#01322c"
     },
+    { "type": "select", "id": "card_cart_size", "label": "Button-Größe (Test BR-109)", "default": "global",
+      "info": "Sichtbarer Kreis. Die Tippfläche ist immer mindestens 44 × 44 px.",
+      "options": [{ "value": "global", "label": "Wie global (Theme-Einstellungen)" }, { "value": "compact", "label": "44 px" }, { "value": "xs", "label": "34 px" }] },
     {
       "type": "header",
       "content": "Karten-Text (unter der Karte)"

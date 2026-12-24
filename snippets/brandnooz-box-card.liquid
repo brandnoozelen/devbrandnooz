@@ -57,6 +57,14 @@
   assign card_cart_bg = card_cart_bg | default: ''
   assign card_cart_fg = card_cart_fg | default: ''
 
+  comment
+    BR-109 (Test Shopseite): card_image_style 'cutout' = Freisteller auf Weiß
+    ohne Bogen/Farbfläche; card_cart_size überschreibt die Button-Größe.
+    Ohne Params bleibt alles wie bisher.
+  endcomment
+  assign card_image_style = card_image_style | default: ''
+  assign card_cart_size = card_cart_size | default: ''
+
   # Badge-Konfiguration (Showcase) — durchgereicht an brandnooz-product-badges.
   assign badge_new_text = badge_new_text | default: ''
   assign badge_new_color = badge_new_color | default: ''
@@ -165,6 +173,12 @@
   endif
   if card_ratio == 'square'
     assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--ratio-square'
+  endif
+  if card_image_style == 'cutout'
+    assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--cutout'
+    if card_cart_size != blank
+      assign card_modifiers = card_modifiers | append: ' brandnooz-product-card--cart-' | append: card_cart_size
+    endif
   endif
 
   # Inline-Style für frei gewählte Farben + Titel-Größe (überschreibt Schema-Tokens).
@@ -339,7 +353,7 @@
     </div>
 
     {%- comment -%} Shared-Button positioniert sich selbst (`.bn-cart`) unten in `.__art`. {%- endcomment -%}
-    {%- render 'brandnooz-card-add-button', product: card_product, cart_bg: card_cart_bg, cart_fg: card_cart_fg -%}
+    {%- render 'brandnooz-card-add-button', product: card_product, cart_bg: card_cart_bg, cart_fg: card_cart_fg, cart_size: card_cart_size -%}
   </div>
 
   <div class="brandnooz-product-card__meta">
