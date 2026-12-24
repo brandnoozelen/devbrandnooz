@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Produttori sempre acquistabili",
           "info": "Separati da virgole, senza distinzione tra maiuscole e minuscole, ad es. brandnooz, TEST. Vale solo se «Prodotti singoli acquistabili» è disattivato."
+        },
+        "bn_shop_url": {
+          "label": "Pagina negozio",
+          "info": "Destinazione dei link «Continua lo shopping» (carrello, drawer, 404, account cliente). Predefinito: tutti i prodotti. Oltre 5.000 prodotti Shopify mostra solo il filtro per tag, quindi scegli qui la collezione «Shop»."
         }
       }
     },

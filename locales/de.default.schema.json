@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Immer kaufbare Hersteller",
           "info": "Kommagetrennt, Groß-/Kleinschreibung egal, z. B. brandnooz, TEST. Gilt nur, solange „Einzelprodukte kaufbar“ aus ist."
+        },
+        "bn_shop_url": {
+          "label": "Shop-Seite",
+          "info": "Ziel der Links „Weiter einkaufen“ (Warenkorb, Drawer, 404, Kundenkonto). Standard: alle Produkte. Über 5.000 Produkten zeigt Shopify nur noch den Tag-Filter, deshalb hier die Kollektion „Shop“ wählen."
         }
       }
     },

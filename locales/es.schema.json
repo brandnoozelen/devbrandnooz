@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Fabricantes siempre comprables",
           "info": "Separados por comas, sin distinguir mayúsculas, p. ej. brandnooz, TEST. Solo se aplica mientras «Productos individuales comprables» esté desactivado."
+        },
+        "bn_shop_url": {
+          "label": "Página de la tienda",
+          "info": "Destino de los enlaces «Seguir comprando» (carrito, panel, 404, cuenta de cliente). Por defecto: todos los productos. Con más de 5.000 productos Shopify solo muestra el filtro de etiquetas, así que elige aquí la colección «Shop»."
         }
       }
     },

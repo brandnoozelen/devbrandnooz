@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Always purchasable vendors",
           "info": "Comma-separated, case-insensitive, e.g. brandnooz, TEST. Only applies while \"Single products purchasable\" is off."
+        },
+        "bn_shop_url": {
+          "label": "Shop page",
+          "info": "Target of the “Continue shopping” links (cart, drawer, 404, customer account). Default: all products. Above 5,000 products Shopify only shows the tag filter, so choose the “Shop” collection here."
         }
       }
     },

@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Fabricants toujours achetables",
           "info": "Séparés par des virgules, sans tenir compte de la casse, p. ex. brandnooz, TEST. S’applique uniquement si « Produits individuels achetables » est désactivé."
+        },
+        "bn_shop_url": {
+          "label": "Page boutique",
+          "info": "Cible des liens « Continuer mes achats » (panier, tiroir, 404, compte client). Par défaut : tous les produits. Au-delà de 5 000 produits, Shopify n’affiche que le filtre par balise ; choisissez donc ici la collection « Shop »."
         }
       }
     },

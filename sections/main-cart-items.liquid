@@ -60,7 +60,7 @@
             {{ 'brandnooz.cart.page_item_count' | t: count: cart.item_count }}
           </span>
         </div>
-        <a href="{{ routes.all_products_collection_url }}" class="brandnooz-cart-page__continue">
+        <a href="{{ settings.bn_shop_url | default: routes.all_products_collection_url }}" class="brandnooz-cart-page__continue">
           {{ 'brandnooz.cart.continue_shopping' | t }}
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -312,7 +312,7 @@
                 </span>
                 <h1 class="brandnooz-cart-page__empty-heading">{{ 'brandnooz.cart.page_empty_heading' | t }}</h1>
                 <p class="brandnooz-cart-page__empty-lead">{{ 'brandnooz.cart.page_empty_lead' | t }}</p>
-                <a href="{{ routes.all_products_collection_url }}" class="brandnooz-cart-page__empty-cta">
+                <a href="{{ settings.bn_shop_url | default: routes.all_products_collection_url }}" class="brandnooz-cart-page__empty-cta">
                   {{ 'brandnooz.cart.empty_cta' | t }}
                   <span aria-hidden="true">&rarr;</span>
                 </a>
