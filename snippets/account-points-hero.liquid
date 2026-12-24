@@ -272,7 +272,7 @@
   {%- else -%}
     <p class="bn-points-hero__empty">{{ 'brandnooz.account.points_empty_lead' | t }}</p>
     <div class="bn-points-hero__stats">
-      <a href="{{ routes.all_products_collection_url }}" class="bn-points-hero__cta">
+      <a href="{{ settings.bn_shop_url | default: routes.all_products_collection_url }}" class="bn-points-hero__cta">
         {{ 'brandnooz.account.points_empty_cta' | t }}
         <span aria-hidden="true">&rarr;</span>
       </a>

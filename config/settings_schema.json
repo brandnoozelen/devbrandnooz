@@ -1691,6 +1691,13 @@
         "label": "t:settings_schema.bn_sales.settings.bn_purchasable_vendors.label",
         "info": "t:settings_schema.bn_sales.settings.bn_purchasable_vendors.info",
         "default": "brandnooz, TEST"
+      },
+      {
+        "type": "url",
+        "id": "bn_shop_url",
+        "label": "t:settings_schema.bn_sales.settings.bn_shop_url.label",
+        "info": "t:settings_schema.bn_sales.settings.bn_shop_url.info",
+        "default": "/collections/all"
       }
     ]
   },

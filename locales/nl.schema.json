@@ -19,6 +19,10 @@
         "bn_purchasable_vendors": {
           "label": "Altijd koopbare fabrikanten",
           "info": "Kommagescheiden, hoofdletterongevoelig, bijv. brandnooz, TEST. Geldt alleen zolang ‘Losse producten koopbaar’ uit staat."
+        },
+        "bn_shop_url": {
+          "label": "Winkelpagina",
+          "info": "Doel van de links „Verder winkelen” (winkelwagen, lade, 404, klantaccount). Standaard: alle producten. Boven 5.000 producten toont Shopify alleen het tagfilter, kies hier daarom de collectie „Shop”."
         }
       }
     },

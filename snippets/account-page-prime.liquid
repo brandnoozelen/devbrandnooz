@@ -27,7 +27,7 @@
     <li>{{ 'brandnooz.account.prime_benefit_5' | t }}</li>
   </ul>
 
-  <a href="{{ routes.all_products_collection_url }}" class="bn-page__cta">
+  <a href="{{ settings.bn_shop_url | default: routes.all_products_collection_url }}" class="bn-page__cta">
     {{ 'brandnooz.account.prime_cta' | t }}
     <span aria-hidden="true">&rarr;</span>
   </a>

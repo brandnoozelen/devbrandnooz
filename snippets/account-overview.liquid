@@ -210,7 +210,7 @@
             </span>
             <h3 class="brandnooz-orders__empty-heading">{{ 'brandnooz.account.order_empty_heading' | t }}</h3>
             <p class="brandnooz-orders__empty-lead">{{ 'brandnooz.account.order_empty_lead' | t }}</p>
-            <a href="{{ routes.all_products_collection_url }}" class="brandnooz-orders__empty-cta">
+            <a href="{{ settings.bn_shop_url | default: routes.all_products_collection_url }}" class="brandnooz-orders__empty-cta">
               {{ 'brandnooz.account.order_empty_cta' | t }}
               <span aria-hidden="true">&rarr;</span>
             </a>
