@@ -814,3 +814,39 @@
   border-radius: 0 0 4px 0;
   transform: rotate(45deg);
 }
+
+/* --- BR-109 (Test Shopseite): Freisteller auf Weiß -------------------------
+ * Weißer Grund ohne Bogen, Verlauf und Rahmen. Das Produkt-PNG (transparent,
+ * eng freigestellt) wird per contain skaliert: Hochformate füllen die Höhe,
+ * breite Packungen die Breite; gleiche Formen stehen gleich hoch.
+ * Unten bleibt Platz für den Warenkorb-Button, damit er das Produkt nicht
+ * verdeckt (Button-Durchmesser + Abstand zum Rand). */
+.brandnooz-product-card--cutout {
+  --bn-cutout-cart: 56px; /* = .bn-cart__btn--md */
+  --bn-cutout-cart-inset: 14px; /* = .bn-cart --bn-cart-inset */
+  --bn-cutout-gap: 4px;
+  --bn-cutout-pad-top: 6%;
+  --bn-cutout-pad-x: 6%;
+}
+
+.brandnooz-product-card--cart-compact { --bn-cutout-cart: 44px; }
+.brandnooz-product-card--cart-xs { --bn-cutout-cart: 34px; }
+
+.brandnooz-product-card--cutout .brandnooz-product-card__media,
+.brandnooz-product-card--scheme.brandnooz-product-card--cutout .brandnooz-product-card__media {
+  background: var(--bn-color-white, #ffffff);
+  border: 0;
+  box-shadow: none;
+}
+
+.brandnooz-product-card--scheme.brandnooz-product-card--cutout .brandnooz-product-card__media::before {
+  display: none;
+}
+
+.brandnooz-product-card--cutout .brandnooz-product-card__image,
+.brandnooz-product-card--scheme.brandnooz-product-card--cutout .brandnooz-product-card__image {
+  object-fit: contain;
+  object-position: center;
+  padding: var(--bn-cutout-pad-top) var(--bn-cutout-pad-x)
+    calc(var(--bn-cutout-cart) + var(--bn-cutout-cart-inset) + var(--bn-cutout-gap));
+}

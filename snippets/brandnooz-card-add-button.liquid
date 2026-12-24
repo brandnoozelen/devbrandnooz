@@ -9,7 +9,8 @@
     - Ausverkauft                  → disabled-Look + Link zur PDP
 
   Erwartet: product im Liquid-Scope.
-  Optional: cart_bg / cart_fg (Farb-Override, z. B. aus dem Product-Showcase).
+  Optional: cart_bg / cart_fg (Farb-Override, z. B. aus dem Product-Showcase),
+            cart_size (Größen-Override, z. B. Test auf der Shopseite, BR-109).
 {%- endcomment -%}
 {%- liquid
   assign default_variant = product.selected_or_first_available_variant
@@ -44,5 +45,6 @@
   href: product.url,
   aria: add_aria,
   bg: cart_bg,
-  fg: cart_fg
+  fg: cart_fg,
+  size: cart_size
 -%}
